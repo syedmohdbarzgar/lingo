@@ -87,6 +87,16 @@ data class ReviewUiState(
     val dueHidden: Int = 0,
     /** Due nodes the [GetDueKnowledgeReviewsUseCase.MAX_PROBES] window never reached. */
     val dueBeyondProbe: Int = 0,
+    /**
+     * Cards this session asked **again** because they were graded «دوباره».
+     *
+     * [total] is a live denominator — an AGAIN card is appended to [queue] — so the
+     * progress line can outgrow the count the summary promised when the learner pressed
+     * «شروع مرور». On the phone that read as a broken number («۱۱ پرسش» at Start, «مورد ۹
+     * از ۱۵» at the ninth card). It is not a miscount: it is this many re-asks, and the
+     * screen names them so the two numbers can be reconciled by the learner.
+     */
+    val requeuedCount: Int = 0,
 ) {
     /** Due nodes still owed after this block is done; zero is a genuinely empty graph. */
     val dueRemaining: Int get() = dueHidden + dueBeyondProbe
@@ -513,9 +523,15 @@ class ReviewViewModel(
                 // Relearning: an AGAIN card comes back later in THIS session with
                 // its fresh schedule already stored — capped so the queue ends.
                 var queue = s.queue
+                var requeued = s.requeuedCount
                 if (result == ReviewResult.AGAIN && (requeueCount[item.contentId] ?: 0) < MAX_IN_SESSION_REQUEUES) {
                     requeueCount[item.contentId] = (requeueCount[item.contentId] ?: 0) + 1
-                    reviewRepository.getItem(item.contentId)?.let { fresh -> queue = queue + fresh }
+                    reviewRepository.getItem(item.contentId)?.let { fresh ->
+                        queue = queue + fresh
+                        // The denominator grew by one: count it, so the progress line can
+                        // say why instead of looking like a number that cannot add up.
+                        requeued++
+                    }
                 }
                 val next = s.index + 1
                 _state.update {
@@ -527,6 +543,7 @@ class ReviewViewModel(
                         answerCorrect = null,
                         answerAlmost = false,
                         gradedCount = it.gradedCount + 1,
+                        requeuedCount = requeued,
                         againCount = if (result == ReviewResult.AGAIN) it.againCount + 1 else it.againCount,
                         // The word cards are followed by the graph's own questions, so
                         // finishing the queue is the session's end only when no node

@@ -482,12 +482,14 @@
   job runs that script after the lint task and fails when the report disagrees with the list in any
   direction — a new rule (nobody decided), more of a rule than allowed (an old finding growing), or
   fewer (a stale entry: the budget has to shrink when something is fixed, or the slack becomes
-  permission to regress). The seven, and what each one actually means:
+  permission to regress). The eight, and what each one actually means:
   `CustomSplashScreen` is the real finding — a hand-drawn launch screen, deliberate, with its two open
   halves in the entry above. `AndroidGradlePluginVersion` ×2 (Gradle 9.8.2, AGP 9.5.1) and
-  `NewerVersionAvailable` ×3 (jna 5.19.1, the two Kotlin plugins at 2.4.21 vs 2.2.10) are freshness,
-  not risk: AGP 9 ships built-in Kotlin, so Gradle, AGP and Kotlin move together in one toolchain pass
-  and never as a side effect of a feature commit. `UseTomlInstead` is a **false positive and must not
+  `NewerVersionAvailable` ×4 (jna 5.19.1, the two Kotlin plugins at 2.4.21 vs 2.2.10, and robolectric
+  4.18.1 vs the pinned 4.17 — the detector only began reporting it once that release shipped) are
+  freshness, not risk: AGP 9 ships built-in Kotlin, so Gradle, AGP and Kotlin move together in one
+  toolchain pass and never as a side effect of a feature commit; the robolectric bump is test-only
+  infrastructure and belongs to the same pass. `UseTomlInstead` is a **false positive and must not
   be "fixed"**: `app/build.gradle.kts` writes `net.java.dev.jna:jna:${libs.versions.jna.get()}@aar`,
   so the version *does* come from the catalog — the coordinate is spelled out only because a catalog
   entry cannot carry the `@aar` packaging, and the catalog form resolves to the jar and breaks the

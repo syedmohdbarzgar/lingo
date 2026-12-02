@@ -47,10 +47,12 @@ const budget = {
       "effect: AGP 9 carries built-in Kotlin, so the Gradle, AGP and Kotlin versions move together.",
   },
   NewerVersionAvailable: {
-    max: 3,
+    max: 4,
     reason:
-      "jna (pinned by vosk-android's @aar requirement) and the two Kotlin plugins (coupled to AGP 9's " +
-      "built-in Kotlin). Same rule as above: no silent bumps in a feature commit.",
+      "jna (pinned by vosk-android's @aar requirement), the two Kotlin plugins (coupled to AGP 9's " +
+      "built-in Kotlin) and robolectric, which published 4.18.1 after this build pinned 4.17 — a " +
+      "freshness finding from a network check, not something this tree changed. Same rule as above: " +
+      "no silent bumps in a feature commit.",
   },
   UseTomlInstead: {
     max: 1,

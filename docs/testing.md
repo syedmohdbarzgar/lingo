@@ -3,6 +3,17 @@
 > Moved out of the root `AGENTS.md` (checklist v10). The everyday gate commands are also
 > repeated in the root file; this is the full inventory and how the suite is meant to grow.
 
+- **A session's question count is live, and says why (count-integrity pass)** is pinned in
+  `ReviewViewModelTest` (three cases). The rule: grading a card «دوباره» appends it to the queue
+  (`MAX_IN_SESSION_REQUEUES` = 2 per card), so `ReviewUiState.total` grows after `Start` — on the
+  phone the list promised «۱۱ پرسش» and the ninth card read «مورد ۹ از ۱۵». `requeuedCount` is how
+  many of those extra questions exist: the summary says an AGAIN card comes back in the same
+  sitting, and the progress line names them («۲ دوباره در راه»). Tests: a re-asked card grows the
+  total by exactly the re-asks, a card is re-asked at most twice however often it is graded
+  again, and the list's count already includes the **second** shape a due node's block asks
+  (`MAX_CARDS_PER_NODE`) — three due nodes at two shapes each plus the word card is the same
+  seven questions before and after `Start`, so the list cannot under-promise. What is not covered: the screen's two strings themselves (the JVM suite has no Compose
+  assertion here), so the wording is held by review, the arithmetic by the tests.
 - **A written text's pass is a shape claim, not a judged answer (shape-only-verdict pass)** is pinned
   in `WritingExerciseTest` (one case), `LessonViewModelTest` (two) and `ReviewViewModelTest` (one).
   The rule: `AnswerChecker.writingStructuralOnly` is true when the text meets its floors and anchors
@@ -201,7 +212,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 869 tests / 89 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 872 tests / 89 classes as of
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress

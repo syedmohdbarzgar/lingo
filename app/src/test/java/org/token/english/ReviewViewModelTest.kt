@@ -346,6 +346,33 @@ class ReviewViewModelTest {
         assertEquals("the session's total is questions", 1 + 6, vm.state.value.total)
     }
 
+    /**
+     * The number the list promises is the number the session starts with — including the
+     * **second** shape a due node's block asks (`MAX_CARDS_PER_NODE`).
+     *
+     * On the phone the list said «۱۱ پرسش» and the session reached «مورد ۹ از ۱۵». The
+     * growth after Start is the AGAIN re-ask (pinned above), but a count that omitted the
+     * second shape would under-promise before the learner taps anything, so this holds the
+     * state that would show it: three due nodes asking two shapes each, plus the word cards.
+     * The summary's big number is `state.total` — the same expression the session's «از N»
+     * reads — so parity at Start is the whole claim.
+     */
+    @Test
+    fun `the list and the session agree on how many questions there are`() {
+        val h = Harness().withDueCard().withDueNodes(count = 3)
+
+        val vm = h.build()
+
+        assertEquals("three nodes ask two shapes each, plus the word", 1 + 6, vm.state.value.total)
+        assertEquals("from three nodes", 3, vm.state.value.nodeCardNodes)
+
+        val promised = vm.state.value.total
+
+        vm.onEvent(ReviewEvent.Start)
+
+        assertEquals("starting the session re-counts nothing", promised, vm.state.value.total)
+    }
+
     @Test
     fun `the finished block re-reads the graph so work left behind is discoverable`() {
         val h = Harness().withDueCard().withDueNode()
@@ -442,6 +469,48 @@ class ReviewViewModelTest {
         assertEquals(1, vm.state.value.againCount)
         assertEquals(ReviewPhase.SESSION, vm.state.value.phase)
         assertTrue("an AGAIN grade does not credit mastery", h.progress.attempts.contains(Skill.VOCABULARY to false))
+    }
+
+    /**
+     * The screen's denominator is a live number: «دوباره» appends the card, so the session
+     * asks more questions than the summary promised. On the phone that read as a count that
+     * does not add up (11 at Start, 15 by the ninth card), so the state names the re-asks —
+     * this pins that the extra questions and the counter are the same number.
+     */
+    @Test
+    fun `a re-asked card grows the total by exactly the re-asks`() {
+        val h = Harness().withDueCard()
+        val vm = h.build()
+
+        vm.onEvent(ReviewEvent.Start)
+        val promised = vm.state.value.total
+        assertEquals("one card is one question at the start", 1, promised)
+
+        vm.onEvent(ReviewEvent.Reveal)
+        vm.onEvent(ReviewEvent.Grade(ReviewResult.AGAIN))
+
+        assertEquals("the session now asks one more question", promised + 1, vm.state.value.total)
+        assertEquals("and says so", 1, vm.state.value.requeuedCount)
+    }
+
+    /**
+     * The growth is bounded, so the progress line cannot run away: one card comes back at
+     * most [MAX_IN_SESSION_REQUEUES] = 2 times, and the counter stops with it.
+     */
+    @Test
+    fun `a card is re-asked at most twice however many times it is graded again`() {
+        val h = Harness().withDueCard()
+        val vm = h.build()
+
+        vm.onEvent(ReviewEvent.Start)
+        repeat(3) {
+            vm.onEvent(ReviewEvent.Reveal)
+            vm.onEvent(ReviewEvent.Grade(ReviewResult.AGAIN))
+        }
+
+        assertEquals("the queue grew by two re-asks and no more", 3, vm.state.value.queue.size)
+        assertEquals(2, vm.state.value.requeuedCount)
+        assertEquals("the total agrees with the queue", 3, vm.state.value.total)
     }
 
     @Test

@@ -162,8 +162,14 @@ pinning decision and an ADR first.
 
 ## 8. Testing
 
-The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (869 tests / 89 classes as of the
-shape-only-verdict pass, which closed P1 #5 of the review, the last open item: a written text that
+The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (872 tests / 89 classes as of the
+count-integrity pass, where the review session's denominator stopped looking broken: grading a card
+«دوباره» appends it to the queue, so `ReviewUiState.total` grows after «شروع مرور» — the phone
+showed «۱۱ پرسش» on the list and «مورد ۹ از ۱۵» inside the session, which is the re-asks and not a
+miscount. `ReviewUiState.requeuedCount` now carries that number, the summary says an AGAIN card comes
+back in the same sitting (at most twice, `MAX_IN_SESSION_REQUEUES`), and the progress line adds «۲
+دوباره در راه» so the two figures reconcile. It came before the shape-only-verdict pass, which closed
+P1 #5 of the review, the last open item: a written text that
 meets its floors and anchors used to be an ordinary `CORRECT` — with a green «درست است», a spent day
 claim, a raised WRITING meter and credited nodes — although the grader only ever checked **shape**
 (`docs/debt.md` says a nonsense paragraph that uses the anchors passes). `AnswerChecker.writingStructuralOnly`

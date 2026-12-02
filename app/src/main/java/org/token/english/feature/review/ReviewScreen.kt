@@ -210,6 +210,17 @@ private fun SummaryContent(
                     InfoBanner(
                         message = "مرور فاصله‌دار بر اساس عملکرد تو زمان هر مورد را تعیین می‌کند. پاسخ صادقانه بهترین نتیجه را می‌دهد.",
                     )
+                    // The count above is the queue as it stands now, and the session may
+                    // ask more: an AGAIN card is re-queued in the same sitting. Said up
+                    // front, so a progress line that grows past this number is not a
+                    // surprise (it was one on the phone: 11 here, 15 at the ninth card).
+                    if (state.queue.isNotEmpty()) {
+                        Text(
+                            text = "کارتی که «دوباره» بگیری در همین نشست یک بار دیگر (حداکثر دو بار) می‌آید، پس شماری که در جلسه می‌بینی می‌تواند از این عدد بیشتر شود.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     PrimaryButton(
                         text = "شروع مرور",
                         onClick = { vm.onEvent(ReviewEvent.Start) },
@@ -294,7 +305,15 @@ private fun SessionContent(state: ReviewUiState, vm: ReviewViewModel) {
             contentDescription = "پیشرفت مرور",
         )
         Text(
-            text = persianStepLabel("مورد", state.answered + 1, state.total),
+            // The denominator is live: a card graded «دوباره» is asked once more in this
+            // same session, so it grows by exactly [ReviewUiState.requeuedCount] — named
+            // here, because a total that changes without a reason reads as a broken count.
+            text = if (state.requeuedCount == 0) {
+                persianStepLabel("مورد", state.answered + 1, state.total)
+            } else {
+                persianStepLabel("مورد", state.answered + 1, state.total) +
+                    " · " + persianMeasure(state.requeuedCount, "دوباره") + " در راه"
+            },
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

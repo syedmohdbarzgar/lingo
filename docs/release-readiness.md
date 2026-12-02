@@ -16,8 +16,8 @@ Actions run needs a push this machine never made.
 | Area | Check | Evidence |
 |---|---|---|
 | Content bundle | `./gradlew validateContent --rerun` | 192 lessons, 1154 words, 3159 exercises (twelve of them `writing` texts), 36 placement questions, 268 nodes, bundle v82 |
-| Learning core, engines, ViewModels | `./gradlew :app:testBazaarDebugUnitTest --rerun` | 869 tests / 89 classes, 0 failures (quoted by `DocCodeConsistencyTest`) |
-| Lint, against the accepted list | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | 7 warnings, all seven named in the budget with their reason (`CustomSplashScreen`, AGP ×2, `NewerVersionAvailable` ×3, `UseTomlInstead`) — none appeared, grew or shrank |
+| Learning core, engines, ViewModels | `./gradlew :app:testBazaarDebugUnitTest --rerun` | 872 tests / 89 classes, 0 failures (quoted by `DocCodeConsistencyTest`) |
+| Lint, against the accepted list | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | 8 warnings, all named in the budget with their reason (`CustomSplashScreen`, AGP ×2, `NewerVersionAvailable` ×4 — jna, both Kotlin plugins and robolectric 4.18.1 — and `UseTomlInstead`) |
 | Room schema and migrations | `RoomMigrationTest`, `DatabaseUpgradeTest` on the JVM | every exported schema 1→11 validates; the v10 `conversation_done` step and its one-time import, and the v11 `wordsJson` column defaulting to `'[]'` |
 | Atomic evidence | `AnswerTransactionTest`, `EvidenceTransactionTest`, `LessonCompletionTransactionTest`, `PlacementSeedTransactionTest` | a failure inside each write rolls the whole answer back |
 | Splash hand-off contract | `SplashHandOffTest` | below API 34 the finishing splash declares it, from 34 the entered activity does — never both |
