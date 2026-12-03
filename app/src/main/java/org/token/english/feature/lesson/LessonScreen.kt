@@ -459,6 +459,9 @@ private fun ExerciseContent(
                         unavailable = state.audioUnavailable,
                         playbackFailed = state.audioFailed,
                         onInstallVoiceData = installVoiceData,
+                        onTranscriptVisibilityChange = {
+                            onEvent(LessonEvent.TranscriptShown(it))
+                        },
                     )
                     AnswerField(
                         value = state.textAnswer,
@@ -531,6 +534,20 @@ private fun ExerciseContent(
                     // A written text's pass is a **shape** pass (P1 #5): the floors and
                     // anchors landed, the prose was not judged. A green «درست است» would
                     // claim the second, so this is informational and says what was checked.
+                    // The line's text was on screen, so this answer is a copy of the question
+                    // rather than something the ear did (P0 listening audit). It is graded and
+                    // the step advances, but nothing is recorded as progress — calling a copy
+                    // "heard" is how a learner model fills with words nobody listened to.
+                    outcome.transcriptShown -> {
+                        InfoBanner(
+                            modifier = Modifier.fillMaxWidth(),
+                            message = "متن صوتی روی صفحه بود، پس این پاسخ شاهد شنیدن نیست. " +
+                                "جمله ثبت شد، اما پیشرفت این تمرین ذخیره نشد — برای ثبت، یک بار " +
+                                "بدون دیدن متن گوش کن.",
+                        )
+                        ModelAnswer(outcome.correctAnswer)
+                    }
+
                     outcome.structureOnly -> {
                         InfoBanner(
                             modifier = Modifier.fillMaxWidth(),

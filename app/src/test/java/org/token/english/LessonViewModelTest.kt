@@ -97,6 +97,15 @@ class LessonViewModelTest {
         skill = Skill.SPEAKING,
     )
 
+    /** A heard line the learner types back — the listening step's own item. */
+    private fun listening(id: String, line: String) = Exercise.Listening(
+        id = id,
+        lessonId = lessonId,
+        audioText = line,
+        accepted = listOf(line),
+        skill = Skill.LISTENING,
+    )
+
     /** A short connected text: the writing step's own item. */
     private fun writing(id: String) = Exercise.Writing(
         id = id,
@@ -267,6 +276,63 @@ class LessonViewModelTest {
     }
 
     // -------------------------------------------------------------- speaking (graded)
+
+    @Test
+    fun `a listening answer typed with the line on screen is not written as progress`() {
+        // P0 listening audit, the lesson's half: the card reports the line is readable, the
+        // screen forwards that with the answer, and the write is skipped. The step still
+        // advances and the history row is still kept, so a reopened step resumes.
+        val h = Harness().with(listening("a1.test.ls.01", "I go to school by bus."))
+        val vm = h.build()
+
+        vm.onEvent(LessonEvent.TranscriptShown(true))
+        vm.onEvent(LessonEvent.TextAnswerChanged("I go to school by bus."))
+        vm.onEvent(LessonEvent.Submit)
+
+        val outcome = vm.state.value.outcome!!
+        assertTrue("the answer is still graded", outcome.correct)
+        assertTrue("and the screen is told why nothing was saved", outcome.transcriptShown)
+        assertTrue("no meter moved", h.progress.attempts.isEmpty())
+        assertTrue("no node was credited", h.knowledge.recorded.isEmpty())
+        assertTrue(
+            "the history row is still written, so the step resumes",
+            h.lessonRepo.attemptsLog.isNotEmpty(),
+        )
+        assertFalse("the flag is consumed with the answer", vm.state.value.transcriptShown)
+    }
+
+    @Test
+    fun `a second tap on the microphone does not open a second capture`() {
+        // The service's `start()` has no guard of its own: it announces `isPreparing` and
+        // queues the intent. So a double tap used to put two capture loops on one mic — the
+        // first one never released, and both publishing into the same take.
+        val h = Harness().with(speaking("a1.test.sp.01", "Go straight and turn left."))
+        val vm = h.build()
+
+        vm.onEvent(LessonEvent.StartTake)
+        vm.onEvent(LessonEvent.StartTake)
+
+        assertEquals("one live take, one capture", 1, h.speech.starts)
+    }
+
+    @Test
+    fun `a take that ended without words leaves the microphone open to another try`() {
+        // The guard above must not block the honest case: the learner taps the mic, says
+        // nothing (or taps stop), and tries again.
+        val h = Harness().with(speaking("a1.test.sp.01", "Go straight and turn left."))
+        val vm = h.build()
+
+        vm.onEvent(LessonEvent.StartTake)
+        vm.onEvent(LessonEvent.StopTake)
+
+        assertTrue("a take with no words is not a verdict", vm.state.value.unheard)
+        assertNull("and nothing was graded", vm.state.value.outcome)
+
+        vm.onEvent(LessonEvent.StartTake)
+
+        assertEquals("the next take still opens the mic", 2, h.speech.starts)
+        assertTrue(vm.state.value.isListening)
+    }
 
     @Test
     fun `a spoken take is graded on this phone and written as one answer`() {

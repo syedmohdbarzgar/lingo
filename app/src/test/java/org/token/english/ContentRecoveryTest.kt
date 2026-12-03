@@ -73,7 +73,16 @@ class ContentRecoveryTest {
 
             // A path SQLite cannot open as a database file: the first query throws.
             val file = context.getDatabasePath("english.db")
-            file.delete()
+            // A previous test in this JVM can leave a real database here, and on Windows a closed-but-
+            // not-yet-collected handle keeps the file un-deletable for a moment: the first full-suite
+            // run that also assembled the flavors failed exactly here ("the unusable path must really
+            // be there"), while the class alone passed. Waiting is the fix; the assertion below is not
+            // relaxed — the path still has to become a directory this test can prove.
+            var attempts = 0
+            while (file.exists() && attempts++ < 20) {
+                file.delete()
+                if (file.exists()) Thread.sleep(25)
+            }
             file.parentFile?.mkdirs()
             assertTrue("the unusable path must really be there", file.mkdirs() || file.isDirectory)
 

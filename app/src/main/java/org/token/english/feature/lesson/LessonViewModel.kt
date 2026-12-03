@@ -76,6 +76,11 @@ data class LessonUiState(
     val stageCursor: Int = 0,
     val selectedOption: Int? = null,
     val textAnswer: String = "",
+    /**
+     * The listening card's text was on screen while this question was answered: a copy, not a
+     * comprehension result, so the answer is graded and advances but writes no evidence.
+     */
+    val transcriptShown: Boolean = false,
     val outcome: ExerciseOutcome? = null,
     val correctCount: Int = 0,
     /** Exercises missed at least once — marked in the summary (P4). */
@@ -200,6 +205,9 @@ data class FocusBanner(
 sealed interface LessonEvent {
     data class SelectOption(val index: Int) : LessonEvent
     data class TextAnswerChanged(val value: String) : LessonEvent
+
+    /** The listening card's transcript appeared or was hidden (its copy is not evidence). */
+    data class TranscriptShown(val shown: Boolean) : LessonEvent
     data object Submit : LessonEvent
 
     /**
@@ -551,6 +559,9 @@ class LessonViewModel(
             }
 
             LessonEvent.Submit -> submit()
+
+            is LessonEvent.TranscriptShown ->
+                _state.update { it.copy(transcriptShown = event.shown) }
             is LessonEvent.Next -> next(event.from)
             LessonEvent.Previous -> previous()
             LessonEvent.SkipStage -> skipStage()
@@ -673,6 +684,12 @@ class LessonViewModel(
         val s = _state.value
         val exercise = s.currentExercise as? Exercise.Speaking ?: return
         if (s.outcome != null) return
+        // A second tap while this take is already live must not queue a second START: the
+        // service's `start()` has no such guard (it announces `isPreparing` and queues the
+        // intent), so two taps would put two capture loops on one microphone. `isPreparing`
+        // counts as live because the tap that lands during the model load is the same bug
+        // with worse timing — the mic opens later, from a request the learner forgot.
+        if (s.isListening || s.isPreparing) return
         // One voice at a time: the take's playback stops before the mic opens.
         voiceNote.stopPlayback()
         SpeechBus.grammar = ConversationScorer.speechGrammar(exercise.referenceAnswers)
@@ -899,6 +916,10 @@ class LessonViewModel(
             else -> s.textAnswer
         }
         if (answer.isBlank()) return
+        // Consumed here, not per step: the flag describes the answer being submitted, and a
+        // later step must not inherit it.
+        val transcriptShown = s.transcriptShown
+        if (transcriptShown) _state.update { it.copy(transcriptShown = false) }
         submitting = true
         viewModelScope.launch {
             try {
@@ -914,7 +935,7 @@ class LessonViewModel(
                 // a retry is history, and this row is what a reopened step resumes from.
                 val outcome = runCatchingCancellable {
                     progressRepository.inTransaction {
-                        submitExercise(exercise, answer, now).also { graded ->
+                        submitExercise(exercise, answer, now, transcriptShown).also { graded ->
                             lessonRepository.recordAttempt(
                                 LessonAttempt(
                                     lessonId = lessonId,
@@ -933,7 +954,7 @@ class LessonViewModel(
                     // instead of leaving the learner staring at their own answer. The
                     // answer is not pretended to be saved — the step asks it again, which
                     // is the honest state after a failed write.
-                    submitExercise.grade(exercise, answer)
+                    submitExercise.grade(exercise, answer, transcriptShown)
                 }
                 // First try or repeat: the summary's «تثبیت‌شده» verdict is about
                 // the first pass only, so a fix on the repeat cannot hide a gap.

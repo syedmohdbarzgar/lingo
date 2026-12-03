@@ -97,6 +97,11 @@ data class ReviewUiState(
      * screen names them so the two numbers can be reconciled by the learner.
      */
     val requeuedCount: Int = 0,
+    /**
+     * The listening node card's text was on screen while the answer was typed: a copy of the
+     * question, not a comprehension result — graded, advanced, and written nowhere.
+     */
+    val nodeTranscriptShown: Boolean = false,
 ) {
     /** Due nodes still owed after this block is done; zero is a genuinely empty graph. */
     val dueRemaining: Int get() = dueHidden + dueBeyondProbe
@@ -151,6 +156,8 @@ sealed interface ReviewEvent {
     data object CheckAnswer : ReviewEvent
     /** Play a listening node card's audio — the card's question is the sound. */
     data object PlayNodeAudio : ReviewEvent
+    /** The listening card's transcript appeared or was hidden (its copy is not evidence). */
+    data class NodeTranscriptShown(val shown: Boolean) : ReviewEvent
     /** A tap on one of a node card's options. */
     data class SelectNodeOption(val index: Int) : ReviewEvent
     /** Submit the node card's answer — it is graded, not self-assessed. */
@@ -355,6 +362,9 @@ class ReviewViewModel(
 
             ReviewEvent.PlayNodeAudio -> playNodeAudio()
 
+            is ReviewEvent.NodeTranscriptShown ->
+                _state.update { it.copy(nodeTranscriptShown = event.shown) }
+
             ReviewEvent.Reset -> refresh()
 
             // The finished block is not the end of the queue (P2 #6): the summary re-reads
@@ -433,10 +443,11 @@ class ReviewViewModel(
             else -> s.typedAnswer
         }
         if (answer.isBlank()) return
-        val outcome = submitExercise.grade(exercise, answer)
+        val outcome = submitExercise.grade(exercise, answer, s.nodeTranscriptShown)
         val now = System.currentTimeMillis()
         grading = true
-        _state.update { it.copy(nodeOutcome = outcome) }
+        // Consumed with the answer it describes, so the next card starts clean.
+        _state.update { it.copy(nodeOutcome = outcome, nodeTranscriptShown = false) }
         viewModelScope.launch {
             try {
                 runCatchingCancellable {

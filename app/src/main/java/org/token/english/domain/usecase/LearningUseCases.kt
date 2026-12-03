@@ -87,6 +87,16 @@ data class ExerciseOutcome(
      * bare «درست است» would claim the rest.
      */
     val structureOnly: Boolean = false,
+    /**
+     * A listening answer typed while the line's **transcript was on screen** (P0 listening audit).
+     *
+     * The card offers the text either because the device has no English voice or because the learner
+     * asked to see it. Either way the answer is a copy of the question, so it says nothing about what
+     * the ear heard: the verdict stands, the step advances, and *nothing is written* — no day claim, no
+     * skill meter, no node. Same rule as [structureOnly], for the same reason: a result the app cannot
+     * attribute to the learner must not raise a meter.
+     */
+    val transcriptShown: Boolean = false,
 )
 
 /**
@@ -105,7 +115,11 @@ class SubmitExerciseUseCase(
      * gets a verdict — an accurate grade with no evidence is honest, a tap that
      * does nothing is not.
      */
-    fun grade(exercise: Exercise, answer: String): ExerciseOutcome {
+    fun grade(
+        exercise: Exercise,
+        answer: String,
+        transcriptShown: Boolean = false,
+    ): ExerciseOutcome {
         val verdict = AnswerChecker.grade(exercise, answer)
         return ExerciseOutcome(
             correct = verdict == AnswerChecker.Verdict.CORRECT,
@@ -117,6 +131,11 @@ class SubmitExerciseUseCase(
             structureOnly = exercise is Exercise.Writing &&
                 verdict == AnswerChecker.Verdict.CORRECT &&
                 AnswerChecker.writingStructuralOnly(exercise, answer),
+            // Only a listening card can be answered off its own transcript, and only on a
+            // correct answer would the copy have earned anything. A wrong answer while the
+            // text was up is not a comprehension gap either, so it is not written as a miss:
+            // the flag rides on every listening answer given with the text visible.
+            transcriptShown = transcriptShown && exercise is Exercise.Listening,
         )
     }
 
@@ -124,7 +143,8 @@ class SubmitExerciseUseCase(
         exercise: Exercise,
         answer: String,
         now: Long,
-    ): ExerciseOutcome = invoke(exercise, grade(exercise, answer), now)
+        transcriptShown: Boolean = false,
+    ): ExerciseOutcome = invoke(exercise, grade(exercise, answer, transcriptShown), now)
 
     /**
      * The same write, for an answer whose verdict is already decided — a spoken take,
@@ -162,7 +182,7 @@ class SubmitExerciseUseCase(
         // would also block the retry that a real answer deserves. The verdict still
         // returns, so the step advances and the screen can say what was and was not
         // checked.
-        if (outcome.structureOnly) return outcome
+        if (outcome.structureOnly || outcome.transcriptShown) return outcome
         val correct = outcome.correct
         val skill = outcome.skill
         val format = AnswerChecker.formatOf(exercise)

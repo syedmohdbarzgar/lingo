@@ -4,6 +4,7 @@ import android.content.Context
 import org.vosk.Model
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.token.english.core.audio.ModelOwnership
 import org.token.english.core.common.runCatchingCancellable
 import java.io.File
 import java.io.IOException
@@ -32,6 +33,9 @@ class VoskManager(private val context: Context) {
     @Volatile
     private var model: Model? = null
 
+    /** Load/release ordering and the recogniser's hold on the model — pure and unit-tested. */
+    private val ownership = ModelOwnership()
+
     val isLoaded: Boolean get() = model != null
 
     /**
@@ -45,7 +49,21 @@ class VoskManager(private val context: Context) {
             synchronized(this) {
                 if (model != null) return@synchronized
                 val dir = materializeModel()
-                model = Model(dir.absolutePath)
+                val started = ownership.loadStarted()
+                val built = try {
+                    Model(dir.absolutePath)
+                } catch (t: Throwable) {
+                    ownership.loadFailed(started)
+                    throw t
+                }
+                // A Home press (or a screen exit) during the load asked for the memory already: the
+                // fresh model is closed here rather than assigned, which is the leak this ordering
+                // exists to prevent.
+                if (ownership.loadFinished(started)) {
+                    model = built
+                } else {
+                    runCatching { built.close() }
+                }
             }
         }
     }
@@ -54,14 +72,31 @@ class VoskManager(private val context: Context) {
     fun modelOrNull(): Model? = model
 
     /**
-     * Frees the native model. The caller (the ViewModel on screen exit) decides
-     * when practice is over; Vosk's native memory is not reclaimed by GC promptly
-     * enough to leave it to chance. `Model` is AutoCloseable — close(), not
-     * delete() — and Vosk itself guards against a double close.
+     * Frees the native model, or arranges for it to be freed at the only safe moment.
+     *
+     * `false` is not a failure: it means a recogniser still holds the model, or the model is still being
+     * built, so the close is deferred — [endSession] (the speech service being destroyed) or the end of
+     * the load performs it. Closing under a live recogniser is a native crash; closing "nothing" during a
+     * load is a leak. Both are the reason this is asked rather than done at the call site.
+     * `Model` is AutoCloseable — close(), not delete() — and Vosk guards against a double close.
      */
-    fun release() {
+    fun release(): Boolean {
         synchronized(this) {
-            model?.close()
+            if (!ownership.requestRelease()) return false
+            runCatching { model?.close() }
+            model = null
+            return true
+        }
+    }
+
+    /** The speech service exists: a recogniser may be built from the model for as long as it does. */
+    fun beginSession() = ownership.beginSession()
+
+    /** The speech service is being destroyed: frees a release that was waiting for it. */
+    fun endSession() {
+        synchronized(this) {
+            if (!ownership.endSession()) return
+            runCatching { model?.close() }
             model = null
         }
     }

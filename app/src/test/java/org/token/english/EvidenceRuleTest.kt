@@ -191,6 +191,68 @@ class EvidenceRuleTest {
         )
     }
 
+    // ---- a copy of the question is not a comprehension result (P0 listening) ---
+
+    private fun listening(id: String) = Exercise.Listening(
+        id = id,
+        lessonId = "a1.articles.lesson-01",
+        audioText = "I didn't go shopping yesterday.",
+        accepted = listOf("I didn't go shopping yesterday."),
+        skill = Skill.LISTENING,
+    )
+
+    @Test
+    fun `a listening answer given with the transcript on screen writes nothing`() = runTest {
+        val progress = FakeProgressRepository()
+        val knowledge = FakeKnowledgeRepository()
+        val submit = SubmitExerciseUseCase(progress, knowledge)
+
+        val outcome = submit(
+            listening("a1.articles.ex.20"),
+            "I didn't go shopping yesterday.",
+            dayOne,
+            transcriptShown = true,
+        )
+
+        assertTrue("the learner still gets their verdict", outcome.correct)
+        assertTrue("and the screen is told why nothing was recorded", outcome.transcriptShown)
+        assertEquals("a copy of the line says nothing about the ear", emptyList<Any>(), progress.attempts)
+        assertEquals("and the graph was not told either", 0, knowledge.recorded.size)
+        // `claimAnswer` answers "was this claim yours to take?" — true means it was still
+        // unspent, which is the point: a copy must not burn the day's one real answer.
+        assertTrue(
+            "the claim must stay unspent, so a real listen can still count today",
+            progress.claimAnswer("a1.articles.lesson-01", "a1.articles.ex.20", true, dayOne),
+        )
+    }
+
+    @Test
+    fun `the same listening answer without the transcript is evidence`() = runTest {
+        val progress = FakeProgressRepository()
+        val submit = SubmitExerciseUseCase(progress, FakeKnowledgeRepository())
+
+        val outcome = submit(listening("a1.articles.ex.21"), "I didn't go shopping yesterday.", dayOne)
+
+        assertTrue(outcome.correct)
+        assertFalse(outcome.transcriptShown)
+        assertEquals(listOf(Skill.LISTENING to true), progress.attempts)
+    }
+
+    @Test
+    fun `transcriptShown is ignored for a shape that has no transcript`() = runTest {
+        val progress = FakeProgressRepository()
+        val submit = SubmitExerciseUseCase(progress, FakeKnowledgeRepository())
+
+        // The flag is written by one screen; a caller that sets it on a non-listening card is a
+        // bug, and it must not turn that card's answer into a silent no-op.
+        submit(production("a1.articles.ex.22"), "I didn't go shopping yesterday.", dayOne, transcriptShown = true)
+
+        assertEquals(
+            listOf(Skill.VOCABULARY to true, Skill.WRITING to true),
+            progress.attempts,
+        )
+    }
+
     @Test
     fun `a multiple-choice answer never credits writing`() = runTest {
         val progress = FakeProgressRepository()

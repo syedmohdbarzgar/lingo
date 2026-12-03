@@ -14,7 +14,7 @@
 | `libvosk.so` × 3 ABIs | ≈ 30.1 MB | same |
 | Debug code (3 dex) | ≈ 69.6 MB | same |
 | Content JSON | 1.95 MB | same |
-| Unit suite wall time | ~3–5 min warm, 869→872 tests | `./gradlew :app:testBazaarDebugUnitTest` |
+| Unit suite wall time | ~4–6 min warm, 899 tests / 92 classes | `./gradlew :app:testBazaarDebugUnitTest` |
 | Lint | 0 errors, 8 accepted warnings | `./gradlew :app:lintBazaarDebug` + `node scripts/lint_budget.mjs` |
 
 Those are build-time facts. They say nothing about frames.
@@ -52,18 +52,23 @@ first frame (1.6–2.0 s) is the process start + theme + Compose init on a debug
 
 ### Tab switching (`dumpsys gfxinfo`, 12 tab taps across 4 tabs)
 
-| Metric | Value |
-|---|---|
-| Frames rendered | 195 |
-| Janky frames | 7 (3.59 %) — legacy metric 15 (7.69 %) |
-| p50 / p90 / p95 / p99 | 15 / 19 / 23 / 65 ms |
-| Slow UI thread | 7 |
-| Missed vsync | 2 |
-| Slow bitmap uploads / draw commands | 0 / 0 |
+| Metric | Paced (12 taps) | Rapid (20 taps, ~350 ms apart) |
+|---|---|---|
+| Frames rendered | 523 | 701 |
+| Janky frames | **48 (9.18 %)** | 50 (7.13 %) |
+| p50 / p90 / p99 | 10 / 20 / **200** ms | 10 / 15 / 200 ms |
+| Slow UI thread | 43 | 47 |
+| Slow draw commands | 5 | 3 |
+| Slow bitmap uploads | 0 | 0 |
 
-7 slow-UI-thread frames out of 195 is a *small* number and all of it is UI thread, none of it bitmap or
-draw-command work — consistent with the `graphicsLayer`-only reveal and with a tab switch that
-recomposes rather than re-inflates.
+An earlier capture of this table reported 195 frames and 7 janky (3.59 %) — **withdrawn**: those taps
+were aimed at y=1884, inside the content area, so they measured taps on Home rather than tab switches
+(the bottom bar sits at y≈2261). The corrected numbers are the two columns above; the blame is still
+UI-thread (only 2–5 slow draw commands, no bitmap work), which is what a tab that recomposes a long
+list looks like — Vocabulary renders the whole word list on entry.
+
+Refresh rate does not change the rate: the same 12-tap script gave 60 Hz 33/463 (7.13 %) and 120 Hz
+30/427 (7.03 %), both p99 97 ms — so this is work, not frame pacing.
 
 ### Memory, idle Home
 
@@ -125,6 +130,23 @@ gone is exactly the moment the predicate can finally hold.
 So the cycle is: release on leaving (−87 MB immediately, −109 MB settled), reload in 0.84 s on the next
 take. Six `VoskLifecycleTest` cases pin the policy and the re-evaluation; the stop-the-take half is
 verified by the log above, not by a unit test (`EnglishApp` has no Robolectric test).
+
+### Ownership: the three ways that release could still be wrong
+
+`shouldRelease` answers *should the memory go?*; it cannot answer *is it safe to close right now?*. Those
+are different questions, and the second one has three failure modes, all handled by `ModelOwnership`
+(pure, in `core/audio`, eight test cases):
+
+1. **A recogniser holds the model.** `Model.close()` under a live `Recognizer` is a native crash. The
+   speech service takes a session in `onCreate` and gives it back in `onDestroy` (after it has stopped the
+   capture thread and closed the recogniser); a release requested during a session is remembered and
+   executed by the last `endSession()`, never before it.
+2. **A load outlives the request for it.** The learner can press Home while the ~105 MB model is being
+   built; the old code then assigned a model nobody wanted, which is the leak in a different dress. Every
+   load records the ownership epoch it started in, and a load that finishes after a close request closes
+   what it just built instead of keeping it.
+3. **Two closers.** The policy and the session end can both ask; the state machine answers `true` once and
+   never twice, so the second `endSession()` does not claim to have closed anything.
 
 ### Still blocked
 

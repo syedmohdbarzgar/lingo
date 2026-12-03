@@ -1,6 +1,7 @@
 package org.token.english
 
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.data.local.DATABASE_VERSION
@@ -267,8 +268,12 @@ class DocCodeConsistencyTest {
      * `docs/release.md` while the suite had moved on — and the only visible symptom was
      * a reader trusting a figure nothing had checked.
      */
-    @Test
-    fun `the test counts quoted in the docs match the sources`() {
+    /**
+     * The suite as the sources spell it. Shared by the two count guards below: the root docs and the
+     * remediation documents must agree with the same numbers, or one of them is describing a build
+     * nobody ran.
+     */
+    private fun suiteCounts(): Pair<Int, Int> {
         val testRoot = sequenceOf("../app/src/test", "app/src/test")
             .map(::File)
             .firstOrNull(File::exists)
@@ -283,6 +288,12 @@ class DocCodeConsistencyTest {
             tests += found
         }
         assertTrue("the source scan found no tests at all — the parser broke", tests > 0)
+        return tests to classes
+    }
+
+    @Test
+    fun `the test counts quoted in the docs match the sources`() {
+        val (tests, classes) = suiteCounts()
 
         val expected = listOf(
             "README.md" to "$tests unit tests across $classes classes",
@@ -296,6 +307,62 @@ class DocCodeConsistencyTest {
                 "$path must quote '$claim' — the suite is $tests tests in $classes classes, so a " +
                     "stale count is a doc that describes a build nobody ran",
                 doc.contains(claim),
+            )
+        }
+    }
+
+    /**
+     * The remediation documents are the ones a reader trusts for a number, so they get the same guard the
+     * root docs have. The first draft of these files quoted a suite that had already moved on (872 while
+     * the sources had 873) — the mistake this class exists for, in a new folder.
+     */
+    @Test
+    fun `the remediation documents quote the suite the sources actually have`() {
+        val (tests, classes) = suiteCounts()
+        val claim = Regex("""(\d+) tests / (\d+) classes""")
+        var claims = 0
+        listOf("audits", "performance", "education", "animation").forEach { folder ->
+            repoFile("../docs/$folder", "docs/$folder")
+                .walkTopDown()
+                .filter { it.isFile && it.extension == "md" }
+                .forEach { file ->
+                    claim.findAll(file.readText()).forEach { match ->
+                        claims++
+                        assertEquals(
+                            "${file.name} says '${match.value}' but the sources have " +
+                                "$tests tests / $classes classes",
+                            "$tests tests / $classes classes",
+                            match.value,
+                        )
+                    }
+                }
+        }
+        assertTrue("no claim was scanned — the folder names or the pattern broke", claims > 0)
+    }
+
+    /**
+     * Every deliverable must be reachable from the readiness index. A document nobody links is a document
+     * nobody reads, and the point of writing the audits down was that the next release reads them.
+     */
+    @Test
+    fun `every remediation document is reachable from the release-readiness index`() {
+        val index = repoFile("../docs/release-readiness.md", "docs/release-readiness.md").readText()
+        val documents = listOf(
+            "audits/user-complaints-audit.md",
+            "audits/remediation-checklist.md",
+            "audits/verification-pass.md",
+            "performance/results.md",
+            "performance/baseline.md",
+            "performance/optimization-results.md",
+            "education/learning-effectiveness-audit.md",
+            "education/content-review.md",
+            "education/evaluation-protocol.md",
+            "animation/animation-audit.md",
+        )
+        documents.forEach { path ->
+            assertTrue(
+                "docs/release-readiness.md must link $path — an unlinked report is one no release reads",
+                index.contains(path),
             )
         }
     }

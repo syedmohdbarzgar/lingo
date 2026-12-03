@@ -39,7 +39,8 @@ a **download/install** complaint, not a frame-rate one, and ABI splits or an App
 ## Complaint 1 — «کند است» (speed)
 
 Confirmed by instrumentation? **Partly.** Cold start is now measured (median 1982 ms, of which ≈ 1.5 s is
-the splash's `MIN_SHOW_MS` floor) and tab switching is captured (3.59 % janky, all slow-UI-thread), on a
+the splash's `MIN_SHOW_MS` floor) and tab switching is captured (**9.18 % janky** of 523 frames, 60 Hz and
+120 Hz the same), on a
 **debug** build — the release figure is still unmeasured. What the code inspection shows, and what must
 be measured before anything else is changed:
 

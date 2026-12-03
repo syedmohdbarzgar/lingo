@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -290,11 +291,19 @@ fun ListeningCard(
     unavailable: Boolean = false,
     playbackFailed: Boolean = false,
     onInstallVoiceData: (() -> Unit)? = null,
+    /**
+     * Told whenever the line's text is on screen, because an answer typed with the transcript
+     * visible is a copy and must not be written as evidence (P0 listening audit). `null` when the
+     * caller has nothing to do with the fact.
+     */
+    onTranscriptVisibilityChange: ((Boolean) -> Unit)? = null,
 ) {
-    var showTranscript by remember { mutableStateOf(false) }
+    // Keyed on the line: a new card must not open with the previous card's transcript still up.
+    var showTranscript by remember(audioText) { mutableStateOf(false) }
     // Without audio the transcript IS the exercise — always visible, no toggle:
     // a hidden text with no sound would make the task impossible.
     val transcriptVisible = showTranscript || unavailable
+    LaunchedEffect(transcriptVisible) { onTranscriptVisibilityChange?.invoke(transcriptVisible) }
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -317,7 +326,8 @@ fun ListeningCard(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        text = "این تمرین را با خواندن متن و تایپ آن ادامه بده",
+                        text = "متن روی صفحه است و می‌توانی ادامه بدهی؛ اما پاسخی که از روی " +
+                            "متن بنویسی پیشرفت حساب نمی‌شود",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

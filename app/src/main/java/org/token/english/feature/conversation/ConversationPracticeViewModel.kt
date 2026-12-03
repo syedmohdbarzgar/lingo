@@ -585,6 +585,11 @@ class ConversationPracticeViewModel(
         // Recording over the partner's own line would capture the device, not the
         // learner — the take would be graded against the question it just heard.
         if (_state.value.isPartnerSpeaking) return
+        // A tap on «پاسخ دادن» that lands while the take is already live must not queue a
+        // second START — the service's `start()` has no guard of its own, so two would open
+        // two capture loops on one microphone. A retry comes after the take ended, so this
+        // cannot block it.
+        if (_state.value.isListening || _state.value.isPreparing) return
         // One voice at a time: the previous take's playback stops before the mic opens.
         voiceNote.stopPlayback()
         // Constrain the recogniser to this turn's own sentences before the service

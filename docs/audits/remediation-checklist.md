@@ -9,8 +9,11 @@
 | Item | State | Evidence / what closes it |
 |---|---|---|
 | Cold start + first frame | **Measured** | 5 runs `am start -W`: 2348 / 1787 / 1666 / 2031 / 1982 ms (median 1982). `ActivityTaskManager`: splash displayed +1s622 / +2s36 / +1s977, MainActivity +131…141 ms. Debug build — release not measured |
-| Home display + tab switching | **Measured** | Home draws ~130 ms after the splash; 12 tab taps → 195 frames, 7 janky (3.59 %), p50 15 / p90 19 / p95 23 / p99 65 ms, all slow-UI-thread (`dumpsys gfxinfo`) |
+| Home display + tab switching | **Measured** | Home draws ~130 ms after the splash; 12 tab taps → **523 frames, 48 janky (9.18 %)**, p50 10 / p90 20 / p99 200 ms, blame on the UI thread (`dumpsys gfxinfo`). 60 Hz and 120 Hz give the same rate |
 | Vosk memory before / during / after a conversation | **Measured** | before 29.5 MB native / 244.6 MB PSS → during **135.0 / 353.5** → after the take 137.0 / 346.8 → after leaving 138.6 / 350.3. Reload ≈ **840 ms** (`logcat` `VoskAPI`) |
+| Model ownership while a recogniser/recording uses it | **Verified by tests** | `ModelOwnership` (8 cases): a release during a session is deferred to the last `endSession()`, never executed under a live recogniser |
+| Exit during the model load | **Verified by tests** | a load that finishes after the close request closes what it just built (epoch check) instead of assigning it |
+| Exit during recording | **Verified by tests + log** | the service stops the capture thread and closes the recogniser in `onDestroy` before `endSession()` performs the deferred close |
 | Model lifecycle + release after measuring reload cost | **Verified on the device** | `VoskManager.release()` had **no caller** (+105 MB held until process death). Now `VoskLifecycle.maybeRelease` is re-read on every speech-bus emission and on the activity stop, and a take cannot outlive the foreground. Measured: 128.9 MB during the take → 41.6 MB at 25 s after Home → **19.9 MB** settled; the next take reloads in **840 ms**. Six `VoskLifecycleTest` cases |
 | Heavy work on the main thread | **Audited, no defect found** | `EnglishApp.onCreate` puts seeding, settings collection, entitlement refresh on `Dispatchers.IO`; `VoskManager.ensureModelLoaded` hops to IO; repositories have no `withContext` (Room's suspend DAOs and DataStore dispatch internally). The 7 slow-UI-thread frames are recomposition, not blocking I/O |
 | APK + heavy resources | **Measured** | 102,580,177 B: Vosk ≈ 72.3 MB (71 %), `libvosk.so` ×3 ABIs ≈ 30.1 MB (29 %), dex ≈ 69.6 MB, content 3.7 MB |

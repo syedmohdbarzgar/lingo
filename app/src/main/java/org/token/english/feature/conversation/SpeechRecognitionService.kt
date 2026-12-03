@@ -115,9 +115,20 @@ class SpeechRecognitionService : Service() {
         return START_NOT_STICKY
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        // While this service exists a Recognizer may be built from the model, so the model is held:
+        // a release requested during a take is deferred to onDestroy instead of closing it under the
+        // recogniser (a native crash). Paired with the endSession in onDestroy.
+        vosk.beginSession()
+    }
+
     override fun onDestroy() {
         stopRecording()
         serviceScope.cancel()
+        // Last owner leaving: a release that was waiting for this take is performed now, after the
+        // capture thread stopped and the recognizer was closed by stopRecording().
+        vosk.endSession()
         super.onDestroy()
     }
 

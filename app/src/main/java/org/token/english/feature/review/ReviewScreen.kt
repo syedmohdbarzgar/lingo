@@ -37,12 +37,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import android.content.Intent
+import android.speech.tts.TextToSpeech
 import kotlinx.coroutines.delay
 import org.token.english.core.common.bidiNumber
 import org.token.english.core.common.persianMeasure
@@ -566,6 +569,20 @@ private fun NodeCardBody(
 ) {
     val exercise = card.exercise
     val outcome = state.nodeOutcome
+    // The same route the lesson's step offers (B-3). It matters more here: on a device with no
+    // English voice this card shows its transcript, and an answer typed off that text is not
+    // recorded as progress — so the card owes the learner the way to fix the cause instead of
+    // leaving them reviewing questions that can never count.
+    val context = LocalContext.current
+    val canInstallVoiceData = remember(context) {
+        Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)
+            .resolveActivity(context.packageManager) != null
+    }
+    val installVoiceData: (() -> Unit)? = if (canInstallVoiceData) {
+        { context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) }
+    } else {
+        null
+    }
     AppCard(modifier = Modifier.stepChange(state.nodeIndex)) {
         Column(
             Modifier.fillMaxWidth(),
@@ -606,6 +623,10 @@ private fun NodeCardBody(
                         isPlaying = state.isPlayingNodeAudio,
                         onPlay = { vm.onEvent(ReviewEvent.PlayNodeAudio) },
                         unavailable = state.nodeAudioAvailable == false,
+                        onTranscriptVisibilityChange = {
+                            vm.onEvent(ReviewEvent.NodeTranscriptShown(it))
+                        },
+                        onInstallVoiceData = installVoiceData,
                     )
                     AnswerField(
                         value = state.typedAnswer,
@@ -642,7 +663,20 @@ private fun NodeCardBody(
             if (outcome != null) {
                 // Same honesty as the lesson's step (P1 #5): a written text that met its
                 // shape is not a judged-correct answer, and the card must not call it one.
-                if (outcome.structureOnly) {
+                // A copy of the question is not comprehension (P0 listening audit): the card is
+                // graded and the session moves on, but the answer was written nowhere.
+                if (outcome.transcriptShown) {
+                    InfoBanner(
+                        modifier = Modifier.fillMaxWidth(),
+                        message = "متن صوتی روی صفحه بود، پس این پاسخ شاهد شنیدن نیست. " +
+                            "پیشرفت این کارت ذخیره نشد.",
+                    )
+                    EnglishText(
+                        text = outcome.correctAnswer,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else if (outcome.structureOnly) {
                     InfoBanner(
                         modifier = Modifier.fillMaxWidth(),
                         message = "ساختار درست است — محتوا داوری نشده. متن به کف واژه و جملهها " +

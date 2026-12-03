@@ -661,6 +661,40 @@ class ReviewViewModelTest {
     }
 
     @Test
+    fun `a listening card answered with its transcript on screen writes nothing`() {
+        // P0 listening audit: the card reports that the line was readable, and that report has
+        // to survive the trip into the write. A copy of the question gets a verdict and the
+        // session moves on, but no claim, no meter, no node — and the day's claim stays free
+        // for a real listen.
+        val lessonId = word.lessonId!!
+        val heard = "The gate is closed."
+        val h = Harness().withDueNode(
+            exercises = listOf(
+                Exercise.Listening(
+                    id = "a1.test.ex.01",
+                    lessonId = lessonId,
+                    audioText = heard,
+                    accepted = listOf(heard),
+                    skill = Skill.LISTENING,
+                ),
+            ),
+        )
+        val vm = h.build()
+        vm.onEvent(ReviewEvent.Start)
+
+        vm.onEvent(ReviewEvent.NodeTranscriptShown(true))
+        vm.onEvent(ReviewEvent.AnswerChanged(heard))
+        vm.onEvent(ReviewEvent.SubmitNode)
+
+        val outcome = vm.state.value.nodeOutcome!!
+        assertTrue("the learner still gets a verdict", outcome.correct)
+        assertTrue("and it says why nothing was recorded", outcome.transcriptShown)
+        assertEquals("no format was confirmed", emptyList<Any>(), h.knowledge.recordedSkills)
+        assertEquals("and the meter did not move", emptyList<Any>(), h.progress.attempts)
+        assertFalse("the flag is consumed with the answer", vm.state.value.nodeTranscriptShown)
+    }
+
+    @Test
     fun `a node missing two shapes is asked twice, in the authored order`() {
         // A node whose schedule keeps coming round was asked its choice item every time
         // (one card per node), so the second format the gate needs was never proven.
