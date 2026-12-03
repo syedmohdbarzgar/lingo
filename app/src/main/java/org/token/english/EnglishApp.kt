@@ -7,6 +7,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.token.english.core.audio.SpeechBus
+import org.token.english.core.audio.VoskLifecycle
 import org.token.english.di.AppContainer
 import org.token.english.reminder.DailyReminder
 
@@ -14,11 +16,35 @@ class EnglishApp : Application() {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    val container: AppContainer by lazy { AppContainer(this, appScope) }
+    private val containerDelegate = lazy { AppContainer(this, appScope) }
+
+    val container: AppContainer by containerDelegate
 
     /** Started-activity count — study time only accrues while > 0 (checklist P7). */
     private var startedActivities = 0
     val isAppInForeground: Boolean get() = startedActivities > 0
+
+    /**
+     * Frees the speech model when nothing owns it and the learner cannot see the app.
+     * [why] is only for the debug log that made the gap visible (`LingoVosk`).
+     */
+    private fun maybeReleaseSpeechModel(why: String) {
+        if (!containerDelegate.isInitialized()) return
+        val live = SpeechBus.isLive()
+        val loaded = container.voskManager.isLoaded
+        val released = VoskLifecycle.maybeRelease(
+            inForeground = isAppInForeground,
+            takeLive = live,
+            loaded = loaded,
+            release = { appScope.launch { container.voskManager.release() } },
+        )
+        if (BuildConfig.DEBUG && loaded) {
+            android.util.Log.i(
+                "LingoVosk",
+                "$why: fg=$isAppInForeground live=$live loaded=$loaded release=$released",
+            )
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -29,6 +55,19 @@ class EnglishApp : Application() {
 
             override fun onActivityStopped(activity: Activity) {
                 startedActivities = (startedActivities - 1).coerceAtLeast(0)
+                // Leaving the app is when the recogniser's ~105 MB of native heap is worth handing
+                // back: nothing on screen is waiting for it, a live take still owns it, and the reload
+                // costs ~840 ms on the first take after the return (docs/performance/baseline.md).
+                // A take cannot outlive the app being visible. The device showed why: pressing Home
+                // mid-take left `live=true` forever (nothing ends a take the learner walked away from),
+                // which held the microphone *and* blocked the model release — the memory fix was
+                // refused by a state the policy could not see through. Stop the service first (it owns
+                // the recorder), then blank the bus so a late emission of that take lands on nobody.
+                if (!isAppInForeground && containerDelegate.isInitialized() && SpeechBus.isLive()) {
+                    container.stopRecognition()
+                    SpeechBus.reset()
+                }
+                maybeReleaseSpeechModel("stop")
             }
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
@@ -53,6 +92,13 @@ class EnglishApp : Application() {
         // Keep the hot sound flag in sync for the (non-suspend) audio helper,
         // and (un)schedule the daily reminder from its persisted flag — one
         // place for both normal starts and post-reboot re-application.
+        // Leaving the app is when the recogniser's ~105 MB of native heap is worth handing back — but
+        // the device showed the stop alone is not enough: pressing Home while a take is still live
+        // refuses the release, and nothing asked again once that take ended. Every bus emission is a
+        // moment the predicate can finally hold, so it is re-read here too.
+        appScope.launch {
+            SpeechBus.state.collect { maybeReleaseSpeechModel("bus") }
+        }
         appScope.launch {
             container.settingsRepository.settings.collect {
                 container.soundEnabled = it.soundEnabled

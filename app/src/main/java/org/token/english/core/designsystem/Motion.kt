@@ -10,9 +10,14 @@ package org.token.english.core.designsystem
  * answered by reading four files, so a screen added later picked its own.
  *
  * The rule these numbers encode ([docs/design-direction.md]): motion explains a
- * state change, it never delays the task. Nothing here is above ~0.35s, and the
- * whole reveal of an opening page is bounded by [REVEAL_TOTAL_MS] no matter how many
- * cards it has.
+ * state change, it never delays the task. No **single** move here is above ~0.35s; a
+ * whole page reveal is the one thing that can take longer, and it is bounded by
+ * [REVEAL_TOTAL_MS] (580 ms) no matter how many cards the page has.
+ *
+ * That distinction is the correction of an audit finding (`docs/animation/animation-audit.md`):
+ * this comment used to say nothing here exceeded 0.35s while the total it sits above
+ * was 580 ms, so a reader could not tell which number to trust. `AppMotionTest` now pins
+ * both — no single move over 350 ms, and the page bound at 600 ms.
  */
 object AppMotion {
 

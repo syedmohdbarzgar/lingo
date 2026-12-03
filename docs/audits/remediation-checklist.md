@@ -1,0 +1,66 @@
+# Remediation checklist — status of the four phases
+
+> Every box is either **done with evidence** (the evidence is named), **open** (with what closes it), or
+> **blocked** (with the blocker). No box is ticked because the code compiles.
+> Device pass: Poco X3 NFC (M2007J20CG), Android 12, 120 Hz panel, debug build, phone awake and unlocked.
+
+## Phase 1 — P0 performance
+
+| Item | State | Evidence / what closes it |
+|---|---|---|
+| Cold start + first frame | **Measured** | 5 runs `am start -W`: 2348 / 1787 / 1666 / 2031 / 1982 ms (median 1982). `ActivityTaskManager`: splash displayed +1s622 / +2s36 / +1s977, MainActivity +131…141 ms. Debug build — release not measured |
+| Home display + tab switching | **Measured** | Home draws ~130 ms after the splash; 12 tab taps → 195 frames, 7 janky (3.59 %), p50 15 / p90 19 / p95 23 / p99 65 ms, all slow-UI-thread (`dumpsys gfxinfo`) |
+| Vosk memory before / during / after a conversation | **Measured** | before 29.5 MB native / 244.6 MB PSS → during **135.0 / 353.5** → after the take 137.0 / 346.8 → after leaving 138.6 / 350.3. Reload ≈ **840 ms** (`logcat` `VoskAPI`) |
+| Model lifecycle + release after measuring reload cost | **Verified on the device** | `VoskManager.release()` had **no caller** (+105 MB held until process death). Now `VoskLifecycle.maybeRelease` is re-read on every speech-bus emission and on the activity stop, and a take cannot outlive the foreground. Measured: 128.9 MB during the take → 41.6 MB at 25 s after Home → **19.9 MB** settled; the next take reloads in **840 ms**. Six `VoskLifecycleTest` cases |
+| Heavy work on the main thread | **Audited, no defect found** | `EnglishApp.onCreate` puts seeding, settings collection, entitlement refresh on `Dispatchers.IO`; `VoskManager.ensureModelLoaded` hops to IO; repositories have no `withContext` (Room's suspend DAOs and DataStore dispatch internally). The 7 slow-UI-thread frames are recomposition, not blocking I/O |
+| APK + heavy resources | **Measured** | 102,580,177 B: Vosk ≈ 72.3 MB (71 %), `libvosk.so` ×3 ABIs ≈ 30.1 MB (29 %), dex ≈ 69.6 MB, content 3.7 MB |
+| Frame drops on a weak device | **Blocked** | only one device attached; no 2 GB / API 24 target available |
+
+**The one actionable performance finding:** ≈ 1.5 s of the ~1.7 s time-to-Home is `SplashActivity.MIN_SHOW_MS`,
+a deliberate brand floor, and it survives "remove animations". That is 86 % of the complaint's felt
+cost. Shortening it (or making it conditional on seeding) is a *product* decision — measured, not changed.
+
+## Phase 2 — P0 learning effectiveness
+
+| Item | State | Note |
+|---|---|---|
+| Spaced recall test at 1 / 3 / 7 days | **Designed, not run** | `docs/education/evaluation-protocol.md`; needs ≥ 24 learners |
+| Grammar transfer to independent sentences | **Designed** | day-7 four-prompt production is the primary endpoint |
+| New-word use in a new sentence | **Designed** | same endpoint, per-word scoring |
+| Listening comprehension without the text | **Falsified by the content** | 196 of 198 listening items accept *the spoken line itself* as the answer, and 0 carry a separate question (`docs/education/content-review.md` §4). No study can measure this until the item type encodes a question |
+| Speech judged beyond transcription | **Not possible today** | the only signal is the Vosk transcript; no pronunciation model exists |
+| Semantic quality of writing | **Not possible today** | 12 writing items, graded on shape only (`writingStructuralOnly`) |
+| Placement vs real performance after weeks | **Designed** | day-0 placement + day-7 outcomes in the protocol |
+| Record real learning, not lessons completed | **Designed** | the protocol scores recall and production off-device; the app's own counters are explicitly not the ground truth |
+
+## Phase 3 — P1 animation
+
+| Item | State | Note |
+|---|---|---|
+| Audit all navigation transitions | **Done** | declared once on the `NavHost`; tabs cross-fade, push/pop slide (`AppNavGraph.kt` 87–110, 240–280) |
+| Lesson step change | **Audited, not watched** | 180 ms fade + 8 dp rise, keyed on the changed content; device recording still missing |
+| Review card reveal | **Done** | one clock, `graphicsLayer`, no layout jump; ordering property pinned by `AppMotionTest` |
+| Home reveal | **Done** | same component; `REVEAL_TOTAL_MS` = 580 ms, now documented as the page bound (the comment used to claim 0.35 s) |
+| 60 Hz and 120 Hz | **Half done** | the device is a 120 Hz panel and the 195-frame capture above is from it; no 60 Hz capture, no per-refresh comparison |
+| Reduced Motion | **Measured** | with `animator_duration_scale = 0` the start is unchanged (1902/2500/1966 ms) because the splash floor is a `delay`; Compose tweens do honour the scale |
+| Loading / error / rapid-change states | **Open** | needs a recording: rapid tab switching and a step change during grading |
+| Before/after video | **Not started** | no video was captured; the frame counters above are the substitute |
+
+## Phase 4 — P1 content
+
+| Item | State | Note |
+|---|---|---|
+| Real difficulty of 192 lessons | **Audited** | 0 of 192 lessons are flat (every lesson mixes ≥ 2 levels); 72.5 % of items sit at `difficulty: 2`, so the scale barely discriminates |
+| Naturalness of the English examples | **Measured, needs a reader** | only 198 English lines in the bundle, 7.6 words on average, 1.5 % contractions, 0 lines over 14 words |
+| Accepted / alternative answers | **Measured** | 1013 typed items: 477 accept exactly one string, 463 two, 64 three, 9 four |
+| Quality of sentence-production items | **Audited** | 156 items, all with `mustUse` + a Persian cue — the right shape, and the format to grow |
+| Gradual exposure to natural conversation | **Open** | the bundle carries no graded ladder; the dialogue feature's content was not reviewed here |
+| Recognition vs active recall balance | **Measured** | recognition 40.1 % (MC 896 + fill-blank 371), speaking 33.3 %, free production 11.2 %, writing 0.38 % |
+
+## What the next session should do, in order
+
+1. Finish the Vosk half: complete a take, capture PSS/native before-during-after and the reload cost.
+2. Record the animation states (rapid switching, 60 Hz, error) — the only Phase 3 boxes left.
+3. Ask for a product decision on the 1.5 s splash floor; it is the single biggest felt cost.
+4. Add a `question` + `answer` to `listening` items (a schema change with a content migration), which is
+   the precondition for the listening endpoint in Phase 2.

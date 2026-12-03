@@ -1,6 +1,9 @@
 package org.token.english
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -29,7 +32,9 @@ import org.token.english.domain.engine.DefaultMasteryProfileEngine
 import org.token.english.domain.engine.Sm2ReviewScheduler
 import org.token.english.domain.model.Exercise
 import org.token.english.domain.model.LearningLevel
+import org.token.english.domain.model.LearningStage
 import org.token.english.domain.model.Lesson
+import org.token.english.domain.model.VocabularyItem
 import org.token.english.domain.model.Skill
 import org.token.english.domain.usecase.CompleteLessonUseCase
 import org.token.english.domain.usecase.GetDueKnowledgeReviewsUseCase
@@ -311,6 +316,84 @@ class ScreenSmokeTest {
 
         vm.onEvent(LessonEvent.StartExercises)
         compose.onNodeWithText("Choose", substring = true).assertIsDisplayed()
+    }
+
+    /**
+     * The footer fix, pinned where the report came from: the vocabulary step is the long one, and
+     * «ادامه» used to be the **last item of the scrolling column** — reachable only at the end of the
+     * page and, at that offset, sitting inside the gesture strip. Two assertions, and the second is
+     * the one that would fail if the button were still inside the scroll: after the page is dragged
+     * up, a footer in the scroll has left the viewport, while a pinned one has not moved.
+     */
+    @Test
+    fun `the lesson footer is pinned, so Continue is reachable on a long vocabulary page`() {
+        val lessonId = "a1.test.lesson-01"
+        val lessonRepo = FakeLessonRepository(
+            lessons = listOf(Lesson(lessonId, LearningLevel.A1, "t", "ت", "topic", 5, 1)),
+        ).apply {
+            exercises[lessonId] = listOf(choice("$lessonId.ex.01", lessonId))
+            // Long enough that the page really scrolls on a phone-sized viewport.
+            vocabulary[lessonId] = (1..14).map { index ->
+                VocabularyItem(
+                    id = "$lessonId.w$index",
+                    word = "word$index",
+                    translation = "واژه$index",
+                    definition = null,
+                    pronunciation = null,
+                    level = LearningLevel.A1,
+                    partOfSpeech = null,
+                    examples = emptyList(),
+                    collocations = emptyList(),
+                    lessonId = lessonId,
+                )
+            }
+        }
+        val knowledge = FakeKnowledgeRepository()
+        val vm = LessonViewModel(
+            lessonId = lessonId,
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            seedContent = { true },
+            lessonRepository = lessonRepo,
+            progressRepository = FakeProgressRepository(),
+            submitExercise = SubmitExerciseUseCase(FakeProgressRepository(), knowledge),
+            completeLesson = CompleteLessonUseCase(lessonRepo, FakeProgressRepository()),
+            audioPlayer = FakeAudioPlayer(),
+            speaker = RecordingSpeaker(),
+            voiceNote = FakeVoiceNote(),
+            speechState = FakeSpeech().state,
+            startRecognition = {},
+            stopRecognition = {},
+            isAppInForeground = { true },
+            getFocusPlan = GetFocusPlanUseCase(knowledge, lessonRepo),
+            profileEngine = DefaultMasteryProfileEngine(),
+            selector = AdaptiveExerciseSelector(),
+            focusItemId = null,
+        )
+
+        compose.setContent {
+            AppTheme {
+                LessonScreen(lessonId = lessonId, onExit = {}, vm = vm)
+            }
+        }
+
+        // Walk the teaching steps until the vocabulary one — the step the report named. The count is
+        // not hardcoded because the plan is the lesson's own (a lesson with no context step starts
+        // elsewhere), and a wrong assumption would make this test pass on the wrong screen.
+        var guard = 0
+        while (vm.state.value.stageState?.active != LearningStage.VOCABULARY && guard++ < 8) {
+            vm.onEvent(LessonEvent.Next())
+        }
+        compose.waitForIdle()
+        assertEquals(
+            "the vocabulary step is the long one the footer report was about",
+            LearningStage.VOCABULARY,
+            vm.state.value.stageState?.active,
+        )
+        compose.onNodeWithText("واژه‌های درس", substring = true).assertIsDisplayed()
+
+        compose.onNodeWithText("ادامه").assertIsDisplayed()
+        compose.onNode(hasScrollAction()).performTouchInput { swipeUp() }
+        compose.onNodeWithText("ادامه").assertIsDisplayed()
     }
 
     @Test

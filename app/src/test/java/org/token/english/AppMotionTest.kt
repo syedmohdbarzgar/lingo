@@ -98,4 +98,30 @@ class AppMotionTest {
         assertEquals(settled.alpha(AppMotion.REVEAL_SLOTS - 1), settled.alpha(40), 0.0001f)
         assertTrue(AppMotion.REVEAL_TOTAL_MS <= 600)
     }
+
+    /**
+     * The comment on [AppMotion] makes two promises and the audit found it making only one
+     * of them true: no **single** move is over ~0.35 s, while a whole page reveal is
+     * allowed to be longer and is bounded by [AppMotion.REVEAL_TOTAL_MS]. Both halves are
+     * numbers a reader can check against the source, so both are checked here — a future
+     * duration added to the object cannot quietly break the sentence above it.
+     */
+    @Test
+    fun `no single move is longer than the third of a second the tokens promise`() {
+        val singles = listOf(
+            "SCREEN_MS" to AppMotion.SCREEN_MS,
+            "STEP_MS" to AppMotion.STEP_MS,
+            "SPLASH_MS" to AppMotion.SPLASH_MS,
+            "REVEAL_FADE_MS" to AppMotion.REVEAL_FADE_MS,
+            "REVEAL_RISE_MS" to AppMotion.REVEAL_RISE_MS,
+        )
+        for ((name, value) in singles) {
+            assertTrue("$name is $value ms, over the 350 ms the tokens promise", value <= 350)
+        }
+        assertEquals(
+            "the page bound is the formula the object documents, not an accident",
+            (AppMotion.REVEAL_SLOTS - 1) * AppMotion.REVEAL_STEP_MS + AppMotion.REVEAL_RISE_MS,
+            AppMotion.REVEAL_TOTAL_MS,
+        )
+    }
 }

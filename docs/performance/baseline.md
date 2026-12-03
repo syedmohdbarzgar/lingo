@@ -1,0 +1,171 @@
+# Performance baseline
+
+> What the app measures today, what it does not, and the exact commands that would close the gap.
+> The first pass ran with the phone locked, so everything was marked `Blocked`; the second pass ran with
+> the phone awake and unlocked, and those rows now carry **measured** debug-build numbers. Nothing here
+> is estimated: a row with no number says `Blocked` and names the check that would fill it.
+
+## Measured without a device (build-time facts)
+
+| Metric | Value | Command |
+|---|---|---|
+| Debug APK (bazaar) | 102,580,177 B | `ls -l app/build/outputs/apk/bazaar/debug/app-bazaar-debug.apk` |
+| Vosk model assets | ≈ 72.3 MB | `unzip -l <apk> \| sort -rn` |
+| `libvosk.so` × 3 ABIs | ≈ 30.1 MB | same |
+| Debug code (3 dex) | ≈ 69.6 MB | same |
+| Content JSON | 1.95 MB | same |
+| Unit suite wall time | ~3–5 min warm, 869→872 tests | `./gradlew :app:testBazaarDebugUnitTest` |
+| Lint | 0 errors, 8 accepted warnings | `./gradlew :app:lintBazaarDebug` + `node scripts/lint_budget.mjs` |
+
+Those are build-time facts. They say nothing about frames.
+
+## Measured on the device (debug build, Poco X3 NFC, Android 12, 120 Hz panel)
+
+The phone was awake and unlocked for this round, so the rows that were `Blocked` are now numbers.
+**They are debug numbers** (`assembleBazaarDebug`, no R8, no baseline profile): they are an upper bound
+and must not be quoted as the release figure. Refresh rate reported by `dumpsys display`: 120 Hz.
+
+### Cold start (process killed, `am force-stop`, then `am start -W`)
+
+| Run | `TotalTime` |
+|---|---|
+| 1 | 2348 ms |
+| 2 | 1787 ms |
+| 3 | 1666 ms |
+| 4 | 2031 ms |
+| 5 | 1982 ms |
+
+median **1982 ms**, spread 1666–2348 ms, `WaitTime` ≈ `TotalTime` (the launcher waits for the splash).
+
+`ActivityTaskManager` first-frame lines from a second set of three starts:
+
+| Run | SplashActivity displayed | MainActivity displayed |
+|---|---|---|
+| 1 | +1s622 | +133 ms |
+| 2 | +2s36 | +131 ms |
+| 3 | +1s977 | +141 ms |
+
+**Where the time goes (verified):** `SplashActivity.MIN_SHOW_MS = 1_500` and the activity holds for at
+least that long (`if (elapsed < MIN_SHOW_MS) delay(MIN_SHOW_MS - elapsed)`). Time-to-Home ≈ 1.7 s, of
+which **≈ 1.5 s (86 %) is a deliberate brand floor**, and Home itself draws in ~130 ms. The splash's
+first frame (1.6–2.0 s) is the process start + theme + Compose init on a debug build.
+
+### Tab switching (`dumpsys gfxinfo`, 12 tab taps across 4 tabs)
+
+| Metric | Value |
+|---|---|
+| Frames rendered | 195 |
+| Janky frames | 7 (3.59 %) — legacy metric 15 (7.69 %) |
+| p50 / p90 / p95 / p99 | 15 / 19 / 23 / 65 ms |
+| Slow UI thread | 7 |
+| Missed vsync | 2 |
+| Slow bitmap uploads / draw commands | 0 / 0 |
+
+7 slow-UI-thread frames out of 195 is a *small* number and all of it is UI thread, none of it bitmap or
+draw-command work — consistent with the `graphicsLayer`-only reveal and with a tab switch that
+recomposes rather than re-inflates.
+
+### Memory, idle Home
+
+`dumpsys meminfo org.token.english`: **TOTAL PSS 192,106 KB**, RSS 279,956 KB — Java heap 14.9 MB, native
+heap 24.4 MB, Graphics **52.5 MB**. The 52 MB Graphics line is a debug-build artefact of an unminified
+Compose app and is the first thing a release build should shrink; the native heap of 24 MB is *below*
+the ~300 MB a loaded Vosk model would add, so at idle **the model is not resident** (it loads on the
+first take).
+
+### Reduced motion (`animator_duration_scale = 0`)
+
+Three cold starts with animations disabled: **1902 / 2500 / 1966 ms** — unchanged, exactly as predicted:
+the 1.5 s floor is a `delay`, not an animation, so turning animations off does not shorten the start.
+The setting was restored to the value it had before the test (`0.5` for all three scales).
+
+### The recogniser's memory (measured, and the defect it found)
+
+Conversation practice → «پاسخ دادن», one take, `dumpsys meminfo` around it:
+
+| Moment | Native heap | TOTAL PSS |
+|---|---|---|
+| before the take (no model) | 29.5 MB | 244.6 MB |
+| model loaded, take running | **135.0 MB** | **353.5 MB** |
+| take finished (mic closed) | 137.0 MB | 346.8 MB |
+| left the screen | 138.6 MB | 350.3 MB |
+
+`logcat` (`VoskAPI`) shows the model reading from internal storage at 23:21:00.070 and the recogniser
+created at 23:21:00.908 → **reload cost ≈ 840 ms**; the microphone opened at 23:21:00.992, i.e. ~80 ms
+after the load.
+
+**The defect:** +105 MB of native heap is held for the rest of the process. `VoskManager.release()`
+existed but **had no caller** (a grep over `app/src/main` finds only the definition and the lazy
+construction in `AppContainer`), so the model stayed resident after the take, after leaving the screen,
+and until the process died.
+
+**The fix, and the second defect the device exposed.** The first version released the model in
+`EnglishApp.onActivityStopped` only. On the phone its own debug log said
+`stop: fg=false live=true loaded=true release=false` — pressing Home **mid-take** left the take live
+forever (nothing ends a take the learner walked away from, so the bus stayed `isListening`), which both
+held the microphone in the background and refused the release. Two changes, from one cause:
+
+1. `EnglishApp.onActivityStopped` now **stops the take** when the app leaves the foreground
+   (`container.stopRecognition()` then `SpeechBus.reset()`, so a late emission of that take lands on
+   nobody) before asking whether the model may go.
+2. The decision is now `VoskLifecycle.maybeRelease(inForeground, takeLive, loaded) { … }`, re-evaluated on
+   **every `SpeechBus` emission** as well as on the activity stop — a take that ends after the app is
+gone is exactly the moment the predicate can finally hold.
+
+**Verified on the device (same phone, second pass):**
+
+| Moment | Native heap | Log |
+|---|---|---|
+| take running | 128.9 MB | `bus: fg=true live=true loaded=true release=false` |
+| Home pressed | — | `stop: fg=false live=true … release=false` |
+| 25 s after Home | **41.6 MB** | `bus: fg=false live=false loaded=true release=true` |
+| 35 s after Home | **19.9 MB** (settled) | — |
+| back in the app, second take | 131.9 MB | model reloaded 23:59:58.024 → .864 = **840 ms** |
+
+So the cycle is: release on leaving (−87 MB immediately, −109 MB settled), reload in 0.84 s on the next
+take. Six `VoskLifecycleTest` cases pin the policy and the re-evaluation; the stop-the-take half is
+verified by the log above, not by a unit test (`EnglishApp` has no Robolectric test).
+
+### Still blocked
+
+| Check | Why |
+|---|---|
+| Release-build cold start (R8 + baseline profile) | no release signing/`assembleBazaarRelease` run in this session |
+| Vosk release *after* backgrounding (the fix) | policy is unit-tested; the heap drop needs another reachable take on the device |
+| First frame of Home's content (post-seed) | needs `FrameTimingMetric`; `gfxinfo` only counts the frames that were drawn |
+| Room query latency | no instrumentation exists; a JVM microbenchmark on the query is the next step |
+| Main-thread blocking attribution | `Perfetto`/method tracing not captured |
+| Compose recomposition counts | Layout Inspector not attached |
+| A weak device (2 GB RAM / API 24) | only this one device is attached |
+
+## Measurement setup the repository does not have yet
+
+The project is a **single module** (`settings.gradle.kts` includes only `:app`) with no baseline profile
+dependency (`grep -rn "profileinstaller\|macrobenchmark"` returns nothing). Adding measurement is
+therefore a real change, and this audit does not make it blind:
+
+1. `:benchmark` module (`com.android.test`), `macrobenchmark` + `uiautomator` for `StartupTimingMetric`,
+   `FrameTimingMetric` and `JankStats`-style frame counting.
+2. A `baselineprofile` module to generate a profile for `org.token.english` and wire
+   `androidx.profileinstaller` into `:app`.
+3. `androidx.metrics:metrics-performance` for jank attributed to a composable/activity, since the
+   project's rule is that a number must name the thing it blames.
+4. Release builds (R8 on) for every benchmark run: a debug number is not a user-facing number, and this
+   project's own rules say so.
+
+Until that exists, no change to the app's hot paths is justified by this audit. Guessing which
+`delay()` loop or which query is expensive is exactly what the brief forbids.
+
+## Byte-size lever (measured, already actionable)
+
+The APK's 98 MiB is 71 % speech model and 29 % native libraries. Both are install-time costs, not frame
+costs, and neither is fixed by adding animation or lessons:
+
+- **App Bundle** for Play (per-ABI, per-density delivery) removes ~20 MB of `libvosk.so` from any single
+  device's download; Bazaar/Myket APKs can be split per ABI in the same build.
+- The model itself is only needed once the learner opens a lesson that speaks; shipping it as an asset is
+  a choice, and moving it to an on-demand download would be a **connectivity** change, which AGENTS §4
+  holds behind approval.
+
+Neither is implemented here: the first changes the release ritual (`docs/release.md`), the second changes
+the offline promise. Both are listed in the checklist.

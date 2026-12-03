@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.ScrollState
@@ -38,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -637,15 +639,19 @@ private fun ExerciseContent(
                 )
             }
         } else {
-            StageNav(
-                state = state,
-                onEvent = onEvent,
-                label = if (state.remainingCount == 0 && !state.repeatsCurrent) {
-                    if (state.hasNextStage) "مرحلهٔ بعد" else "پایان درس"
-                } else {
-                    "ادامه"
-                },
-            )
+            // Same rule as the teaching step: the verdict stays in the card, and the way
+            // forward is the last thing but never touches the navigation strip.
+            StageFooter {
+                StageNav(
+                    state = state,
+                    onEvent = onEvent,
+                    label = if (state.remainingCount == 0 && !state.repeatsCurrent) {
+                        if (state.hasNextStage) "مرحلهٔ بعد" else "پایان درس"
+                    } else {
+                        "ادامه"
+                    },
+                )
+            }
         }
     }
 }
@@ -723,9 +729,40 @@ private fun StageHeader(state: LessonUiState) {
 }
 
 /**
+ * The pinned bottom of a lesson step: «ادامه»/«مرحلهٔ قبل» and the optional skip.
+ *
+ * It used to be the **last item of the scrolling column**, which had two consequences on
+ * the phone: the button was only reachable after scrolling a long vocabulary page to its
+ * very end, and at that offset its bottom edge sat flush with the window — inside the
+ * strip the system keeps for the back/home gesture, which swallowed the taps. The report
+ * that opened this fix was that one height worked on the grammar step and did nothing on
+ * the vocabulary step, where the button had scrolled down to the edge.
+ *
+ * So the footer now sits **outside** the scroll, and it reserves
+ * [navigationBarsPadding] for the systems that report a bar (3-button navigation, some
+ * tablets). Gesture navigation reports a zero-height navigation bar — this device's
+ * `ITYPE_NAVIGATION_BAR` frame is `[0,0][0,0]` — so the inset alone would still leave the
+ * button at the very edge; the explicit gutter under it is therefore never zero.
+ */
+@Composable
+private fun StageFooter(content: @Composable () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surface) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+        ) {
+            content()
+        }
+    }
+}
+
+/**
  * Stage navigation (checklist Phase 2): Previous never erases an answer, the
  * primary action validates the step, and only an **optional** step offers Skip —
- * labelled as a skip, so it can never read as mastery.
+ * labelled as a skip, so it can never read as mastery. Drawn by [StageFooter], which
+ * keeps it off the navigation strip.
  */
 @Composable
 private fun StageNav(
@@ -949,35 +986,44 @@ private fun TeachingContent(state: LessonUiState, onEvent: (LessonEvent) -> Unit
     // Same rule as a question: the teaching page arrives at its top, because the step
     // below is the thing that just appeared.
     val scroll = remember(stage) { ScrollState(0) }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(scroll)
-            .padding(AppSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
-    ) {
-        StageRail(state = state)
-        StageHeader(state = state)
-        state.focus?.let { FocusCard(it) }
-
-        // One step at a time, and the step arrives: the rail and the header stay put
-        // because they describe the whole lesson, while the page below them is what
-        // actually changed. Keyed on the stage, so answering a question on this step
-        // never re-plays the entrance.
-        StepChange(
-            changeKey = stage,
-            // The wrapper must not change the layout the step had before it existed.
-            modifier = Modifier.fillMaxWidth(),
+    // The page scrolls, the way forward does not: on a long vocabulary page the Continue
+    // used to be the last thing in the scroll, so it was reachable only at the very end
+    // and there it sat against the window's edge, inside the system's gesture strip — the
+    // report behind [StageFooter].
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                .padding(AppSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
-            when (stage) {
-                LearningStage.CONTEXT -> ContextCard(state = state)
-                LearningStage.GRAMMAR -> state.lesson?.let { GrammarTeachingCards(lesson = it) }
-                LearningStage.VOCABULARY -> VocabularyCard(state = state, onEvent = onEvent)
-                else -> Unit
+            StageRail(state = state)
+            StageHeader(state = state)
+            state.focus?.let { FocusCard(it) }
+
+            // One step at a time, and the step arrives: the rail and the header stay put
+            // because they describe the whole lesson, while the page below them is what
+            // actually changed. Keyed on the stage, so answering a question on this step
+            // never re-plays the entrance.
+            StepChange(
+                changeKey = stage,
+                // The wrapper must not change the layout the step had before it existed.
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                when (stage) {
+                    LearningStage.CONTEXT -> ContextCard(state = state)
+                    LearningStage.GRAMMAR -> state.lesson?.let { GrammarTeachingCards(lesson = it) }
+                    LearningStage.VOCABULARY -> VocabularyCard(state = state, onEvent = onEvent)
+                    else -> Unit
+                }
             }
         }
 
-        StageNav(state = state, onEvent = onEvent, label = "ادامه")
+        StageFooter {
+            StageNav(state = state, onEvent = onEvent, label = "ادامه")
+        }
     }
 }
 
