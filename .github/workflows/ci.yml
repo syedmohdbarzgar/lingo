@@ -167,6 +167,9 @@ jobs:
           set +e
           node scripts/lint_budget.mjs 2>&1 | tee lint-budget.log
           status=${PIPESTATUS[0]}
+          # Annotations are readable from this repository's API without credentials; the job log
+          # is not. So the failing rules are published as annotations, not only in the log.
+          grep -E '^\s+✗ ' lint-budget.log | sed 's/^\s*✗ /::error::/' || true
           {
             echo '### Lint budget'
             echo '```'
