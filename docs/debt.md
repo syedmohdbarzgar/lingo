@@ -503,6 +503,12 @@
   a rule this tree controls is still matched in both directions. The step now also writes its output
   to the job summary and uploads the SARIF, because "Lint budget failed" with no reason in a log that
   needs repository access is not a diagnosis.
+  **The last piece was a renamed rule, not a count.** Once the budget's failure was published as a
+  check annotation (readable without repository access) it named itself: CI reported
+  `unbudgeted warning: GradleDependency ×4` while the laptop reported `NewerVersionAvailable ×4` for
+  the same four nags — lint renamed that check, and which id a run emits depends on the lint version it
+  resolves. `scripts/lint_budget.mjs` now folds the two ids into one count, so the cap of 4 applies to
+  the sum and a run cannot pass by reporting the finding under the alias.
 - **Motion is asserted as decisions, not frames (motion pass).** `AppMotionTest` runs the tab rule
   and the reveal's window arithmetic on the JVM, and `AppNavGraph`'s transitions cannot run outside an
   emulator — so nothing in CI measures a transition, a cold start or a dropped frame: there is no

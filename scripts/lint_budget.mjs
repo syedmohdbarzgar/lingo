@@ -47,6 +47,15 @@ const reportPath = process.argv[2] ?? join(root, "app/build/reports/lint-results
  */
 const upstreamDriven = new Set(["NewerVersionAvailable", "AndroidGradlePluginVersion"]);
 
+/**
+ * Lint renamed `GradleDependency` to `NewerVersionAvailable`; which id a run reports depends on the
+ * lint version it resolves, so the two are folded into one count instead of being two budgets. This
+ * is the whole reason this job stayed red on every CI run from 2026-11-15: the laptop's lint said
+ * `NewerVersionAvailable ×4` (matching the budget) and CI's said `GradleDependency ×4` (unbudgeted),
+ * for the same four "a newer version exists" nags and a tree that passed locally.
+ */
+const ruleAliases = { GradleDependency: "NewerVersionAvailable" };
+
 const budget = {
   CustomSplashScreen: {
     max: 1,
@@ -91,7 +100,8 @@ const results = (sarif.runs ?? []).flatMap((run) => run.results ?? []);
 /** rule → {count, errorCount} */
 const seen = new Map();
 for (const result of results) {
-  const rule = result.ruleId ?? "(unnamed rule)";
+  const raw = result.ruleId ?? "(unnamed rule)";
+  const rule = ruleAliases[raw] ?? raw;
   const entry = seen.get(rule) ?? { count: 0, errors: 0 };
   entry.count += 1;
   if (result.level === "error") entry.errors += 1;
