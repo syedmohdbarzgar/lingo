@@ -99,11 +99,26 @@ const results = (sarif.runs ?? []).flatMap((run) => run.results ?? []);
 
 /** rule → {count, errorCount} */
 const seen = new Map();
+// One finding, counted once. Some lint versions report the same nag under both the old and the new
+// rule id (see `ruleAliases`), and the budget is about how many distinct things are wrong, not about
+// how many rows the report happens to carry — otherwise a renamed rule doubles every count.
+const countedOnce = new Set();
+
 for (const result of results) {
   const raw = result.ruleId ?? "(unnamed rule)";
   const rule = ruleAliases[raw] ?? raw;
-  const entry = seen.get(rule) ?? { count: 0, errors: 0 };
+  const where = result.locations?.[0]?.physicalLocation ?? {};
+  const key = [
+    rule,
+    where.artifactLocation?.uri ?? "",
+    where.region?.startLine ?? "",
+    result.message?.text ?? "",
+  ].join("|");
+  if (countedOnce.has(key)) continue;
+  countedOnce.add(key);
+  const entry = seen.get(rule) ?? { count: 0, errors: 0, messages: [] };
   entry.count += 1;
+  if (entry.messages.length < 10) entry.messages.push(result.message?.text ?? "");
   if (result.level === "error") entry.errors += 1;
   seen.set(rule, entry);
 }
@@ -124,6 +139,9 @@ for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   }
   if (entry.count > allowed.max) {
     problems.push(`${rule}: ${entry.count} findings, budget is ${allowed.max}`);
+    // The count alone cannot say whether four of these are duplicates of the other four, and the job
+    // log is not readable without repository access. Each finding names itself instead.
+    for (const message of entry.messages) console.error(`::error::${rule} detail: ${message}`);
   } else if (entry.count < allowed.max && !upstreamDriven.has(rule)) {
     problems.push(
       `${rule}: only ${entry.count} findings but the budget allows ${allowed.max} — lower or remove ` +
