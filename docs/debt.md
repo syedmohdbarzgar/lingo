@@ -507,8 +507,17 @@
   check annotation (readable without repository access) it named itself: CI reported
   `unbudgeted warning: GradleDependency ×4` while the laptop reported `NewerVersionAvailable ×4` for
   the same four nags — lint renamed that check, and which id a run emits depends on the lint version it
-  resolves. `scripts/lint_budget.mjs` now folds the two ids into one count, so the cap of 4 applies to
-  the sum and a run cannot pass by reporting the finding under the alias.
+  resolves. `scripts/lint_budget.mjs` folds the two ids into one count, so a renamed check cannot
+  double itself.
+  **And the count itself was the wrong thing to check.** Once the findings named themselves in the
+  annotations, CI's report was the live list: eight libraries had published since this build's pins
+  (`kotlin` 2.2.10→2.5.0 ×2, `robolectric` 4.17→4.18.1, `jna` 5.18.1→5.19.1, `billing` 9.1.0→9.2.0,
+  two androidx lifecycle 2.11.0→2.11.1, `compose-bom` 2026.09.00→2026.12.00) — no duplicates, and a
+  laptop whose metadata cache was cold said four. So the two freshness rules are now **listed but not
+  counted**: a release upstream is not a defect here, and a count of them turns every publication into
+  a red build. Their reasons above still record why the pins are where they are, and the deliberate
+  toolchain pass still owns the bumps. Every rule this tree controls stays exact in both directions,
+  which is what the budget can actually promise.
 - **Motion is asserted as decisions, not frames (motion pass).** `AppMotionTest` runs the tab rule
   and the reveal's window arithmetic on the JVM, and `AppNavGraph`'s transitions cannot run outside an
   emulator — so nothing in CI measures a transition, a cold start or a dropped frame: there is no

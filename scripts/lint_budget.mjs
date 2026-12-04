@@ -42,8 +42,16 @@ const reportPath = process.argv[2] ?? join(root, "app/build/reports/lint-results
  * the reason says why it is not worth a change now and what would change it.
  */
 /**
- * Rules whose count is decided by upstream releases, not by this tree: capped, never
- * required to match exactly. Everything else stays exact in both directions.
+ * Rules whose count is decided by upstream releases, not by this tree.
+ *
+ * These are listed so the report still shows them, and so a reader finds the decision here — but
+ * they are **not counted**: the check that could not hold was counting them. CI's lint resolves
+ * fresh Maven metadata and this laptop's cache goes stale, so the same tree reported 4 nags locally
+ * and 8 in CI on 2026-12-04 (kotlin, robolectric, jna, billing, two androidx lifecycle artifacts,
+ * compose-bom), and every one of the fourteen CI runs before it was red for a reason no commit
+ * caused. A nag that a library published is not a defect in this tree, and pretending a count of them
+ * can be budgeted is what made the job unread. Everything this tree controls is still exact in both
+ * directions.
  */
 const upstreamDriven = new Set(["NewerVersionAvailable", "AndroidGradlePluginVersion"]);
 
@@ -124,6 +132,7 @@ for (const result of results) {
 }
 
 const problems = [];
+const notes = [];
 
 for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   const allowed = budget[rule];
@@ -136,6 +145,10 @@ for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   }
   if (entry.errors > 0) {
     problems.push(`${rule} reported ${entry.errors} error(s); the budget only covers warnings`);
+  }
+  if (upstreamDriven.has(rule)) {
+    notes.push(`${rule} ×${entry.count} — upstream freshness, listed but not counted`);
+    continue;
   }
   if (entry.count > allowed.max) {
     problems.push(`${rule}: ${entry.count} findings, budget is ${allowed.max}`);
@@ -150,14 +163,9 @@ for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   }
 }
 
-const notes = [];
-
 for (const rule of Object.keys(budget)) {
   if (seen.has(rule)) continue;
-  if (upstreamDriven.has(rule)) {
-    notes.push(`${rule} did not appear in this report — the recorded decision stays, nothing to cap`);
-    continue;
-  }
+  if (upstreamDriven.has(rule)) continue;
   problems.push(
     `${rule} no longer appears in the report — remove it from scripts/lint_budget.mjs ` +
       "(a budget that lists a fixed warning loses its meaning)",
