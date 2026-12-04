@@ -302,6 +302,25 @@ class LessonViewModelTest {
     }
 
     @Test
+    fun `hiding the transcript again makes the next answer count`() {
+        // The flag follows the card, not the learner's history: showing the line and then hiding it
+        // is the honest path — the answer is no longer a copy, so it counts. This is also the check
+        // that the flag is not sticky, which is what a stale `true` would have made it.
+        val h = Harness().with(listening("a1.test.ls.02", "I go to school by bus."))
+        val vm = h.build()
+
+        vm.onEvent(LessonEvent.TranscriptShown(true))
+        vm.onEvent(LessonEvent.TranscriptShown(false))
+        vm.onEvent(LessonEvent.TextAnswerChanged("I go to school by bus."))
+        vm.onEvent(LessonEvent.Submit)
+
+        val outcome = vm.state.value.outcome!!
+        assertTrue(outcome.correct)
+        assertFalse("no copy was read, so nothing is suppressed", outcome.transcriptShown)
+        assertEquals(listOf(Skill.LISTENING to true), h.progress.attempts)
+    }
+
+    @Test
     fun `a second tap on the microphone does not open a second capture`() {
         // The service's `start()` has no guard of its own: it announces `isPreparing` and
         // queues the intent. So a double tap used to put two capture loops on one mic — the
@@ -927,6 +946,26 @@ class LessonViewModelTest {
         val h = Harness(available = false).withOneExercise()
         val vm = h.build()
         assertTrue("the listening card must fall back to text", vm.state.value.audioUnavailable)
+    }
+
+    @Test
+    fun `a voice installed while the lesson was away brings the audio back`() {
+        // The transcript fallback offers «نصب داده‌های صدا», which opens the device's own settings.
+        // The learner comes back with a voice, and the answer the engine gave before they left was
+        // terminal for the life of the process — so the lesson re-asks on resume instead of
+        // keeping the card in its text fallback until the app is killed.
+        val h = Harness(available = false).withOneExercise()
+        val vm = h.build()
+        assertTrue(vm.state.value.audioUnavailable)
+
+        h.audio.availabilityOnRefresh = true
+        vm.onAudioResumed()
+
+        assertEquals("the player is asked, once per resume", 1, h.audio.refreshes)
+        assertFalse(
+            "and the card gets its play button back without a restart",
+            vm.state.value.audioUnavailable,
+        )
     }
 
     // --- checklist B-1: the adaptive slice now drives the session ------------

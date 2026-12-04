@@ -609,6 +609,11 @@ class ConversationPracticeViewModel(
         // only needs the UI state reset; the previous take is already over.
         resetTake()
         startRecognition()
+        // The take is on its way before the service has said so: `isPreparing` used to arrive only
+        // with the service's first emission, and two taps inside that window both passed the guard
+        // above — two STARTs on one microphone. Marked here, cleared by the service's own state (or
+        // by a failure it publishes), so a start that never happens cannot leave the screen stuck.
+        _state.update { it.copy(isPreparing = true) }
     }
 
     /** Closes the current exchange and moves to the next one. */

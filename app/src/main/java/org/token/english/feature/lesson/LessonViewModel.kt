@@ -327,6 +327,13 @@ class LessonViewModel(
     /** Per-dimension mastery of this session's own answers (audit §2/§6). */
     private var profile: MasteryProfile = MasteryProfile()
 
+    /**
+     * The screen is foreground again. The engine is re-checked because the learner may have just
+     * installed an English voice in the device's settings — that is where the transcript fallback's
+     * own «نصب داده‌های صدا» sends them, and the old answer was terminal for the whole process.
+     */
+    fun onAudioResumed() = audioPlayer.refreshAvailability()
+
     /** Last time the learner acted here — study time stops crediting when this goes stale (P7). */
     private var lastInteractionAtMs: Long = System.currentTimeMillis()
 
@@ -640,6 +647,9 @@ class LessonViewModel(
                 missedWords = emptyList(),
                 unheard = false,
                 recordingFailed = false,
+                // A new question starts with no transcript on screen: a flag left over from the
+                // previous step would describe a card the learner is no longer looking at.
+                transcriptShown = false,
                 completed = stage == LearningStage.REVIEW,
             )
         }
@@ -708,6 +718,10 @@ class LessonViewModel(
             )
         }
         startRecognition()
+        // The take is on its way before the service has said so: `isPreparing` used to arrive only
+        // with the service's first emission, so two taps inside that window both passed the guard
+        // above. Marked here; the service's own state (or a failure it publishes) clears it.
+        _state.update { it.copy(isPreparing = true) }
     }
 
     /**

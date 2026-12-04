@@ -235,6 +235,10 @@ class ReviewViewModel(
      * never with a spinner — the current content stays until the fresh read lands.
      */
     fun onScreenResumed() {
+        // Whatever phase the session is in: a voice may have been installed in the device's
+        // settings while this screen was away (the card's own «نصب داده‌های صدا» leads there), and
+        // an engine that already answered "no voice" never changes its mind on its own.
+        audioPlayer.refreshAvailability()
         if (!hasLoaded) return
         val current = _state.value
         if (current.phase != ReviewPhase.SUMMARY || current.isLoading || current.loadFailed) return

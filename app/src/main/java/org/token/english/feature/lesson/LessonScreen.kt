@@ -139,7 +139,7 @@ fun LessonScreen(
                 isResumed = resumed
                 // Leaving the foreground closes the mic and silences both voices:
                 // a recording must never keep running behind the home screen.
-                if (!resumed) vm.onAudioInterrupted()
+                if (!resumed) vm.onAudioInterrupted() else vm.onAudioResumed()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)

@@ -62,7 +62,7 @@ class VoskManager(private val context: Context) {
                 if (ownership.loadFinished(started)) {
                     model = built
                 } else {
-                    runCatching { built.close() }
+                    runCatching { built.close() } // runCatching-ok: close() is native, not suspend.
                 }
             }
         }
@@ -83,7 +83,7 @@ class VoskManager(private val context: Context) {
     fun release(): Boolean {
         synchronized(this) {
             if (!ownership.requestRelease()) return false
-            runCatching { model?.close() }
+            runCatching { model?.close() } // runCatching-ok: close() is native, not suspend.
             model = null
             return true
         }
@@ -96,7 +96,7 @@ class VoskManager(private val context: Context) {
     fun endSession() {
         synchronized(this) {
             if (!ownership.endSession()) return
-            runCatching { model?.close() }
+            runCatching { model?.close() } // runCatching-ok: close() is native, not suspend.
             model = null
         }
     }

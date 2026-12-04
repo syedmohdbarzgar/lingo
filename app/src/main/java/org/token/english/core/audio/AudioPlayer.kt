@@ -42,6 +42,17 @@ interface AudioPlayer {
      */
     fun setSpeechRate(rate: Float)
 
+    /**
+     * Re-checks whether an English voice exists now.
+     *
+     * A voice the learner installed in the device's own settings while the app was in the
+     * background is invisible to an engine object that already answered `false`: that answer is
+     * terminal for the life of the process, so a learner who followed the card's
+     * «نصب داده‌های صدا» came back to the same card still stuck in transcript mode until the app
+     * was killed. Screens ask for this when they are resumed at the foreground.
+     */
+    fun refreshAvailability()
+
     fun stop()
     fun release()
 }
@@ -51,6 +62,9 @@ class TtsAudioPlayer(
     /** The pace the learner had stored when this player was created. */
     initialSpeechRate: Float = LEARNER_SPEECH_RATE,
 ) : AudioPlayer {
+
+    /** Held so a rebuilt engine can be created after the first one was shut down. */
+    private val appContext = context.applicationContext
 
     private var tts: TextToSpeech? = null
     private var ready = false
@@ -69,7 +83,28 @@ class TtsAudioPlayer(
         private set
 
     init {
-        tts = TextToSpeech(context.applicationContext) { status ->
+        createEngine()
+    }
+
+    /**
+     * Rebuilds the engine and re-asks whether an English voice exists.
+     *
+     * Rebuilding, not `setLanguage` on the live object: an engine that already answered "no voice"
+     * keeps its stale voice list, and several OEM engines only rescan their voices after a fresh
+     * bind. While it reconnects the answer is `null` (unknown), which is what gives a card that was
+     * forced into its transcript fallback its play button back.
+     */
+    override fun refreshAvailability() {
+        tts?.shutdown()
+        tts = null
+        ready = false
+        pending = null
+        _isEnglishAvailable.value = null
+        createEngine()
+    }
+
+    private fun createEngine() {
+        tts = TextToSpeech(appContext) { status ->
             val engine = tts
             if (status == TextToSpeech.SUCCESS && engine != null) {
                 // The learner's pace, not the engine default (1.0 = native speed).

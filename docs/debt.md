@@ -495,6 +495,14 @@
   entry cannot carry the `@aar` packaging, and the catalog form resolves to the jar and breaks the
   native Vosk loader at runtime. Keeping the list short is the point: the pass that took
   `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` to zero did not add them here.
+  **The two freshness rules are capped, not matched exactly.** Their count is decided upstream — a
+  library publishing a release changes it with no commit from us — and a cold CI cache can see a
+  different set than a warm laptop one. Requiring equality turned every upstream release into a red
+  build for an unchanged tree: every CI run from 2026-11-15 to 2026-12-03 failed on this step alone,
+  while the same report passed locally at exactly 8. The cap still applies (one more nag is red), and
+  a rule this tree controls is still matched in both directions. The step now also writes its output
+  to the job summary and uploads the SARIF, because "Lint budget failed" with no reason in a log that
+  needs repository access is not a diagnosis.
 - **Motion is asserted as decisions, not frames (motion pass).** `AppMotionTest` runs the tab rule
   and the reveal's window arithmetic on the JVM, and `AppNavGraph`'s transitions cannot run outside an
   emulator — so nothing in CI measures a transition, a cold start or a dropped frame: there is no

@@ -15,6 +15,15 @@
  *     shrink when something is fixed, or it silently becomes a licence to add it
  *     back).
  *
+ * The last two apply to rules this tree controls. Two of the entries are decided
+ * **upstream**: "a newer version exists" is a live look at Maven and the Gradle
+ * Plugin Portal, so the count moves when a library publishes — and a cold CI cache
+ * can see a different set than a warm laptop one. Requiring an exact match there
+ * turned every upstream release into a red build for a commit that changed nothing:
+ * every CI run from 2026-11-15 to 2026-12-03 failed on this step alone. Those rules
+ * keep the **cap** (one more nag is still red) and may come in lower or absent;
+ * nothing is gained by failing over a nag that stopped nagging. See docs/debt.md.
+ *
  * Usage: node scripts/lint_budget.mjs [report.sarif]
  *        (default: app/build/reports/lint-results-bazaarDebug.sarif)
  *
@@ -32,6 +41,12 @@ const reportPath = process.argv[2] ?? join(root, "app/build/reports/lint-results
  * rule → { max, reason }. An entry is an accepted warning, not a silenced one:
  * the reason says why it is not worth a change now and what would change it.
  */
+/**
+ * Rules whose count is decided by upstream releases, not by this tree: capped, never
+ * required to match exactly. Everything else stays exact in both directions.
+ */
+const upstreamDriven = new Set(["NewerVersionAvailable", "AndroidGradlePluginVersion"]);
+
 const budget = {
   CustomSplashScreen: {
     max: 1,
@@ -99,7 +114,7 @@ for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   }
   if (entry.count > allowed.max) {
     problems.push(`${rule}: ${entry.count} findings, budget is ${allowed.max}`);
-  } else if (entry.count < allowed.max) {
+  } else if (entry.count < allowed.max && !upstreamDriven.has(rule)) {
     problems.push(
       `${rule}: only ${entry.count} findings but the budget allows ${allowed.max} — lower or remove ` +
         "the entry, or the slack becomes permission to regress",
@@ -107,24 +122,31 @@ for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   }
 }
 
+const notes = [];
+
 for (const rule of Object.keys(budget)) {
-  if (!seen.has(rule)) {
-    problems.push(
-      `${rule} no longer appears in the report — remove it from scripts/lint_budget.mjs ` +
-        "(a budget that lists a fixed warning loses its meaning)",
-    );
+  if (seen.has(rule)) continue;
+  if (upstreamDriven.has(rule)) {
+    notes.push(`${rule} did not appear in this report — the recorded decision stays, nothing to cap`);
+    continue;
   }
+  problems.push(
+    `${rule} no longer appears in the report — remove it from scripts/lint_budget.mjs ` +
+      "(a budget that lists a fixed warning loses its meaning)",
+  );
 }
 
 const total = results.length;
 if (problems.length > 0) {
   console.error(`lint budget: ${total} warning(s), ${problems.length} problem(s)\n`);
   for (const problem of problems) console.error(`  ✗ ${problem}`);
+  for (const note of notes) console.error(`  · ${note}`);
   console.error("\nSee docs/debt.md — every accepted warning has a decision recorded there.");
   process.exit(1);
 }
 
 console.log(`lint budget: ${total} warnings, all accepted`);
+for (const note of notes) console.log(`  · ${note}`);
 for (const [rule, entry] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
   console.log(`  ✓ ${rule} ×${entry.count}`);
 }

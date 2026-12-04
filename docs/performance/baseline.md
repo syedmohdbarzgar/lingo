@@ -14,10 +14,50 @@
 | `libvosk.so` × 3 ABIs | ≈ 30.1 MB | same |
 | Debug code (3 dex) | ≈ 69.6 MB | same |
 | Content JSON | 1.95 MB | same |
-| Unit suite wall time | ~4–6 min warm, 899 tests / 92 classes | `./gradlew :app:testBazaarDebugUnitTest` |
+| Unit suite wall time | ~4–6 min warm, 907 tests / 93 classes | `./gradlew :app:testBazaarDebugUnitTest` |
 | Lint | 0 errors, 8 accepted warnings | `./gradlew :app:lintBazaarDebug` + `node scripts/lint_budget.mjs` |
 
 Those are build-time facts. They say nothing about frames.
+
+## Measured on a second, weaker device (debug build, Redmi Note 7, Android 10 / MIUI 12)
+
+The project's own "what is missing" list said a weak device had never been measured — every number
+came from the Poco X3. A Redmi Note 7 (2019, Android 10, budget tier) was attached on 2026-12-04, so
+that gap is closed for cold start. **Same debug build** (`bazaarDebug`, v82), installed over the
+existing data (content already seeded, so no seed work in these runs).
+
+| Run | `TotalTime` |
+|---|---|
+| 1 | 3678 ms |
+| 2 | 4045 ms (taken while `logcat` was streaming — the noisy one) |
+| 3 | 3851 ms |
+| 4 | 3646 ms |
+| 5 | 3673 ms |
+| 6 | 3666 ms |
+
+median **3676 ms** over the six, spread 3646–3851 ms without the streaming run.
+
+**What it means:** the brand floor is still 1500 ms of that, so the work *outside* the floor is
+≈ 2.1 s here against ≈ 0.1–0.6 s on the Poco — a device-class difference, not a regression. There is
+no earlier build of this phone to compare against, so nothing here claims a change either way, and it
+is still a debug build. What it does establish: on a weak phone the app is ~1.7× slower to Home than
+on the reference device, and the splash's 8 s ceiling (`MAX_WAIT_MS`) has real headroom at 3.7 s.
+
+StrictMode (debug) reports `DiskReadViolation` entries of 6–11 ms on the main thread during that
+start — small individually, and the 2.5 s main-thread message MIUI's slow-looper warning names is the
+first composition, not one flagged read.
+
+## The same pass, on the reference device: `verify_device.sh bazaar --require-device`
+
+Passed, on 2026-12-04, with the device in airplane mode and app data cleared (a real fresh install):
+
+| What | Result |
+|---|---|
+| First launch (cold, seeding) | **2645 ms** |
+| Seed | `seeded v82 in 1132 ms` |
+| Second launch (cold, seeded) | **1540 ms** |
+| Airplane mode | on for both launches, restored afterwards |
+| Crash sweep | clean |
 
 ## Measured on the device (debug build, Poco X3 NFC, Android 12, 120 Hz panel)
 

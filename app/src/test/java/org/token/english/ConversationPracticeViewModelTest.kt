@@ -744,6 +744,26 @@ class ConversationPracticeViewModelTest {
     }
 
     @Test
+    fun `a second tap on the microphone does not queue a second take`() {
+        // The harness's recogniser never emits — which is exactly the window this guards: the two
+        // taps land before the service has published anything, and the service's `start()` has no
+        // guard of its own (it queues an intent). Two STARTs on one microphone used to come from
+        // here; the screen now marks the take as on its way the moment it asks for it.
+        val vm = viewModel(
+            repository(
+                lesson("a1.one", order = 1) to
+                    listOf(dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you.")),
+            ),
+        )
+        starts = 0
+
+        vm.onEvent(ConversationEvent.StartTake)
+        vm.onEvent(ConversationEvent.StartTake)
+
+        assertEquals("one tap, one capture", 1, starts)
+    }
+
+    @Test
     fun `the mic stays closed until the partner has finished speaking`() {
         val slowSpeaker = RecordingSpeaker(finishImmediately = false)
         val vm = ConversationPracticeViewModel(

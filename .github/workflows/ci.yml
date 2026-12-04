@@ -157,15 +157,32 @@ jobs:
       # with the decision behind each one — is scripts/lint_budget.mjs, and this
       # fails on a new rule, on one that grew, and on an entry that was fixed but
       # not removed from the budget. The decisions are recorded in docs/debt.md.
+      # The budget's output is the whole diagnosis when this step goes red, and the
+      # job log needs repository access to read — the summary does not. Capture the
+      # status rather than letting `-e` end the step before the summary is written:
+      # a failing step with no visible reason is how the 2026-11/12 lint failures sat
+      # unexplained for three weeks.
       - name: Lint budget
-        run: node scripts/lint_budget.mjs
+        run: |
+          set +e
+          node scripts/lint_budget.mjs 2>&1 | tee lint-budget.log
+          status=${PIPESTATUS[0]}
+          {
+            echo '### Lint budget'
+            echo '```'
+            cat lint-budget.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
 
       - name: Upload lint report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: lint-report
-          path: app/build/reports/lint-results-*.html
+          path: |
+            app/build/reports/lint-results-*.html
+            app/build/reports/lint-results-*.sarif
           if-no-files-found: ignore
 
   # Release point: every marketplace flavor still builds. Not on every push — only

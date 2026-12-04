@@ -27,6 +27,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.token.english.R
+import org.token.english.core.audio.CaptureTeardown
 import org.token.english.core.audio.SpeechBus
 import org.token.english.core.audio.SpeechError
 import org.token.english.core.audio.SpeechState
@@ -57,6 +58,14 @@ class SpeechRecognitionService : Service() {
 
     @Volatile
     private var captureThread: Thread? = null
+
+    /**
+     * The service is in `onDestroy`. It must not serve a queued START after that, and it owns the
+     * model's last session — ended by whoever leaves the recogniser last (see [onDestroy] and
+     * [finishCapture]).
+     */
+    @Volatile
+    private var destroying = false
 
     /** The take's own audio, written while it is recognised (see [TakeRecorder]). */
     @Volatile
@@ -124,11 +133,16 @@ class SpeechRecognitionService : Service() {
     }
 
     override fun onDestroy() {
+        // The service is dying: no capture may start from here on, and the last session is this one.
+        destroying = true
+        val capture = captureThread
         stopRecording()
         serviceScope.cancel()
-        // Last owner leaving: a release that was waiting for this take is performed now, after the
-        // capture thread stopped and the recognizer was closed by stopRecording().
-        vosk.endSession()
+        // Last owner leaving, but only once it is safe: `stopRecording` interrupts the capture thread
+        // without joining it, so a `Recognizer` may still be inside the model. Ending the session here
+        // would free that model under a live recogniser — a native crash. If the bounded wait runs out,
+        // the thread's own `finishCapture` ends the session when it finally leaves (a leak beats a crash).
+        if (CaptureTeardown.awaitStopped(capture)) vosk.endSession()
         super.onDestroy()
     }
 
@@ -516,6 +530,13 @@ class SpeechRecognitionService : Service() {
         // thread left there made [startRecording] believe a take was still running
         // and refuse the next one.
         if (captureThread === Thread.currentThread()) captureThread = null
+        // A dying service frees the model here, because this thread is the last thing that was inside
+        // it: `onDestroy` either saw this thread already gone (and ended the session itself) or timed
+        // out and left the session to us.
+        if (destroying) {
+            vosk.endSession()
+            return
+        }
         val newest = takeSequence.get()
         if (newest != take) {
             // A START landed while this take was still leaving; serve it now that

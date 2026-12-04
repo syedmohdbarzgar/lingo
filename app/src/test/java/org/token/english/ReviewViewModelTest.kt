@@ -661,6 +661,38 @@ class ReviewViewModelTest {
     }
 
     @Test
+    fun `a voice installed while the tab was away lets the card speak`() {
+        // Same defect as the lesson's, on the card that tells the learner to install a voice: the
+        // engine's "no English voice" was final, so returning from the device's settings left the
+        // transcript fallback standing. Resume re-asks the player.
+        val lessonId = word.lessonId!!
+        val heard = "The gate is closed."
+        val h = Harness().withDueNode(
+            exercises = listOf(
+                Exercise.Listening(
+                    id = "a1.test.ex.01",
+                    lessonId = lessonId,
+                    audioText = heard,
+                    accepted = listOf(heard),
+                    skill = Skill.LISTENING,
+                ),
+            ),
+        )
+        h.audio.isEnglishAvailable.value = false
+        val vm = h.build()
+        vm.onEvent(ReviewEvent.Start)
+        assertEquals(false, vm.state.value.nodeAudioAvailable)
+
+        h.audio.availabilityOnRefresh = true
+        vm.onScreenResumed()
+
+        assertEquals("the player is re-asked on resume", 1, h.audio.refreshes)
+        assertEquals(true, vm.state.value.nodeAudioAvailable)
+        vm.onEvent(ReviewEvent.PlayNodeAudio)
+        assertEquals("and the card can now be heard", listOf(heard), h.audio.spoken)
+    }
+
+    @Test
     fun `a listening card answered with its transcript on screen writes nothing`() {
         // P0 listening audit: the card reports that the line was readable, and that report has
         // to survive the trip into the write. A copy of the question gets a verdict and the

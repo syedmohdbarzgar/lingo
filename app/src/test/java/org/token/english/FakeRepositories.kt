@@ -472,6 +472,18 @@ class FakeAudioPlayer(available: Boolean? = true) : AudioPlayer {
         speechRates += rate
     }
 
+    /** How many times a screen asked this player to re-check the voice. */
+    var refreshes = 0
+        private set
+
+    /** What a re-check answers; null leaves the current answer alone. */
+    var availabilityOnRefresh: Boolean? = null
+
+    override fun refreshAvailability() {
+        refreshes += 1
+        availabilityOnRefresh?.let { isEnglishAvailable.value = it }
+    }
+
     override fun stop() {
         stopped = true
     }
