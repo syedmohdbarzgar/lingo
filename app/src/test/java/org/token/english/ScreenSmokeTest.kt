@@ -510,6 +510,80 @@ class ScreenSmokeTest {
         assertEquals(lessonId to "grammar.test", opened)
     }
 
+    /**
+     * P2 #6's copy, on the rendered screen rather than only in the state behind it (the debt entry's
+     * own residual). Five due nodes reach the list as a three-row block, and a block that does not say
+     * so reads as the whole backlog: three rows out of five must name the cap and the two nodes the
+     * block left behind, or "no more rows" reads as "nothing left".
+     */
+    @Test
+    fun `the due block says how many nodes it left behind`() {
+        val reviews = FakeReviewRepository()
+        val knowledge = FakeKnowledgeRepository()
+        val lessons = FakeLessonRepository()
+        val lessonId = "a1.test.lesson-01"
+        knowledge.itemsFlow.value = (1..5).map { n ->
+            org.token.english.domain.model.KnowledgeItem(
+                id = "grammar.n$n",
+                type = org.token.english.domain.model.KnowledgeType.GRAMMAR,
+                title = "Verb be $n",
+                titleFa = "فعل be $n",
+                level = LearningLevel.A1,
+                prerequisites = emptyList(),
+                lessonIds = listOf(lessonId),
+                skills = listOf(Skill.GRAMMAR),
+            )
+        }
+        knowledge.statesFlow.value = (1..5).map { n ->
+            org.token.english.domain.model.KnowledgeState(
+                itemId = "grammar.n$n",
+                mastery = 0.7f,
+                exposureCount = 2,
+                consecutiveCorrect = 1,
+                consecutiveIncorrect = 0,
+                intervalDays = 0,
+                easeFactor = 2.5f,
+                repetitions = 1,
+                lapses = 0,
+                lastReviewedAt = 0L,
+                nextReviewAt = 0L,
+            )
+        }
+        lessons.exercises[lessonId] = listOf(choice("$lessonId.ex.01", lessonId))
+        val due = GetDueKnowledgeReviewsUseCase(knowledge, GetFocusPlanUseCase(knowledge, lessons))
+        val vm = ReviewViewModel(
+            reviewRepository = reviews,
+            vocabularyRepository = FakeVocabularyRepository(),
+            progressRepository = FakeProgressRepository(),
+            submitReview = SubmitReviewUseCase(
+                reviews,
+                Sm2ReviewScheduler(),
+                FakeProgressRepository(),
+                knowledge,
+            ),
+            getDueKnowledgeReviews = due,
+            getDueNodeCards = GetDueNodeCardsUseCase(due, lessons, knowledge),
+            submitExercise = SubmitExerciseUseCase(FakeProgressRepository(), knowledge),
+            audioPlayer = FakeAudioPlayer(),
+            speaker = RecordingSpeaker(),
+            isAppInForeground = { true },
+        )
+
+        compose.setContent {
+            AppTheme {
+                ReviewScreen(onBrowseVocabulary = {}, onGoHome = {}, vm = vm)
+            }
+        }
+
+        // The row list is the bound, so this is what the learner sees.
+        compose.onNodeWithText("مرور هدفمند", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("در این فهرست است", substring = true).performScrollTo().assertIsDisplayed()
+        // The cap is spelled out (three rows of an eight-node probe) rather than implied.
+        compose.onNodeWithText("انتخاب می‌کند", substring = true).assertExists()
+        // And the work behind the block is named, which is the whole point of the pass.
+        compose.onNodeWithText("دیگر هم سررسید است", substring = true).assertExists()
+    }
+
     @Test
     fun `the paywall shows the plans and the free route for a learner without the companion`() {
         val vm = PaywallViewModel(

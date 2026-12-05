@@ -163,23 +163,68 @@ ok()   { echo "  [ OK ] $*"; }
 
 echo
 echo "Clearing app data (this is a fresh install: content and learner state go away)..."
-"$ADB" shell pm clear "$package" >/dev/null 2>&1
+# A clear that silently fails turns this whole check into a warm start of the
+# learner's own data — and MIUI does refuse it (Redmi Note 7, 2026-12-04: the old
+# database survived with its 13:25 timestamp while the script reported a fresh
+# install, so "no seeder line" was the truth and the check was wrong).
+cleared="$("$ADB" shell pm clear "$package" 2>&1 | tr -d '\r')"
+if ! echo "$cleared" | grep -q "Success"; then
+  # MIUI refuses `pm clear` from the shell (`SecurityException: … does not have
+  # permission CLEAR_APP_USER_DATA`, Redmi Note 7, API 29). Uninstalling is the same
+  # fact by another route: the package and its data both go, and the reinstall below
+  # is what the fresh-install check needs. A refusal here must not become a warm start
+  # reported as a cold one — that is exactly what this run found.
+  echo "  pm clear refused; uninstalling to get a real fresh install"
+  "$ADB" uninstall "$package" >/dev/null 2>&1 || true
+  if ! ./gradlew ":app:install${FLAVOR^}Debug" >>/tmp/verify_device_install.log 2>&1; then
+    echo "  [FAIL] re-install after the uninstall failed — see /tmp/verify_device_install.log"
+    tail -5 /tmp/verify_device_install.log
+    exit 1
+  fi
+  if ! "$ADB" shell pm list packages | tr -d '\r' | grep -qx "package:$package"; then
+    echo "  [FAIL] the app is not installed after the uninstall"
+    exit 1
+  fi
+  echo "  reinstalled: content and learner state are gone"
+fi
 
 "$ADB" logcat -c >/dev/null 2>&1
 started="$("$ADB" shell am start -W -S -n "$launcher" 2>&1 | tr -d '\r')"
 first_total="$(echo "$started" | sed -n 's/^TotalTime: //p' | head -n1)"
-[ -n "$first_total" ] || first_total="?"
-echo "First launch (cold, seeding): ${first_total}ms"
+if [ -n "$first_total" ]; then
+  echo "First launch (cold, seeding): ${first_total}ms"
+else
+  fail "am start -W printed no TotalTime: $(echo "$started" | head -n2 | tr '\n' ' ')"
+fi
 
 # The splash waits for seeding, then hands off to MainActivity (exported=false, so
 # this dumpsys check is the only way to confirm it arrived).
-sleep 12
-resumed="$("$ADB" shell dumpsys activity activities 2>/dev/null \
-  | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')"
-if echo "$resumed" | grep -q MainActivity; then
-  ok "reached MainActivity with no network"
+#
+# Polled, not slept: a fixed 12 s window called a weak phone a failure while the app
+# was still seeding (see README of the 2026-12-04 run). The bound is 30 s — the
+# splash's own ceiling is 8 s (`MAX_WAIT_MS`), plus the seed, plus this device's
+# cold start — and the wait is reported, so "slow" and "stuck" stop looking alike.
+wait_for_home() {
+  local limit="$1" elapsed=0
+  while [ "$elapsed" -lt "$limit" ]; do
+    local resumed
+    resumed="$("$ADB" shell dumpsys activity activities 2>/dev/null \
+      | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')"
+    if echo "$resumed" | grep -q MainActivity; then
+      echo "$elapsed"
+      return 0
+    fi
+    sleep 1
+    elapsed=$((elapsed + 1))
+  done
+  echo "$limit"
+  return 1
+}
+
+if ready_after="$(wait_for_home 30)"; then
+  ok "reached MainActivity with no network (${ready_after}s after the launch)"
 else
-  fail "did not reach MainActivity offline — see: adb shell dumpsys activity activities"
+  fail "did not reach MainActivity offline in 30s — see: adb shell dumpsys activity activities"
 fi
 
 seed_line="$("$ADB" logcat -d -s ContentSeeder:I 2>/dev/null | tr -d '\r' | grep 'seeded v' | tail -n1)"

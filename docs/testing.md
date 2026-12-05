@@ -212,7 +212,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 907 tests / 93 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 913 tests / 93 classes as of
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress
@@ -718,7 +718,9 @@
   in v15 (production omits it and gets the container-wired one, exactly as before), built from the
   same `FakeRepositories.kt` layer, so the tests reach what the ViewModel tests cannot: the screen
   renders its state, Home shows the N-3 "update from Bazaar" copy for an untrusted companion, and
-  the paywall really renders the free-route card next to the price. They need
+  the paywall really renders the free-route card next to the price. The review screen's due block is
+  the copy half of P2 #6: five due nodes render as three rows **with** the eight-node probe cap and
+  «۲ گره دیگر هم سررسید است», so the caption is asserted and not only the state behind it. They need
   `unitTests.isIncludeAndroidResources = true`, `ui-test-junit4` (v2 rule) + `ui-test-manifest`
   (debugImplementation) and `@Config(sdk = [35])`.
 - `.github/workflows/ci.yml` runs three jobs on every push and pull request — `verify` (content

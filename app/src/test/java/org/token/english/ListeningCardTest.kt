@@ -1,6 +1,10 @@
 package org.token.english
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -57,6 +61,38 @@ class ListeningCardTest {
             true,
             transcriptReported,
         )
+    }
+
+    @Test
+    fun `a voice installed while the card is on screen lifts the transcript`() {
+        // The journey the card's own link starts: the learner leaves for the device's settings and
+        // comes back with a voice. The prop flips from the state the screen now re-reads on resume,
+        // and the surface must stop saying the line is readable — otherwise every answer stays
+        // suppressed for a device that could play it.
+        var transcriptReported: Boolean? = null
+        var unavailable by mutableStateOf(true)
+        compose.setContent {
+            AppTheme {
+                ListeningCard(
+                    audioText = "I didn't go shopping yesterday.",
+                    isPlaying = false,
+                    onPlay = {},
+                    unavailable = unavailable,
+                    onInstallVoiceData = {},
+                    onTranscriptVisibilityChange = { transcriptReported = it },
+                )
+            }
+        }
+
+        assertEquals("without a voice the line is the exercise", true, transcriptReported)
+        compose.onNodeWithContentDescription("پخش صدا").assertDoesNotExist()
+
+        compose.runOnIdle { unavailable = false }
+        compose.waitForIdle()
+
+        assertEquals("with a voice the line is hidden again, and reported so", false, transcriptReported)
+        compose.onNodeWithContentDescription("پخش صدا").assertExists()
+        compose.onNodeWithText("صدای انگلیسی در دسترس نیست").assertDoesNotExist()
     }
 
     @Test

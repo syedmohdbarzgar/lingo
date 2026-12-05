@@ -162,7 +162,7 @@ pinning decision and an ADR first.
 
 ## 8. Testing
 
-The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (907 tests / 93 classes as of the
+The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (913 tests / 93 classes as of the
 count-integrity pass, where the review session's denominator stopped looking broken: grading a card
 «دوباره» appends it to the queue, so `ReviewUiState.total` grows after «شروع مرور» — the phone
 showed «۱۱ پرسش» on the list and «مورد ۹ از ۱۵» inside the session, which is the re-asks and not a

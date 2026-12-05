@@ -76,6 +76,19 @@ class TtsAudioPlayer(
     private var listener: (() -> Unit)? = null
     private var errorListener: (() -> Unit)? = null
 
+    /**
+     * Which engine is current.
+     *
+     * [refreshAvailability] replaces the engine, and both the old bind's init callback and its
+     * utterance listener can still fire afterwards — on a slow OEM engine the callback is the whole
+     * point of the rebuild, so it arrives *late*. Without this, a replaced engine answering "no
+     * English voice" would put the learner back in the transcript fallback they just fixed, and its
+     * `onDone` would end a request the new engine had already started. Every callback checks the
+     * generation it was created for and drops itself if it no longer matches.
+     */
+    @Volatile
+    private var engineGeneration = 0
+
     private val _isEnglishAvailable = MutableStateFlow<Boolean?>(null)
     override val isEnglishAvailable: StateFlow<Boolean?> = _isEnglishAvailable.asStateFlow()
 
@@ -104,7 +117,10 @@ class TtsAudioPlayer(
     }
 
     private fun createEngine() {
+        val generation = ++engineGeneration
         tts = TextToSpeech(appContext) { status ->
+            // A stale bind answering (or failing) after a rebuild says nothing about this engine.
+            if (generation != engineGeneration) return@TextToSpeech
             val engine = tts
             if (status == TextToSpeech.SUCCESS && engine != null) {
                 // The learner's pace, not the engine default (1.0 = native speed).
@@ -134,19 +150,24 @@ class TtsAudioPlayer(
         }
         tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {
+                if (generation != engineGeneration) return
                 isSpeaking = true
             }
 
             override fun onDone(utteranceId: String?) {
+                // A replaced engine finishing its last line must not end the new engine's request.
+                if (generation != engineGeneration) return
                 finishRequest(failed = false)
             }
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
+                if (generation != engineGeneration) return
                 finishRequest(failed = true)
             }
 
             override fun onError(utteranceId: String?, errorCode: Int) {
+                if (generation != engineGeneration) return
                 finishRequest(failed = true)
             }
         })

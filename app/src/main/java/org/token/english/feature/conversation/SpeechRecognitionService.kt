@@ -60,12 +60,10 @@ class SpeechRecognitionService : Service() {
     private var captureThread: Thread? = null
 
     /**
-     * The service is in `onDestroy`. It must not serve a queued START after that, and it owns the
-     * model's last session — ended by whoever leaves the recogniser last (see [onDestroy] and
-     * [finishCapture]).
+     * The race between `onDestroy` and the capture thread, decided in one place: who is last to leave
+     * the recogniser, and therefore who ends the model's last session (see [CaptureTeardown]).
      */
-    @Volatile
-    private var destroying = false
+    private val teardown = CaptureTeardown()
 
     /** The take's own audio, written while it is recognised (see [TakeRecorder]). */
     @Volatile
@@ -134,7 +132,6 @@ class SpeechRecognitionService : Service() {
 
     override fun onDestroy() {
         // The service is dying: no capture may start from here on, and the last session is this one.
-        destroying = true
         val capture = captureThread
         stopRecording()
         serviceScope.cancel()
@@ -142,7 +139,7 @@ class SpeechRecognitionService : Service() {
         // without joining it, so a `Recognizer` may still be inside the model. Ending the session here
         // would free that model under a live recogniser — a native crash. If the bounded wait runs out,
         // the thread's own `finishCapture` ends the session when it finally leaves (a leak beats a crash).
-        if (CaptureTeardown.awaitStopped(capture)) vosk.endSession()
+        if (teardown.serviceDestroyed(capture)) vosk.endSession()
         super.onDestroy()
     }
 
@@ -533,7 +530,7 @@ class SpeechRecognitionService : Service() {
         // A dying service frees the model here, because this thread is the last thing that was inside
         // it: `onDestroy` either saw this thread already gone (and ended the session itself) or timed
         // out and left the session to us.
-        if (destroying) {
+        if (teardown.captureFinished()) {
             vosk.endSession()
             return
         }

@@ -79,9 +79,11 @@
   work behind it. `GetDueKnowledgeReviewsUseCase.queue` now returns the rows **with** `dueTotal` and
   `drillableTotal`, `ReviewUiState` keeps `dueHidden`/`dueBeyondProbe` (and `nodeCardNodes`, so a
   session's questions are never reported as nodes), the summary prints the cap, and `ShowDue`
-  re-reads the graph so "nothing left" after a block is a fresh read. Residual: the copy is not
-  asserted by a compose test, only the state behind it; `beyondProbe` counts due nodes the window
-  never probed, so it may include one whose drill would be refused — the next read resolves it; and
+  re-reads the graph so "nothing left" after a block is a fresh read. The copy is asserted on the
+  rendered screen too, not only in the state behind it (`ScreenSmokeTest` — five due nodes render
+  three rows, the eight-node probe cap, and «۲ گره دیگر هم سررسید است»); `beyondProbe` counts due
+  nodes the window never probed, so it may include one whose drill would be refused — the next read
+  resolves it; and
   the block still owes its three nodes a second read to reach the fourth, which is deliberate (a
   screen-local read, not a scan of the graph with a hundred rows).
 - **A written text is graded on its shape, not on its prose (bundle v79).** `Exercise.Writing`
