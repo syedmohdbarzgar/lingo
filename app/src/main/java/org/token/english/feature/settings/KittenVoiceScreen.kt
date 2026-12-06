@@ -1,6 +1,7 @@
 package org.token.english.feature.settings
 
 import android.annotation.SuppressLint
+import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,6 +24,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,6 +44,7 @@ import org.token.english.core.audio.kitten.KittenVoiceStore
 import org.token.english.core.common.bidiNumber
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.component.AppCard
+import org.token.english.core.designsystem.component.AppChip
 import org.token.english.core.designsystem.component.InfoBanner
 import org.token.english.core.designsystem.component.SecondaryButton
 import org.token.english.core.designsystem.component.SectionHeader
@@ -71,22 +75,41 @@ fun KittenVoiceScreen(
     store: KittenVoiceStore,
     fetcher: KittenFetcher,
     onBack: () -> Unit,
-    pageUrl: String = KittenCatalog.PAGE_URL,
+    downloads: List<KittenCatalog.Download> = KittenCatalog.DOWNLOADS,
     manifestUrl: String = KittenCatalog.MANIFEST_URL,
 ) {
     val scope = rememberCoroutineScope()
+    // Which variant this visit is about. Both live on the same host and land in the same directory,
+    // so the choice is only "which identity do I hold this download to".
+    // `mutableIntStateOf`: an index is a primitive, and boxing it is the one warning lint would make
+    // us budget for a choice (AutoboxingStateCreation).
+    var selectedVariant by remember { mutableIntStateOf(0) }
+    val variant = downloads.getOrNull(selectedVariant) ?: downloads.first()
     var manifest by remember { mutableStateOf<KittenManifest?>(null) }
     var install by remember { mutableStateOf<KittenInstall>(KittenInstall.Absent) }
     var progress by remember { mutableStateOf<KittenTransfer?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var downloading by remember { mutableStateOf(false) }
+    // The page is a third-party drive with its own buttons: opening it only on request keeps the
+    // screen's own steps readable above it.
+    var showPage by remember { mutableStateOf(false) }
+
+    /**
+     * The identity the download is held to.
+     *
+     * A manifest URL wins when the owner hosts one; otherwise the build's pinned identity is used,
+     * because this drive link serves the archive and nothing else. Both answer the same question —
+     * "what exactly is this model" — and neither trusts the bytes that arrive.
+     */
+    fun knownManifest(): KittenManifest? =
+        if (manifestUrl.isBlank()) variant.manifest else fetcher.manifest(manifestUrl)
 
     // The truth is on disk, not in this composable: a return from the screen, a failed download or
     // a cleared voice all re-read it.
     fun refresh() {
         scope.launch {
             install = withContext(Dispatchers.IO) {
-                val known = manifest ?: fetcher.manifest(manifestUrl).also { manifest = it }
+                val known = manifest ?: knownManifest().also { manifest = it }
                 if (known == null) KittenInstall.Absent else store.state(known)
             }
         }
@@ -94,10 +117,17 @@ fun KittenVoiceScreen(
 
     fun installFrom(url: String, suggestedName: String?) {
         if (downloading) return
+        // A share page can end in a `blob:` or `data:` URL, which only the page's own JavaScript
+        // can read. Saying that plainly beats a generic failure the learner cannot act on.
+        if (!url.startsWith("https://")) {
+            message = "این صفحه فایل را با روشی تحویل داد که برنامه نمی‌تواند خودش ذخیره کند. " +
+                "دکمهٔ دانلود صفحه را طوری بزن که دانلود معمولی مرورگر شروع شود."
+            return
+        }
         downloading = true
         message = null
         scope.launch {
-            val known = manifest ?: withContext(Dispatchers.IO) { fetcher.manifest(manifestUrl) }
+            val known = manifest ?: withContext(Dispatchers.IO) { knownManifest() }
                 .also { manifest = it }
             if (known == null) {
                 downloading = false
@@ -117,7 +147,7 @@ fun KittenVoiceScreen(
             progress = null
             downloading = false
             message = if (ok) {
-                "مدل ذخیره و بررسی شد."
+                "مدل ذخیره و بررسی شد. صداهای درس در این نسخه عوض نمی‌شوند."
             } else {
                 "دانلود کامل نشد یا فایل با فهرست نمی‌خواند؛ چیزی ذخیره نشد."
             }
@@ -159,14 +189,26 @@ fun KittenVoiceScreen(
                     Text(
                         text = when (val current = install) {
                             is KittenInstall.Installed ->
-                                "مدل نصب است: ${current.version} — " +
+                                "مدل روی گوشی ذخیره شده: ${current.version} — " +
                                     "${bidiNumber((current.bytes / (1024 * 1024)).toInt())} مگابایت"
                             is KittenInstall.Partial ->
                                 "نصب ناقص است: ${bidiNumber(current.present)} از " +
                                     "${bidiNumber(current.expected)} فایل. دانلود را از نو شروع کن."
-                            KittenInstall.Absent -> "مدلی نصب نیست؛ صدا از موتور گفتار دستگاه پخش می‌شود."
+                            KittenInstall.Absent -> "مدلی روی گوشی نیست؛ صدا از موتور گفتار دستگاه پخش می‌شود."
                         },
                         style = MaterialTheme.typography.bodyMedium,
+                    )
+                    // The one sentence this screen owed the learner: a stored model is not a voice.
+                    // Saying it only when nothing is stored let «نصب است» read as «آماده است».
+                    Text(
+                        text = if (install is KittenInstall.Installed) {
+                            "این نسخه با این مدل صحبت نمی‌کند: صداهای درس همچنان از موتور گفتار " +
+                                "دستگاه می‌آیند. مدل فقط برای نسخهٔ بعدی ذخیره شده است."
+                        } else {
+                            "دانلود، مدل را برای نسخهٔ بعدی ذخیره می‌کند؛ در این نسخه صدای درس‌ها عوض نمی‌شود."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     // Reported while it happens: a voice is tens of megabytes, and a screen that
                     // says nothing for that long reads as a broken button.
@@ -217,13 +259,38 @@ fun KittenVoiceScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
+                // Three numbered steps instead of a bare browser: the host's own page has its own
+                // buttons, and a learner dropped into it with no idea what to press is the confusion
+                // this list removes. The page opens only when the learner asks for it.
                 Text(
-                    text = "این صفحه مالِ محل نگهداری مدل است. مدل داخل برنامه نیست؛ فقط فایلِ " +
-                        "دانلودشده در حافظهٔ داخلی همین برنامه و به‌صورت بررسی‌شده ذخیره می‌شود.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = "۱) نسخه را انتخاب کن.  ۲) «باز کردن صفحهٔ دانلود» را بزن.  ۳) در آن صفحه " +
+                        "دکمهٔ دانلود فایل را بزن؛ خودِ برنامه دانلود را می‌گیرد و بررسی می‌کند.",
+                    style = MaterialTheme.typography.bodyMedium,
                 )
-                AndroidView(
+                // Which weights: same engine, different quality and size. The learner is told both
+                // numbers instead of a name, because 15 MB and 30 MB matter on a metered connection.
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                    downloads.forEachIndexed { index, download ->
+                        AppChip(
+                            label = download.label,
+                            selected = index == selectedVariant,
+                            onClick = {
+                                if (index == selectedVariant) return@AppChip
+                                selectedVariant = index
+                                manifest = null
+                                refresh()
+                            },
+                        )
+                    }
+                }
+                if (!showPage) {
+                    SecondaryButton(
+                        text = "باز کردن صفحهٔ دانلود",
+                        onClick = { showPage = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (showPage) AndroidView(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(420.dp),
@@ -235,14 +302,23 @@ fun KittenVoiceScreen(
                             // Nothing the page shows is allowed to reach the phone's files.
                             settings.allowFileAccess = false
                             settings.allowContentAccess = false
+                            // A drive's download step is usually behind a session cookie; without
+                            // cookies the last tap answers 403 and the screen blames the model.
+                            CookieManager.getInstance().setAcceptCookie(true)
+                            CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                             webViewClient = WebViewClient()
                             setDownloadListener { url, _, _, _, _ ->
                                 // The page's own steps end here: the file URL it finally hands over
                                 // is what the app stores, and only if it verifies.
                                 installFrom(url, url.substringAfterLast('/').substringBefore('?'))
                             }
-                            loadUrl(pageUrl)
+                            // Re-created for the chosen variant: the WebView holds the page, and
+                            // swapping the URL under it would keep the previous session's state.
+                            loadUrl(variant.pageUrl)
                         }
+                    },
+                    update = { view ->
+                        if (view.url != variant.pageUrl) view.loadUrl(variant.pageUrl)
                     },
                 )
             }

@@ -67,3 +67,9 @@ firebase-service-account*.json
 # Offline Vosk model for conversation practice (~40 MB) — fetched by
 # scripts/fetch_vosk_model.sh, packaged into the APK as an asset, never committed.
 app/src/main/assets/vosk/
+
+# TTS model files and the archives the owner uploads for download (~120 MB)
+# — fetched by scripts/fetch_tts_models.sh, never committed: they are what the app
+# downloads from the datacenter, and git is not a CDN.
+models/
+models*.zip

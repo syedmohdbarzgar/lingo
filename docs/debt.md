@@ -13,8 +13,17 @@
   hardware verdict (`TtsEnginePlan`: Android version, ABIs, RAM, ARMv8.2, the Google engine's
   installed/enabled state) instead of hiding one: Google is selectable where the phone already runs it,
   and Phonon/Kitten are shown as DOWNLOADABLE or INCOMPATIBLE **with their reasons**. Two gaps remain,
-  and both are stated in the card rather than papered over: the download button appears only when
-  `KittenCatalog.isConfigured` holds (no URL is set yet, and Phonon has no model page at all), and no
+  and both are stated in the card rather than papered over. Since the owner's share link landed the
+  **Kitten download is live for both variants** (`KittenCatalog.DOWNLOADS`: Pico and Nano, each a
+  `my.files.ir` share page with its identity pinned in the build, because that host serves no
+  `manifest.json`; installing one replaces the other), so the
+  remaining gaps are synthesis **and** the fact that a new model now needs an app release rather than a
+  manifest edit. Because a stored model cannot speak, **a release build no longer shows the row at
+  all** (`KittenCatalog.settingsEntryVisible(false)` is false while `ENGINE_AVAILABLE` is false, and a
+  test pins that): the download was offered before the engine, a learner stored 15 MB, the card said
+  the model was installed, and there was no Kitten row to pick — a promise the app could not keep. A
+  debug build keeps the entry, labelled «آزمایشی — فقط ذخیرهٔ مدل», so the pipeline stays testable and
+  can never pass for a working voice. Phonon has no model page at all, and no
   inference engine ships for either downloaded model — so a downloaded archive is verified and unused,
   and the spoken voice stays the device's. The same store API takes a stream
   (`install(file, inputStream)`), so a model copied onto the phone once is verified exactly like a

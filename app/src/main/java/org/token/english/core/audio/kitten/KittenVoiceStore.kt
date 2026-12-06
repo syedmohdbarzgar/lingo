@@ -196,6 +196,13 @@ class KittenVoiceStore(rootDir: File) {
             staging.deleteRecursively()
             return false
         }
+        // A new model replaces the old one completely. Deleting only the names it happens to carry
+        // would leave a file the previous version had — stale weights the engine could load next to
+        // the new ones — and `state` would report an install that no manifest describes.
+        directory.listFiles()
+            ?.filter { it.name != staging.name }
+            ?.forEach { it.deleteRecursively() }
+
         var moved = 0
         for (name in names) {
             val source = File(staging, name)

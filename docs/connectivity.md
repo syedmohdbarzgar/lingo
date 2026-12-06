@@ -104,8 +104,22 @@ course, not to reset the app. `SettingsViewModelTest` pins both halves.
   (`filesDir/voices/kitten`, never shared storage, never the cache, never `DownloadManager`) and
   installed only after its size and SHA-256 match the manifest served next to it
   (`core/audio/kitten/KittenVoiceStore.kt`). Rules the implementation holds to, and why:
-  - **https only**, and the app never invents a URL: `KittenCatalog` is the single place the
-    datacenter is configured, and until it is set the screen says so instead of loading a dead page;
+  - **https only**, and the app never invents a URL: `KittenCatalog` is the single place the host is
+    configured. It now lists **two variants**, each a share page on `my.files.ir` — `Pico` (15 MB) and
+    `Nano` (30 MB) — and because that host serves only the archive (no `manifest.json` next to it), each
+    variant's identity (name, bytes, SHA-256) is **pinned in the build** instead of fetched: a truncated
+    or substituted download is still refused, the two identities differ so the screen can say which one
+    is on disk, and a new model needs an app release, which is the honest price of files on a drive;
+  - **the row is gated on the voice, not on the link**: with no inference engine, a release build shows
+    no Kitten entry at all, because a stored model that cannot speak is a promise the screen cannot
+    keep. Debug builds keep it as «آزمایشی — فقط ذخیرهٔ مدل» so the download stays testable;
+  - **the steps are the screen's own**: variant, then «باز کردن صفحهٔ دانلود», then the host's download
+    button — and the page loads only on request, so the drive's own buttons never stare at a learner
+    who was not told what to press;
+  - **the share page is a page, not a file**: the learner taps through the host's own steps in the
+    in-app `WebView` (JavaScript and cookies on, file and content access off) and the browser's last
+    request is what `DownloadListener` receives; a `blob:`/`data:` ending cannot be stored by the app
+    and says so instead of failing silently;
   - **the hardware check comes first**: Settings shows the three engines (`Google TTS`, `Phonon TTS`,
     `Kitten TTS`) only with a verdict measured on this phone — `TtsEnginePlan` turns Android version,
     ABIs, RAM, ARMv8.2 and the Google engine's installed/enabled state into READY, DOWNLOADABLE or

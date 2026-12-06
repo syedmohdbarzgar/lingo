@@ -286,4 +286,18 @@ jobs:
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -no-snapshot
             -no-audio -no-boot-anim
-          script: ./scripts/verify_device.sh bazaar --require-device
+          # The scheduled run #111 failed here with nothing but "sh exited 1": the
+          # runner's own log is not readable without an authenticated session, and a
+          # red job that cannot say why is the same as no job. The wrapper prints the
+          # device list and the tail of logcat before failing, so the next run answers
+          # "did the emulator boot, or did the app fail its smoke" from its own output.
+          script: |
+            ./scripts/verify_device.sh bazaar --require-device || {
+              echo "::group::attached devices"
+              adb devices -l || true
+              echo "::endgroup::"
+              echo "::group::logcat tail"
+              adb logcat -d -t 400 || true
+              echo "::endgroup::"
+              exit 1
+            }

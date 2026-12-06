@@ -109,6 +109,46 @@ class KittenArchiveTest {
     }
 
     @Test
+    fun `a newer model replaces the previous install completely`() {
+        // A model is loaded by name, so a file only the old version had is not harmless: it is stale
+        // weights next to the new ones. The install therefore clears the voice directory before the
+        // verified archive moves in, and the marker follows the new digest.
+        val root = tempDir("root")
+        val store = KittenVoiceStore(root)
+
+        val oldZip = archive(
+            listOf(
+                "model.onnx" to ByteArray(16) { 1 },
+                "old-only.txt" to "gone".toByteArray(),
+            ),
+        )
+        val oldFile = KittenFile("voice.zip", oldZip.length(), KittenVoiceStore.sha256(oldZip))
+        assertTrue(store.installArchive(oldFile, oldZip))
+        assertTrue(File(store.directory, "old-only.txt").exists())
+
+        val newZip = archive(
+            listOf(
+                "model.onnx" to ByteArray(32) { 2 },
+                "new-only.txt" to "here".toByteArray(),
+            ),
+        )
+        val newFile = KittenFile("voice.zip", newZip.length(), KittenVoiceStore.sha256(newZip))
+        val newer = KittenManifest(version = "v2", files = listOf(newFile))
+
+        assertTrue(store.installArchive(newFile, newZip))
+
+        assertTrue("the new model is in place", File(store.directory, "model.onnx").length() == 32L)
+        assertTrue(File(store.directory, "new-only.txt").exists())
+        assertTrue("nothing of the old version survives", !File(store.directory, "old-only.txt").exists())
+        assertEquals(KittenInstall.Installed("v2", newFile.bytes), store.state(newer))
+        assertEquals(
+            "the marker names the new archive, so the old one cannot read as installed",
+            newFile.sha256,
+            File(store.directory, KittenVoiceStore.ARCHIVE_MARKER).readText().trim(),
+        )
+    }
+
+    @Test
     fun `a substituted archive installs nothing`() {
         val root = tempDir("root")
         val store = KittenVoiceStore(root)

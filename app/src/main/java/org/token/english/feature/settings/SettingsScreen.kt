@@ -284,6 +284,7 @@ fun SettingsScreen(
                     val google = plan.option(TtsEngineKind.GOOGLE)
                     EngineRow(
                         name = "Google TTS",
+                        status = if (google.playable) "آماده — قابل انتخاب" else "غیرفعال روی این دستگاه",
                         detail = if (google.selectable) {
                             "موتور گفتار خود اندروید؛ بدون اینترنت و بدون حجم اضافه در برنامه."
                         } else {
@@ -316,6 +317,7 @@ fun SettingsScreen(
                     val phonon = plan.option(TtsEngineKind.PHONON)
                     EngineRow(
                         name = "Phonon TTS",
+                        status = if (phonon.downloadable) "فقط دانلود — هنوز پخش نمی‌کند" else "ناسازگار با این دستگاه",
                         detail = if (phonon.downloadable) {
                             "حدود ۵۰ مگابایت، پخش جریانی و صدای بهتر. موتور استنتاج آن هنوز در " +
                                 "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
@@ -334,29 +336,53 @@ fun SettingsScreen(
                     }
 
                     // Kitten: Pico/Nano on the CPU for the phones the first two left behind.
+                    //
+                    // Shown in a **release** build only once a downloaded model can speak. The download
+                    // itself works, and that is exactly the trap: «دانلود شد» read as «آماده است», the
+                    // learner looked for a Kitten row among the engines, found none, and there was no
+                    // honest answer on screen. A debug build keeps the row to test the pipeline, with a
+                    // label that cannot be mistaken for a working voice.
                     val kitten = plan.option(TtsEngineKind.KITTEN)
-                    EngineRow(
-                        name = "Kitten TTS",
-                        detail = if (kitten.downloadable) {
-                            "مدل‌های سبک ۴ تا ۲۰ مگابایتی روی CPU. موتور استنتاج آن هنوز در " +
-                                "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
-                        } else {
-                            kitten.blockers.joinToString("؛ ") { blockerText(it) }
-                        },
-                        recommended = kitten.recommended,
-                    ) {
-                        if (kitten.downloadable && KittenCatalog.isConfigured) {
-                            SecondaryButton(
-                                text = "دانلود مدل",
-                                onClick = onOpenKittenVoice,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        } else if (kitten.downloadable) {
-                            Text(
-                                text = "لینک دانلود مدل هنوز تنظیم نشده.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                    val kittenExperimental = KittenCatalog.settingsEntryExperimental(BuildConfig.DEBUG)
+                    if (KittenCatalog.settingsEntryVisible(BuildConfig.DEBUG)) {
+                        EngineRow(
+                            name = "Kitten TTS",
+                            status = when {
+                                kittenExperimental -> "آزمایشی — فقط ذخیرهٔ مدل"
+                                kitten.downloadable -> "فقط دانلود — هنوز پخش نمی‌کند"
+                                else -> "ناسازگار با این دستگاه"
+                            },
+                            detail = when {
+                                kittenExperimental ->
+                                    "این ساخت فقط فایل مدل را ذخیره و بررسی می‌کند و با آن صحبت " +
+                                        "نمی‌کند؛ برای همین در نسخهٔ منتشرشده دیده نمی‌شود."
+                                kitten.downloadable ->
+                                    "مدل‌های سبک ۴ تا ۲۰ مگابایتی روی CPU. موتور استنتاج آن هنوز در " +
+                                        "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
+                                else -> kitten.blockers.joinToString("؛ ") { blockerText(it) }
+                            },
+                            recommended = kitten.recommended && !kittenExperimental,
+                        ) {
+                            if (kitten.downloadable && KittenCatalog.isConfigured) {
+                                // The label says what the button *does*: storing a verified model for a
+                                // later version. A button called «دانلود مدل» alone read as "install the
+                                // voice", which is the confusion this whole card exists to avoid.
+                                SecondaryButton(
+                                    text = if (kittenExperimental) {
+                                        "ذخیرهٔ مدل (آزمایشی)"
+                                    } else {
+                                        "دانلود مدل (برای نسخهٔ بعد ذخیره می‌شود)"
+                                    },
+                                    onClick = onOpenKittenVoice,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            } else if (kitten.downloadable) {
+                                Text(
+                                    text = "لینک دانلود مدل هنوز تنظیم نشده.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
 
@@ -743,6 +769,7 @@ private fun SubscriptionCard(
 @Composable
 private fun EngineRow(
     name: String,
+    status: String,
     detail: String,
     recommended: Boolean,
     action: @Composable () -> Unit,
@@ -753,13 +780,13 @@ private fun EngineRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             EnglishText(text = name, style = MaterialTheme.typography.titleSmall)
-            if (recommended) {
-                Text(
-                    text = "پیشنهاد",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
+            // The status is the row's verdict, not decoration: "آماده — قابل انتخاب" is the only one
+            // that may be read as a working voice, and every other engine says why in the same place.
+            Text(
+                text = status,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (recommended) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Text(
             text = detail,

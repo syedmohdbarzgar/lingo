@@ -212,7 +212,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 969 tests / 101 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 977 tests / 102 classes as of
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress
@@ -532,9 +532,15 @@
   12 phone gets Google as READY and the other two as downloads, a phone with Google disabled or missing
   falls back to Phonon, a 32-bit phone fails Google on ABI, Phonon fails at the 2048 MB boundary and a
   phone too old for anything is recommended nothing — each with the reasons, never just the first) +
+  `KittenCatalogTest` (the build's own download wiring: the page is https and counts as configured
+  with a pinned identity, the pinned name/bytes/digest are the archive that was built, that identity
+  survives `KittenManifest.parse` — so a typo fails here and not after a 15 MB download — and wiring   a page still does not flip `ENGINE_AVAILABLE`, and **a release build is not offered the entry** while
+  a model cannot speak — the row the owner downloaded a voice for, and then could not pick) +
   `KittenArchiveTest` (one verified `.zip` per model: flat entries unpack, a `../` entry, a
-  subdirectory entry, a bomb and an empty archive are all refused with what was written removed, and a
-  substituted archive installs nothing) +
+  subdirectory entry, a bomb and an empty archive are all refused with what was written removed, a
+  substituted archive installs nothing, and a newer model **replaces** the old one completely — a file
+  only the previous version had does not survive, and the marker follows the new digest so the old
+  archive cannot read as installed) +
   `TtsEngineSelectionTest` (the engine picker's rule: `null` is the device's own default and never
   "the first engine listed", a stored engine that is installed is the selection, and an engine the
   learner uninstalled — or a phone with none at all — degrades back to the default instead of handing

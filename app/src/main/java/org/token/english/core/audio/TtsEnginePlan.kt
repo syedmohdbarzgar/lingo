@@ -80,6 +80,16 @@ data class TtsEngineOption(
 
     /** The device can run it, so a download may be offered — never before that. */
     val downloadable: Boolean get() = availability == TtsAvailability.DOWNLOADABLE
+
+    /**
+     * The app can **speak** through it today.
+     *
+     * Downloading a verified model and playing sound with it are different promises: no inference
+     * engine ships for Phonon or Kitten yet, so a downloaded model is a file nothing reads. The screen
+     * asks this — never [downloadable] — before it draws anything that looks like a choice, because a
+     * learner who tapped "download" would otherwise believe the voice had changed.
+     */
+    val playable: Boolean get() = availability == TtsAvailability.READY
 }
 
 /**
