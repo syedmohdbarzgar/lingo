@@ -574,6 +574,7 @@ class SettingsRepositoryImpl(
         val DAILY_REMINDER = booleanPreferencesKey("daily_reminder_enabled")
         val REMINDER_HOUR = intPreferencesKey("daily_reminder_hour")
         val SPEECH_PACE = stringPreferencesKey("speech_pace")
+        val TTS_ENGINE = stringPreferencesKey("tts_engine")
         val CONTENT_VERSION = intPreferencesKey("content_version")
         val TRIAL_STARTED = longPreferencesKey("trial_started_at")
         val TRIAL_CONSUMED = longPreferencesKey("trial_consumed_ms")
@@ -599,6 +600,9 @@ class SettingsRepositoryImpl(
                 ?.takeIf { it in 0..23 }
                 ?: AppSettings.DEFAULT_REMINDER_HOUR,
             speechPace = SpeechPace.stored(prefs[Keys.SPEECH_PACE]),
+            // Absent means "the device's own default"; a blank string is not an engine name, so
+            // it reads as absent rather than as a package called "".
+            ttsEngine = prefs[Keys.TTS_ENGINE]?.takeIf { it.isNotBlank() },
             contentVersion = prefs[Keys.CONTENT_VERSION] ?: 0,
             trialStartedAt = prefs[Keys.TRIAL_STARTED] ?: 0L,
             subscriptionUntil = prefs[Keys.SUBSCRIPTION_UNTIL] ?: 0L,
@@ -652,6 +656,15 @@ class SettingsRepositoryImpl(
 
     override suspend fun setSpeechPace(pace: SpeechPace) {
         context.dataStore.edit { it[Keys.SPEECH_PACE] = pace.name }
+    }
+
+    override suspend fun setTtsEngine(packageName: String?) {
+        context.dataStore.edit { prefs ->
+            // The key is removed rather than blanked, so "the device default" has one spelling on
+            // disk and a later read cannot have to guess between two of them.
+            if (packageName.isNullOrBlank()) prefs.remove(Keys.TTS_ENGINE)
+            else prefs[Keys.TTS_ENGINE] = packageName
+        }
     }
 
     override suspend fun setContentVersion(version: Int) {

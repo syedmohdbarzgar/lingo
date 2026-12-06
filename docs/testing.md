@@ -212,7 +212,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 913 tests / 93 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 969 tests / 101 classes as of
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress
@@ -517,7 +517,9 @@
   step offers no skip, a restart resumes on the saved step with its bookkeeping, a Continue queued
   against a step the session already left is ignored so a double tap cannot skip a card, and the
   review step is the summary that completes the lesson) — the v54 B2 batch — the secured/retest gate (the recognition-endpointing pass's early-end and
-  take-ownership rules are pinned in `ConversationPracticeViewModelTest`; `KnowledgeEngineTest` holds
+  take-ownership rules are pinned in `ConversationPracticeViewModelTest`, which also walks the round
+  trip a phone makes — a take, the learner leaving the screen, coming back and opening a second take
+  — because each half was proven and the pair was not; `KnowledgeEngineTest` holds
   `KnowledgeGates.isSecured` to its four edges and `AdaptiveLearningPlannerTest` walks the
   same-day → next-day-retest → secured story) — a fresh install is locked with no trial (`TrialClockTest` went
   with the clock; `StorePageTest` guards the per-flavor «ارتباط با ناشر» store link;
@@ -526,7 +528,42 @@
   `DomainEngineTest` (mastery/answer checking/planner), `TimeUtilTest` (streaks),
   `StudyTimePolicyTest` (study time is interaction-based: a tick inside the idle cap credits, past
   it — and on a backwards clock — credits nothing),
+  `TtsEnginePlanTest` (the hardware check the three engines are offered from: a current 64-bit Android
+  12 phone gets Google as READY and the other two as downloads, a phone with Google disabled or missing
+  falls back to Phonon, a 32-bit phone fails Google on ABI, Phonon fails at the 2048 MB boundary and a
+  phone too old for anything is recommended nothing — each with the reasons, never just the first) +
+  `KittenArchiveTest` (one verified `.zip` per model: flat entries unpack, a `../` entry, a
+  subdirectory entry, a bomb and an empty archive are all refused with what was written removed, and a
+  substituted archive installs nothing) +
+  `TtsEngineSelectionTest` (the engine picker's rule: `null` is the device's own default and never
+  "the first engine listed", a stored engine that is installed is the selection, and an engine the
+  learner uninstalled — or a phone with none at all — degrades back to the default instead of handing
+  `TextToSpeech` a package that cannot bind) + `SettingsViewModelTest`'s engine case (the choice is
+  persisted and a fresh install stores nothing) +
+  `KittenManifestTest` + `KittenVoiceStoreTest` + `KittenFetcherTest` (the optional Kitten voice's
+  download half, whose entry is hidden in Settings until a datacenter URL **and** an inference engine
+  exist: `KittenFetcherTest` pins the rules above the transport over a fake source, including the
+  archive path (a manifest naming a `.zip` is verified and **unpacked**, with neither the zip nor a
+  `.part` left in the voice directory, and a mismatched digest is neither unpacked nor kept) — a
+  plain-http URL
+  is refused before any connection is opened, a server that sends more than the manifest promised is
+  stopped, a transport failure leaves no file, a page that is not JSON is not a download plan, and a
+  file already on the phone installs through the same checks — while the manifest rules: the
+  redirect rule of the transport is pinned by `HttpKittenSourceTest` instead (a relative, absolute or
+  scheme-relative hop on an https base is followed, and a redirect to http, `file:`, ftp or to nothing
+  is refused), because the class used to claim the *platform* refused a downgrade — an implementation
+  detail that stops at the `3xx` and says nothing about the destination, so it now follows each hop
+  itself with automatic redirects off; the
+  datacenter's manifest may not name a file outside the voice directory, may not list one twice, may
+  not promise an unusable digest or a phone-sized-plus file, and a download is installed only when
+  its size **and** digest match — a truncated file, a same-size substituted file and half a voice
+  are all refused, every path stays inside `filesDir/voices/kitten`, and `clear()` leaves the
+  learner's database alone) +
   `EntitlementPolicyTest` (subscription/companion gating; a fresh install is locked — no trial) +
+  `LockGateTest` (what the shell does while locked: a Home visit redirects to the paywall, a closed
+  paywall rests on Home, onboarding / placement / Settings stay exempt and are reported as `exempt`
+  rather than as the paywall, and the words a device run reports agree with the redirect in every
+  case — both the rule and the exempt list used to be expressions the smoke could not see) +
   `CompanionAppTest`
   (companion package id + Bazaar links + digest shape) + `CompanionOfferTest`
   (one case per state of the free-route offer: hidden on a device that already holds the

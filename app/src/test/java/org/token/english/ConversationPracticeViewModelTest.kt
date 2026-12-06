@@ -1201,6 +1201,44 @@ class ConversationPracticeViewModelTest {
         assertTrue(knowledge.recordedSkills.isEmpty())
     }
 
+    /**
+     * The whole loop a phone runs, in one test (P0 lifecycle): a take starts, the recogniser
+     * publishes its sentence, the learner leaves the screen, comes back, and the microphone opens
+     * again for a second take.
+     *
+     * Each half is pinned elsewhere — this one adds what only the round trip shows: leaving does not
+     * hand the next visit a closed microphone, a spent take or the previous verdict. The bus is
+     * reset between the two, exactly as `SpeechBus.reset()` does when the screen goes away, because a
+     * stale `isListening` value reaching a fresh screen is the state that would make the second take
+     * impossible.
+     */
+    @Test
+    fun `leaving the screen and coming back opens the microphone again`() {
+        val lessons = repository(
+            lesson("a1.one", order = 1) to
+                listOf(dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you.")),
+        )
+        val first = viewModel(lessons)
+
+        first.onEvent(ConversationEvent.StartTake)
+        speech.value = SpeechState(isListening = true, finalText = "i'm fine thank you")
+        speech.value = SpeechState(isListening = false, finalText = "i'm fine thank you")
+
+        assertEquals("the first visit really opened a take", 1, starts)
+        assertEquals(SpeakingVerdict.CORRECT, first.state.value.verdict)
+
+        clearCallsOf(first)
+        speech.value = SpeechState()
+
+        starts = 0
+        val second = viewModel(lessons)
+        second.onEvent(ConversationEvent.StartTake)
+
+        assertEquals("the next visit opens the microphone again", 1, starts)
+        assertNull("and it starts from no verdict, not the last visit's", second.state.value.verdict)
+        assertFalse("with nothing being listened to yet", second.state.value.isListening)
+    }
+
     /** `onCleared` is protected; a subclass is how a test reaches it. */
     private fun clearCallsOf(vm: ConversationPracticeViewModel) {
         val method = androidx.lifecycle.ViewModel::class.java

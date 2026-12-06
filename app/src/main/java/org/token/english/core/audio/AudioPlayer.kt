@@ -43,6 +43,20 @@ interface AudioPlayer {
     fun setSpeechRate(rate: Float)
 
     /**
+     * Switches the engine that speaks ([org.token.english.core.audio.TtsEngines]).
+     *
+     * `null` asks for the device's own default. The player is not re-created for this: it is handed
+     * around (screens and view models hold it), so a new instance would leave every holder speaking
+     * through the old engine. The implementation rebuilds its engine instead, which also re-answers
+     * "is there an English voice here" — a vendor engine may not have one, and the UI's transcript
+     * fallback depends on that answer.
+     *
+     * Whatever was being said ends without being reported as a failure: the learner asked for a
+     * different engine, so the sentence they were hearing is no longer the one they chose.
+     */
+    fun setEngine(enginePackage: String?)
+
+    /**
      * Re-checks whether an English voice exists now.
      *
      * A voice the learner installed in the device's own settings while the app was in the
@@ -61,6 +75,8 @@ class TtsAudioPlayer(
     context: Context,
     /** The pace the learner had stored when this player was created. */
     initialSpeechRate: Float = LEARNER_SPEECH_RATE,
+    /** The engine the learner had stored when this player was created; null = device default. */
+    initialEnginePackage: String? = null,
 ) : AudioPlayer {
 
     /** Held so a rebuilt engine can be created after the first one was shut down. */
@@ -89,6 +105,10 @@ class TtsAudioPlayer(
     @Volatile
     private var engineGeneration = 0
 
+    /** The engine to bind; null lets the platform pick the learner's device default. */
+    @Volatile
+    private var enginePackage: String? = initialEnginePackage
+
     private val _isEnglishAvailable = MutableStateFlow<Boolean?>(null)
     override val isEnglishAvailable: StateFlow<Boolean?> = _isEnglishAvailable.asStateFlow()
 
@@ -116,9 +136,28 @@ class TtsAudioPlayer(
         createEngine()
     }
 
+    /**
+     * Switches the engine and re-asks whether it has an English voice.
+     *
+     * See [AudioPlayer.setEngine] for why this rebuilds instead of replacing the player.
+     */
+    override fun setEngine(enginePackage: String?) {
+        if (this.enginePackage == enginePackage) return
+        this.enginePackage = enginePackage
+        tts?.stop()
+        tts?.shutdown()
+        tts = null
+        ready = false
+        pending = null
+        // Ends the sentence in flight without calling it a failure: the learner changed the voice.
+        finishRequest(failed = false)
+        _isEnglishAvailable.value = null
+        createEngine()
+    }
+
     private fun createEngine() {
         val generation = ++engineGeneration
-        tts = TextToSpeech(appContext) { status ->
+        tts = TextToSpeech(appContext, { status ->
             // A stale bind answering (or failing) after a rebuild says nothing about this engine.
             if (generation != engineGeneration) return@TextToSpeech
             val engine = tts
@@ -147,7 +186,7 @@ class TtsAudioPlayer(
             } else {
                 markUnavailable()
             }
-        }
+        }, enginePackage)
         tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {
                 if (generation != engineGeneration) return

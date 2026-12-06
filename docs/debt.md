@@ -3,6 +3,37 @@
 > Moved out of the root `AGENTS.md` (checklist v10). Everything here is a deliberate,
 > accepted trade-off, not a bug to fix silently.
 
+- **The Kitten voice is downloadable and verified, but it does not speak yet (2026-12-05).** The
+  download half is built and tested: `KittenManifest` (the datacenter's strict file list),
+  `KittenVoiceStore` (internal storage, size + SHA-256 before anything is installed, `.part` files
+  discarded on failure), `KittenDownloader` (https only, streaming, bounded by the promised size)
+  and   `KittenVoiceScreen` (the owner's page in a `WebView`, whose final file URL is what gets
+  stored). The rules sit above the transport (`KittenFetcher` over the `KittenSource` seam) so they are
+  checked on the host JVM. Since the three-engine pass, Settings names **all three** engines with a
+  hardware verdict (`TtsEnginePlan`: Android version, ABIs, RAM, ARMv8.2, the Google engine's
+  installed/enabled state) instead of hiding one: Google is selectable where the phone already runs it,
+  and Phonon/Kitten are shown as DOWNLOADABLE or INCOMPATIBLE **with their reasons**. Two gaps remain,
+  and both are stated in the card rather than papered over: the download button appears only when
+  `KittenCatalog.isConfigured` holds (no URL is set yet, and Phonon has no model page at all), and no
+  inference engine ships for either downloaded model — so a downloaded archive is verified and unused,
+  and the spoken voice stays the device's. The same store API takes a stream
+  (`install(file, inputStream)`), so a model copied onto the phone once is verified exactly like a
+  downloaded one and costs no data; no such picker is built yet because there is nothing to do with the
+  file. What is **not** built is synthesis: turning text into audio with the model needs an ONNX
+  Runtime on the device (~tens of MB of native code per ABI, i.e. the APK grows by the thing the
+  download was meant to avoid), the model's own text front-end, and a licence decision — the Kitten
+  TTS 2 weights are published under the Stellon Labs Community Licence, which requires attribution
+  and limits commercial use, so redistributing them from a datacenter is the owner's call, not a
+  code decision. Until that is settled the app keeps speaking through the device's TTS, which is
+  what every listening exercise, word pronunciation and dialogue line already uses; the downloaded
+  model sits verified and unused rather than pretending to be a voice. Two smaller limits ship with
+  the download half: `KittenCatalog.PAGE_URL` / `MANIFEST_URL` are empty until the owner sets them
+  (the screen says so instead of loading a dead page), the Phonon row needs a page and a manifest of
+  its own before it can offer a download at all, and the download is not resumable — a phone that
+  loses the connection starts the file again, which costs data but can never install a spliced model.
+  Model archives (one `.zip` per engine, `KittenArchive`) are supported and tested on the host; what
+  is missing is a datacenter to serve them.
+
 - **The recent-misses list is questions only, six of them, and it opens a lesson rather than a
   question (recent-misses pass).** Progress now lists the items behind the mix — one row per
   question, newest first, with the authored answer and the number of misses — but three limits are

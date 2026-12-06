@@ -373,6 +373,9 @@ class LearningPathJourneyTest {
         override suspend fun setSpeechPace(pace: org.token.english.domain.model.SpeechPace) {
             flow.value = flow.value.copy(speechPace = pace)
         }
+        override suspend fun setTtsEngine(packageName: String?) {
+            flow.value = flow.value.copy(ttsEngine = packageName)
+        }
         override suspend fun setContentVersion(version: Int) { flow.value = flow.value.copy(contentVersion = version) }
 
         // SubscriptionStore: billing is out of scope for this journey — see

@@ -299,5 +299,12 @@ interface SettingsRepository : org.token.english.core.billing.SubscriptionStore 
      * heard on the next sentence, not on the next launch.
      */
     suspend fun setSpeechPace(pace: SpeechPace)
+    /**
+     * Picks the TTS engine the app speaks through; null asks for the device's own default.
+     *
+     * The player follows the record (`EnglishApp`'s settings collector applies it), so the change is
+     * heard on the next sentence rather than at the next launch.
+     */
+    suspend fun setTtsEngine(packageName: String?)
     suspend fun setContentVersion(version: Int)
 }

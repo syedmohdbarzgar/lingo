@@ -161,6 +161,17 @@ class SettingsViewModel(
         viewModelScope.launch { settingsRepository.setSpeechPace(pace) }
     }
 
+    /**
+     * Picks the TTS engine. [packageName] null = the device's own default.
+     *
+     * Persisted only, like the pace: the settings collector is what hands it to the player, so a
+     * choice reaches the next sentence through one path whether it changed here or the engine was
+     * uninstalled while the app was closed.
+     */
+    fun setTtsEngine(packageName: String?) {
+        viewModelScope.launch { settingsRepository.setTtsEngine(packageName) }
+    }
+
     fun setSoundEnabled(enabled: Boolean) {
         viewModelScope.launch { settingsRepository.setSoundEnabled(enabled) }
     }

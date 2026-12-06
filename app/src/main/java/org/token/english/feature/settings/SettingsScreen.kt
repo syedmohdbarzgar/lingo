@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -69,6 +71,12 @@ import org.token.english.core.designsystem.component.EnglishText
 import org.token.english.core.designsystem.component.levelTint
 import org.token.english.core.designsystem.component.OutlinedActionButton
 import org.token.english.core.designsystem.component.PrimaryButton
+import org.token.english.core.audio.DeviceCapabilities
+import org.token.english.core.audio.TtsBlocker
+import org.token.english.core.audio.TtsEngineKind
+import org.token.english.core.audio.TtsEnginePlan
+import org.token.english.core.audio.TtsEngines
+import org.token.english.core.audio.kitten.KittenCatalog
 import org.token.english.core.designsystem.component.SecondaryButton
 import org.token.english.core.designsystem.component.SectionHeader
 import org.token.english.di.settingsViewModelFactory
@@ -77,12 +85,14 @@ import org.token.english.domain.model.LearningLevel
 import org.token.english.domain.model.SpeechPace
 import org.token.english.domain.model.ThemeMode
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     onReTakePlacement: () -> Unit,
     onOpenPaywall: () -> Unit,
+    /** Opens the Kitten voice's download screen (the model is served by the datacenter). */
+    onOpenKittenVoice: () -> Unit = {},
 ) {
     val vm: SettingsViewModel = viewModel(factory = settingsViewModelFactory())
     val state by vm.state.collectAsStateWithLifecycle()
@@ -234,6 +244,174 @@ fun SettingsScreen(
                                 onClick = { vm.setSpeechPace(option) },
                             )
                         }
+                    }
+                }
+            }
+
+            // Which engine speaks. Android's TTS is a service, not a library: a phone can carry the
+            // vendor's engine, Google's and one installed for another language, and the learner is
+            // the only one who knows which sounds right to them. "System default" stays the first
+            // choice and the fallback, because that is the choice they already made in Android's own
+            // settings — the app overrides it only when asked to.
+            AppCard(Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                    SectionHeader("موتور صدا")
+                    Text(
+                        text = "پیش از پیشنهاد هر موتور، برنامه سخت‌افزار این گوشی را می‌سنجد؛ موتوری " +
+                            "که دستگاه نمی‌تواند اجرا کند با دلیل نشان داده می‌شود و دانلودش پیشنهاد نمی‌شود.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    // Read once per visit; leaving and coming back re-reads it, which is enough for an
+                    // engine installed from the store while the app was open.
+                    val facts = remember { DeviceCapabilities.facts(context) }
+                    val plan = remember(facts) { TtsEnginePlan.of(facts) }
+                    // The device's own default is a choice the learner made outside the app: with
+                    // nothing stored it is what speaks, so it is what the chips must show as selected.
+                    val defaultEngine = remember { DeviceCapabilities.defaultEnginePackage(context) }
+                    val effectiveEngine = TtsEngines.effective(settings?.ttsEngine, defaultEngine)
+                    Text(
+                        text = "اندروید ${bidiNumber(facts.sdkInt)} · " +
+                            "${facts.abis.firstOrNull() ?: "—"} · " +
+                            persianMeasure(facts.ramMb / 1024, "گیگابایت رم") +
+                            if (facts.armV82) " · ARMv8.2" else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+
+                    // Google: the engine the phone already has. Android 8.0+, 64-bit, installed and
+                    // enabled — otherwise the learner is sent to why, not to a download.
+                    val google = plan.option(TtsEngineKind.GOOGLE)
+                    EngineRow(
+                        name = "Google TTS",
+                        detail = if (google.selectable) {
+                            "موتور گفتار خود اندروید؛ بدون اینترنت و بدون حجم اضافه در برنامه."
+                        } else {
+                            google.blockers.joinToString("؛ ") { blockerText(it) }
+                        },
+                        recommended = google.recommended,
+                    ) {
+                        if (google.selectable) {
+                            val chosen = effectiveEngine == DeviceCapabilities.GOOGLE_TTS_PACKAGE
+                            AppChip(
+                                label = if (chosen) "انتخاب‌شده" else "انتخاب",
+                                selected = chosen,
+                                onClick = {
+                                    // Choosing the engine the phone already uses stores nothing, so the
+                                    // record keeps meaning "the device's default" instead of gaining a
+                                    // second spelling of the same choice.
+                                    vm.setTtsEngine(
+                                        TtsEngines.storedChoice(
+                                            DeviceCapabilities.GOOGLE_TTS_PACKAGE,
+                                            defaultEngine,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
+                    }
+
+                    // Phonon: the better downloaded voice, offered only where the CPU and the RAM
+                    // can carry it. No inference engine ships for it yet, and the row says so.
+                    val phonon = plan.option(TtsEngineKind.PHONON)
+                    EngineRow(
+                        name = "Phonon TTS",
+                        detail = if (phonon.downloadable) {
+                            "حدود ۵۰ مگابایت، پخش جریانی و صدای بهتر. موتور استنتاج آن هنوز در " +
+                                "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
+                        } else {
+                            phonon.blockers.joinToString("؛ ") { blockerText(it) }
+                        },
+                        recommended = phonon.recommended,
+                    ) {
+                        if (phonon.downloadable) {
+                            Text(
+                                text = "لینک دانلود مدل هنوز تنظیم نشده.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    // Kitten: Pico/Nano on the CPU for the phones the first two left behind.
+                    val kitten = plan.option(TtsEngineKind.KITTEN)
+                    EngineRow(
+                        name = "Kitten TTS",
+                        detail = if (kitten.downloadable) {
+                            "مدل‌های سبک ۴ تا ۲۰ مگابایتی روی CPU. موتور استنتاج آن هنوز در " +
+                                "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
+                        } else {
+                            kitten.blockers.joinToString("؛ ") { blockerText(it) }
+                        },
+                        recommended = kitten.recommended,
+                    ) {
+                        if (kitten.downloadable && KittenCatalog.isConfigured) {
+                            SecondaryButton(
+                                text = "دانلود مدل",
+                                onClick = onOpenKittenVoice,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else if (kitten.downloadable) {
+                            Text(
+                                text = "لینک دانلود مدل هنوز تنظیم نشده.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    SectionHeader("سایر موتورهای نصب‌شده")
+                    Text(
+                        text = "اگر موتور دیگری روی گوشی نصب است، از همین‌جا صدا را به آن برگردان؛ " +
+                            "«پیش‌فرض سیستم» همانی است که اندروید خودش استفاده می‌کند.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    val installedEngines = remember { TtsEngines.installed(context) }
+                    // Google already has its own row above, so it is not repeated as a chip: one
+                    // engine, one control. "System default" is a chip only when the device's default
+                    // is not in this list — otherwise it *is* one of these engines.
+                    val otherEngines = installedEngines.filter {
+                        it.packageName != DeviceCapabilities.GOOGLE_TTS_PACKAGE
+                    }
+                    val defaultListed = defaultEngine == DeviceCapabilities.GOOGLE_TTS_PACKAGE ||
+                        otherEngines.any { it.packageName == defaultEngine }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                    ) {
+                        if (!defaultListed) {
+                            AppChip(
+                                label = "پیش‌فرض سیستم",
+                                selected = settings?.ttsEngine == null,
+                                onClick = { vm.setTtsEngine(null) },
+                            )
+                        }
+                        otherEngines.forEach { engine ->
+                            AppChip(
+                                label = engine.label,
+                                selected = effectiveEngine == engine.packageName,
+                                onClick = {
+                                    vm.setTtsEngine(TtsEngines.storedChoice(engine.packageName, defaultEngine))
+                                },
+                            )
+                        }
+                    }
+                    if (TtsEngines.isMissing(settings?.ttsEngine, installedEngines)) {
+                        // Says what happened instead of silently showing another engine as chosen.
+                        Text(
+                            text = "موتوری که انتخاب کرده بودی دیگر روی این گوشی نیست؛ صدا با موتور " +
+                                "پیش‌فرض پخش می‌شود.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    } else if (otherEngines.isEmpty()) {
+                        Text(
+                            text = "موتور دیگری روی این گوشی پیدا نشد. برای نصب موتورهای بیشتر: " +
+                                "تنظیمات اندروید ← زبان و ورودی ← خروجی تبدیل متن به گفتار.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
@@ -556,6 +734,50 @@ private fun SubscriptionCard(
             }
         }
     }
+}
+
+/**
+ * One line of the engine plan: the engine's name, its verdict on **this** device, and the one action
+ * that verdict allows — a choice, a download, or nothing at all.
+ */
+@Composable
+private fun EngineRow(
+    name: String,
+    detail: String,
+    recommended: Boolean,
+    action: @Composable () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            EnglishText(text = name, style = MaterialTheme.typography.titleSmall)
+            if (recommended) {
+                Text(
+                    text = "پیشنهاد",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        Text(
+            text = detail,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        action()
+    }
+}
+
+/** The words a blocker is shown with — the same reason the plan refused the engine, nothing more. */
+private fun blockerText(blocker: TtsBlocker): String = when (blocker) {
+    TtsBlocker.ANDROID_TOO_OLD -> "اندروید این گوشی قدیمی‌تر از نسخهٔ لازم است"
+    TtsBlocker.ARM64_REQUIRED -> "پردازندهٔ ۶۴بیتی (arm64-v8a) لازم است"
+    TtsBlocker.ENGINE_NOT_INSTALLED -> "موتور Google TTS روی این گوشی نصب نیست"
+    TtsBlocker.ENGINE_DISABLED -> "موتور Google TTS روی این گوشی خاموش است"
+    TtsBlocker.ARM_V82_REQUIRED -> "پردازنده از ARMv8.2 پشتیبانی نمی‌کند"
+    TtsBlocker.RAM_TOO_LOW -> "حافظهٔ رم کمتر از ۲ گیگابایت است"
 }
 
 @Composable

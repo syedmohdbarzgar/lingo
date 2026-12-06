@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -121,6 +122,24 @@ class SettingsViewModelTest {
 
         assertEquals("persisted", SpeechPace.SLOW, h.settings.settingsFlow.value.speechPace)
         assertEquals("and rendered", SpeechPace.SLOW, vm.state.value.settings!!.speechPace)
+    }
+
+    @Test
+    fun `the chosen TTS engine is persisted, and the device default is a choice too`() {
+        // The engine used to be whatever the platform considered default, with no way to move it.
+        // It is a record now; EnglishApp's settings collector is what hands it to the player.
+        val h = Harness()
+        val vm = h.build()
+        assertNull("a fresh install leaves the device's own choice alone", vm.state.value.settings!!.ttsEngine)
+
+        vm.setTtsEngine("com.example.voice")
+
+        assertEquals("persisted", "com.example.voice", h.settings.settingsFlow.value.ttsEngine)
+        assertEquals("and rendered", "com.example.voice", vm.state.value.settings!!.ttsEngine)
+
+        vm.setTtsEngine(null)
+
+        assertNull("going back to the system default clears the record", h.settings.settingsFlow.value.ttsEngine)
     }
 
     @Test

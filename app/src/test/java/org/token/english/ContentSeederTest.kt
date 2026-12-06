@@ -144,6 +144,7 @@ class ContentSeederTest {
         override suspend fun setDailyReminderEnabled(enabled: Boolean) = Unit
         override suspend fun setDailyReminderHour(hour: Int) = Unit
         override suspend fun setSpeechPace(pace: org.token.english.domain.model.SpeechPace) = Unit
+        override suspend fun setTtsEngine(packageName: String?) = Unit
 
         override suspend fun setContentVersion(version: Int) {
             if (failNextVersionWrite) {

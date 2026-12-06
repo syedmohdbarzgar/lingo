@@ -125,7 +125,9 @@ The learning core runs from local data and **must keep working with no network**
 allowed, only backend-dependent ones are held back. The offline rule, per-flavor permissions and the
 **active / suspended / unblocked** lists are in [`docs/connectivity.md`](docs/connectivity.md). Do
 **not** implement anything suspended (AI conversation, sync/auth/backup, content packages, analytics
-upload) without confirming first. Billing is the only online surface ([`docs/billing.md`](docs/billing.md)).
+upload) without confirming first. Billing, and the optional one-time Kitten voice download the learner
+starts from Settings, are the only online surfaces ([`docs/billing.md`](docs/billing.md),
+[`docs/connectivity.md`](docs/connectivity.md)); the learning path still works with no network at all.
 
 ## 5. Content pipeline
 
@@ -162,7 +164,7 @@ pinning decision and an ADR first.
 
 ## 8. Testing
 
-The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (913 tests / 93 classes as of the
+The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (969 tests / 101 classes as of the
 count-integrity pass, where the review session's denominator stopped looking broken: grading a card
 «دوباره» appends it to the queue, so `ReviewUiState.total` grows after «شروع مرور» — the phone
 showed «۱۱ پرسش» on the list and «مورد ۹ از ۱۵» inside the session, which is the re-asks and not a

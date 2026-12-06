@@ -718,6 +718,14 @@ data class AppSettings(
      * rate the app shipped with, so an install that upgrades sounds exactly as it did.
      */
     val speechPace: SpeechPace = SpeechPace.DEFAULT,
+    /**
+     * The TTS engine package the learner picked in Settings, or **null for the device's own default**.
+     *
+     * Stored as the package name rather than an index or a label: labels are localised and an index
+     * changes when an engine is installed. Defaulted so an upgrading install keeps speaking with
+     * whatever the device already used, which is what it heard before this setting existed.
+     */
+    val ttsEngine: String? = null,
 ) {
     companion object {
         /** The hour the reminder ships with, and the fallback for a bad stored value. */

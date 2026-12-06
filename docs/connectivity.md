@@ -96,7 +96,38 @@ course, not to reset the app. `SettingsViewModelTest` pins both halves.
   (`feature/conversation/`, model bundled as an asset — no server, no recogniser API)
 - Vocabulary browser + search
 - Theme (system/light/dark), sound toggle, daily goal, reset
-- Subscription purchase/restore via the store (the only online surface today)
+- Subscription purchase/restore via the store
+- **The optional Kitten voice download** (Settings → «صدای Kitten»), the app's second online surface
+  and the only one the learner starts by hand. The model is not in the APK: the screen opens the
+  page the app owner hosts in an in-app `WebView` (the voice has no direct file link — the page has
+  its own steps), and the file the page finally hands over is streamed **into internal storage**
+  (`filesDir/voices/kitten`, never shared storage, never the cache, never `DownloadManager`) and
+  installed only after its size and SHA-256 match the manifest served next to it
+  (`core/audio/kitten/KittenVoiceStore.kt`). Rules the implementation holds to, and why:
+  - **https only**, and the app never invents a URL: `KittenCatalog` is the single place the
+    datacenter is configured, and until it is set the screen says so instead of loading a dead page;
+  - **the hardware check comes first**: Settings shows the three engines (`Google TTS`, `Phonon TTS`,
+    `Kitten TTS`) only with a verdict measured on this phone — `TtsEnginePlan` turns Android version,
+    ABIs, RAM, ARMv8.2 and the Google engine's installed/enabled state into READY, DOWNLOADABLE or
+    INCOMPATIBLE with the reasons named (`docs/testing.md`). A model is never offered to a device that
+    cannot run it, and a download button exists only for an engine the phone passed;
+  - **no download until it can be used**: `KittenCatalog.isConfigured` still gates the button (the
+    datacenter URL is the owner's to set) and no inference engine ships for Phonon or Kitten, which
+    each row says in words rather than implying a voice that does not exist;
+  - **one archive per model**: the manifest may name a single `.zip`, which is verified by size and
+    SHA-256 and only then unpacked — flat entries only, so an entry can never name a path outside
+    `filesDir/voices/kitten` (`KittenArchive`), staged in a sibling directory and moved in afterwards
+    so a refused or broken archive leaves the previous install untouched;
+  - **user-initiated, never automatic** — not on launch, not before a lesson, not as a retry loop;
+    a failed download leaves no partial file behind and the device voice keeps working;
+  - **no learning path depends on it**: with no model installed every listening exercise, word
+    pronunciation and dialogue line still plays through the device's own TTS. The offline rule is
+    unchanged — the download is a one-time setup step, not a runtime dependency;
+  - **no new permission**: `INTERNET` is already declared for billing on every flavor, and nothing
+    about the learner is sent — the request is a GET for a file. The engine check needs package
+    visibility, not permission: `AndroidManifest.xml` adds `android.intent.action.TTS_SERVICE` and
+    `com.google.android.tts` to `<queries>`, which is how a Settings screen may tell an installed
+    engine from a missing one on API 30+.
 - Opening the app's own page in that store — Settings → «درباره و قوانین» → «ارتباط با ناشر»
   (`core/support/StorePage.kt`). A plain `ACTION_VIEW` to the flavor's documented deep link with the
   public store page as fallback: the app itself makes no request, needs no permission, and nothing

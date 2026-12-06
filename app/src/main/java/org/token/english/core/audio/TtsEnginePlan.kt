@@ -1,0 +1,159 @@
+package org.token.english.core.audio
+
+/**
+ * The three speech engines the app knows how to talk about.
+ *
+ * They are not alternatives in the same sense: [GOOGLE] is a service the phone already ships and the
+ * app only binds, while [PHONON] and [KITTEN] are model files downloaded after the phone proves it
+ * can run them (`TtsEnginePlan`), and neither has an inference engine in the app yet — which is a
+ * fact the Settings card states rather than hides.
+ */
+enum class TtsEngineKind {
+    GOOGLE,
+    PHONON,
+    KITTEN,
+}
+
+/** What can be done with an engine on **this** device, decided before the learner is offered it. */
+enum class TtsAvailability {
+    /** The device can speak through it now. */
+    READY,
+
+    /** The device can run it; the model still has to be downloaded. */
+    DOWNLOADABLE,
+
+    /** The device cannot run it, so no download is offered. */
+    INCOMPATIBLE,
+}
+
+/** Why an engine is not [TtsAvailability.READY]; the screen turns each into a sentence. */
+enum class TtsBlocker {
+    ANDROID_TOO_OLD,
+    ARM64_REQUIRED,
+    ENGINE_NOT_INSTALLED,
+    ENGINE_DISABLED,
+    ARM_V82_REQUIRED,
+    RAM_TOO_LOW,
+}
+
+/**
+ * What the phone is, as far as speech engines care.
+ *
+ * A plain value, not a probe: `DeviceCapabilities` fills it on Android and the tests fill it by hand,
+ * so the compatibility rules can be read and pinned without a device. Every field is a fact,
+ * not a decision, so two runs on one phone cannot disagree.
+ */
+data class DeviceFacts(
+    val sdkInt: Int,
+    val abis: List<String>,
+    val ramMb: Int,
+    /** ARMv8.2 support, detected from the CPU feature flags (`asimdrdm`). Best-effort: false = unknown. */
+    val armV82: Boolean,
+    val googleTtsInstalled: Boolean,
+    val googleTtsEnabled: Boolean,
+) {
+    /** 64-bit ARM: what the system Google TTS engine is built for. */
+    val isArm64: Boolean get() = abis.any { it.equals("arm64-v8a", ignoreCase = true) }
+
+    companion object {
+        /** Google's engine ships from Android 8.0 on. */
+        const val MIN_SDK_GOOGLE = 26
+
+        /** Kitten's small models are meant for LiteRT on Android 12+. */
+        const val MIN_SDK_KITTEN = 31
+
+        /** Phonon's streaming model needs room to hold its weights and its audio buffers. */
+        const val MIN_RAM_MB_PHONON = 2048
+    }
+}
+
+/** One engine's verdict on one device. */
+data class TtsEngineOption(
+    val kind: TtsEngineKind,
+    val availability: TtsAvailability,
+    /** Empty when [availability] is not [TtsAvailability.INCOMPATIBLE]. */
+    val blockers: List<TtsBlocker>,
+    val recommended: Boolean,
+) {
+    /** Tapping the engine changes the app's voice only when it can actually speak. */
+    val selectable: Boolean get() = availability == TtsAvailability.READY
+
+    /** The device can run it, so a download may be offered — never before that. */
+    val downloadable: Boolean get() = availability == TtsAvailability.DOWNLOADABLE
+}
+
+/**
+ * The hardware check the learner's three choices are built from — the order the app decides in:
+ *
+ *  1. **Google TTS** if the phone is Android 8.0+, 64-bit ARM and the engine is installed **and**
+ *     enabled. It costs the APK nothing and is the voice the phone already uses.
+ *  2. Otherwise **Phonon TTS** if the CPU is ARMv8.2 (roughly 2019 and later) and the phone has 2 GB
+ *     of RAM: a ~50 MB streaming model, better sound, no APK cost (it is downloaded).
+ *  3. Otherwise **Kitten TTS** for what is left over — its Pico/Nano models are 4–20 MB, run on the
+ *     CPU, and need Android 12+ because that is where LiteRT is supported.
+ *
+ * Nothing here downloads anything or knows about this phone: it maps facts to a verdict so the
+ * screen can be honest *before* offering a model, which is the point the request makes ("the app
+ * must check the hardware first, then offer"). The rules are pinned by `TtsEnginePlanTest`.
+ */
+data class TtsEnginePlan(
+    val facts: DeviceFacts,
+    val options: List<TtsEngineOption>,
+) {
+    val recommended: TtsEngineOption? get() = options.firstOrNull { it.recommended }
+
+    fun option(kind: TtsEngineKind): TtsEngineOption = options.first { it.kind == kind }
+
+    companion object {
+        fun of(facts: DeviceFacts): TtsEnginePlan {
+            val googleBlockers = buildList {
+                if (facts.sdkInt < DeviceFacts.MIN_SDK_GOOGLE) add(TtsBlocker.ANDROID_TOO_OLD)
+                if (!facts.isArm64) add(TtsBlocker.ARM64_REQUIRED)
+                if (!facts.googleTtsInstalled) add(TtsBlocker.ENGINE_NOT_INSTALLED)
+                else if (!facts.googleTtsEnabled) add(TtsBlocker.ENGINE_DISABLED)
+            }
+            val phononBlockers = buildList {
+                if (!facts.armV82) add(TtsBlocker.ARM_V82_REQUIRED)
+                if (facts.ramMb < DeviceFacts.MIN_RAM_MB_PHONON) add(TtsBlocker.RAM_TOO_LOW)
+            }
+            val kittenBlockers = buildList {
+                if (facts.sdkInt < DeviceFacts.MIN_SDK_KITTEN) add(TtsBlocker.ANDROID_TOO_OLD)
+            }
+
+            fun verdict(kind: TtsEngineKind, blockers: List<TtsBlocker>): TtsAvailability = when {
+                blockers.isNotEmpty() -> TtsAvailability.INCOMPATIBLE
+                // Google is a service the phone already runs; the other two are files it would have
+                // to fetch, so "compatible" there means "downloadable", never "ready".
+                kind == TtsEngineKind.GOOGLE -> TtsAvailability.READY
+                else -> TtsAvailability.DOWNLOADABLE
+            }
+
+            val verdicts = listOf(
+                TtsEngineKind.GOOGLE to verdict(TtsEngineKind.GOOGLE, googleBlockers),
+                TtsEngineKind.PHONON to verdict(TtsEngineKind.PHONON, phononBlockers),
+                TtsEngineKind.KITTEN to verdict(TtsEngineKind.KITTEN, kittenBlockers),
+            )
+            // One recommendation, in the order the request gives: the engine that is already there,
+            // then the better downloaded model, then the small one.
+            val recommended = verdicts.firstOrNull { it.second == TtsAvailability.READY }?.first
+                ?: verdicts.firstOrNull { it.second == TtsAvailability.DOWNLOADABLE }?.first
+
+            val blockersOf = mapOf(
+                TtsEngineKind.GOOGLE to googleBlockers,
+                TtsEngineKind.PHONON to phononBlockers,
+                TtsEngineKind.KITTEN to kittenBlockers,
+            )
+            return TtsEnginePlan(
+                facts = facts,
+                options = verdicts.map { (kind, availability) ->
+                    TtsEngineOption(
+                        kind = kind,
+                        availability = availability,
+                        blockers = blockersOf.getValue(kind),
+                        recommended = kind == recommended,
+                    )
+                },
+            )
+        }
+    }
+}

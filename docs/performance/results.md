@@ -16,6 +16,7 @@ learner's experience, and saying otherwise would be the one thing this file forb
 | Cold start (process → splash drawn) | 1666–2348 ms, median **1982** (5 runs) | `am start -W` after `am force-stop` | Poco X3 NFC, Android 12, debug | measured; debug only |
 | Cold start, weak device | 3646–3851 ms, median **3676** (5 clean runs of 6) | same | Redmi Note 7, Android 10 / MIUI 12, debug, data already seeded | measured; debug only, no earlier build of this phone to compare |
 | Cold start of a fresh install, with the seed | **2645 ms** first launch, **1540 ms** second (seed `v82 in 1132 ms`) | `verify_device.sh bazaar --require-device` | Poco X3 NFC, airplane mode on, app data cleared | measured; debug only |
+| Cold start of a fresh install, with the seed, on the weak phone | **4.6–4.9 s** first launch, **3.78–3.82 s** second, across three clean runs (first/second/seed: 4869/3799/1435, 4584/3784/1234, 4900/3819/1512 ms). MainActivity resumed 1 s after each launch was reported, the screen it showed was the onboarding intro (a cleared install starts there; the shell's gate logged `exempt`, because onboarding is a route the lock exempts), no crash | same, with MIUI refusing `pm clear` so the script uninstalled and reinstalled | Redmi Note 7, Android 10 / MIUI 12, airplane mode on, app data gone | measured; debug only, and the first launch is the one that pays the splash floor + seed |
 | Splash first frame | +1s622 / +2s036 / +1s977 | `ActivityTaskManager: Displayed` | same | measured; debug only |
 | Splash hand-off → MainActivity | +131…141 ms | same | same | measured; debug only |
 | The brand floor inside that total | **1500 ms**, i.e. ~86 % of time-to-Home | `SplashActivity.MIN_SHOW_MS` + the same timings | code + log | measured; product decision, not a bug |
@@ -39,7 +40,7 @@ learner's experience, and saying otherwise would be the one thing this file forb
 | Release-build cold/warm start | no `keystore.properties` in this workspace; R8 + baseline profile not in the build | `:benchmark` module + a signed release variant |
 | First-frame time of Home's *content* (post-seed) | `gfxinfo` counts drawn frames only | `FrameTimingMetric` |
 | Frame times for lesson/review/scroll paths | not captured | `FrameTimingMetric` + `JankStats`-style attribution |
-| Room query latency, seed duration on a cold install | no instrumentation; a first install was not timed | method tracing or a JVM microbenchmark |
+| Room query latency | no instrumentation | method tracing or a JVM microbenchmark |
 | Vosk load time from a cold file cache | the model was already materialised on disk | fresh install + timed take |
 | A third device, and any release-build row on a second phone | two devices is a start (Redmi Note 7, 2026-12-04), a distribution is not | attach a third phone; a signed release build |
 | Perfetto / Frame Timeline captures | not taken | a trace on a release build |

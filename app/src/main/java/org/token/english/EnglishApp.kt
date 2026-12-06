@@ -105,6 +105,10 @@ class EnglishApp : Application() {
                 // The pace is applied to the player from the record, so a change is
                 // heard on the next sentence and an upgrading install keeps 0.75.
                 container.applySpeechPace(it.speechPace)
+                // Same path for the engine: the learner may pick another voice system in Settings,
+                // or uninstall one while the app is closed (then the stored name resolves to the
+                // device default and the player is told so instead of failing to bind).
+                container.applyTtsEngine(it.ttsEngine)
                 if (it.dailyReminderEnabled) {
                     // Scheduled on every settings emission, so a changed hour reaches
                     // the alarm: setInexactRepeating replaces the pending intent.

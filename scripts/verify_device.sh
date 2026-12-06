@@ -13,9 +13,13 @@
 #   1. installs the chosen flavour's debug APK,
 #   2. CLEARS the app's data (fresh install: no content, no learner state),
 #   3. turns airplane mode ON, cold-starts the app and measures it — that is the
-#      first launch, which also seeds the 2888-exercise bundle into Room. Home
-#      must appear without a crash and without any "connect to the internet"
-#      state, because nothing in the learning path touches the network,
+#      first launch, which also seeds the 2888-exercise bundle into Room. The app
+#      must reach its first screen without a crash and without asking for the
+#      network, because nothing in the learning path touches it. What that screen
+#      *is* depends on the install — a cleared one opens the onboarding intro — so
+#      the run reports the shell's own gate decision (`LingoGate`, logged by
+#      `LockGate`) instead of calling the launcher's activity "Home". That activity
+#      was called Home once and the screen was neither Home nor the paywall.
 #   4. cold-starts a second time (content already seeded) for the steady-state
 #      launch time,
 #   5. restores airplane mode to whatever it was, and prints both times plus the
@@ -25,6 +29,9 @@
 #   scripts/verify_device.sh [bazaar|myket|googlePlay]   # default: bazaar
 #   scripts/verify_device.sh --list-devices
 #   scripts/verify_device.sh bazaar --require-device      # CI: no device is a failure
+#   ANDROID_SERIAL=emulator-5554 scripts/verify_device.sh  # pick one of several attached devices
+#     (adb's own variable: the label, every adb call and AGP's install task follow it, and a
+#      serial that is not attached is a failure rather than the first device being used)
 #
 # Exit codes: 0 = checked (or nothing attached), 1 = the check failed.
 #
@@ -116,7 +123,16 @@ if [ -z "$connected" ]; then
   exit 0
 fi
 
-device="$(echo "$connected" | head -n1)"
+# Which device this run targets. `ANDROID_SERIAL` is adb's own way of choosing (it is what
+# `adb shell` and AGP's install task read), so honouring it here keeps the printed label and the
+# commands on the same phone — with a phone and an emulator both attached the label used to name
+# the first one while every command ran against whichever adb defaulted to. CI has one device and
+# sets nothing, so its behaviour is unchanged.
+device="${ANDROID_SERIAL:-$(echo "$connected" | head -n1)}"
+if ! echo "$connected" | grep -qx "$device"; then
+  echo "FAILED: ANDROID_SERIAL='$device' is not one of the attached devices ($(echo "$connected" | tr '\n' ' '))."
+  exit 1
+fi
 echo "Device: $device"
 echo "Model:  $("$ADB" shell getprop ro.product.model | tr -d '\r')"
 echo "SDK:    $("$ADB" shell getprop ro.build.version.sdk | tr -d '\r')"
@@ -223,6 +239,33 @@ wait_for_home() {
 
 if ready_after="$(wait_for_home 30)"; then
   ok "reached MainActivity with no network (${ready_after}s after the launch)"
+  # Which screen the shell settled on, read from the app's own gate decision (`LockGate`):
+  # "MainActivity resumed" is the activity behind every screen, so on its own it said nothing about
+  # what the learner sees — and the earlier run called a locked install's paywall "Home". A fresh
+  # install is LOCKED (`EntitlementPolicy`: SUBSCRIPTION → COMPANION → LOCKED), so "paywall" is the
+  # expected answer here and "content" would mean the data was not cleared.
+  # Polled, not read once: the gate logs when the entitlement flow first answers, which lands
+  # *after* the splash hands off (the first read of this line found nothing and called a good
+  # launch a failure). Bounded, because a run that waits forever is the other useless answer.
+  gate_line=""
+  gate_waited=0
+  while [ "$gate_waited" -lt 12 ]; do
+    gate_line="$("$ADB" logcat -d -s "${LockGate_TAG:-LingoGate}:I" 2>/dev/null \
+      | tr -d '\r' | grep -v '^-' | tail -n1)"
+    [ -n "$gate_line" ] && break
+    sleep 1
+    gate_waited=$((gate_waited + 1))
+  done
+  if [ -n "$gate_line" ]; then
+    # "exempt" is a route the gate does not govern — the onboarding intro a cleared install opens
+    # on, the placement, Settings; "paywall"/"home"/"content" are what the gate itself decided.
+    # Reported rather than asserted, because which one is correct depends on the install: a cleared
+    # install on a device with no purchase and no companion app is locked, and its intro is the
+    # expected answer — and an install holding the companion grant still shows that intro.
+    ok "the shell settled on: ${gate_line##*LingoGate: } (its own gate decision, ${gate_waited}s of polling)"
+  else
+    fail "the app logged no gate decision after 12s — 'adb logcat -d -s LingoGate:I' is empty, so the launch proved less than it looks"
+  fi
 else
   fail "did not reach MainActivity offline in 30s — see: adb shell dumpsys activity activities"
 fi

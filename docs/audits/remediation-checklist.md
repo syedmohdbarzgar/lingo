@@ -17,7 +17,7 @@
 | Model lifecycle + release after measuring reload cost | **Verified on the device** | `VoskManager.release()` had **no caller** (+105 MB held until process death). Now `VoskLifecycle.maybeRelease` is re-read on every speech-bus emission and on the activity stop, and a take cannot outlive the foreground. Measured: 128.9 MB during the take → 41.6 MB at 25 s after Home → **19.9 MB** settled; the next take reloads in **840 ms**. Six `VoskLifecycleTest` cases |
 | Heavy work on the main thread | **Audited, no defect found** | `EnglishApp.onCreate` puts seeding, settings collection, entitlement refresh on `Dispatchers.IO`; `VoskManager.ensureModelLoaded` hops to IO; repositories have no `withContext` (Room's suspend DAOs and DataStore dispatch internally). The 7 slow-UI-thread frames are recomposition, not blocking I/O |
 | APK + heavy resources | **Measured** | 102,580,177 B: Vosk ≈ 72.3 MB (71 %), `libvosk.so` ×3 ABIs ≈ 30.1 MB (29 %), dex ≈ 69.6 MB, content 3.7 MB |
-| Frame drops on a weak device | **Blocked** | only one device attached; no 2 GB / API 24 target available |
+| Frame drops on a weak device | **Blocked** | the Redmi Note 7 is attached (Android 10, 4 GB) but a scripted run cannot measure it: its only display mode is 60 Hz, MIUI refuses injected input (`SecurityException: Injecting to another application requires INJECT_EVENTS permission`, 2026-12-05), and a cleared install opens on the onboarding intro, which no injected input can get past — so there are no tabs to tap. Needs a person tapping, or an install holding access |
 
 **The one actionable performance finding:** ≈ 1.5 s of the ~1.7 s time-to-Home is `SplashActivity.MIN_SHOW_MS`,
 a deliberate brand floor, and it survives "remove animations". That is 86 % of the complaint's felt

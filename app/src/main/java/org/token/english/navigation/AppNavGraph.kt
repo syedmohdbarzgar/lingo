@@ -53,6 +53,7 @@ import org.token.english.feature.onboarding.PlacementScreen
 import org.token.english.feature.paywall.PaywallScreen
 import org.token.english.feature.progress.ProgressScreen
 import org.token.english.feature.review.ReviewScreen
+import org.token.english.feature.settings.KittenVoiceScreen
 import org.token.english.feature.settings.SettingsScreen
 import org.token.english.feature.vocabulary.VocabularyDetailScreen
 import org.token.english.feature.vocabulary.VocabularyScreen
@@ -121,6 +122,8 @@ object Routes {
     const val VOCABULARY_DETAIL = "vocabulary/{vocabId}"
     const val PROGRESS = "progress"
     const val SETTINGS = "settings"
+    /** The Kitten voice's download screen (the model is served by the datacenter, not shipped). */
+    const val KITTEN_VOICE = "kitten-voice"
     const val PAYWALL = "paywall"
 
     fun lesson(lessonId: String) = "lesson/$lessonId"
@@ -187,7 +190,7 @@ fun AppNavGraph(startDestination: String) {
     }
     val locked = accessLevel == org.token.english.core.billing.AccessLevel.LOCKED
     val paywallOpen = currentRoute == Routes.PAYWALL
-    val lockExempt = currentRoute == null || currentRoute in LOCK_EXEMPT
+    val lockExempt = LockGate.exempts(currentRoute)
     // A locked learner who deliberately closed the paywall rests on Home instead
     // of being bounced straight back into it. The app-start redirect still fires
     // (the flag starts false and dies with the process), and only Home is quieted
@@ -197,7 +200,13 @@ fun AppNavGraph(startDestination: String) {
     var paywallDismissed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(locked, currentRoute, paywallDismissed) {
         val restsOnHome = paywallDismissed && currentRoute == Routes.HOME
-        if (locked && !paywallOpen && !lockExempt && !restsOnHome) {
+        // The redirect and the line `verify_device.sh` reports are one decision (`LockGate`), so a
+        // device run cannot say "MainActivity reached" while the learner is on the paywall.
+        android.util.Log.i(
+            LockGate.TAG,
+            LockGate.describe(locked, paywallOpen, lockExempt, restsOnHome),
+        )
+        if (LockGate.redirects(locked, paywallOpen, lockExempt, restsOnHome)) {
             navController.navigate(Routes.PAYWALL) { launchSingleTop = true }
         }
     }
@@ -289,8 +298,7 @@ fun AppNavGraph(startDestination: String) {
     }
 }
 
-/** Routes reachable even when the subscription is locked. */
-private val LOCK_EXEMPT = setOf(Routes.ONBOARDING, Routes.PLACEMENT, Routes.SETTINGS)
+/** Routes reachable even when the subscription is locked: [`LockGate.exemptRoutes`]. */
 
 private fun NavGraphBuilder.paywall(
     navController: NavHostController,
@@ -452,6 +460,18 @@ private fun NavGraphBuilder.settings(navController: NavHostController) {
             onBack = { navController.popBackStack() },
             onReTakePlacement = { navController.navigate(Routes.PLACEMENT) },
             onOpenPaywall = { navController.navigate(Routes.PAYWALL) },
+            onOpenKittenVoice = { navController.navigate(Routes.KITTEN_VOICE) },
+        )
+    }
+    // The Kitten voice is not in the APK: the learner downloads it from the datacenter's own page
+    // through an in-app WebView, and the files land in this app's internal storage (see
+    // `KittenVoiceScreen`). The container owns the store so two visits cannot disagree.
+    composable(Routes.KITTEN_VOICE) {
+        val container = (LocalContext.current.applicationContext as EnglishApp).container
+        KittenVoiceScreen(
+            store = container.kittenVoiceStore,
+            fetcher = container.kittenFetcher,
+            onBack = { navController.popBackStack() },
         )
     }
 }

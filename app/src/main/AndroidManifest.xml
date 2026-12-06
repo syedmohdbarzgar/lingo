@@ -44,6 +44,15 @@
         <intent>
             <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
         </intent>
+        <!-- Settings lets the learner choose which installed TTS engine speaks. Without this entry
+             PackageManager hides the engines on API 30+ and the picker would show only "system
+             default" on a phone that has three. NOT a permission: it is package visibility. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- The hardware check in Settings asks whether the system Google TTS engine is installed
+             and enabled before it offers it. Visibility only; the engine is never modified. -->
+        <package android:name="com.google.android.tts" />
         <package android:name="org.token.zaribar" />
     </queries>
 

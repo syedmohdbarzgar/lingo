@@ -113,6 +113,10 @@ class FakeSettingsRepository(
         settingsFlow.value = settingsFlow.value.copy(speechPace = pace)
     }
 
+    override suspend fun setTtsEngine(packageName: String?) {
+        settingsFlow.value = settingsFlow.value.copy(ttsEngine = packageName)
+    }
+
     override suspend fun setContentVersion(version: Int) {
         settingsFlow.value = settingsFlow.value.copy(contentVersion = version)
     }
@@ -470,6 +474,13 @@ class FakeAudioPlayer(available: Boolean? = true) : AudioPlayer {
 
     override fun setSpeechRate(rate: Float) {
         speechRates += rate
+    }
+
+    /** Every engine the app asked for, in order; null is "device default". */
+    val engines = mutableListOf<String?>()
+
+    override fun setEngine(enginePackage: String?) {
+        engines += enginePackage
     }
 
     /** How many times a screen asked this player to re-check the voice. */

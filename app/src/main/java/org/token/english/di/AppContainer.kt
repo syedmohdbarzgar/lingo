@@ -136,8 +136,41 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
     @Volatile
     private var speechPace: org.token.english.domain.model.SpeechPace =
         org.token.english.domain.model.SpeechPace.DEFAULT
-    private val audioPlayerDelegate = lazy { TtsAudioPlayer(appContext, speechPace.rate) }
+    /**
+     * The TTS engine the learner picked in Settings, or null for the device's own default.
+     *
+     * Held next to [speechPace] for the same reason: the player may not exist yet, and creating it
+     * at launch just to tell it about a setting would bind a TTS service for a screen nobody opened.
+     */
+    @Volatile
+    private var ttsEngine: String? = null
+    private val audioPlayerDelegate = lazy { TtsAudioPlayer(appContext, speechPace.rate, ttsEngine) }
     val audioPlayer: AudioPlayer by audioPlayerDelegate
+
+    /**
+     * The Kitten voice's on-device files. It lives in **internal** storage because a model is code
+     * the app runs: anything that can write to it can change what the app says.
+     *
+     * Held here rather than created per screen so a settings visit, a download that lands while the
+     * screen is gone, and the next read all look at the same directory.
+     */
+    val kittenVoiceStore: org.token.english.core.audio.kitten.KittenVoiceStore by lazy {
+        org.token.english.core.audio.kitten.KittenVoiceStore(appContext.filesDir)
+    }
+
+    /**
+     * The only thing that fetches the voice; the screen never opens a connection itself. The rules
+     * (https only, the manifest as the sole source of truth, nothing stored unverified) live in
+     * `KittenFetcher`, which is platform-free and tested on the JVM; `HttpKittenSource` is the thin
+     * transport below it.
+     */
+    val kittenFetcher: org.token.english.core.audio.kitten.KittenFetcher by lazy {
+        org.token.english.core.audio.kitten.KittenFetcher(
+            store = kittenVoiceStore,
+            source = org.token.english.core.audio.kitten.HttpKittenSource(),
+            log = { message -> android.util.Log.i("LingoKitten", message) },
+        )
+    }
 
     /**
      * Applies the learner's speaking pace to the live player. Called from
@@ -147,6 +180,17 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
     fun applySpeechPace(pace: org.token.english.domain.model.SpeechPace) {
         speechPace = pace
         if (audioPlayerDelegate.isInitialized()) audioPlayer.setSpeechRate(pace.rate)
+    }
+
+    /**
+     * Applies the engine the learner chose (null = device default) to the player, if it exists.
+     *
+     * The player rebuilds its engine rather than being replaced: view models and screens hold this
+     * instance, so a new one would leave half the app talking through the old voice.
+     */
+    fun applyTtsEngine(enginePackage: String?) {
+        ttsEngine = enginePackage
+        if (audioPlayerDelegate.isInitialized()) audioPlayer.setEngine(enginePackage)
     }
 
     // Speaking practice (record + play back the learner's own take — local only)

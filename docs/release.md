@@ -84,7 +84,7 @@ assertion of intent:
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content | `./gradlew validateContent --rerun` | pass |
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **913 tests / 93 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **969 tests / 101 classes, 0 failures** |
 | Lint | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | **0 errors**, 8 warnings, all accepted by the budget (7 version nags + 1 `CustomSplashScreen`, one of them a documented false positive); `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` are all zero |
 | Flavors | `assembleBazaarDebug`, `assembleMyketDebug`, `assembleGooglePlayDebug` | 3/3 build; the only permission difference is the marketplace billing one |
 | DB upgrade | `DatabaseUpgradeTest`, `RoomMigrationTest` (in the unit suite) | v1→v11 chain executed on real SQLite with learner rows; every value survives, the tables each step introduces arrive empty |
@@ -123,7 +123,8 @@ rather than defects.
 
 APKs: `bazaar` 102,213,988 B, `myket` 102,417,951 B, `googlePlay` 102,963,716 B (~98 MiB each,
 debug), all three shipping exactly `arm64-v8a`, `armeabi-v7a`, `x86_64`. `INTERNET` is still the
-only online permission and still billing-only ([`connectivity.md`](connectivity.md)).
+only online permission, still involving no server of ours beyond the store ([`connectivity.md`](connectivity.md));
+the one downloaded artifact — the optional Kitten voice — goes into internal storage, not onto the SD card.
 
 ### 16 KB page size — found broken, fixed here
 
