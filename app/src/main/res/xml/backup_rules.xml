@@ -9,4 +9,8 @@
          data. Including it pushes the app past Auto Backup's 25 MB cap, which
          silently cancels the whole backup — taking the learner's progress with it. -->
     <exclude domain="file" path="vosk/" />
+    <!-- The downloaded voice (15–30 MB per model) is fetched again in a minute and
+         is not user data; including it would cross the same 25 MB cap and cancel the
+         whole backup, exactly as the Vosk copy would. -->
+    <exclude domain="file" path="voices/" />
 </full-backup-content>

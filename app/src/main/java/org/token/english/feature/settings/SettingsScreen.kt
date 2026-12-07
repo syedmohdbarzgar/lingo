@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +51,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.token.english.BuildConfig
 import org.token.english.R
@@ -93,6 +96,15 @@ fun SettingsScreen(
     onOpenPaywall: () -> Unit,
     /** Opens the Kitten voice's download screen (the model is served by the datacenter). */
     onOpenKittenVoice: () -> Unit = {},
+    /**
+     * Whether a verified Kitten model is on disk and readable.
+     *
+     * A function rather than a value: Settings is re-entered after a download, and a value captured
+     * when the graph was first built would still say "not installed" after the learner fetched 15 MB.
+     */
+    kittenInstalled: () -> Boolean = { false },
+    /** The words the downloaded voice could not pronounce in the last sentence (see `AppContainer`). */
+    kittenUnsaid: StateFlow<List<String>>? = null,
 ) {
     val vm: SettingsViewModel = viewModel(factory = settingsViewModelFactory())
     val state by vm.state.collectAsStateWithLifecycle()
@@ -265,7 +277,11 @@ fun SettingsScreen(
                     // Read once per visit; leaving and coming back re-reads it, which is enough for an
                     // engine installed from the store while the app was open.
                     val facts = remember { DeviceCapabilities.facts(context) }
-                    val plan = remember(facts) { TtsEnginePlan.of(facts) }
+                    // Re-read on every visit: a download that finished while this screen was behind
+                    // the voice screen is exactly the moment the row has to become a voice.
+                    var kittenReady by remember { mutableStateOf(false) }
+                    LaunchedEffect(Unit) { kittenReady = kittenInstalled() }
+                    val plan = remember(facts, kittenReady) { TtsEnginePlan.of(facts, kittenReady) }
                     // The device's own default is a choice the learner made outside the app: with
                     // nothing stored it is what speaks, so it is what the chips must show as selected.
                     val defaultEngine = remember { DeviceCapabilities.defaultEnginePackage(context) }
@@ -343,46 +359,60 @@ fun SettingsScreen(
                     // honest answer on screen. A debug build keeps the row to test the pipeline, with a
                     // label that cannot be mistaken for a working voice.
                     val kitten = plan.option(TtsEngineKind.KITTEN)
-                    val kittenExperimental = KittenCatalog.settingsEntryExperimental(BuildConfig.DEBUG)
-                    if (KittenCatalog.settingsEntryVisible(BuildConfig.DEBUG)) {
-                        EngineRow(
-                            name = "Kitten TTS",
-                            status = when {
-                                kittenExperimental -> "آزمایشی — فقط ذخیرهٔ مدل"
-                                kitten.downloadable -> "فقط دانلود — هنوز پخش نمی‌کند"
-                                else -> "ناسازگار با این دستگاه"
-                            },
-                            detail = when {
-                                kittenExperimental ->
-                                    "این ساخت فقط فایل مدل را ذخیره و بررسی می‌کند و با آن صحبت " +
-                                        "نمی‌کند؛ برای همین در نسخهٔ منتشرشده دیده نمی‌شود."
-                                kitten.downloadable ->
-                                    "مدل‌های سبک ۴ تا ۲۰ مگابایتی روی CPU. موتور استنتاج آن هنوز در " +
-                                        "برنامه نیست، پس فعلاً فقط دانلود مدل ممکن است."
-                                else -> kitten.blockers.joinToString("؛ ") { blockerText(it) }
-                            },
-                            recommended = kitten.recommended && !kittenExperimental,
-                        ) {
-                            if (kitten.downloadable && KittenCatalog.isConfigured) {
-                                // The label says what the button *does*: storing a verified model for a
-                                // later version. A button called «دانلود مدل» alone read as "install the
-                                // voice", which is the confusion this whole card exists to avoid.
-                                SecondaryButton(
-                                    text = if (kittenExperimental) {
-                                        "ذخیرهٔ مدل (آزمایشی)"
-                                    } else {
-                                        "دانلود مدل (برای نسخهٔ بعد ذخیره می‌شود)"
-                                    },
-                                    onClick = onOpenKittenVoice,
-                                    modifier = Modifier.fillMaxWidth(),
+                    // Three states, three sentences, and the button is never one of them: a voice that
+                    // is on disk can be chosen; a voice that is compatible but absent is a download;
+                    // a phone that cannot run it is a reason. The confusion this replaces was the
+                    // model saying "installed" while no engine existed to pick.
+                    val kittenChosen = settings?.ttsEngine == TtsEnginePlan.KITTEN_PACKAGE
+                    // A skipped name is inaudible as a mistake: the sentence just sounds a word short.
+                    // It is shown where the voice is chosen, and only while this voice is the one
+                    // speaking — another engine never reports what it cannot say.
+                    val unsaid by (kittenUnsaid ?: remember { MutableStateFlow(emptyList<String>()) })
+                        .collectAsStateWithLifecycle()
+                    EngineRow(
+                        name = "Kitten TTS",
+                        status = when {
+                            kitten.playable -> "آماده — قابل انتخاب"
+                            kitten.downloadable -> "دانلود نشده — هنوز صدایی ندارد"
+                            else -> "ناسازگار با این دستگاه"
+                        },
+                        detail = when {
+                            kitten.playable ->
+                                "مدل روی گوشی است و صدای درس‌ها را همین موتور (روی CPU، بدون " +
+                                    "اینترنت) می‌سازد."
+                            kitten.downloadable ->
+                                "مدل‌های ۱۵ تا ۳۰ مگابایتی روی CPU. تا وقتی مدل دانلود نشود، " +
+                                    "صدای درس‌ها از موتور دستگاه می‌آید."
+                            else -> kitten.blockers.joinToString("؛ ") { blockerText(it) }
+                        },
+                        recommended = kitten.recommended,
+                    ) {
+                        when {
+                            kitten.playable -> Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                                AppChip(
+                                    label = if (kittenChosen) "انتخاب‌شده" else "انتخاب",
+                                    selected = kittenChosen,
+                                    onClick = { vm.setTtsEngine(TtsEnginePlan.KITTEN_PACKAGE) },
                                 )
-                            } else if (kitten.downloadable) {
-                                Text(
-                                    text = "لینک دانلود مدل هنوز تنظیم نشده.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                                if (kittenChosen && unsaid.isNotEmpty()) {
+                                    Text(
+                                        text = "در آخرین جمله " + bidiNumber(unsaid.size) +
+                                            " کلمه خوانده نشد: " + unsaid.joinToString("، "),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
+                            kitten.downloadable && KittenCatalog.isConfigured -> SecondaryButton(
+                                text = "دانلود مدل",
+                                onClick = onOpenKittenVoice,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            kitten.downloadable -> Text(
+                                text = "لینک دانلود مدل هنوز تنظیم نشده.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
 

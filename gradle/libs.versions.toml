@@ -7,6 +7,9 @@ coreKtx = "1.19.1"
 coreSplashscreen = "1.2.0"
 junit = "4.13.2"
 orgJson = "20260814"   # real org.json for JVM unit tests (android.jar stubs are not mocked)
+# The runtime that speaks a downloaded Kitten model (docs/debt.md). CPU-only: the graph is
+# int8 and the voice runs on phones the Google engine left behind, so no GPU capability is asked for.
+onnxRuntime = "1.32.0"
 coroutinesTest = "1.11.0"  # ViewModel tests: test Main dispatcher (checklist B-6)
 sqliteJdbc = "3.54.1.0"    # host-JVM SQLite, so the migration chain can be executed with real data
 robolectric = "4.17"       # Compose screen smoke tests on the host JVM (checklist v15 B-6)
@@ -48,6 +51,7 @@ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = 
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
+onnxruntime-android = { group = "com.microsoft.onnxruntime", name = "onnxruntime-android", version.ref = "onnxRuntime" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 sqlite-jdbc = { group = "org.xerial", name = "sqlite-jdbc", version.ref = "sqliteJdbc" }
 # Conversation practice — fully offline ASR (no network, no cloud recognizer).

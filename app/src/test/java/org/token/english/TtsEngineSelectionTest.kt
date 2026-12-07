@@ -63,6 +63,24 @@ class TtsEngineSelectionTest {
     }
 
     @Test
+    fun `the downloaded voice is never reported as a missing engine`() {
+        // It is not a package, so "not installed" would send the learner to a store for a file they
+        // delete from inside the app; the voice reports its own availability instead.
+        assertFalse(
+            TtsEngines.isMissing(
+                stored = org.token.english.core.audio.TtsEnginePlan.KITTEN_PACKAGE,
+                installed = installed,
+            ),
+        )
+        assertFalse(
+            TtsEngines.isMissing(
+                stored = org.token.english.core.audio.TtsEnginePlan.KITTEN_PACKAGE,
+                installed = emptyList(),
+            ),
+        )
+    }
+
+    @Test
     fun `an engine that is no longer installed falls back to the device default`() {
         assertNull(
             "a package that cannot bind must not be handed to TextToSpeech",

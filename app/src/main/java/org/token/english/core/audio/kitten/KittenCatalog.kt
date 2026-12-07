@@ -78,14 +78,14 @@ object KittenCatalog {
     )
 
     /**
-     * Whether anything in the app can actually **speak** with a downloaded model yet.
+     * Whether the app can **speak** with a downloaded model.
      *
-     * Downloading, verifying and unpacking are built and tested; synthesis is not. Until an inference
-     * engine ships (see `docs/debt.md` for the runtime decision), a learner who downloaded a voice
-     * would still hear the device's own TTS — which is why the Settings row says «فقط دانلود» and the
-     * download is never presented as a working engine. Flip this together with the engine, never alone.
+     * True since the inference pass: `OnnxKittenVoice` runs the archive's graph on ONNX Runtime, with
+     * the text front end (`KittenPhonemizer`) and the training recipe (`KittenTokens`, `KittenAudio`)
+     * above it. The engine is only *usable* when a model is also installed, which is the plan's
+     * question (`TtsEnginePlan.of(facts, kittenInstalled)`), not this flag's.
      */
-    const val ENGINE_AVAILABLE: Boolean = false
+    const val ENGINE_AVAILABLE: Boolean = true
 
     /** True when every variant has a page and an identity the download can be held to. */
     val isConfigured: Boolean
@@ -99,23 +99,10 @@ object KittenCatalog {
      * Whether Settings should present the voice as a *voice*: a page to download from **and** an
      * engine to speak with. Both halves are required, so the entry cannot reappear through either.
      *
-     * See [settingsEntryVisible] for the row itself: a release build hides it until this holds.
+     * The row is only *usable* when a model is installed as well: that is the plan's question, not
+     * this one (`TtsEnginePlan.of(facts, kittenInstalled)`).
      */
     val isReady: Boolean get() = isConfigured && ENGINE_AVAILABLE
 
-    /**
-     * Whether Settings shows a Kitten row at all.
-     *
-     * A **release** build shows it only when the voice can actually speak ([isReady]) — the download
-     * shipped before the engine did, and a learner who downloaded 15 MB and then found no Kitten row
-     * among the engines was told «نصب است» by an app that could not use the model. A **debug** build
-     * keeps the row while the engine is missing, because the download path is only testable from
-     * there; that row labels itself experimental, so it can never pass for a working voice.
-     */
-    fun settingsEntryVisible(debugBuild: Boolean): Boolean = isReady || (debugBuild && isConfigured)
-
-    /** True when the row exists only to exercise the download, not to offer a voice. */
-    fun settingsEntryExperimental(debugBuild: Boolean): Boolean =
-        !isReady && settingsEntryVisible(debugBuild)
 }
 

@@ -23,7 +23,30 @@
   test pins that): the download was offered before the engine, a learner stored 15 MB, the card said
   the model was installed, and there was no Kitten row to pick — a promise the app could not keep. A
   debug build keeps the entry, labelled «آزمایشی — فقط ذخیرهٔ مدل», so the pipeline stays testable and
-  can never pass for a working voice. Phonon has no model page at all, and no
+  can never pass for a working voice. The **front half of the engine now exists**
+  (`core/audio/kitten`: `KittenModelLibrary` reads the downloaded archive's own config/vocab/voice
+  pack, `KittenLexicon` + `KittenPhonemizer` turn a sentence into the model's phoneme alphabet from
+  the 124k-word CMU dictionary in the archive, `KittenTokens`/`KittenAudio` apply the training recipe
+  and write the 24 kHz WAV). The **recipe itself was run on the real graph** before any Kotlin
+  runtime exists: `scripts/verify_kitten_onnx.py` phonemises with the archive's own dictionary and
+  feeds `[0] + ids + [10, 0]` and the style row to `kitten_tts_2_pico_en.onnx` — 38 phonemes became
+  41 tokens, 152 duration frames and 82,200 samples (3.42 s at 24 kHz, RMS 0.15, peak 0.74), which is
+  speech-shaped audio rather than noise, and is the evidence that the token order and trim are not
+  guessed. The **runtime now ships**: `OnnxKittenVoice` opens the archive's graph on ONNX Runtime
+  (`onnxruntime-android` 1.32.0, **CPU only** — the APK grows by the AAR's native libs, the price of
+  a voice that works with no network), `KittenVoiceSpeaker` synthesises off the calling thread and
+  plays the WAV, `TtsAudioPlayer` treats the model as one more engine (including its "no English
+  voice" answer when the files are gone), and `TtsEnginePlan.of(facts, kittenInstalled)` makes it a
+  **selectable** engine only when a verified model is on disk — the line the learner could not cross
+  before. Two honest limits stay: a word outside the 124k dictionary is reported and not said (the
+  reference falls back to a BART G2P the app has no runtime for), and the ONNX session itself has no
+  JVM test — it is a device check, with the desktop run above as its evidence that the inputs are
+  right. **The runtime is not small, and that is now a measured fact rather than a worry:**
+  `libonnxruntime.so` is 102 MB across the three ABIs (arm64 35 MB, armeabi-v7a 25 MB, x86_64 44 MB),
+  packaged uncompressed by AGP's default, and the debug APK went from 103 MB to 200 MB. Neither a
+  per-ABI split nor compressed `jniLibs` packaging was taken: both are release decisions that change
+  what a store upload contains and how fast the process starts, not something a feature pass may
+  decide on its own. Phonon has no model page at all, and no
   inference engine ships for either downloaded model — so a downloaded archive is verified and unused,
   and the spoken voice stays the device's. The same store API takes a stream
   (`install(file, inputStream)`), so a model copied onto the phone once is verified exactly like a

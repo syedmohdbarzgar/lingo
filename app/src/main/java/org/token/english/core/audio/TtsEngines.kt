@@ -58,9 +58,17 @@ object TtsEngines {
     fun selection(stored: String?, installed: List<TtsEngine>): TtsEngine? =
         stored?.let { name -> installed.firstOrNull { it.packageName == name } }
 
-    /** True when the learner picked an engine that is no longer on the device. */
+    /**
+     * True when the learner picked an engine that is no longer on the device.
+     *
+     * The downloaded voice is not a package, so it is never "missing" by this rule: a model that was
+     * deleted is reported by the voice's own availability (`isEnglishAvailable == false`), and warning
+     * the learner that an "engine is not installed" would send them to the Play Store for a file.
+     */
     fun isMissing(stored: String?, installed: List<TtsEngine>): Boolean =
-        !stored.isNullOrBlank() && selection(stored, installed) == null
+        !stored.isNullOrBlank() &&
+            stored != TtsEnginePlan.KITTEN_PACKAGE &&
+            selection(stored, installed) == null
 
     /**
      * The engine that actually speaks: the stored choice, or the device's own default.

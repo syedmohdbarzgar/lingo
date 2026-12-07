@@ -352,6 +352,8 @@ dependencies {
     // suffix is written here because version catalogs cannot carry a packaging
     // classifier (declared as `libs.jna` it resolves to the jar and breaks).
     implementation(libs.vosk.android)
+    // Reads the downloaded Kitten voice: ONNX Runtime, CPU only (docs/debt.md).
+    implementation(libs.onnxruntime.android)
     implementation("net.java.dev.jna:jna:${libs.versions.jna.get()}@aar")
 
     // Per-store billing — only the selected marketplace's SDK is packaged

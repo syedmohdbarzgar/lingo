@@ -65,8 +65,9 @@ import org.token.english.core.designsystem.component.SectionHeader
  *    manifest, so a dropped connection cannot leave a model that half-loads;
  *  - a failure deletes the partial file, and the previous voice — if any — is untouched.
  *
- * The screen never claims the voice is in use: this pass installs the model. When no model is
- * installed the app speaks through the device's own engine, which is the behaviour that shipped.
+ * The screen claims only what it did: the model was stored, verified and unpacked. Whether the app
+ * speaks with it is the learner's choice in Settings, and until a model is there the app keeps
+ * speaking through the device's own engine.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("SetJavaScriptEnabled")
@@ -147,7 +148,7 @@ fun KittenVoiceScreen(
             progress = null
             downloading = false
             message = if (ok) {
-                "مدل ذخیره و بررسی شد. صداهای درس در این نسخه عوض نمی‌شوند."
+                "مدل ذخیره و بررسی شد. حالا می‌توانی از Settings ← «موتور صدا» انتخابش کنی."
             } else {
                 "دانلود کامل نشد یا فایل با فهرست نمی‌خواند؛ چیزی ذخیره نشد."
             }
@@ -202,10 +203,10 @@ fun KittenVoiceScreen(
                     // Saying it only when nothing is stored let «نصب است» read as «آماده است».
                     Text(
                         text = if (install is KittenInstall.Installed) {
-                            "این نسخه با این مدل صحبت نمی‌کند: صداهای درس همچنان از موتور گفتار " +
-                                "دستگاه می‌آیند. مدل فقط برای نسخهٔ بعدی ذخیره شده است."
+                            "مدل ذخیره شده و آماده است: در Settings ← «موتور صدا» می‌توانی همین صدا را " +
+                                "انتخاب کنی تا درس‌ها با آن خوانده شوند."
                         } else {
-                            "دانلود، مدل را برای نسخهٔ بعدی ذخیره می‌کند؛ در این نسخه صدای درس‌ها عوض نمی‌شود."
+                            "بعد از ذخیرهٔ مدل، در Settings ← «موتور صدا» می‌توانی این صدا را انتخاب کنی."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

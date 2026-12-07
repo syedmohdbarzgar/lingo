@@ -121,6 +121,49 @@ class TtsEnginePlanTest {
     }
 
     @Test
+    fun `a downloaded model is a voice only once it is on disk`() {
+        // The bug this pins: the row offered a download, the model installed, and no engine existed to
+        // pick because the plan had no idea the file was there.
+        val downloading = TtsEnginePlan.of(modernAndroid12(), kittenInstalled = false)
+        assertEquals(
+            TtsAvailability.DOWNLOADABLE,
+            downloading.option(TtsEngineKind.KITTEN).availability,
+        )
+        assertFalse(downloading.option(TtsEngineKind.KITTEN).playable)
+
+        val installed = TtsEnginePlan.of(modernAndroid12(), kittenInstalled = true)
+        assertEquals(TtsAvailability.READY, installed.option(TtsEngineKind.KITTEN).availability)
+        assertTrue("a model that is here can be chosen", installed.option(TtsEngineKind.KITTEN).selectable)
+        assertTrue(installed.option(TtsEngineKind.KITTEN).playable)
+        assertTrue("and it carries no reason against it", installed.option(TtsEngineKind.KITTEN).blockers.isEmpty())
+    }
+
+    @Test
+    fun `an installed model does not make an unsupported phone speak`() {
+        val plan = TtsEnginePlan.of(modernAndroid12().copy(sdkInt = 30), kittenInstalled = true)
+        assertEquals(
+            TtsAvailability.INCOMPATIBLE,
+            plan.option(TtsEngineKind.KITTEN).availability,
+        )
+        assertFalse(plan.option(TtsEngineKind.KITTEN).playable)
+        assertEquals(
+            listOf(TtsBlocker.ANDROID_TOO_OLD),
+            plan.option(TtsEngineKind.KITTEN).blockers,
+        )
+    }
+
+    @Test
+    fun `the downloaded voice is a choice with no package name of its own`() {
+        assertEquals(
+            1,
+            TtsEnginePlan.of(modernAndroid12(), kittenInstalled = false).options.count {
+                it.kind == TtsEngineKind.KITTEN
+            },
+        )
+        assertTrue(TtsEnginePlan.KITTEN_PACKAGE.isNotBlank())
+    }
+
+    @Test
     fun `a ready engine carries no blockers`() {
         val plan = TtsEnginePlan.of(modernAndroid12())
         assertTrue(plan.option(TtsEngineKind.GOOGLE).blockers.isEmpty())

@@ -67,3 +67,21 @@ cost. Shortening it (or making it conditional on seeding) is a *product* decisio
 3. Ask for a product decision on the 1.5 s splash floor; it is the single biggest felt cost.
 4. Add a `question` + `answer` to `listening` items (a schema change with a content migration), which is
    the precondition for the listening endpoint in Phase 2.
+
+## Phase 5 — the downloaded voice (Kitten TTS)
+
+> The first engine the app runs itself. Its identity, its front end and its recipe were each closed
+> before the runtime existed; the runtime then landed on top of them.
+
+| Item | State | Evidence / what closes it |
+|---|---|---|
+| Archive identity is checked, not trusted | **Verified by tests** | `KittenCatalogTest` (7): both hosted variants carry name/bytes/SHA-256 pinned in the build, the two cannot be confused, and each survives the parser the downloader uses |
+| Download → verify → flat unpack → internal storage | **Verified by tests, not by a device tap** | `KittenArchiveTest` (8), `KittenFetcherTest` (8), `KittenVoiceStoreTest` (8): a truncated archive, `../` entry and a mismatched digest are all refused; the new model replaces the old directory completely. The `my.files.ir` page itself has not been tapped through on a phone |
+| Text front end (dictionary → the model's alphabet) | **Verified by tests** | `KittenPhonemizerTest` (10), `KittenLexiconTest` (5), `KittenModelLibraryTest` (6) over the archive's own `config.json`/`vocab.json`/dictionary values |
+| Training recipe on the real graph | **Verified on a desktop** | `scripts/verify_kitten_onnx.py`: 38 phonemes → 41 tokens → 152 frames → 82,200 samples (3.42 s at 24 kHz, RMS 0.15, peak 0.74) |
+| Runtime + playback + engine selection | **Verified on a device, not heard** | On the Poco X3: `files/voices/kitten` holds the 20 MB model, Settings reports the row «آماده — قابل انتخاب» / «انتخاب‌شده», and a tap on «پخش تلفظ» produced a 24 kHz `MediaPlayer` track (27,000 frames ≈ 1.1 s) in the app process — the device's own engine speaks through `TextToSpeech`, so that track is the local WAV. The graph ran and the sound started; nobody has listened to it, so intelligibility and latency stay unjudged (procedure in `docs/testing.md`) |
+| Backup does not carry the model | **Done** | `voices/` excluded in `backup_rules.xml` and in both sets of `data_extraction_rules.xml` — otherwise the 15–30 MB model crosses Auto Backup's 25 MB cap and silently cancels the learner's progress backup, the Vosk bug in a new place |
+| Security scanner lead about `allowBackup` | **Dismissed, with reason** | `mobile-native-audit` flags `allowBackup="true"` because it does not read the rules; the rules exist and deliberately keep Room progress restorable while excluding `datastore/`, `vosk/` and now `voices/` |
+| APK cost of the runtime | **Measured, open** | `libonnxruntime.so` is 102 MB across arm64/armeabi-v7a/x86_64; debug APK went 103 MB → 200 MB. An ABI split or compressed `jniLibs` packaging is a release/product decision, not taken here |
+| Words outside the 124k dictionary | **Done** | the front end already skipped and reported them; the report now travels voice → player → container (`LocalVoice.speak(onSkipped)`, `AppContainer.kittenUnsaid`) and Settings shows «در آخرین جمله N کلمه خوانده نشد: …» while this voice is the chosen one. `KittenPhonemizerTest` pins that one pass answers both "what is spoken" and "what is missing" |
+| End-to-end on a person's phone | **Half closed: heard by nobody** | The install path, the selection and the playback start are confirmed on the Poco X3 by driving the UI with `adb` (`uiautomator dump` + `input tap`, procedure in `docs/testing.md`); the share page's tap-through itself was not repeated this pass, the model was already in place. What remains is a person listening: pacing, clarity, and whether a learner can follow a lesson sentence |

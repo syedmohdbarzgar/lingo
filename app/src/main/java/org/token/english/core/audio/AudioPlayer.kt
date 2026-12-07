@@ -77,6 +77,21 @@ class TtsAudioPlayer(
     initialSpeechRate: Float = LEARNER_SPEECH_RATE,
     /** The engine the learner had stored when this player was created; null = device default. */
     initialEnginePackage: String? = null,
+    /**
+     * The downloaded voice, when the learner picked it ([TtsEngineKind.KITTEN]).
+     *
+     * A provider rather than an instance: the model may not be on disk yet when the player is built,
+     * and the container is the only place that knows whether it is. It is asked again on every engine
+     * switch, so downloading a model into a running app is enough — no restart.
+     */
+    private val localVoiceProvider: () -> LocalVoice? = { null },
+    /**
+     * Told what a downloaded voice could not say in each sentence.
+     *
+     * The player does not decide what to do with it — a screen does — but it is the only object both
+     * the voice and the container hold, so it carries the report across.
+     */
+    private val onSkippedWords: (List<String>) -> Unit = {},
 ) : AudioPlayer {
 
     /** Held so a rebuilt engine can be created after the first one was shut down. */
@@ -108,6 +123,10 @@ class TtsAudioPlayer(
     /** The engine to bind; null lets the platform pick the learner's device default. */
     @Volatile
     private var enginePackage: String? = initialEnginePackage
+
+    /** The downloaded voice when [enginePackage] names it; null while a TTS service speaks. */
+    @Volatile
+    private var localVoice: LocalVoice? = null
 
     private val _isEnglishAvailable = MutableStateFlow<Boolean?>(null)
     override val isEnglishAvailable: StateFlow<Boolean?> = _isEnglishAvailable.asStateFlow()
@@ -156,6 +175,13 @@ class TtsAudioPlayer(
     }
 
     private fun createEngine() {
+        if (enginePackage == TtsEnginePlan.KITTEN_PACKAGE) {
+            bindLocalVoice()
+            return
+        }
+        // A TTS service speaks from here on; a downloaded voice that was speaking is silenced.
+        localVoice?.stop()
+        localVoice = null
         val generation = ++engineGeneration
         tts = TextToSpeech(appContext, { status ->
             // A stale bind answering (or failing) after a rebuild says nothing about this engine.
@@ -229,7 +255,44 @@ class TtsAudioPlayer(
         }
     }
 
+    /**
+     * Binds the downloaded voice instead of a TTS service.
+     *
+     * The same availability contract applies: no model on disk answers the same question a missing
+     * English voice does, so the UI shows the transcript rather than a play button that does nothing.
+     */
+    private fun bindLocalVoice() {
+        val generation = ++engineGeneration
+        tts?.shutdown()
+        tts = null
+        ready = false
+        localVoice?.stop()
+        val voice = localVoiceProvider()
+        if (generation != engineGeneration) return
+        if (voice != null && voice.isReady) {
+            localVoice = voice
+            _isEnglishAvailable.value = true
+            ready = true
+            pending?.let { speakNow(it) }
+            pending = null
+        } else {
+            localVoice = null
+            markUnavailable()
+        }
+    }
+
     private fun speakNow(text: String) {
+        localVoice?.let { voice ->
+            isSpeaking = true
+            voice.speak(
+                text = text,
+                rate = speechRate,
+                onDone = { finishRequest(failed = false) },
+                onError = { finishRequest(failed = true) },
+                onSkipped = onSkippedWords,
+            )
+            return
+        }
         // Re-applied per utterance: the setting can change between two sentences, and
         // the engine ignores a rate set before it connected.
         tts?.setSpeechRate(speechRate)
@@ -267,10 +330,13 @@ class TtsAudioPlayer(
         errorListener = null
         pending = null
         isSpeaking = false
+        localVoice?.stop()
         tts?.stop()
     }
 
     override fun release() {
+        localVoice?.release()
+        localVoice = null
         tts?.stop()
         tts?.shutdown()
         tts = null

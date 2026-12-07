@@ -115,7 +115,21 @@ data class TtsEnginePlan(
     fun option(kind: TtsEngineKind): TtsEngineOption = options.first { it.kind == kind }
 
     companion object {
-        fun of(facts: DeviceFacts): TtsEnginePlan {
+        /**
+         * The stored value that names the **downloaded** voice.
+         *
+         * Not a package name, and stored in the same field as one: the learner's choice is one choice,
+         * and a second record would let the two disagree. Anything that reads the record compares it
+         * to this constant before treating it as a TTS service.
+         */
+        const val KITTEN_PACKAGE = "org.token.english.kitten"
+
+        /**
+         * @param kittenInstalled whether a verified Kitten model is on disk **and** readable. Without
+         *   it the engine is a download, not a voice — the difference a learner could not see before
+         *   the row was gated.
+         */
+        fun of(facts: DeviceFacts, kittenInstalled: Boolean = false): TtsEnginePlan {
             val googleBlockers = buildList {
                 if (facts.sdkInt < DeviceFacts.MIN_SDK_GOOGLE) add(TtsBlocker.ANDROID_TOO_OLD)
                 if (!facts.isArm64) add(TtsBlocker.ARM64_REQUIRED)
@@ -132,9 +146,10 @@ data class TtsEnginePlan(
 
             fun verdict(kind: TtsEngineKind, blockers: List<TtsBlocker>): TtsAvailability = when {
                 blockers.isNotEmpty() -> TtsAvailability.INCOMPATIBLE
-                // Google is a service the phone already runs; the other two are files it would have
-                // to fetch, so "compatible" there means "downloadable", never "ready".
+                // Google is a service the phone already runs. Kitten is a file, so it is a voice only
+                // once that file is on disk and readable; until then it is a download.
                 kind == TtsEngineKind.GOOGLE -> TtsAvailability.READY
+                kind == TtsEngineKind.KITTEN && kittenInstalled -> TtsAvailability.READY
                 else -> TtsAvailability.DOWNLOADABLE
             }
 

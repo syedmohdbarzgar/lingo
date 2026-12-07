@@ -144,8 +144,73 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
      */
     @Volatile
     private var ttsEngine: String? = null
-    private val audioPlayerDelegate = lazy { TtsAudioPlayer(appContext, speechPace.rate, ttsEngine) }
+    private val audioPlayerDelegate = lazy {
+        TtsAudioPlayer(
+            context = appContext,
+            initialSpeechRate = speechPace.rate,
+            initialEnginePackage = ttsEngine,
+            localVoiceProvider = ::downloadedVoice,
+            onSkippedWords = { words -> kittenUnsaid.value = words },
+        )
+    }
     val audioPlayer: AudioPlayer by audioPlayerDelegate
+
+    /**
+     * The words the downloaded voice could not pronounce in the last sentence.
+     *
+     * A synthetic voice that silently skips a name is the one failure a learner cannot hear as a
+     * failure; Settings shows this list where the voice is chosen. Empty when the device's own engine
+     * is speaking, because that engine is not asked what it can say.
+     */
+    val kittenUnsaid: kotlinx.coroutines.flow.MutableStateFlow<List<String>> =
+        kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+
+    /**
+     * The downloaded voice, created once and then reused.
+     *
+     * Creating it loads ONNX Runtime and reads a 3 MB dictionary, so a screen switch must not build a
+     * second one; and the container is the only place that knows both where the model is and when it
+     * was removed.
+     */
+    @Volatile
+    private var kittenSpeaker: org.token.english.core.audio.kitten.KittenVoiceSpeaker? = null
+
+    /** The directory a downloaded model unpacks into (internal storage — a model is code the app runs). */
+    private val kittenDirectory: java.io.File
+        get() = kittenVoiceStore.directory
+
+    /**
+     * Whether a verified model is installed **and** every file synthesis reads is on disk.
+     *
+     * Cheap on purpose: it is asked while drawing Settings, so it never decompresses the voice pack.
+     */
+    fun kittenVoiceReady(): Boolean {
+        val installed = org.token.english.core.audio.kitten.KittenCatalog.DOWNLOADS.any { download ->
+            kittenVoiceStore.state(download.manifest) is org.token.english.core.audio.kitten.KittenInstall.Installed
+        }
+        if (!installed) return false
+        val library = org.token.english.core.audio.kitten.KittenModelLibrary(kittenDirectory)
+        if (!library.hasFiles) return false
+        return java.io.File(kittenDirectory, "g2p-cmu_misaki_us.json").isFile
+    }
+
+    /**
+     * The voice the player speaks through when the learner picked Kitten, or null when there is none.
+     *
+     * A null answer is not an error: the player falls back to reporting no English voice, which is the
+     * same state a phone without an English TTS voice is in, and the UI shows the transcript.
+     */
+    private fun downloadedVoice(): org.token.english.core.audio.LocalVoice? {
+        if (!kittenVoiceReady()) return null
+        kittenSpeaker?.let { return it }
+        val library = org.token.english.core.audio.kitten.KittenModelLibrary(kittenDirectory)
+        val cache = java.io.File(appContext.cacheDir, "kitten")
+        val speaker = org.token.english.core.audio.kitten.KittenVoiceSpeaker(
+            voice = org.token.english.core.audio.kitten.OnnxKittenVoice(library, cache),
+            cacheDir = cache,
+        )
+        return speaker.also { kittenSpeaker = it }
+    }
 
     /**
      * The Kitten voice's on-device files. It lives in **internal** storage because a model is code

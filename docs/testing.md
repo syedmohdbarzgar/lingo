@@ -212,7 +212,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 977 tests / 102 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1014 tests / 108 classes as of
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress
@@ -532,6 +532,24 @@
   12 phone gets Google as READY and the other two as downloads, a phone with Google disabled or missing
   falls back to Phonon, a 32-bit phone fails Google on ABI, Phonon fails at the 2048 MB boundary and a
   phone too old for anything is recommended nothing — each with the reasons, never just the first) +
+  `KittenModelLibraryTest` (six cases over the archive's **own** `config.json`/`vocab.json`, kept as
+  fixtures: the graph name, 24 kHz, the four voices, the 119-symbol alphabet with its ids, the style
+  row a token count selects and its clamp, a completeness answer that needs graph+alphabet+pack, and
+  an unreadable config left unreadable), `NpyTest` (the `.npy`/`.npz` reader: round trip, float64/
+  vector/Fortran/truncated all refused, a zip read member by member, a broken archive yielding no
+  voices), `KittenTokensTest` (the training recipe `[0] + phonemes + [10, 0]`, brackets folded to a
+  comma, the style-index clamp), `KittenAudioTest` (the trim/keep-start recipe against the graph's own
+  durations, the fades, clipping, and a mono 16-bit 24 kHz WAV byte for byte), `KittenLexiconTest`
+  (exact, possessive endings, a compound, an unknown word null), `KittenPhonemizerTest` (dictionary
+  values joined by a space with the mark attached, digits read as words, an unsaid word reported
+  instead of spelled out, accented and typographic input folded, a mark with no alphabet row dropped
+  and reported, a long sentence cut to the training limit, and the same one pass naming what was
+  left out both before and after chunking) +
+  `TtsEnginePlanTest`'s engine-readiness cases (a downloaded model is `DOWNLOADABLE` until it is on
+  disk and `READY` after — the line that used to leave a learner with a "installed" model and nothing
+  to pick; an installed model on an Android 10 phone still reads `INCOMPATIBLE`) and
+  `TtsEngineSelectionTest` (the downloaded voice is never reported as a missing engine, because it is
+  not a package) +
   `KittenCatalogTest` (the build's own download wiring: the page is https and counts as configured
   with a pinned identity, the pinned name/bytes/digest are the archive that was built, that identity
   survives `KittenManifest.parse` — so a typo fails here and not after a 15 MB download — and wiring   a page still does not flip `ENGINE_AVAILABLE`, and **a release build is not offered the entry** while
@@ -803,6 +821,41 @@
   host JVM. Do not read a green suite as "recognition works".
 - When you change engine logic, extend these tests first; UI changes rely on manual verification
   (no emulator CI in this environment).
+
+## Driving the app on a device from a shell
+
+The Poco X3 (`b2fa55ca`) accepts injected input, so a device check can be driven without a person:
+`adb shell input tap <x> <y>`, `adb shell input text`, `adb shell input keyevent`, and
+`adb shell uiautomator dump /sdcard/ui.xml` + `adb pull` to read the hierarchy (Compose exposes text
+and `content-desc`, so «پخش تلفظ», «انتخاب‌شده» and the lesson step header are all readable).
+Two traps: in Git Bash on Windows wrap the device path in `MSYS2_ARG_CONV_EXCL='*'`, or
+`/sdcard/ui.xml` is rewritten into a Windows path and the pull fails; and a Compose button can report
+`bounds="[0,0][0,0]"` while being visible — tap a neighbouring label's real bounds instead of
+assuming the bottom of the screen.
+
+This is how the Kitten runtime was confirmed on a phone (§ Phase 5 in
+`docs/audits/remediation-checklist.md`): a tap on «پخش تلفظ» produced a 24 kHz `MediaPlayer` track
+(27,000 frames ≈ 1.1 s) inside the app process. The device's own engine speaks through
+`android.speech.tts.TextToSpeech`, so a `MediaPlayer` track is the downloaded voice's WAV and nothing
+else. It proves the graph ran and the sound started; it cannot say the sentence was intelligible.
+
+## Manual device pass — the downloaded voice (Kitten)
+
+The JVM suite covers the front end, the archive and the report of words the dictionary cannot say;
+four things stay on a phone:
+
+1. **Install.** Settings → «موتور صدا» → the Kitten row offers «دانلود» on a fresh install and, after
+   the share page's download, flips to «آماده — قابل انتخاب». The model is under
+   `adb shell run-as org.token.english ls files/voices/kitten`; nothing is written to `cache/` beyond
+   the per-sentence WAVs.
+2. **Selection.** Tapping «انتخاب» on the Kitten row makes it «انتخاب‌شده», and the choice survives a
+   force-stop (it is a stored engine package, not a session flag).
+3. **Sound.** Tap a speaker (a vocabulary row's «پخش تلفظ» is the shortest path): sound starts from
+   the downloaded voice without a network, and `adb logcat` shows a `MediaPlayer` track for this app.
+4. **A skipped word is visible.** Play a sentence containing a name the dictionary lacks: Settings
+   shows «در آخرین جمله N کلمه خوانده نشد: …» under the selected voice, and the sentence still plays
+   the rest. (No shipped line is known to be outside the dictionary yet, so this is the one step that
+   needs a temporary asset.)
 
 ## Manual device pass — conversation practice
 

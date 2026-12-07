@@ -456,11 +456,16 @@ private fun NavGraphBuilder.progress(navController: NavHostController) {
 
 private fun NavGraphBuilder.settings(navController: NavHostController) {
     composable(Routes.SETTINGS) {
+        // Whether the downloaded voice can speak is a fact about the app's own storage, not about the
+        // phone: the container owns it, and Settings asks again each time it is entered.
+        val container = (LocalContext.current.applicationContext as EnglishApp).container
         SettingsScreen(
             onBack = { navController.popBackStack() },
             onReTakePlacement = { navController.navigate(Routes.PLACEMENT) },
             onOpenPaywall = { navController.navigate(Routes.PAYWALL) },
             onOpenKittenVoice = { navController.navigate(Routes.KITTEN_VOICE) },
+            kittenInstalled = { container.kittenVoiceReady() },
+            kittenUnsaid = container.kittenUnsaid,
         )
     }
     // The Kitten voice is not in the APK: the learner downloads it from the datacenter's own page

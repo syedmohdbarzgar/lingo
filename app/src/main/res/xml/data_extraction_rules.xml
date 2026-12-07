@@ -13,9 +13,14 @@
         <!-- Extracted Vosk model: a copy of an APK asset, ~67 MB, and over the
              Auto Backup cap — excluded so the database is still backed up. -->
         <exclude domain="file" path="vosk/" />
+        <!-- The downloaded Kitten voice (15–30 MB) is not user data: restored it
+             would also be a model from another phone's download, with no proof it
+             is the pinned archive — the app re-verifies a fresh download instead. -->
+        <exclude domain="file" path="voices/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="datastore/" />
         <exclude domain="file" path="vosk/" />
+        <exclude domain="file" path="voices/" />
     </device-transfer>
 </data-extraction-rules>

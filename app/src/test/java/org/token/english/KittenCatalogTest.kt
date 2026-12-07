@@ -82,23 +82,12 @@ class KittenCatalogTest {
         }
     }
 
-    @Test
-    fun `a release build is not offered a voice it cannot use`() {
-        // This is the bug the owner hit: the download worked, the card said the model was installed,
-        // and no Kitten row existed among the engines. With no engine, a release build shows nothing.
-        assertFalse(KittenCatalog.settingsEntryVisible(debugBuild = false))
-        assertFalse(KittenCatalog.settingsEntryExperimental(debugBuild = false))
-    }
 
     @Test
-    fun `a debug build keeps the download, labelled experimental`() {
-        assertTrue("the pipeline is only testable from the app itself", KittenCatalog.settingsEntryVisible(debugBuild = true))
-        assertTrue("and must not pass for a working voice", KittenCatalog.settingsEntryExperimental(debugBuild = true))
-    }
-
-    @Test
-    fun `the voice is not advertised as ready while no engine ships`() {
-        assertFalse(KittenCatalog.ENGINE_AVAILABLE)
-        assertFalse(KittenCatalog.isReady)
+    fun `the voice is advertised as ready now that an engine ships`() {
+        // The engine landed (`OnnxKittenVoice` + the front end); whether it is *usable* is decided per
+        // device and per install by `TtsEnginePlan`, which is why this only says the app has one.
+        assertTrue(KittenCatalog.ENGINE_AVAILABLE)
+        assertTrue("a page plus an engine is what makes the entry real", KittenCatalog.isReady)
     }
 }
