@@ -7,7 +7,8 @@ import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,7 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -39,6 +40,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import org.token.english.core.designsystem.AppMotion
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.AppTheme
 import org.token.english.core.designsystem.component.EnglishText
@@ -65,6 +67,38 @@ internal object SplashHandOff {
     /** True when this platform declares the hand-off from the entered activity. */
     @ChecksSdkIntAtLeast(parameter = 0, api = NEW_API_LEVEL)
     fun usesNewApi(sdk: Int): Boolean = sdk >= NEW_API_LEVEL
+}
+
+/**
+ * The brand mark's arrival, as numbers a test can check.
+ *
+ * The mark was static in practice. It was declared with
+ * `animateFloatAsState(targetValue = 1f)`, and Compose initialises that animatable **at**
+ * its target — so alpha was 1 from the first frame, the target never changed, and the
+ * "one gentle entrance (450ms)" the comment described never played once on any device.
+ * [SplashContent] now drives an [Animatable] from 0, so the entrance is real.
+ *
+ * That also answers the reduced-motion question for this piece (`docs/animation/animation-audit.md`,
+ * finding 4). Because the arrival is a `tween` on the frame clock, Compose's duration scale
+ * — fed by the platform's `ANIMATOR_DURATION_SCALE` — resolves it instantly for a learner whose
+ * animations are off; the old declaration could honour no setting at all, because it never
+ * animated. What the setting still cannot reach is the brand *floor* after it: `MIN_SHOW_MS` is a
+ * `delay`, not motion, and shortening it is the owner's decision (Phase 6).
+ *
+ * Pure and internal so `SplashEntranceTest` can pin the two ends (invisible at 0, settled at 1),
+ * the monotonic growth between them and the token the feature uses.
+ */
+internal object SplashEntrance {
+    /** The one duration the entrance uses — the design token, never a literal in the screen. */
+    const val DURATION_MS: Int = AppMotion.SPLASH_ENTRY_MS
+
+    /** The mark's opacity at [progress]: invisible at the start, opaque once settled. */
+    fun alpha(progress: Float): Float = progress.coerceIn(0f, 1f)
+
+    /** The mark's size at [progress], from the token's floor up to full size. */
+    fun scale(progress: Float): Float =
+        AppMotion.SPLASH_ENTRY_SCALE_FROM +
+            (1f - AppMotion.SPLASH_ENTRY_SCALE_FROM) * alpha(progress)
 }
 
 /**
@@ -152,13 +186,19 @@ class SplashActivity : ComponentActivity() {
         // the theme's onPrimary would go near-black in dark mode.
         val onBrand = colorResource(R.color.white)
 
-        // One gentle entrance (450ms): the mark settles while the bundle seeds.
-        // Motion explains arrival and then holds still — it never gates the task.
-        val entry by animateFloatAsState(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 450),
-            label = "splashEntry",
-        )
+        // One gentle entrance: the mark fades in and settles while the bundle seeds.
+        // Motion explains arrival and then holds still — it never gates the task, and it
+        // is an animation (not a `delay`), so "remove animations" shortens it to nothing.
+        val entry = remember { Animatable(0f) }
+        LaunchedEffect(Unit) {
+            entry.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(
+                    durationMillis = SplashEntrance.DURATION_MS,
+                    easing = FastOutSlowInEasing,
+                ),
+            )
+        }
 
         Box(
             modifier = Modifier
@@ -179,9 +219,12 @@ class SplashActivity : ComponentActivity() {
                     .align(Alignment.Center)
                     .size(SPLASH_LOGO_SIZE)
                     .graphicsLayer {
-                        alpha = entry
-                        scaleX = 0.94f + 0.06f * entry
-                        scaleY = 0.94f + 0.06f * entry
+                        // Read in the layer block, like the page reveal: a running entrance
+                        // invalidates the layer only, never a recomposition or a re-layout.
+                        val progress = entry.value
+                        alpha = SplashEntrance.alpha(progress)
+                        scaleX = SplashEntrance.scale(progress)
+                        scaleY = SplashEntrance.scale(progress)
                     },
             )
 

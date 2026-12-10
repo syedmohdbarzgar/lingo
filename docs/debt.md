@@ -41,12 +41,28 @@
   before. Two honest limits stay: a word outside the 124k dictionary is reported and not said (the
   reference falls back to a BART G2P the app has no runtime for), and the ONNX session itself has no
   JVM test — it is a device check, with the desktop run above as its evidence that the inputs are
-  right. **The runtime is not small, and that is now a measured fact rather than a worry:**
-  `libonnxruntime.so` is 102 MB across the three ABIs (arm64 35 MB, armeabi-v7a 25 MB, x86_64 44 MB),
-  packaged uncompressed by AGP's default, and the debug APK went from 103 MB to 200 MB. Neither a
-  per-ABI split nor compressed `jniLibs` packaging was taken: both are release decisions that change
-  what a store upload contains and how fast the process starts, not something a feature pass may
-  decide on its own. Phonon has no model page at all, and no
+  right.   **The runtime is not small, and the size was paid down on 2026-12-07:** `libonnxruntime.so` is
+  102 MB across the three ABIs (arm64 35 MB, armeabi-v7a 25 MB, x86_64 44 MB), and AGP 8+ packages
+  `.so` files **uncompressed** so an install does not inflate them — so the natives were 137 MB of a
+  210,001,320-byte (200.3 MiB) debug APK. Two changes in `app/build.gradle.kts`:
+  `packaging.jniLibs.useLegacyPackaging = true` compresses them again — **measured** 210,001,320 B →
+  130,202,672 B, i.e. **−79.8 MB (−38 %)**, and `extractNativeLibs="true"` in the merged manifest means
+  the platform unpacks them at install, so the Poco X3 was re-checked after the change: a tap on
+  «پخش تلفظ» still produced the 24 kHz `MediaPlayer` track. The **release** APK was then packaged for
+  real (`:app:packageBazaarRelease`, R8 included, unsigned because there is no `keystore.properties`):
+  **100,667,887 B**, of which the three ABI sets are 17.1 MB (arm64), 15.7 MB (armeabi-v7a) and 20.1 MB
+  (x86_64).
+  **Why compression and not a per-ABI split:** all three stores here take one APK (Play would take an
+  AAB, which is a separate release ritual), so a split either multiplies uploads the release script
+  does not produce or ends in a universal APK at today's size; the only lever that shrinks the single
+  shipped file is what is inside it. A release-only `ndk.abiFilters` meant to drop `x86_64` (20 MB of
+  the shipped file, and no phone has that ABI) was also tried and **measured to be a no-op** — AGP
+  unions the build type's filters with `defaultConfig`'s, and the packaged APK still carried all three —
+  so the block was removed rather than left in as a claim that does not hold. Residuals: the shipped
+  file is still ~100 MB because the runtime is code and deflate finds little in it; x86_64 removal and
+  any real per-ABI packaging need an AAB upload or a split release ritual; and a 100 MB download on
+  metered data in Iran is a product cost no build flag can finish paying — a lighter runtime or a
+  per-device model download would be the next lever. Phonon has no model page at all, and no
   inference engine ships for either downloaded model — so a downloaded archive is verified and unused,
   and the spoken voice stays the device's. The same store API takes a stream
   (`install(file, inputStream)`), so a model copied onto the phone once is verified exactly like a
@@ -416,6 +432,27 @@
   suite proves is the path it cannot open, the classification, the move-aside and the successful seed
   of the container that follows. Real corruption (bad restore, killed write, full disk) still needs a
   device, where the expected behaviour is this card and this confirmation.
+- **A restore keeps the progress and not the preferences — deliberately (v15 §I-9, restore-start
+  pass).** Auto Backup and device transfer carry `english.db` and exclude `datastore/`
+  (`backup_rules.xml`, `data_extraction_rules.xml`): the settings record holds the subscription
+  mirror, and a restored entitlement would be a purchase that never happened on this phone. So
+  `isFirstLaunch`, the chosen CEFR band, the theme, the daily goal, the sound toggle, the reminder
+  hour, the speech pace and the chosen TTS engine all arrive at their defaults, and the launch has
+  to work out what it can from the data rather than from a missing key. Since the restore-start pass
+  it does that for the two facts that change behaviour: the intro is asked only when the database
+  holds nothing a learner did (`LearnerStart.needsIntro` over
+  `ProgressRepository.hasLearnerData`), and the band is re-derived from the furthest lesson the
+  learner actually finished (`LearnerStart.resumeLevel` over
+  `LessonRepository.completedLevels`). What stays a default on purpose: the theme, the goal, the
+  sound toggle, the reminder hour, the pace and the engine choice. They are preferences, not
+  progress — reinstating a reminder hour or a voice engine from another phone would be dressing a
+  guess as a restore. Two residual limits are accepted: a restored learner can find the app looking
+  and sounding "new" until they open Settings once, and the recovered band is a *lower bound* — the
+  furthest lesson finished — not the placement estimate the old phone held, so a learner who had
+  jumped ahead resumes at the last band they actually completed. Both rule files are now read by
+  `BackupContractTest`, so loosening an exclusion — or dropping the manifest's reference to either
+  file — fails the suite instead of surfacing a release later as "my progress vanished".
+
 - **Closed: the finished-dialogue set moved out of the excluded file (Room v9→v10).** Auto Backup
   excludes `datastore/` from cloud backup and device-to-device transfer
   (`backup_rules.xml` for API < 31, `data_extraction_rules.xml` for 31+), and that exclusion stays —
@@ -576,7 +613,9 @@
   double itself.
   **And the count itself was the wrong thing to check.** Once the findings named themselves in the
   annotations, CI's report was the live list: eight libraries had published since this build's pins
-  (`kotlin` 2.2.10→2.5.0 ×2, `robolectric` 4.17→4.18.1, `jna` 5.18.1→5.19.1, `billing` 9.1.0→9.2.0,
+  (`kotlin` 2.2.10→2.5.0 ×2, `robolectric` 4.17→4.18.1, `jna` 5.18.1→5.19.1 — those are the
+  versions **upstream published**, not the pins: the catalog uses `jna` 5.13.0 because vosk-android
+  needs its `@aar` artifact — `billing` 9.1.0→9.2.0,
   two androidx lifecycle 2.11.0→2.11.1, `compose-bom` 2026.09.00→2026.12.00) — no duplicates, and a
   laptop whose metadata cache was cold said four. So the two freshness rules are now **listed but not
   counted**: a release upstream is not a defect here, and a count of them turns every publication into

@@ -248,6 +248,31 @@ class KittenVoiceStore(rootDir: File) {
         }
     }
 
+    /**
+     * The digest of the archive this voice was installed from, or null when nothing is installed.
+     *
+     * An unpacked model has no single file left to measure, so the marker is the only record of which
+     * variant is on disk. Without it a screen can say «مدلی هست» but not *which*, and selecting the
+     * other variant then reports «مدلی روی گوشی نیست» while 15 MB sits in the folder.
+     */
+    fun installedArchive(): String? {
+        val marker = File(directory, ARCHIVE_MARKER)
+        if (!marker.isFile) return null
+        return marker.readText().trim().takeIf { it.isNotEmpty() }
+    }
+
+    /**
+     * What the voice occupies on this phone, in bytes — 0 when nothing is stored.
+     *
+     * Counted from the files, not from the manifest: a partial download, a `.part` file or a model
+     * installed from an older identity all take space, and a screen that reported the manifest's total
+     * would tell a learner their storage is free while 30 MB sits in it.
+     */
+    fun totalBytes(): Long =
+        if (!directory.isDirectory) 0L else directory.walkTopDown()
+            .filter { it.isFile }
+            .sumOf { it.length() }
+
     /** Removes the voice and any half-downloaded file. The device voice is unaffected. */
     fun clear() {
         directory.listFiles()?.forEach { it.delete() }

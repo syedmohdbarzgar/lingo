@@ -2,6 +2,7 @@ package org.token.english
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.data.local.DATABASE_VERSION
@@ -248,11 +249,50 @@ class DocCodeConsistencyTest {
         )
     }
 
+    /**
+     * The app's network surfaces are a promise made in three places — the manifest's `INTERNET`
+     * comment, this README's connectivity section, and the Play data-safety form a reviewer fills
+     * from them — and the Kitten download made two of them stale while AGENTS.md was updated alone.
+     * Nothing caught it because no check read the manifest at all.
+     */
+    @Test
+    fun `the README and the manifest name the same online surfaces`() {
+        val readme = repoFile("../README.md", "README.md").readText()
+        val manifest = repoFile(
+            "../app/src/main/AndroidManifest.xml",
+            "app/src/main/AndroidManifest.xml",
+        ).readText()
+        listOf("README.md" to readme, "AndroidManifest.xml" to manifest).forEach { (name, text) ->
+            assertTrue(
+                "$name must name in-app billing as an online surface — it still has to list the " +
+                    "surfaces `INTERNET` is declared for",
+                text.contains("billing"),
+            )
+            assertTrue(
+                "$name must name the Kitten voice download as an online surface: the `INTERNET` " +
+                    "permission is not billing-only any more, and a data-safety form filled from " +
+                    "this text would be wrong",
+                text.contains("Kitten voice download"),
+            )
+        }
+        assertFalse(
+            "README still claims the only network code paths are the billing SDKs, which stopped " +
+                "being true when the WebView download shipped",
+            readme.contains("only network code paths are the billing SDKs"),
+        )
+    }
+
     @Test
     fun `the guard watches every file this class reads`() {
         val block = docGuardBlock()
         assertTrue("docGuard must declare its inputs", block.contains("inputs.files("))
-        val watched = listOf("AGENTS.md", "README.md", "docs", ".github/workflows/ci.yml")
+        val watched = listOf(
+            "AGENTS.md",
+            "README.md",
+            "docs",
+            ".github/workflows/ci.yml",
+            "app/src/main/AndroidManifest.xml",
+        )
         val missing = watched.filterNot { path -> block.contains("rootProject.file(\"$path\")") }
         assertTrue(
             "docGuard must watch $watched as inputs — an unwatched doc lets an edit report " +
@@ -274,10 +314,7 @@ class DocCodeConsistencyTest {
      * nobody ran.
      */
     private fun suiteCounts(): Pair<Int, Int> {
-        val testRoot = sequenceOf("../app/src/test", "app/src/test")
-            .map(::File)
-            .firstOrNull(File::exists)
-            ?: error("no app/src/test — run tests from the repo root or app/")
+        val testRoot = testRoot()
         // Line-anchored so a string literal that mentions the annotation does not count.
         val annotation = Regex("""(?m)^\s*@Test\b""")
         var classes = 0
@@ -289,6 +326,85 @@ class DocCodeConsistencyTest {
         }
         assertTrue("the source scan found no tests at all — the parser broke", tests > 0)
         return tests to classes
+    }
+
+    /** The JVM test tree, found from either working directory the suite can be started in. */
+    private fun testRoot(): File = sequenceOf("../app/src/test", "app/src/test")
+        .map(::File)
+        .firstOrNull(File::exists)
+        ?: error("no app/src/test — run tests from the repo root or app/")
+
+    /**
+     * Checklist v15 (suite-inventory pass): a suite no doc names is a suite whose reason was never
+     * written down. `ExampleUnitTest` — the Android template's `assertEquals(4, 2 + 2)` — sat in the
+     * tree counting as a class in every number these docs quote while asserting nothing about this
+     * app, and twelve real suites had their reason only inside a group paragraph. This case reads the
+     * file names, so the next orphan fails the fast gate and the fix is one line in `docs/testing.md`.
+     */
+    @Test
+    fun `every test class is named in the testing docs`() {
+        val docs = listOf(
+            "../docs/testing.md" to "docs/testing.md",
+            "../docs/testing-history.md" to "docs/testing-history.md",
+        ).map { (repoPath, modulePath) -> repoFile(repoPath, modulePath).readText() }
+
+        val annotation = Regex("""(?m)^\s*@Test\b""")
+        val classes = testRoot().walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .filter { annotation.containsMatchIn(it.readText()) }
+            .map { it.nameWithoutExtension }
+            .toList()
+
+        assertTrue(
+            "the inventory scan found only ${classes.size} test classes — the reader broke, not the docs",
+            classes.size > 100,
+        )
+        val unnamed = classes.filter { name -> docs.none { it.contains(name) } }.sorted()
+        assertTrue(
+            "these test classes appear in neither docs/testing.md nor docs/testing-history.md; " +
+                "each one needs the reason its pass exists: $unnamed",
+            unnamed.isEmpty(),
+        )
+        assertFalse(
+            "ExampleUnitTest is the template's placeholder (assertEquals(4, 2 + 2)) — it must not come back",
+            classes.contains("ExampleUnitTest"),
+        )
+    }
+
+    /**
+     * No force-unwrap in shipped code (force-unwrap pass).
+     *
+     * Both `!!`s in `app/src/main` were *guarded* — one in a `when` condition three lines above the
+     * tap handler that used it, one behind a `filter { it.level != null }` — which is exactly the
+     * shape that rots: the guard and the use are edited in different places, and the compiler stops
+     * helping at the lambda boundary. Each is now a bound value instead, and this case keeps the count
+     * at zero so the next one is a decision rather than a habit.
+     *
+     * Comments and string literals are stripped first: a `!!` in prose is not code.
+     */
+    @Test
+    fun `main sources hold no force-unwrap`() {
+        val root = sequenceOf("../app/src/main", "app/src/main")
+            .map(::File)
+            .firstOrNull(File::isDirectory)
+            ?: error("no app/src/main — the force-unwrap gate would be blind")
+        val identifier = Regex("""\w!!""")
+
+        val offenders = root.walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .flatMap { file ->
+                file.readLines().mapIndexedNotNull { index, raw ->
+                    val code = raw.substringBefore("//").replace(Regex("\"[^\"]*\""), "\"\"")
+                    if (identifier.containsMatchIn(code)) "${file.name}:${index + 1}" else null
+                }
+            }
+            .toList()
+
+        assertTrue(
+            "these shipped lines force-unwrap; bind the value (or say why it cannot be null): " +
+                offenders.joinToString(),
+            offenders.isEmpty(),
+        )
     }
 
     @Test

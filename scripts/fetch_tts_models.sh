@@ -2,8 +2,11 @@
 #
 # Fetch the model files the app can speak with, into `models/` (never committed).
 #
-# Three engines, three sets of files, all under licences that allow redistribution:
-#   * Kitten TTS 2 nano / pico — Apache-2.0, English ONNX (int8 + int4), voices, G2P;
+# Three engines, three sets of files, and their terms are NOT the same:
+#   * Kitten TTS 2 nano / pico — the KittenML *code* is Apache-2.0, but these **weights** are under
+#     the Stellon Labs Community Licence (free for research/non-commercial, commercial use requires
+#     registration and ends past $1M revenue or funding, and §IV(a) requires attribution). Fetching
+#     them here is for local testing; redistributing them is the owner's decision, not this script's;
 #   * Phonon 31m English — Apache-2.0, the q8 GGUF the Rust/C++ runtime reads.
 # Google's engine is the phone's own TTS service: there is nothing to download for it.
 #

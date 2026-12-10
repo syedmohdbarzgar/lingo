@@ -62,6 +62,34 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun `nothing is drawn until the settings record lands`() {
+        // The screen guards `loadFailed` and used to guard nothing else, so a cold open drew a whole
+        // page of defaults — A1, 19:00, sound on — and swapped them when the read landed.
+        val loading = org.token.english.feature.settings.SettingsUiState()
+        assertFalse("the default state is loading, and it may not draw a body", loading.isReady)
+        assertEquals("and it holds no settings to draw", null, loading.settings)
+
+        val ready = loading.copy(isLoading = false, settings = testSettings())
+        assertTrue("the record has arrived", ready.isReady)
+
+        val failed = loading.copy(isLoading = false, loadFailed = true)
+        assertFalse("a failed read shows the error, not a body of defaults", failed.isReady)
+    }
+
+    @Test
+    fun `the screen becomes ready with the stored settings, and not ready when the read fails`() {
+        val h = Harness()
+        val ready = h.build()
+        assertTrue("the fake answers immediately, so the body may draw", ready.state.value.isReady)
+
+        val failing = Harness()
+        failing.settings.failSettingsWith = IllegalStateException("unreadable settings")
+        val failed = failing.build()
+        assertFalse("a throw is not a body", failed.state.value.isReady)
+        assertTrue("and the screen says why", failed.state.value.loadFailed)
+    }
+
+    @Test
     fun `the reminder toggle is persisted and reaches the screen`() {
         val h = Harness()
         val vm = h.build()

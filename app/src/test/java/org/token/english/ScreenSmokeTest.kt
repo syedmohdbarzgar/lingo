@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,6 +55,8 @@ import org.token.english.feature.paywall.PaywallScreen
 import org.token.english.feature.paywall.PaywallViewModel
 import org.token.english.feature.review.ReviewScreen
 import org.token.english.feature.review.ReviewViewModel
+import org.token.english.feature.settings.SettingsScreen
+import org.token.english.feature.settings.SettingsViewModel
 import org.token.english.core.designsystem.AppTheme
 
 /**
@@ -614,5 +617,51 @@ class ScreenSmokeTest {
         compose.onNodeWithText("دریافت زریبار از کافه بازار")
             .performScrollTo()
             .assertIsDisplayed()
+    }
+
+    /**
+     * Settings before its record arrives (settings-loading pass): the page must not be drawn from
+     * defaults. The state was pinned in `SettingsViewModelTest`; this is the screen half — the part
+     * that test could not reach, because `SettingsScreen` had no `vm` seam and the real factory
+     * answers before the first frame.
+     */
+    @Test
+    fun `settings draws no switch until its record lands`() {
+        val settings = FakeSettingsRepository()
+        val gate = CompletableDeferred<Unit>()
+        settings.settingsGate = gate
+        val vm = SettingsViewModel(
+            settingsRepository = settings,
+            progressRepository = FakeProgressRepository(),
+            knowledgeRepository = FakeKnowledgeRepository(),
+            conversationRepository = FakeConversationRepository(),
+            voiceNote = FakeVoiceNote(),
+            companionStatus = MutableStateFlow(CompanionStatus.ABSENT),
+            refreshCompanion = { false },
+            accessTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                SettingsScreen(
+                    onBack = {},
+                    onReTakePlacement = {},
+                    onOpenPaywall = {},
+                    vm = vm,
+                )
+            }
+        }
+
+        compose.onNodeWithText("در حال خواندن تنظیمات…").assertIsDisplayed()
+        compose.onNodeWithText("سطح یادگیری")
+            .assertDoesNotExist() // the invented A1 page is not drawn before the read
+
+        gate.complete(Unit)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("سطح یادگیری")
+            .performScrollTo()
+            .assertExists()
+        compose.onNodeWithText("در حال خواندن تنظیمات…").assertDoesNotExist()
     }
 }

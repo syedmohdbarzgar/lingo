@@ -47,6 +47,9 @@ class ContentSeederTest {
         override suspend fun getLesson(id: String): LessonEntity? = lessons[id]
         override fun observeLessonStates(): Flow<List<LessonStateEntity>> = flowOf(emptyList())
         override fun observeCompletedLessonCount(): Flow<Int> = flowOf(0)
+
+        /** No learner state here: this fake only ever holds the seeder's content writes. */
+        override suspend fun completedLessonLevels(): List<String> = emptyList()
         override suspend fun ensureLessonState(lessonId: String) = Unit
         override suspend fun updateLessonIndex(lessonId: String, index: Int) = Unit
         override suspend fun markLessonCompleted(lessonId: String, at: Long) = Unit

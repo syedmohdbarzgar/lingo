@@ -14,7 +14,7 @@
 | `libvosk.so` × 3 ABIs | ≈ 30.1 MB | same |
 | Debug code (3 dex) | ≈ 69.6 MB | same |
 | Content JSON | 1.95 MB | same |
-| Unit suite wall time | ~4–6 min warm, 1014 tests / 108 classes | `./gradlew :app:testBazaarDebugUnitTest` |
+| Unit suite wall time | ~4–6 min warm, 1064 tests / 114 classes | `./gradlew :app:testBazaarDebugUnitTest` |
 | Lint | 0 errors, 8 accepted warnings | `./gradlew :app:lintBazaarDebug` + `node scripts/lint_budget.mjs` |
 
 Those are build-time facts. They say nothing about frames.
@@ -46,6 +46,46 @@ on the reference device, and the splash's 8 s ceiling (`MAX_WAIT_MS`) has real h
 StrictMode (debug) reports `DiskReadViolation` entries of 6–11 ms on the main thread during that
 start — small individually, and the 2.5 s main-thread message MIUI's slow-looper warning names is the
 first composition, not one flagged read.
+
+## Cold start split into its two halves (2026-12-08, Redmi Note 7, API 29, debug, seeded)
+
+`am start -W` reports the **first frame**, which here is the splash — so one number hid the brand floor.
+Three cold launches (`am force-stop` before each, `ActivityTaskManager: Displayed` timestamps for both
+activities):
+
+| Run | `TotalTime` (first frame) | `MainActivity` drawn | Time to Home |
+|---|---|---|---|
+| 1 | 884 ms | 1663 ms after the splash | 2.55 s |
+| 2 | 571 ms | 1659 ms after the splash | 2.23 s |
+| 3 | 563 ms | 1659 ms after the splash | 2.22 s |
+
+So the brand is visible after ~0.56 s, and Home appears **1.66 s later** — `MIN_SHOW_MS` (1500 ms) plus
+the cross-fade. Time-to-Home is ≈ 2.2 s, of which **~68 % is the deliberate hold**, not work. No seeding
+ran in these launches (v82 already on disk); a fresh install adds its 1.1–1.6 s on top, which is why
+the earlier `verify_device.sh` figure for this phone (3676 ms) is larger — it measured to Home on a
+first launch that seeded.
+
+**One measurement trap, found 2026-12-08:** the first launches after `scripts/install_debug.sh`
+measured 3717 / 3691 / 3660 / 3671 / 3692 ms for the splash's first frame — 4× the numbers above, with
+no change to the launch path. The fresh install had left ART without compiled code for the new APK:
+after `adb shell cmd package compile -m speed -f org.token.english` the same build measured
+**584 / 589 ms** (two `am start -W` runs). A post-install cold start is therefore not comparable to a
+warm one, and ~3.7 s must never be read as a regression.
+
+**Re-measured 2026-12-09, eight passes later (phases 9–16: the start decision from the database, the
+backup-contract test, the companion-read gate, Home's greeting, Settings' loading branch).** Same
+phone, same debug build, seeded, `datastore` already marked "first launch done". Three cold launches
+measured **3697 / 3691 / 3714 ms**; after
+`adb shell cmd package compile -m speed -f org.token.english` the same build measured
+**608 / 605 / 597 ms**. Both ranges sit on top of the 2026-12-08 ones (+37 ms at most on the
+interpreted end, +8…19 ms on the compiled one): no pass in between moved the launch outside its own
+noise, and the 3.7 s figure is still the ART trap, not a regression. What this round did **not**
+measure: a launch that seeds (needs cleared app data), time-to-Home on this build, and the 1500 ms
+splash hold — the passes since 2026-12-08 did not touch the hold, and no measurement repeated it.
+
+**That is the review item, not a verdict**: the floor is a brand choice, and the evidence that would
+justify keeping it is a first-install symptom (a white flash, an empty Home), never a warm-start
+number. Removing it would put this phone near 0.7 s to Home and reduce nothing else.
 
 ## The same pass, on the reference device: `verify_device.sh bazaar --require-device`
 

@@ -643,11 +643,17 @@ private fun TodayPlanCard(
                 // A retest is a focused block on the node it names, not the lesson
                 // the day happens to point at (chapter 1).
                 lead.type == org.token.english.domain.model.LearningActionType.RETEST &&
-                    lead.lessonId != null && lead.itemId != null -> PrimaryButton(
-                    text = "بازآزمایی ${lead.titleFa}",
-                    onClick = { onOpenFocus(lead.lessonId!!, lead.itemId!!) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    lead.lessonId != null && lead.itemId != null -> {
+                    // Bound here, not inside the lambda: a `!!` in a tap handler is a crash the
+                    // compiler stops protecting the moment the guard and the use drift apart.
+                    val lessonId = lead.lessonId
+                    val itemId = lead.itemId
+                    PrimaryButton(
+                        text = "بازآزمایی ${lead.titleFa}",
+                        onClick = { onOpenFocus(lessonId, itemId) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 else -> plan.nextLesson?.let { lesson ->
                     PrimaryButton(
                         text = "شروع درس: ${lesson.titleFa}",

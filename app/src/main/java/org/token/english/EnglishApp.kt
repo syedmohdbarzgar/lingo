@@ -88,7 +88,13 @@ class EnglishApp : Application() {
         // failed write becomes ContentStatus.FAILED — Home renders it with a retry
         // (retrying from here used to log and continue, leaving a fresh install on an
         // empty Home with nothing said).
-        appScope.launch { container.seedContent() }
+        // The start decision comes after the seed: it reads the restored database (does this
+        // install hold learner evidence? which band did it finish?) and, on a restore, writes the
+        // answer down so the next launch does not repeat it (`v15 §I-9`).
+        appScope.launch {
+            container.seedContent()
+            container.resolveStart()
+        }
         // Keep the hot sound flag in sync for the (non-suspend) audio helper,
         // and (un)schedule the daily reminder from its persisted flag — one
         // place for both normal starts and post-reboot re-application.

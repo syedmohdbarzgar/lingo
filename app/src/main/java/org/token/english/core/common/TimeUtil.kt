@@ -66,5 +66,22 @@ object TimeUtil {
         return streak
     }
 
+    /**
+     * The Persian greeting Home's top bar shows for an hour of the day (`0..23`).
+     *
+     * The night runs across midnight, and that is the case the old inline `when` got wrong: it read
+     * "before 12 is morning", so 00:30 was greeted with «صبح بخیر» — a learner who opened the app at
+     * 12:30 AM was told «صبح بخیر» while the clock in the same status bar said ۱۲:۳۰. Morning now starts
+     * at 05:00, which is where the night ends in the same string the app already used for it.
+     *
+     * Hours outside `0..23` are folded instead of trusted, so a bad clock value cannot produce a
+     * greeting the app has no wording for.
+     */
+    fun greetingFa(hourOfDay: Int): String = when (Math.floorMod(hourOfDay, 24)) {
+        in 5..11 -> "صبح بخیر"
+        in 12..17 -> "عصر بخیر"
+        else -> "شب بخیر"
+    }
+
     private fun calendar(time: Long): Calendar = Calendar.getInstance().apply { timeInMillis = time }
 }

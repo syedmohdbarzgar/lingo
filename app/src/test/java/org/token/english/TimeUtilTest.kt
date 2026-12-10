@@ -32,6 +32,30 @@ class TimeUtilTest {
     }
 
     @Test
+    fun `the greeting calls midnight the night, not the morning`() {
+        // The phone that reported it: 12:30 AM, and the top bar said «صبح بخیر» while the status bar
+        // beside it said ۱۲:۳۰. Night runs across midnight, which the old inline `hour < 12` forgot.
+        assertEquals("شب بخیر", TimeUtil.greetingFa(0))
+        assertEquals("شب بخیر", TimeUtil.greetingFa(3))
+        assertEquals("شب بخیر", TimeUtil.greetingFa(23))
+    }
+
+    @Test
+    fun `the greeting's boundaries are 5, 12 and 18`() {
+        assertEquals("شب بخیر", TimeUtil.greetingFa(4))
+        assertEquals("صبح بخیر", TimeUtil.greetingFa(5))
+        assertEquals("صبح بخیر", TimeUtil.greetingFa(11))
+        assertEquals("عصر بخیر", TimeUtil.greetingFa(12))
+        assertEquals("عصر بخیر", TimeUtil.greetingFa(17))
+        assertEquals("شب بخیر", TimeUtil.greetingFa(18))
+        // An hour the clock cannot report still gets a greeting, not a crash or a blank: 25 folds to
+        // 01:00 and -3 folds to 21:00, so both land in the night half of the day.
+        assertEquals("شب بخیر", TimeUtil.greetingFa(25))
+        assertEquals("شب بخیر", TimeUtil.greetingFa(-3))
+        assertEquals("صبح بخیر", TimeUtil.greetingFa(-19)) // folds to 05:00
+    }
+
+    @Test
     fun `streak breaks on a gap`() {
         val today = TimeUtil.dateKey(1_759_300_000_000L)
         val twoDaysAgo = TimeUtil.previousDateKey(TimeUtil.previousDateKey(today))

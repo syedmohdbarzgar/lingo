@@ -112,6 +112,28 @@ data class TtsEnginePlan(
 ) {
     val recommended: TtsEngineOption? get() = options.firstOrNull { it.recommended }
 
+    /**
+     * True when something on this phone can speak right now.
+     *
+     * The case this answers is a Huawei with no Google engine and a voice that was never downloaded:
+     * every row is refused, each with its own reason, and the screen used to leave the learner to add
+     * those reasons up themselves. One flag, one sentence.
+     */
+    val speaksToday: Boolean get() = options.any { it.playable }
+
+    /**
+     * True when a download would give this phone a voice.
+     *
+     * Only Kitten counts: its runtime ships in the app, so a verified model is a voice. Phonon is
+     * downloadable and still silent (no inference engine for it), and counting it here would promise a
+     * path that ends in the same silence.
+     */
+    val speaksAfterDownload: Boolean
+        get() = option(TtsEngineKind.KITTEN).let { it.playable || it.downloadable }
+
+    /** Nothing speaks now and nothing a download could add: the phone has no voice at all. */
+    val hasNoPath: Boolean get() = !speaksAfterDownload
+
     fun option(kind: TtsEngineKind): TtsEngineOption = options.first { it.kind == kind }
 
     companion object {

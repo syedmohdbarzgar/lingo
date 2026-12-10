@@ -92,6 +92,13 @@ class TtsAudioPlayer(
      * the voice and the container hold, so it carries the report across.
      */
     private val onSkippedWords: (List<String>) -> Unit = {},
+    /**
+     * Told when the downloaded voice was chosen, claimed to be ready, and then produced no sound.
+     *
+     * A screen has to say something: the row in Settings still reads «آماده» because the files are on
+     * disk, so only the runtime knows the model is not speaking.
+     */
+    private val onVoiceFault: () -> Unit = {},
 ) : AudioPlayer {
 
     /** Held so a rebuilt engine can be created after the first one was shut down. */
@@ -290,6 +297,8 @@ class TtsAudioPlayer(
                 onDone = { finishRequest(failed = false) },
                 onError = { finishRequest(failed = true) },
                 onSkipped = onSkippedWords,
+                // The voice produced nothing: this sentence and the engine both end here.
+                onUnavailable = { localVoiceProducedNothing() },
             )
             return
         }
@@ -304,6 +313,27 @@ class TtsAudioPlayer(
         speechRate = rate
         // Live engine: the change is heard on the next sentence, not after a restart.
         tts?.setSpeechRate(rate)
+    }
+
+    /**
+     * The chosen voice could not speak a sentence it was asked for.
+     *
+     * The model passed `isReady` — the graph, the dictionary and the voices are all on disk — so the
+     * files being present is no longer evidence that the voice works. What a learner experienced
+     * until this existed was **silence**: `onDone` + `onError` were reported and the screen kept
+     * showing a play button, because `isEnglishAvailable` still said `true`. Silence is
+     * indistinguishable from a broken app, so the session stops offering this voice: it is released,
+     * availability drops to `false` (every screen already answers that with the transcript and the
+     * engine card), and the container is told so Settings can say the model needs downloading again
+     * instead of claiming «آماده».
+     */
+    private fun localVoiceProducedNothing() {
+        localVoice?.release()
+        localVoice = null
+        ready = false
+        _isEnglishAvailable.value = false
+        finishRequest(failed = true)
+        onVoiceFault()
     }
 
     /** Engine died between init and speak — treat as a failed request. */

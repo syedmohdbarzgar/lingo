@@ -169,8 +169,15 @@ fun AppNavGraph(startDestination: String) {
         .collectAsStateWithLifecycle(initialValue = null)
     // Free-access companion (org.token.zaribar): while it is installed the app is
     // unlocked without a purchase, so gating must consider it too.
-    val companionInstalled by remember { app.container.companionInstalled }
-        .collectAsStateWithLifecycle(initialValue = false)
+    //
+    // The status is read here, not `container.companionInstalled`: that one is a
+    // `stateIn(WhileSubscribed)` wrapper whose value starts `false` and whose mapper only runs once a
+    // collector arrives, so on the first frame of a launch it says "no companion" even after the
+    // lookup has answered — which is the redirect the device kept showing (`paywall (redirected)` at
+    // 166 ms, then the paywall's own «اشتراک رایگان زریبار» block). The raw status has no such lag.
+    val companionStatus by remember { app.container.companionStatus }
+        .collectAsStateWithLifecycle(initialValue = org.token.english.core.billing.CompanionStatus.ABSENT)
+    val companionInstalled = companionStatus == org.token.english.core.billing.CompanionStatus.TRUSTED
     // Entitlement depends on wall-clock time, but the flow only emits when the
     // stored values change — tick `now` so a subscription that lapses mid-session
     // locks the app without waiting for a restart.
@@ -188,7 +195,11 @@ fun AppNavGraph(startDestination: String) {
             companionAppInstalled = companionInstalled,
         )
     }
-    val locked = accessLevel == org.token.english.core.billing.AccessLevel.LOCKED
+    // Not before the companion lookup has answered: its flow starts at `false`, and treating that as
+    // "no companion" opened the paywall over a granted install on every launch (`LockGate.locked`).
+    val companionKnown by remember { app.container.companionResolved }
+        .collectAsStateWithLifecycle(initialValue = false)
+    val locked = LockGate.locked(accessLevel, companionKnown)
     val paywallOpen = currentRoute == Routes.PAYWALL
     val lockExempt = LockGate.exempts(currentRoute)
     // A locked learner who deliberately closed the paywall rests on Home instead
@@ -466,6 +477,8 @@ private fun NavGraphBuilder.settings(navController: NavHostController) {
             onOpenKittenVoice = { navController.navigate(Routes.KITTEN_VOICE) },
             kittenInstalled = { container.kittenVoiceReady() },
             kittenUnsaid = container.kittenUnsaid,
+            kittenFault = container.kittenFault,
+            onClearKittenFault = { container.kittenFault.value = false },
         )
     }
     // The Kitten voice is not in the APK: the learner downloads it from the datacenter's own page

@@ -411,7 +411,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1014 unit tests across 108 classes. The pure cores carry the most weight — review scheduling,
+1064 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and subscription math, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,
@@ -479,8 +479,12 @@ false signal. UI changes rely on manual verification on a device, or on
 ## Connectivity
 
 The app is **offline-first, not offline-only**. The learning core runs entirely from Room and
-DataStore and must keep working with no network at all. `INTERNET` is currently used only by in-app
-billing, and the only network code paths are the billing SDKs.
+DataStore and must keep working with no network at all. `INTERNET` has exactly two users, both
+started by the learner and neither on the learning path: in-app billing (the store SDK), and the
+optional **Kitten voice download** in Settings — a `WebView` on the owner's `my.files.ir` page plus
+the file transfer, whose bytes are accepted only when size and SHA-256 match the identity pinned in
+the build (`KittenCatalog`). With neither started, nothing leaves the device; the Android manifest
+states the same two surfaces.
 
 Suspended — needs backend/server infrastructure, not just connectivity:
 
@@ -556,13 +560,14 @@ Nothing here is committed to a date; it is the order in which the pieces make se
   evidence format and the `PRODUCTION` dimension — with six items, one per level, each written from
   its lesson's own words and grammar tip. What it cannot do is judge the prose: it checks the shape
   that was asked for, not whether the text is correct, relevant or well written
-  ([`docs/debt.md`](debt.md)), so the type grows by authoring, never by bulk generation.- Pronunciation scoring, deeper than the verdict. The lesson's `speaking` item goes through the same
+  ([`docs/debt.md`](docs/debt.md)), so the type grows by authoring, never by bulk generation.
+- Pronunciation scoring, deeper than the verdict. The lesson's `speaking` item goes through the same
   offline recogniser as the dialogue (a said-back take is graded, `NEAR` counts, `RETRY` claims
   nothing), the same capture is kept as audio so the learner hears exactly the words that were
   judged — on the lesson's card **and** on every dialogue turn, which offers its own recording back
   under the transcript — and the verdict now comes with **word-level feedback**: the take is marked
   against the model sentence and the content words the device did not hear are named (
-  [`docs/debt.md`](debt.md)). What is still missing is the sound rather than the word: a take is
+  [`docs/debt.md`](docs/debt.md)). What is still missing is the sound rather than the word: a take is
   matched, not *scored*, so «نزدیک» never means a phoneme was wrong and no mark says a word was said
   badly. That needs a different engine — phoneme-level scoring, or a cloud service the connectivity
   policy keeps suspended.

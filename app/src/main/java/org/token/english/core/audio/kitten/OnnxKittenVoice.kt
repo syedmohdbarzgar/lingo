@@ -3,7 +3,6 @@ package org.token.english.core.audio.kitten
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
-import java.io.Closeable
 import java.io.File
 import java.nio.FloatBuffer
 import java.nio.LongBuffer
@@ -24,7 +23,7 @@ import java.nio.LongBuffer
 class OnnxKittenVoice(
     private val library: KittenModelLibrary,
     private val cacheDir: File,
-) : Closeable {
+) : KittenSynthesizer {
 
     private val config: KittenModelLibrary.Config? = library.config()
     private val vocab: Map<String, Int>? = library.vocab()
@@ -41,7 +40,7 @@ class OnnxKittenVoice(
     private var styles: Map<String, FloatMatrix> = emptyMap()
 
     /** True when the archive holds everything synthesis reads. */
-    val isReady: Boolean
+    override val isReady: Boolean
         get() {
             val config = config ?: return false
             if (vocab == null || lexicon == null) return false
@@ -54,7 +53,7 @@ class OnnxKittenVoice(
      * A false `spoken` leaves the caller with nothing to play; [KittenSynthesis.skipped] is meaningful
      * even then, because "the voice read three of your four words" is the answer a learner needs.
      */
-    fun synthesize(text: String, voiceKey: String?, speed: Float, output: File): KittenSynthesis {
+    override fun synthesize(text: String, voiceKey: String?, speed: Float, output: File): KittenSynthesis {
         val config = config ?: return KittenSynthesis.Failed
         val alphabet = vocab ?: return KittenSynthesis.Failed
         val phonemizer = phonemizer ?: return KittenSynthesis.Failed
@@ -138,10 +137,4 @@ class OnnxKittenVoice(
         const val LEXICON_FILE = "g2p-cmu_misaki_us.json"
     }
 
-    /** One sentence's outcome: whether a WAV was written, and the words the dictionary could not say. */
-    data class KittenSynthesis(val spoken: Boolean, val skipped: List<String>) {
-        companion object {
-            val Failed = KittenSynthesis(spoken = false, skipped = emptyList())
-        }
-    }
 }

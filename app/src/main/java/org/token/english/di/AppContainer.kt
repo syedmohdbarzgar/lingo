@@ -151,6 +151,7 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
             initialEnginePackage = ttsEngine,
             localVoiceProvider = ::downloadedVoice,
             onSkippedWords = { words -> kittenUnsaid.value = words },
+            onVoiceFault = { kittenFault.value = true },
         )
     }
     val audioPlayer: AudioPlayer by audioPlayerDelegate
@@ -164,6 +165,16 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
      */
     val kittenUnsaid: kotlinx.coroutines.flow.MutableStateFlow<List<String>> =
         kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+
+    /**
+     * True once the downloaded voice failed to produce a sentence it said it could read.
+     *
+     * The files are still on disk, so Settings' own state would keep calling the model «آماده»: this
+     * is the one fact only the runtime has. Cleared when the learner picks the voice again or a fresh
+     * download lands, because both are reasons to try it once more.
+     */
+    val kittenFault: kotlinx.coroutines.flow.MutableStateFlow<Boolean> =
+        kotlinx.coroutines.flow.MutableStateFlow(false)
 
     /**
      * The downloaded voice, created once and then reused.
@@ -313,6 +324,19 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
             initialValue = false,
         )
 
+    private val _companionResolved = MutableStateFlow(false)
+
+    /**
+     * True once [refreshCompanionInstalled] has answered at least once — successfully or not.
+     *
+     * The lock gate waits for this before it can call an install locked (`LockGate.locked`): the
+     * companion answer needs a `PackageManager` lookup and arrives after the stored subscription, and
+     * its flow starts at `false`, which on the device opened the paywall over an install that already
+     * had the free grant. Set even on failure, so a lookup that throws locks the app as it did before
+     * rather than holding it open.
+     */
+    val companionResolved: StateFlow<Boolean> = _companionResolved.asStateFlow()
+
     /** PackageManager lookup; never throws. Cheap enough to re-run on resume. */
     suspend fun refreshCompanionInstalled(): Boolean = withContext(Dispatchers.IO) {
         val status = runCatching {
@@ -327,6 +351,7 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
             }
         }.getOrDefault(org.token.english.core.billing.CompanionStatus.ABSENT)
         _companionStatus.value = status
+        _companionResolved.value = true
         status == org.token.english.core.billing.CompanionStatus.TRUSTED
     }
 
@@ -396,6 +421,52 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
     val contentSeeded: StateFlow<Boolean> = _contentStatus
         .map { it != ContentStatus.LOADING }
         .stateIn(appScope, SharingStarted.Eagerly, false)
+
+    private val _startsOnboarding = MutableStateFlow<Boolean?>(null)
+
+    /**
+     * Whether this launch opens on the intro — `null` until [resolveStart] has read the database.
+     *
+     * `MainActivity` treats `null` like a settings read that has not landed yet (the branded
+     * spinner), so a launch never flashes Home before deciding it should greet a new learner.
+     */
+    val startsOnboarding: StateFlow<Boolean?> = _startsOnboarding.asStateFlow()
+
+    /**
+     * Decides the screen a launch begins on, once, after the bundle has been seeded (`v15 §I-9`).
+     *
+     * Auto Backup carries `english.db` and not `datastore/`, so a restored phone has the learner's
+     * whole history and a settings record that says "first launch". The decision is therefore taken
+     * from the data, not the flag alone: a restored install is written down as onboarded (so the
+     * next launch takes the cheap path) and resumes at the band of the furthest lesson it finished,
+     * instead of opening the intro — and the placement test it leads to — over a restored profile.
+     *
+     * Every read is guarded: failing to answer is not a reason to crash the launch, and `null` here
+     * is only "not read yet", so a failure falls back to the flag's own answer.
+     */
+    suspend fun resolveStart() {
+        val settings = runCatchingCancellable { settingsRepository.settings.first() }.getOrElse { error ->
+            android.util.Log.w("AppContainer", "start decision could not read settings", error)
+            _startsOnboarding.value = false
+            return
+        }
+        if (!settings.isFirstLaunch) {
+            _startsOnboarding.value = false
+            return
+        }
+        val restored = runCatchingCancellable { progressRepository.hasLearnerData() }
+            .getOrDefault(false)
+        if (restored) {
+            // Written down, so the restored install stops paying for this read on every launch.
+            runCatchingCancellable { lessonRepository.completedLevels() }.getOrNull()
+                ?.let(org.token.english.domain.engine.LearnerStart::resumeLevel)
+                ?.let { band -> runCatchingCancellable { settingsRepository.setLevel(band) } }
+            runCatchingCancellable { settingsRepository.completeFirstLaunch() }
+            android.util.Log.i("LingoStart", "restored learner: intro skipped, band from the database")
+        }
+        _startsOnboarding.value =
+            org.token.english.domain.engine.LearnerStart.needsIntro(settings.isFirstLaunch, restored)
+    }
 
     /**
      * Writes the curriculum bundle into Room and records the outcome. Never throws:

@@ -2,6 +2,7 @@ package org.token.english
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.core.audio.kitten.KittenFile
@@ -10,6 +11,8 @@ import org.token.english.core.audio.kitten.KittenManifest
 import org.token.english.core.audio.kitten.KittenVoiceStore
 import java.io.File
 import java.nio.file.Files
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 /**
  * The Kitten voice's download half, on the host JVM: what the manifest may say, where a file may
@@ -130,6 +133,60 @@ class KittenVoiceStoreTest {
         }
         assertTrue(KittenManifest.isSafeName("model.onnx"))
         assertTrue(KittenManifest.isSafeName("config.v2.json"))
+    }
+
+    @Test
+    fun `the marker says which archive this voice came from`() {
+        // An unpacked model has no file left to measure, so the marker is the only record of which
+        // variant is on disk — and without it the screen cannot answer «كدام نسخه؟».
+        val root = tempRoot()
+        val store = KittenVoiceStore(root)
+        assertNull("nothing installed, nothing to name", store.installedArchive())
+
+        val archive = Files.createTempFile("voice", ".zip").toFile()
+        ZipOutputStream(archive.outputStream()).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("model.onnx"))
+            zip.write(ByteArray(32) { 4 })
+            zip.closeEntry()
+        }
+        val file = KittenFile(
+            name = "voice.zip",
+            bytes = archive.length(),
+            sha256 = KittenVoiceStore.sha256(archive),
+        )
+        assertTrue("the archive installs", store.installArchive(file, archive))
+
+        assertEquals("the digest of the archive it came from", file.sha256, store.installedArchive())
+
+        store.clear()
+        assertNull("and a deleted voice names nothing", store.installedArchive())
+    }
+
+    @Test
+    fun `the storage a voice takes is counted from the files`() {
+        // A learner deciding whether to keep a 30 MB model needs the real number: a partial download
+        // and a stale `.part` take space too, and the manifest's total would not count either.
+        val root = tempRoot()
+        val store = KittenVoiceStore(root)
+        assertEquals("nothing stored, nothing counted", 0L, store.totalBytes())
+
+        val manifest = manifestFor("model.onnx" to ByteArray(64) { 1 })
+        val file = manifest.files.single()
+        store.destinationOf(file).apply {
+            parentFile?.mkdirs()
+            writeBytes(ByteArray(64) { 1 })
+        }
+        assertEquals("the installed model's own size", 64L, store.totalBytes())
+
+        store.temporaryFor("extra.onnx").writeBytes(ByteArray(16) { 2 })
+        assertEquals(
+            "a leftover temporary file is still space on the phone",
+            80L,
+            store.totalBytes(),
+        )
+
+        store.clear()
+        assertEquals("and a deleted voice frees it", 0L, store.totalBytes())
     }
 
     @Test

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -71,6 +72,7 @@ import org.token.english.core.designsystem.component.AppChip
 import org.token.english.core.designsystem.component.AppEmptyState
 import org.token.english.core.designsystem.component.AppSwitch
 import org.token.english.core.designsystem.component.EnglishText
+import org.token.english.core.designsystem.component.InfoBanner
 import org.token.english.core.designsystem.component.levelTint
 import org.token.english.core.designsystem.component.OutlinedActionButton
 import org.token.english.core.designsystem.component.PrimaryButton
@@ -105,8 +107,17 @@ fun SettingsScreen(
     kittenInstalled: () -> Boolean = { false },
     /** The words the downloaded voice could not pronounce in the last sentence (see `AppContainer`). */
     kittenUnsaid: StateFlow<List<String>>? = null,
+    /** True once the downloaded voice was chosen and produced no sound (see `AppContainer`). */
+    kittenFault: StateFlow<Boolean>? = null,
+    /** Choosing the voice again is a reason to try it once more. */
+    onClearKittenFault: () -> Unit = {},
+    /**
+     * The screen's state holder, as a parameter for the same reason Home, Lesson and Review take
+     * one: `ScreenSmokeTest` builds it from fakes, and the loading state cannot be reached any other
+     * way — the real factory answers before the first frame.
+     */
+    vm: SettingsViewModel = viewModel(factory = settingsViewModelFactory()),
 ) {
-    val vm: SettingsViewModel = viewModel(factory = settingsViewModelFactory())
     val state by vm.state.collectAsStateWithLifecycle()
     var showResetDialog by remember { mutableStateOf(false) }
     var showReminderTimeDialog by remember { mutableStateOf(false) }
@@ -157,6 +168,31 @@ fun SettingsScreen(
                     actionText = "تلاش دوباره",
                     onAction = vm::retry,
                 )
+            }
+            return@Scaffold
+        }
+
+        // Same rule, one step earlier: a switch drawn before the record lands is a default being
+        // passed off as the learner's choice. Wait for the read instead of flashing level A1 and
+        // 19:00 over it (`SettingsUiState.isReady`).
+        if (!state.isReady) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    CircularProgressIndicator()
+                    Text(
+                        text = "در حال خواندن تنظیمات…",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             return@Scaffold
         }
@@ -295,6 +331,24 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
+                    // One sentence for the phone that has nothing: a Huawei with no Google engine is
+                    // refused by every row below, each for its own reason, and a learner reading three
+                    // reasons has to work out that the answer is «صدایی نیست». Both cases name the way
+                    // out — download the small model, or keep the lesson silent on a phone that cannot
+                    // run one — instead of leaving the rows to imply it.
+                    when {
+                        plan.speaksToday -> Unit
+                        plan.speaksAfterDownload -> InfoBanner(
+                            message = "این گوشی الان صدایی ندارد. با دانلود مدل Kitten (۱۵ یا ۳۰ " +
+                                "مگابایت) درس‌ها خوانده می‌شوند؛ تا آن زمان جمله‌ها نوشته می‌شوند.",
+                        )
+                        else -> InfoBanner(
+                            message = "این گوشی هیچ موتور صدایی ندارد: موتور Google نصب نیست و مدل " +
+                                "Kitten به اندروید ۱۲ یا بالاتر نیاز دارد. درس‌ها بی‌صدا کار می‌کنند و " +
+                                "جمله‌ها نوشته می‌شوند.",
+                        )
+                    }
+
                     // Google: the engine the phone already has. Android 8.0+, 64-bit, installed and
                     // enabled — otherwise the learner is sent to why, not to a download.
                     val google = plan.option(TtsEngineKind.GOOGLE)
@@ -369,6 +423,8 @@ fun SettingsScreen(
                     // speaking — another engine never reports what it cannot say.
                     val unsaid by (kittenUnsaid ?: remember { MutableStateFlow(emptyList<String>()) })
                         .collectAsStateWithLifecycle()
+                    val kittenBroken by (kittenFault ?: remember { MutableStateFlow(false) })
+                        .collectAsStateWithLifecycle()
                     EngineRow(
                         name = "Kitten TTS",
                         status = when {
@@ -392,8 +448,21 @@ fun SettingsScreen(
                                 AppChip(
                                     label = if (kittenChosen) "انتخاب‌شده" else "انتخاب",
                                     selected = kittenChosen,
-                                    onClick = { vm.setTtsEngine(TtsEnginePlan.KITTEN_PACKAGE) },
+                                    onClick = {
+                                        onClearKittenFault()
+                                        vm.setTtsEngine(TtsEnginePlan.KITTEN_PACKAGE)
+                                    },
                                 )
+                                if (kittenChosen && kittenBroken) {
+                                    // The model is on disk but answered silence: saying so is the
+                                    // difference between «خراب است» and «باید دوباره دانلود کنم».
+                                    Text(
+                                        text = "این صدا نتوانست یک جمله را بسازد و از کار افتاد؛ " +
+                                            "تا دانلود دوباره، متن جایگزین صدا می‌شود.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                }
                                 if (kittenChosen && unsaid.isNotEmpty()) {
                                     Text(
                                         text = "در آخرین جمله " + bidiNumber(unsaid.size) +

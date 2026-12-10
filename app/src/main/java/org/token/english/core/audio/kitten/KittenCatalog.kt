@@ -5,7 +5,13 @@ package org.token.english.core.audio.kitten
  *
  * The model is deliberately not in the APK: the archives are 15–30 MB, and none of that should be
  * paid for by a learner who never turns the voice on. Both hosted archives are the
- * `KittenML/kitten-tts-2-*` models, published under **Apache-2.0**, so serving them from the owner's
+ * `KittenML/kitten-tts-2-*` models. Their **weights** are under the **Stellon Labs Community Licence**,
+ * not the Apache-2.0 licence of KittenML's code: research and non-commercial use are free, commercial
+ * use needs registration with Stellon Labs and ends past $1M of revenue or funding, and §IV(a) makes
+ * attribution a condition of distributing the weights or a product built on them. Shipping them in a
+ * subscription app is therefore the owner's licensing decision, not a code one — and this repo's own
+ * licence is still unchosen (README). What the code may assume is only what `docs/debt.md` records, so
+ * serving them from the owner's
  * drive is allowed; each archive carries the model's own `README.md` for attribution.
  *
  * Every entry is a **share page**, not a file: the learner opens it, taps through the host's own
@@ -86,6 +92,25 @@ object KittenCatalog {
      * question (`TtsEnginePlan.of(facts, kittenInstalled)`), not this flag's.
      */
     const val ENGINE_AVAILABLE: Boolean = true
+
+    /**
+     * The variant a marker digest belongs to, or null when the digest names none of them.
+     *
+     * The marker is the archive's digest (`KittenVoiceStore.installedArchive`), and an archive's
+     * digest is exactly how a variant is identified here — so this is the one honest answer to «کدام
+     * نسخه روی گوشی است؟». A null is not an error: a model installed from an older build, or a drive
+     * that was re-packaged, leaves a digest these entries do not describe, and the screen says so
+     * rather than guessing a name.
+     */
+    fun variantFor(
+        installedArchive: String?,
+        downloads: List<Download> = DOWNLOADS,
+    ): Download? {
+        if (installedArchive.isNullOrBlank()) return null
+        return downloads.firstOrNull { download ->
+            download.manifest.files.any { it.sha256 == installedArchive }
+        }
+    }
 
     /** True when every variant has a page and an identity the download can be held to. */
     val isConfigured: Boolean

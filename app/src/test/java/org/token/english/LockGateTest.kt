@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.token.english.core.billing.AccessLevel
 import org.token.english.navigation.LockGate
 import org.token.english.navigation.Routes
 
@@ -27,8 +28,8 @@ class LockGateTest {
 
         assertTrue(LockGate.redirects(locked, paywallOpen, lockExempt, restsOnHome))
         assertEquals(
-            "the reported screen is the one the redirect is about to show",
-            "paywall",
+            "the reported screen is the one the redirect is about to show, and it names the redirect",
+            "paywall (redirected)",
             LockGate.describe(locked, paywallOpen, lockExempt, restsOnHome),
         )
     }
@@ -101,6 +102,43 @@ class LockGateTest {
     }
 
     @Test
+    fun `a companion install is not locked while the companion answer is pending`() {
+        // The device, 2026-12-09: `LingoGate: exempt` and then `LingoGate: paywall` 186 ms later on
+        // every launch, on an install whose own paywall said «اشتراک رایگان زریبار روی این دستگاه نصب
+        // است». The companion flow starts at `false`; deciding on that half-answer is what locked it.
+        assertFalse(
+            "a pending companion answer is not a lock — the grant may be about to arrive",
+            LockGate.locked(AccessLevel.LOCKED, companionKnown = false),
+        )
+    }
+
+    @Test
+    fun `once the companion answer lands, the lock is the policy's own answer`() {
+        assertTrue(
+            "no subscription and no trusted companion is locked, exactly as EntitlementPolicy said",
+            LockGate.locked(AccessLevel.LOCKED, companionKnown = true),
+        )
+        assertFalse(LockGate.locked(AccessLevel.PREMIUM, companionKnown = true))
+        assertFalse(
+            "the subscription answer alone is not a lock either — nothing has been decided",
+            LockGate.locked(null, companionKnown = true),
+        )
+    }
+
+    @Test
+    fun `a pending companion answer redirects nobody and is not reported as the paywall`() {
+        val locked = LockGate.locked(AccessLevel.LOCKED, companionKnown = false)
+        assertFalse(
+            "redirecting here is the paywall over a paid-for or granted install",
+            LockGate.redirects(locked, paywallOpen = false, lockExempt = false, restsOnHome = false),
+        )
+        assertEquals(
+            "content",
+            LockGate.describe(locked, paywallOpen = false, lockExempt = false, restsOnHome = false),
+        )
+    }
+
+    @Test
     fun `sitting on the paywall itself is reported as the paywall, never as content`() {
         assertFalse(
             "the paywall route is already there, so the gate must not navigate to itself",
@@ -109,6 +147,11 @@ class LockGateTest {
         assertEquals(
             "paywall",
             LockGate.describe(locked = true, paywallOpen = true, lockExempt = false, restsOnHome = false),
+        )
+        assertFalse(
+            "a learner who is merely on the paywall was not sent there — the device log could not tell",
+            LockGate.describe(locked = true, paywallOpen = true, lockExempt = false, restsOnHome = false)
+                .contains("redirected"),
         )
     }
 }

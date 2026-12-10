@@ -8,8 +8,9 @@ runs entirely from local data (Room + DataStore) and must keep working with no n
 that is a hard requirement, not a preference. Online capabilities are otherwise allowed again;
 the only things held back are features that require a **backend/server** to be built and operated.
 
-`INTERNET` is currently used only by in-app billing (price lookup, store checkout, subscription
-verification — verified in the merged manifest). Any *new* online feature must state which service
+`INTERNET` has two users, both verified in the merged manifest and both started by the learner:
+in-app billing (price lookup, store checkout, subscription verification) and the optional Kitten
+voice download described below. With neither started, nothing leaves the device. Any *new* online feature must state which service
 it calls and why, must degrade gracefully when offline, and must not block the learning core.
 `allowBackup` stays on because data is non-sensitive learning progress.
 
@@ -116,6 +117,11 @@ course, not to reset the app. `SettingsViewModelTest` pins both halves.
   - **the steps are the screen's own**: variant, then «باز کردن صفحهٔ دانلود», then the host's download
     button — and the page loads only on request, so the drive's own buttons never stare at a learner
     who was not told what to press;
+  - **the page may only reach its own host**: `KittenDownloadHost.allows` holds every WebView
+    navigation to `https` and to `my.files.ir` (a subdomain only after a dot, and a `user:pass@host`
+    string is refused rather than read as a host), so one redirect or one changed page cannot turn an
+    offline app into a browser; a blocked navigation says so on screen instead of failing silently
+    (`KittenDownloadHostTest`);
   - **the share page is a page, not a file**: the learner taps through the host's own steps in the
     in-app `WebView` (JavaScript and cookies on, file and content access off) and the browser's last
     request is what `DownloadListener` receives; a `blob:`/`data:` ending cannot be stored by the app

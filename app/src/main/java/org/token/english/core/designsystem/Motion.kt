@@ -14,6 +14,12 @@ package org.token.english.core.designsystem
  * whole page reveal is the one thing that can take longer, and it is bounded by
  * [REVEAL_TOTAL_MS] (580 ms) no matter how many cards the page has.
  *
+ * The splash's own arrival is a token here too ([SPLASH_ENTRY_MS]). That matters for
+ * more than tidiness: it is a real animation on the frame clock, so a learner who has
+ * turned animations off gets it resolved at once by the platform's own duration
+ * scale — unlike the 1.5 s brand *floor* after it, which is a `delay` and therefore a
+ * product decision, not motion (`docs/audits/remediation-checklist.md`, Phase 6).
+ *
  * That distinction is the correction of an audit finding (`docs/animation/animation-audit.md`):
  * this comment used to say nothing here exceeded 0.35s while the total it sits above
  * was 580 ms, so a reader could not tell which number to trust. `AppMotionTest` now pins
@@ -32,6 +38,19 @@ object AppMotion {
 
     /** The splash → Home fade. */
     const val SPLASH_MS = 300
+
+    /**
+     * The splash mark's arrival: one fade with a small scale-in, once per launch.
+     *
+     * It used to be a literal `450` in `SplashActivity` — over the single-move promise
+     * above, and (worse) never actually played: the entrance was an
+     * `animateFloatAsState(targetValue = 1f)`, which Compose starts *at* its target. The
+     * feature now drives an [Animatable] from 0 with this duration.
+     */
+    const val SPLASH_ENTRY_MS = 240
+
+    /** Where the mark starts, as a fraction of its size, before settling to 1. */
+    const val SPLASH_ENTRY_SCALE_FROM = 0.94f
 
     /** Delay between two cards of an opening page. */
     const val REVEAL_STEP_MS = 40

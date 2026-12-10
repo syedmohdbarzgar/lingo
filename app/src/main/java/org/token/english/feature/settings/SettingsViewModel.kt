@@ -38,7 +38,17 @@ data class SettingsUiState(
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
     /** A read threw — the screen says so instead of showing default switches. */
     val loadFailed: Boolean = false,
-)
+) {
+    /**
+     * Whether the settings body may be drawn: the record has arrived and the read did not fail.
+     *
+     * The screen used to guard only [loadFailed], so on a cold open it drew a full page of
+     * *invented* values — level A1, reminder 19:00, sound on, the default pace — until the record
+     * landed and replaced them. That is the same fault the failure branch exists to avoid, one step
+     * earlier: a default switch shown before the read is not "the stored settings" either.
+     */
+    val isReady: Boolean get() = !isLoading && !loadFailed && settings != null
+}
 
 /** Settings screen state (checklist B-6): narrow, testable dependencies. */
 class SettingsViewModel(

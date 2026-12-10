@@ -32,6 +32,15 @@ interface LocalVoice {
         onDone: () -> Unit,
         onError: () -> Unit,
         onSkipped: (List<String>) -> Unit = {},
+        /**
+         * The voice could not produce this sentence at all.
+         *
+         * Distinct from [onError] on purpose: a failure that still played is one the caller ends,
+         * while this one means the *engine* is not speaking and must stop being offered. Before it
+         * existed, a model that answered silence was reported as "done" and the screen kept its play
+         * button — the learner saw a working player and heard nothing.
+         */
+        onUnavailable: () -> Unit = {},
     )
 
     /** Ends whatever is being said; a stopped request reports through its own callbacks. */

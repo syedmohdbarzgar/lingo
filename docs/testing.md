@@ -3,6 +3,128 @@
 > Moved out of the root `AGENTS.md` (checklist v10). The everyday gate commands are also
 > repeated in the root file; this is the full inventory and how the suite is meant to grow.
 
+- **The download page and the host rule agree (page-load pass)** is pinned in `KittenCatalogTest`
+  (one new case). The rule: the screen loads `variant.pageUrl` itself, and `KittenDownloadHost`
+  guarded only *navigations* after that load — so a catalog entry on another host would have opened
+  in the WebView while every tap inside it was refused. The case asserts every `pageUrl` passes
+  `allows`, and that a foreign host still fails, so neither side can drift. The other half of the
+  pass — `onReceivedError` giving a failed page one sentence and a reload, and «بستن صفحهٔ دانلود» —
+  is **not asserted**: it is WebView state, and forcing the error needs the host taken down.
+
+- **The stored voice can name itself (installed-variant pass)** is pinned in `KittenVoiceStoreTest`
+  (one new case) and `KittenCatalogTest` (one new case). The rule: an unpacked model has no file left
+  to measure, so `KittenVoiceStore.installedArchive()` reads the archive marker, and
+  `KittenCatalog.variantFor(digest)` maps that digest to the entry it belongs to. Before it, the
+  screen could say «مدلی هست» but not which: with Pico installed and Nano selected, the status said
+  «مدلی روی گوشی نیست» while 15 MB sat in the folder. An unknown digest (an older build, a re-packaged
+  drive file) is **null, not a guess**, and both suites pin that. The two sentences the screen draws
+  from it — «نسخهٔ دیگری روی گوشی است» and the variant's label — are **not asserted**.
+
+- **A phone with no voice knows it (no-voice pass)** is pinned in `TtsEnginePlanTest` (three new
+  cases, one old case extended). The rule: `speaksToday` is true when any engine is playable,
+  `speaksAfterDownload` is true when a download would end in speech — **only Kitten**, because Phonon
+  is downloadable and still silent — and `hasNoPath` is the phone that has neither. The cases are the
+  two devices this exists for: a Huawei on Android 10 (no Google engine, 1.5 GB, no ARMv8.2) has no
+  voice today **and** no download that adds one, while the same phone on Android 12 gets a voice from
+  one download; a phone that already speaks needs no path out. The Settings banner that reads these
+  flags is **not asserted** — Compose text, and the phone cannot take injected taps on this build.
+
+- **A voice's storage is counted from the files (voice-storage pass)** is pinned in
+  `KittenVoiceStoreTest` (one new case). The rule: `totalBytes()` sums what is on disk — an installed
+  model, a leftover `.part`, a stale identity — because the learner compares that number against free
+  space, and a manifest's total would report 0 bytes while 30 MB sat in the folder. The case covers
+  the three states: nothing stored (0), a model on disk (its size), a leftover temporary file (size +
+  16), and a delete (back to 0). The screen half of the same pass — a confirm before «حذف مدل», the
+  storage line, and a read on open — is **not asserted**: it is Compose state, and the phone cannot
+  take injected taps on this build.
+
+- **The swallowed plan refresh is policy, not oversight (plan-failure audit) — no test, no change.**
+  `refreshAdaptivePlan()` swallows a failing `getTodayPlan` (`getOrNull() ?: return@launch`), which
+  reads like the fault every other Home read avoids. It is not one: the base plan is built in
+  `rebuild()` from reads that Home already guards with `catchLoadFailure`, so a failing read still
+  reaches the error card from the path that matters, and what the failed call costs is the planner's
+  ordering and its reasons. `GetTodayPlanUseCase` takes the same stance for the miss mix in as many
+  words («a hint must not turn Home into an error screen»). A fix that routed this into
+  `onLoadFailure` was written, tested and **reverted**: Home always holds a plan by then, the branch
+  was dead, and the `HomeViewModelTest` case written for it could not make it fail. Recorded so the
+  next reader does not re-open it — an audit can be the thing that is wrong.
+
+- **Shipped code holds no force-unwrap (force-unwrap pass)** is pinned in `DocCodeConsistencyTest`
+  (one new case). The rule: `app/src/main` contains no `!!`. Both that existed were *guarded* — one in
+  a `when` condition three lines above the tap handler that used it (`HomeScreen`'s retest button),
+  one behind a `filter { it.level != null }` (`DifficultyAudit`'s per-band report) — and that is the
+  shape that rots: the guard and the use are edited on different lines, and the compiler stops helping
+  at the lambda boundary. Each is now a bound local, so the value cannot go null between the check and
+  the use. The gate strips comments and string literals before matching, so a `!!` in prose is not a
+  finding, and it reads the shipped tree only — test code may keep one where a fake asserts a shape.
+  What is not covered: a nullable value read without an assertion is still a `?.`/`?:` decision each
+  author makes; this gate forbids the crash, not every questionable default.
+
+- **Settings waits for its own record (settings-loading pass)** is pinned in `SettingsViewModelTest`
+  (two new cases) and one `ScreenSmokeTest` case. The rule: `SettingsUiState.isReady` is true only once the record has arrived and
+  the read did not fail, and the screen draws nothing before that. It used to guard `loadFailed`
+  alone, so a cold open drew a full page of *defaults* — level A1, reminder 19:00, sound on, the
+  default pace — and replaced them when the read landed: the same fault the failure branch exists to
+  avoid, one step earlier. The two cases pin the state the screen may draw (loading and a null record
+  is not ready; a failed read is not ready and says why) and   the ViewModel's own transitions. The screen half followed in the next pass: `SettingsScreen` gained
+  the `vm` seam Home, Lesson and Review already had, and one `ScreenSmokeTest` case holds the read
+  with `FakeSettingsRepository.settingsGate` to see both states — «در حال خواندن تنظیمات…» on screen
+  and «سطح یادگیری» absent, then the body after the gate opens. What is still not covered: the flash
+  itself is too short to photograph, so the proof is the guard and these two states, not a recording
+  of the transition between them.
+
+- **The greeting knows where night starts (greeting pass)** is pinned in `TimeUtilTest` (two new
+  cases). The rule: `TimeUtil.greetingFa(hourOfDay)` answers «صبح بخیر» from 05:00, «عصر بخیر» from
+  12:00 and «شب بخیر» from 18:00 *and* for 00:00–04:59. Reported from the phone at 12:30 AM: the top
+  bar said «صبح بخیر» while the status bar beside it said ۱۲:۳۰, because the old inline `hour < 12`
+  read "before noon is morning" and midnight is before noon. The function is pure and takes the hour
+  as an argument, which is the point: the greeting had no test at all when it could only read the
+  clock itself. Hours outside `0..23` are folded (`Math.floorMod`) rather than trusted. What is not
+  covered: the string on the rendered top bar — the JVM proves the choice, not the pixels; and the
+  text is recomputed when Home rebuilds, so an app left open across midnight keeps the old greeting
+  until the next rebuild (the 60-second ticks that rebuild Home make that a minute, not a session).
+
+- **The gate decides only on both current answers (gate-waits pass)** is pinned in `LockGateTest`
+  (four cases, three of them new). The rule: `LockGate.locked(accessLevel, companionKnown)` is true
+  only once the companion lookup has answered, and the answer it uses must be the current one. Found
+  on the Redmi (2026-12-09) from the gate's own line: every launch of an install whose paywall said
+  «اشتراک رایگان زریبار» logged `exempt` and then `paywall` 186 ms later. Two causes, both fixed and
+  both needed — a pending answer (its flow starts `false`, which reads as «no companion»;
+  `AppContainer.companionResolved` is set at the end of `refreshCompanionInstalled` on the success
+  *and* the failure path, so a throwing lookup locks the app as before instead of holding it open),
+  and a *stale* answer (`container.companionInstalled` is a `stateIn(WhileSubscribed)` wrapper whose
+  mapper only runs once a collector arrives, so it still said `false` after the lookup had answered;
+  the graph reads `container.companionStatus` now). The proof that the first half alone was not
+  enough is the device's own next line: `paywall (redirected)` — which is why `LockGate.describe`
+  now names the redirect instead of saying `paywall` for both a redirect and a deliberate visit. The
+  accepted cost: a genuinely locked install reaches its paywall a few tens of milliseconds later.
+  What is not covered: the JVM proves the decision, not the timing — `PackageManagerCompanionDetector`
+  needs a device, and the fix was read there: after both halves the phone logs `exempt` then
+  `content`, and Home shows the «اشتراک رایگان فعال است» banner with no paywall over it.
+
+- **Every suite is named, and nothing is a placeholder (suite-inventory pass)** is pinned in
+  `DocCodeConsistencyTest` (one new case). The rule: a `*Test.kt` class that no doc names is a suite
+  whose reason was never written down. The one that made it visible was the Android template's own
+  leftover — `ExampleUnitTest`, `assertEquals(4, 2 + 2)` — which counted as a class in every number
+  these docs quote while asserting nothing about this app; it is **deleted** (the same stance that
+  removed the template's instrumented suite rather than keep a false signal), and the twelve real
+  suites whose reason lived only inside a group paragraph are now named here, one line each:
+  `AnswerCheckerTest` (the near-miss hint is a *spelling* signal, so a plain blank never reaches
+  ALMOST), `CaptureTeardownTest` (the `onDestroy` × capture-thread race over the model's last
+  session), `EndOfTakePolicyTest` (the end-of-take numbers a learner feels — too early clips, too late
+  hangs), `ExplanationCoverageTest` (grammar and blank items must explain a miss), `KittenDownloadHostTest`
+  (what the third-party download page may navigate to), `LearningStagePlanTest` (the guided lesson's
+  eight stages, completion that opening a screen cannot fake), `ListeningCardTest` (the listening
+  card's three obligations on the rendered surface), `ModelOwnershipTest` (the ordering rules behind
+  the recogniser model's memory), `ScorePlacementTest` (the placement walk: the six-of-six climb, the
+  band that stops it, the early stop that never inflates the level), `TtsVoiceFaultTest` (a voice
+  that says «آماده» and then says nothing), `VoiceRequestTest` (newest sentence wins, a stop cancels a
+  synthesis in flight) and `VoskLifecycleTest` (when the ~105 MB model is freed). The gate reads the
+  file names: a class in neither this file nor `docs/testing-history.md` fails the fast gate and the
+  fix is one line here, and the scan fails loudly when it finds implausibly few classes, so a broken
+  reader cannot pass by finding nothing. What is not covered: *naming* is what is checked — a line
+  that names a class without saying why still passes, so the reasons stay a review obligation.
+
 - **A session's question count is live, and says why (count-integrity pass)** is pinned in
   `ReviewViewModelTest` (three cases). The rule: grading a card «دوباره» appends it to the queue
   (`MAX_IN_SESSION_REQUEUES` = 2 per card), so `ReviewUiState.total` grows after `Start` — on the
@@ -212,7 +334,29 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1014 tests / 108 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1064 tests / 114 classes as of
+  the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
+  first five bullets — before them the backup-contract pass,
+  whose new class `BackupContractTest` (five cases) reads the two backup
+  rule files and the manifest as text and pins what a restore is allowed to carry: the database is
+  **not** excluded, `datastore/` is excluded in all three contexts (API ≤ 30 rules, API 31+ cloud
+  backup, device-to-device transfer), `vosk/` and `voices/` are excluded everywhere so a model can
+  never cancel the 25 MB backup it sits inside, both rule files are actually referenced from the
+  application element with `allowBackup="true"`, and the excluded set is **exactly** those three
+  folders — a new exclusion fails the build until someone updates the list and says why. No defect
+  was found when it was written; it exists because neither file had a single test, and both have
+  already cost a learner their progress once; before it the restore-start pass, whose new classes are `LearnerStartTest` (six cases: the intro is asked only
+  for an install that has learned nothing and never skipped for one that has, the resume band is the
+  furthest finished level, nothing finished infers no band, and the CEFR order of the level enum —
+  what "furthest" relies on — is pinned) and `RestoreRecoveryTest` (three cases on real Room: seeded
+  content is not learner evidence, one answer makes the install restored rather than new, and the
+  band comes from finished lessons only — a lesson merely opened does not count); before it
+  the splash-entrance pass, whose new class `SplashEntranceTest` (four cases) pins the mark's arrival —
+  invisible at progress 0 and clamped below it, opaque at full size when settled, monotonic in between,
+  and a duration that is the design token inside the 350 ms single-move promise. It exists because the
+  entrance it replaced could not be seen not to run: `animateFloatAsState(targetValue = 1f)` starts **at**
+  its target, so the documented 450 ms fade was a constant 1f on every device, and `AppMotionTest`'s
+  single-move list gained `SPLASH_ENTRY_MS` so that promise now covers the splash too; before it
   the shape-only-verdict pass (the first bullet above); before it the bounded-block pass, the
   exemplar-shape pass, the node-evidence pass, then the take-cancellation pass, where a reset
   take stopped being able to open the microphone; before it the recent-misses pass, where Progress
@@ -839,6 +983,27 @@ This is how the Kitten runtime was confirmed on a phone (§ Phase 5 in
 `android.speech.tts.TextToSpeech`, so a `MediaPlayer` track is the downloaded voice's WAV and nothing
 else. It proves the graph ran and the sound started; it cannot say the sentence was intelligible.
 
+## Measuring motion from a recording
+
+Animations are the one thing neither the JVM suite nor injected input can see, and a phone can record
+them without any tap:
+
+```bash
+adb shell 'nohup screenrecord --time-limit 5 --bit-rate 12000000 /sdcard/splash.mp4 >/dev/null 2>&1 &'
+sleep 1 && adb shell am force-stop org.token.english && adb shell am start -n org.token.english/.SplashActivity
+MSYS2_ARG_CONV_EXCL='*' adb pull /sdcard/splash.mp4 "$(cygpath -m /tmp)/splash.mp4"
+ffmpeg -v info -i /tmp/splash.mp4 -vf "crop=320:320:380:1010,signalstats,metadata=print" -f null - 2>&1 \
+  | grep -oE "frame:[0-9]+|pts_time:[0-9.]+|lavfi.signalstats.YAVG=[0-9.]+" | paste - - -
+```
+
+The crop is a 320×320 box at the splash mark's centre; `YAVG` is brightness, so a mark fading in shows
+as a ramp and a mark that was already opaque shows as a single-frame jump. That is how the splash's
+entrance was measured on 2026-12-08 (98 ms and 99 ms to settle at the phone's 0.5 animation scale —
+numbers in `docs/animation/animation-audit.md`). Two traps: `settings put global
+animator_duration_scale 0` is refused on MIUI (`WRITE_SECURE_SETTINGS`), so the 0-scale comparison
+needs a person toggling *Remove animations*; and adb.exe cannot write to a Git Bash `/tmp`, hence
+`cygpath -m`.
+
 ## Manual device pass — the downloaded voice (Kitten)
 
 The JVM suite covers the front end, the archive and the report of words the dictionary cannot say;
@@ -924,6 +1089,14 @@ travels between devices.
    state as before the restore and no entitlement is granted. If a restored install reads as pro,
    the `datastore/` exclusion (`data_extraction_rules.xml`, `backup_rules.xml`) has been loosened and
    a restore has become a free subscription.
+4. **The intro and the band (v15 §I-9, restore-start pass).** On the restored device the app must
+   open on **Home**, never on the onboarding intro, and Home must sit at the band of the furthest
+   lesson that survived the restore (`LearnerStart.needsIntro` over
+   `ProgressRepository.hasLearnerData`, band from `LessonRepository.completedLevels`). Force-stop and
+   reopen: still Home, and still straight away — the decision was written down, so the second launch
+   must not re-read the database to take it. A restore that opens the intro means the restored
+   database answered "nothing here" (`hasLearnerData()`), and a Home in the wrong band means the
+   finished lessons did not come back with their levels.
 
 ## Manual device pass — rebuilding an unreadable database
 

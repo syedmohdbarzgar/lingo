@@ -2,6 +2,8 @@ package org.token.english.feature.settings
 
 import android.annotation.SuppressLint
 import android.webkit.CookieManager
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,11 +23,14 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -37,6 +43,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.token.english.core.audio.kitten.KittenCatalog
 import org.token.english.core.audio.kitten.KittenFetcher
+import org.token.english.core.audio.kitten.KittenDownloadHost
 import org.token.english.core.audio.kitten.KittenInstall
 import org.token.english.core.audio.kitten.KittenManifest
 import org.token.english.core.audio.kitten.KittenTransfer
@@ -94,6 +101,16 @@ fun KittenVoiceScreen(
     // The page is a third-party drive with its own buttons: opening it only on request keeps the
     // screen's own steps readable above it.
     var showPage by remember { mutableStateOf(false) }
+    // A page that cannot be loaded used to leave a blank white box: the WebView has no error text of
+    // its own, and silence on a screen the learner opened on purpose reads as a broken app.
+    var pageError by remember { mutableStateOf<String?>(null) }
+    var reloadTick by remember { mutableIntStateOf(0) }
+    // Removing a model is one tap away from losing a 15–30 MB download; it asks first.
+    var confirmDelete by remember { mutableStateOf(false) }
+    // What the voice actually occupies, re-read with the rest of the disk state.
+    var storedBytes by remember { mutableLongStateOf(0L) }
+    // Which variant is on disk — a model that is here is not necessarily the one this visit is about.
+    var installedVariant by remember { mutableStateOf<KittenCatalog.Download?>(null) }
 
     /**
      * The identity the download is held to.
@@ -112,6 +129,10 @@ fun KittenVoiceScreen(
             install = withContext(Dispatchers.IO) {
                 val known = manifest ?: knownManifest().also { manifest = it }
                 if (known == null) KittenInstall.Absent else store.state(known)
+            }
+            storedBytes = withContext(Dispatchers.IO) { store.totalBytes() }
+            installedVariant = withContext(Dispatchers.IO) {
+                KittenCatalog.variantFor(store.installedArchive(), downloads)
             }
         }
     }
@@ -153,10 +174,22 @@ fun KittenVoiceScreen(
                 "دانلود کامل نشد یا فایل با فهرست نمی‌خواند؛ چیزی ذخیره نشد."
             }
             install = withContext(Dispatchers.IO) { store.state(known) }
+            storedBytes = withContext(Dispatchers.IO) { store.totalBytes() }
+            installedVariant = withContext(Dispatchers.IO) {
+                KittenCatalog.variantFor(store.installedArchive(), downloads)
+            }
         }
     }
 
+    // On open, not only on «بررسی دوباره»: `install` starts at `Absent`, so a screen that never ran
+    // this read told a learner with a stored model that no model was on the phone.
+    LaunchedEffect(Unit) { refresh() }
+
     var webView by remember { mutableStateOf<WebView?>(null) }
+    // «تلاش دوباره» after a failed load: reload what the view has, once per tap.
+    LaunchedEffect(reloadTick) {
+        if (reloadTick > 0) webView?.reload()
+    }
     DisposableEffect(Unit) {
         onDispose {
             webView?.stopLoading()
@@ -191,11 +224,23 @@ fun KittenVoiceScreen(
                         text = when (val current = install) {
                             is KittenInstall.Installed ->
                                 "مدل روی گوشی ذخیره شده: ${current.version} — " +
-                                    "${bidiNumber((current.bytes / (1024 * 1024)).toInt())} مگابایت"
+                                    "${bidiNumber((current.bytes / (1024 * 1024)).toInt())} مگابایت" +
+                                    (installedVariant?.let { " (${it.label})" } ?: "")
                             is KittenInstall.Partial ->
                                 "نصب ناقص است: ${bidiNumber(current.present)} از " +
                                     "${bidiNumber(current.expected)} فایل. دانلود را از نو شروع کن."
-                            KittenInstall.Absent -> "مدلی روی گوشی نیست؛ صدا از موتور گفتار دستگاه پخش می‌شود."
+                            // The other variant answers a different question than this one: a model is
+                            // here, it is just not the one the chips have selected. Saying nothing told
+                            // the learner their download had vanished.
+                            KittenInstall.Absent -> {
+                                val other = installedVariant?.takeIf { it != variant }
+                                if (other != null) {
+                                    "نسخهٔ دیگری روی گوشی است: ${other.label}. اگر این نسخه را دانلود " +
+                                        "کنی، جای آن را می‌گیرد و نسخهٔ قبلی پاک می‌شود."
+                                } else {
+                                    "مدلی روی گوشی نیست؛ صدا از موتور گفتار دستگاه پخش می‌شود."
+                                }
+                            }
                         },
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -213,6 +258,15 @@ fun KittenVoiceScreen(
                     )
                     // Reported while it happens: a voice is tens of megabytes, and a screen that
                     // says nothing for that long reads as a broken button.
+                    if (storedBytes > 0L) {
+                        // The number the learner needs to decide whether to keep the voice: a model is
+                        // tens of megabytes on a phone that may not have them to spare.
+                        Text(
+                            text = "فضای گرفته‌شده روی گوشی: ${megabytes(storedBytes)} مگابایت",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     progress?.let { current ->
                         LinearProgressIndicator(
                             progress = {
@@ -237,13 +291,7 @@ fun KittenVoiceScreen(
                     if (install != KittenInstall.Absent) {
                         SecondaryButton(
                             text = "حذف مدل",
-                            onClick = {
-                                scope.launch {
-                                    withContext(Dispatchers.IO) { store.clear() }
-                                    install = KittenInstall.Absent
-                                    message = "مدل حذف شد؛ صدا از موتور دستگاه پخش می‌شود."
-                                }
-                            },
+                            onClick = { confirmDelete = true },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -291,7 +339,65 @@ fun KittenVoiceScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                if (showPage) AndroidView(
+                if (confirmDelete) AlertDialog(
+                    onDismissRequest = { confirmDelete = false },
+                    title = { Text("مدل حذف شود؟") },
+                    text = {
+                        Text(
+                            "مدل و هر فایل نیمه‌دانلود‌شده پاک می‌شود و " +
+                                "${megabytes(storedBytes)} مگابایت آزاد می‌شود. صدای درس‌ها بعد از آن از " +
+                                "موتور گوشی پخش می‌شود. برای برگرداندنش باید دوباره دانلود کنی.",
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                confirmDelete = false
+                                scope.launch {
+                                    withContext(Dispatchers.IO) { store.clear() }
+                                    install = KittenInstall.Absent
+                                    storedBytes = 0L
+                                    installedVariant = null
+                                    message = "مدل حذف شد؛ صدا از موتور دستگاه پخش می‌شود."
+                                }
+                            },
+                        ) { Text("حذف") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { confirmDelete = false }) { Text("انصراف") }
+                    },
+                )
+                if (showPage) {
+                    // The page's address is held to the same rule that guards its own navigations.
+                    // The initial load used to skip that check, so an entry pointing at another host
+                    // would open there while every later tap was refused.
+                    if (!KittenDownloadHost.allows(variant.pageUrl)) {
+                        InfoBanner(
+                            message = "نشانی صفحهٔ دانلود با میزبان‌های مجاز نمی‌خواند، پس باز نشد.",
+                        )
+                    }
+                    pageError?.let { error ->
+                        InfoBanner(message = error)
+                        SecondaryButton(
+                            text = "تلاش دوباره",
+                            onClick = {
+                                pageError = null
+                                reloadTick++
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    // A page that fails must not lock the learner on a blank 420dp box.
+                    SecondaryButton(
+                        text = "بستن صفحهٔ دانلود",
+                        onClick = {
+                            showPage = false
+                            pageError = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (showPage && KittenDownloadHost.allows(variant.pageUrl)) AndroidView(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(420.dp),
@@ -307,7 +413,33 @@ fun KittenVoiceScreen(
                             // cookies the last tap answers 403 and the screen blames the model.
                             CookieManager.getInstance().setAcceptCookie(true)
                             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-                            webViewClient = WebViewClient()
+                            // The page may only reach the hosts its files come from: a drive can
+                            // redirect, and an app that promised to be offline must not follow it
+                            // anywhere. Blocked navigations say so instead of failing silently.
+                            webViewClient = object : WebViewClient() {
+                                override fun shouldOverrideUrlLoading(
+                                    view: WebView,
+                                    request: WebResourceRequest,
+                                ): Boolean {
+                                    val target = request.url?.toString()
+                                    if (KittenDownloadHost.allows(target)) return false
+                                    message = "این صفحه می‌خواست به یک نشانی دیگر برود؛ برنامه فقط " +
+                                        "صفحهٔ دانلود همان میزبان را باز می‌کند."
+                                    return true
+                                }
+
+                                // Only the page itself: a missing image is not a failed page, and
+                                // reporting it would teach the learner to ignore this line.
+                                override fun onReceivedError(
+                                    view: WebView,
+                                    request: WebResourceRequest,
+                                    error: WebResourceError,
+                                ) {
+                                    if (!request.isForMainFrame) return
+                                    pageError = "صفحهٔ دانلود باز نشد. اینترنت را بررسی کن و دوباره " +
+                                        "تلاش کن؛ می‌توانی بعداً هم دانلود را شروع کنی."
+                                }
+                            }
                             setDownloadListener { url, _, _, _, _ ->
                                 // The page's own steps end here: the file URL it finally hands over
                                 // is what the app stores, and only if it verifies.
@@ -326,3 +458,6 @@ fun KittenVoiceScreen(
         }
     }
 }
+
+/** Bytes as whole megabytes, rounded down — the number a learner compares against free space. */
+private fun megabytes(bytes: Long): String = bidiNumber((bytes / (1024 * 1024)).toInt())

@@ -103,6 +103,9 @@ class LearningPathJourneyTest {
         private var lessonCompletions = 0
         private val reviewResults = mutableListOf<ReviewResult>()
 
+        /** This journey always starts from an explicit state, never from a restore. */
+        override suspend fun hasLearnerData(): Boolean = false
+
         override fun observeMastery(): Flow<Map<Skill, Float>> = masteryFlow
         override fun observeStats(): Flow<StudyStats> = statsFlow
 
@@ -241,6 +244,9 @@ class LearningPathJourneyTest {
 
         override fun observeLessons(): Flow<List<Lesson>> = MutableStateFlow(allLessons)
         override fun observeLessonStates(): Flow<List<LessonState>> = lessonStates
+
+        /** Not a restore path: the journey asserts its own starting state. */
+        override suspend fun completedLevels(): Set<LearningLevel> = emptySet()
         override suspend fun getLesson(lessonId: String): Lesson? =
             allLessons.firstOrNull { it.id == lessonId }
 

@@ -27,14 +27,17 @@ class MainActivity : ComponentActivity() {
         setContent {
             val app = application as EnglishApp
             val settings by app.container.settingsRepository.settings.collectAsState(initial = null)
+            // The intro is decided from the restored database as well as the flag (`v15 §I-9`):
+            // `null` is "not decided yet" and holds the branded spinner, never a flash of Home.
+            val intro by app.container.startsOnboarding.collectAsState()
             val current = settings
-            if (current == null) {
+            if (current == null || intro == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
             } else {
                 AppRoot(
-                    firstLaunch = current.isFirstLaunch,
+                    firstLaunch = intro == true,
                     themeMode = current.themeMode,
                 )
             }

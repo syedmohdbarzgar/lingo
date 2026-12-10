@@ -299,6 +299,15 @@ class LessonRepositoryImpl(
             )
         }
 
+    /**
+     * `v15 §I-9`: the band a restored install resumes at. A level string this build does not ship
+     * is dropped rather than guessed, so an unknown band cannot become "A1" by accident.
+     */
+    override suspend fun completedLevels(): Set<LearningLevel> =
+        contentDao.completedLessonLevels()
+            .mapNotNull { stored -> LearningLevel.entries.firstOrNull { it.name == stored } }
+            .toSet()
+
     override suspend fun getLessonState(lessonId: String): LessonState? =
         contentDao.getLessonState(lessonId)?.toDomain()
 
@@ -434,6 +443,19 @@ class ProgressRepositoryImpl(
      */
     private val database: RoomDatabase,
 ) : ProgressRepository {
+
+    /**
+     * `v15 §I-9`: the restore signal, read from the database instead of the preferences file.
+     *
+     * Short-circuited from the likeliest table to the rarest, so an install that has been used
+     * answers on the first probe. All five are one-row-per-answer tables, i.e. cheap counts.
+     */
+    override suspend fun hasLearnerData(): Boolean =
+        progressDao.countLessonAttempts() > 0 ||
+            progressDao.countQuestionAttempts() > 0 ||
+            progressDao.countKnowledgeStates() > 0 ||
+            progressDao.countConversationDone() > 0 ||
+            progressDao.countReviewAttempts() > 0
 
     override fun observeMastery(): Flow<Map<Skill, Float>> =
         progressDao.observeMastery().map { rows ->

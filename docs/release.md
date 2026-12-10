@@ -84,7 +84,7 @@ assertion of intent:
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content | `./gradlew validateContent --rerun` | pass |
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1014 tests / 108 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1064 tests / 114 classes, 0 failures** |
 | Lint | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | **0 errors**, 8 warnings, all accepted by the budget (7 version nags + 1 `CustomSplashScreen`, one of them a documented false positive); `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` are all zero |
 | Flavors | `assembleBazaarDebug`, `assembleMyketDebug`, `assembleGooglePlayDebug` | 3/3 build; the only permission difference is the marketplace billing one |
 | DB upgrade | `DatabaseUpgradeTest`, `RoomMigrationTest` (in the unit suite) | v1→v11 chain executed on real SQLite with learner rows; every value survives, the tables each step introduces arrive empty |
@@ -163,6 +163,40 @@ performs the hardware half deliberately — install, clear data, **airplane mode
 (timed, seeding), second cold start, the seeder's own `seeded vN in … ms` line, and a logcat crash
 sweep — and exits 0 as a no-op when nothing is attached (add `--require-device` to make a missing
 device a failure, which is what the `device` job does).
+
+## When not to ship (stop criteria)
+
+The build already refuses most of these; this page exists so a person at a release point reads one
+list instead of inferring the policy from Gradle files and CI jobs.
+
+**The build fails, so there is nothing to ship** — each gate below was run and watched to fail, not
+assumed:
+
+- `bazaarRsaKey` missing from `keystore.properties` → `assembleBazaarRelease` throws, because Poolakey
+  would otherwise skip signature verification silently.
+- `CompanionApp.EXPECTED_SIGNING_SHA256` empty → every release task throws, because a free tier that
+  trusts a package id alone is a paywall bypass.
+- The Vosk model missing or incomplete under `src/main/assets/vosk/` → every release task throws; the
+  app would install and only fail at the first take.
+- A content rule broken → `validateContent` fails `preBuild`, so the bundle cannot ship unvalidated.
+- A unit test, `docGuard`, lint above the accepted budget, or `scripts/lint_budget.mjs` → CI is red on
+  `verify`, `transactions` or `lint`.
+
+**A person stops the release; no override is needed, and none of these has a build gate**:
+
+- the release APK crashes on launch on either shipped ABI (`arm64-v8a`, `armeabi-v7a`);
+- an installed model is played although its size or SHA-256 did not match — the app is supposed to
+  refuse that, so one report means the check itself is broken;
+- progress is lost across an in-place upgrade, or a restore leaves a lesson locked that was open
+  before it;
+- a paid entitlement is granted without a store purchase, or a purchase cannot be restored;
+- the offline learning path needs a network to open a lesson, review a card, or grade a take;
+- a take is graded but no audio is kept, or the played-back WAV is not the take that was judged;
+- the app asks for a permission the manifest does not explain, or a new host is reachable and
+  `docs/connectivity.md` does not name it.
+
+A release that ships with one of these open is not "known debt": it is a release that broke a promise
+the docs make, and the fix belongs in the next build rather than in a note.
 
 ## CI
 

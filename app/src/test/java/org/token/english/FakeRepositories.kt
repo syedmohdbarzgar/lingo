@@ -5,6 +5,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import org.token.english.core.audio.AudioPlayer
@@ -77,8 +78,21 @@ class FakeSettingsRepository(
     /** Set to make the next settings read throw, so a load failure can be driven. */
     var failSettingsWith: Throwable? = null
 
+    /**
+     * Set to hold the settings read until the test releases it — the one way to see the screen's
+     * loading state, because the real record answers before the first frame is drawn.
+     */
+    var settingsGate: CompletableDeferred<Unit>? = null
+
     override val settings: Flow<AppSettings>
-        get() = failSettingsWith?.let { error -> flow { throw error } } ?: settingsFlow
+        get() = failSettingsWith?.let { error ->
+            flow { throw error }
+        } ?: settingsGate?.let { gate ->
+            flow {
+                gate.await()
+                emitAll(settingsFlow)
+            }
+        } ?: settingsFlow
     override fun observeTrialAndSubscription(): Flow<TrialAndSubscription> = trialFlow
 
     override suspend fun completeFirstLaunch() {
@@ -148,6 +162,10 @@ class FakeLessonRepository(
 
     override fun observeLessons(): Flow<List<Lesson>> = lessonsFlow
     override fun observeLessonStates(): Flow<List<LessonState>> = statesFlow
+
+    /** The resume band a restored install infers (`v15 §I-9`), from the lessons marked complete. */
+    override suspend fun completedLevels(): Set<LearningLevel> =
+        completed.mapNotNull { id -> lessonsFlow.value.firstOrNull { it.id == id }?.level }.toSet()
 
     /**
      * When set, the lesson reads throw — a read that cannot reach the disk (a corrupt
@@ -321,6 +339,14 @@ class FakeProgressRepository : ProgressRepository {
     /** Cross-session dimension rows (checklist B-1, Room v6): seed + write log. */
     val dimensionFlow = MutableStateFlow<Map<MasteryDimension, Float>>(emptyMap())
     val dimensionWrites = mutableListOf<Pair<MasteryDimension, Float>>()
+
+    /**
+     * The restore signal (`v15 §I-9`), settable: a test can model a phone whose database arrived
+     * with learner evidence and whose preferences did not.
+     */
+    var learnerData: Boolean = false
+
+    override suspend fun hasLearnerData(): Boolean = learnerData
 
     override fun observeMastery(): Flow<Map<Skill, Float>> = masteryFlow
     override fun observeStats(): Flow<StudyStats> = statsFlow

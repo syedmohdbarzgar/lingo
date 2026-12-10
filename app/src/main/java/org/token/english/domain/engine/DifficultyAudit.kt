@@ -189,9 +189,12 @@ object DifficultyAudit {
             }
             .sortedBy { it.exerciseId }
 
+        // Items without a level are dropped by pairing them away first; `filter { it.level != null }`
+        // followed by `groupBy { it.level!! }` needed the assertion because the smart cast stops at the
+        // lambda boundary, and that assertion was the only one left in `domain/`.
         val byLevel = items
-            .filter { it.level != null }
-            .groupBy { it.level!! }
+            .mapNotNull { item -> item.level?.let { level -> level to item } }
+            .groupBy({ it.first }, { it.second })
             .map { (level, ofLevel) ->
                 LevelPerformance(
                     level = level,

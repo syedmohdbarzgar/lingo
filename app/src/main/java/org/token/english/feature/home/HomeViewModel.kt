@@ -21,6 +21,7 @@ import org.token.english.core.billing.TrialAndSubscription
 import org.token.english.core.common.ContentFailure
 import org.token.english.core.common.ContentStatus
 import org.token.english.core.common.catchLoadFailure
+import org.token.english.core.common.TimeUtil
 import org.token.english.core.common.runCatchingCancellable
 import org.token.english.domain.engine.LearningPlanner
 import org.token.english.domain.engine.SkillProfile
@@ -450,6 +451,12 @@ class HomeViewModel(
             // runCatchingCancellable, not runCatching (checklist B-9): the plain
             // version also catches CancellationException, so a cancelled screen
             // would keep querying and write state after its scope died.
+            // An enrichment failure is not an error screen (plan-failure audit, 2026-12-09): the base
+            // plan is built from reads Home already guards and already reports, and the ordering and
+            // its reasons are the part that is lost — the same stance `GetTodayPlanUseCase` takes for
+            // the miss mix («a hint must not turn Home into an error screen»). Routing this into
+            // `onLoadFailure` was tried and reverted: Home always has a plan by then, so the condition
+            // was dead code.
             val full = runCatchingCancellable { getTodayPlan(System.currentTimeMillis()) }.getOrNull()
                 ?: return@launch
             // The engine is deterministic for the same inputs, so an equal plan must
@@ -501,14 +508,11 @@ class HomeViewModel(
         viewModelScope.launch { settingsRepository.setLevel(target) }
     }
 
-    private fun greeting(): String {
-        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        return when {
-            hour < 12 -> "صبح بخیر"
-            hour < 18 -> "عصر بخیر"
-            else -> "شب بخیر"
-        }
-    }
+    /** The top bar's greeting; the boundaries live in [TimeUtil.greetingFa] so the night past
+     *  midnight is the night (it used to be «صبح بخیر» at 00:30). */
+    private fun greeting(): String = TimeUtil.greetingFa(
+        java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),
+    )
 
     private companion object {
         const val DUE_TICK_MS = 60_000L

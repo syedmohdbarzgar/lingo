@@ -138,6 +138,27 @@ android {
                 enable = true
             }
             signingConfig = signingConfigs.findByName("release")
+            // A release-only `ndk { abiFilters }` was tried here to drop x86_64 (22 MB of
+            // compressed natives that only the emulator can use) and **measured to do
+            // nothing**: AGP unions the build type's filters with `defaultConfig`'s, so the
+            // packaged release APK still carried all three ABIs. Shrinking below that needs
+            // ABI splits or an AAB, which changes what the stores receive — a release
+            // decision, recorded in docs/debt.md.
+        }
+    }
+    /**
+     * Native payload, the one thing that makes this APK large.
+     *
+     * OnnxRuntime is 36 MB on arm64, 26 MB on armeabi-v7a and 45 MB on x86_64, and AGP 8+
+     * stores `.so` files **uncompressed** by default so an install does not have to inflate
+     * them. The Kitten voice is an optional download, but the runtime that reads it is not —
+     * so the library is always in the APK, and uncompressed it was 137 MB of the 201 MB
+     * debug APK. Compressing it again trades a few seconds of install for a download a
+     * Bazaar user pays for on metered data (docs/debt.md).
+     */
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
         }
     }
     compileOptions {
@@ -278,6 +299,8 @@ val docGuard = tasks.register<Test>("docGuard") {
         rootProject.file("README.md"),
         rootProject.file("docs"),
         rootProject.file(".github/workflows/ci.yml"),
+        // The INTERNET comment is a promise the README repeats, so the guard reads it too.
+        rootProject.file("app/src/main/AndroidManifest.xml"),
     ).withPropertyName("docsAndWorkflow")
     filter { includeTestsMatching("org.token.english.DocCodeConsistencyTest") }
     testLogging { events("failed") }

@@ -105,6 +105,10 @@ class AppMotionTest {
      * allowed to be longer and is bounded by [AppMotion.REVEAL_TOTAL_MS]. Both halves are
      * numbers a reader can check against the source, so both are checked here — a future
      * duration added to the object cannot quietly break the sentence above it.
+     *
+     * [AppMotion.SPLASH_ENTRY_MS] is in the list because the splash's entrance used to be a
+     * `450` literal in the screen — over this bar, and (as `SplashEntranceTest` now pins) a
+     * move that never played. A token added later belongs in this list for the same reason.
      */
     @Test
     fun `no single move is longer than the third of a second the tokens promise`() {
@@ -112,6 +116,7 @@ class AppMotionTest {
             "SCREEN_MS" to AppMotion.SCREEN_MS,
             "STEP_MS" to AppMotion.STEP_MS,
             "SPLASH_MS" to AppMotion.SPLASH_MS,
+            "SPLASH_ENTRY_MS" to AppMotion.SPLASH_ENTRY_MS,
             "REVEAL_FADE_MS" to AppMotion.REVEAL_FADE_MS,
             "REVEAL_RISE_MS" to AppMotion.REVEAL_RISE_MS,
         )

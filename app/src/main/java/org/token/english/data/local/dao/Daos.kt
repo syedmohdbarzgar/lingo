@@ -53,6 +53,19 @@ interface ContentDao {
     @Query("SELECT COUNT(*) FROM lesson_state WHERE completed = 1")
     fun observeCompletedLessonCount(): Flow<Int>
 
+    /**
+     * The levels of the finished lessons, for a restored install's resume band (`v15 §I-9`).
+     *
+     * Joined rather than stored on `lesson_state`: the level is a property of the authored
+     * lesson, and a content update that re-bands a lesson should move the answer with it.
+     */
+    @Query(
+        "SELECT DISTINCT lesson.level FROM lesson " +
+            "INNER JOIN lesson_state ON lesson_state.lessonId = lesson.id " +
+            "WHERE lesson_state.completed = 1",
+    )
+    suspend fun completedLessonLevels(): List<String>
+
     @Query("INSERT OR IGNORE INTO lesson_state (lessonId, currentIndex, completed, completedAt) VALUES (:lessonId, 0, 0, NULL)")
     suspend fun ensureLessonState(lessonId: String)
 
@@ -272,6 +285,31 @@ interface ReviewDao {
 
 @Dao
 interface ProgressDao {
+    // Is there any learner evidence at all? (`v15 §I-9`)
+    //
+    // Five plain `COUNT(*)` probes rather than one clever expression: Room will not infer a type for
+    // an `EXISTS … OR …` or a count over a sub-select (it fails the DAO off the build), and the
+    // repository short-circuits them, so the expensive-looking form is one query in the common case
+    // and five only on an install that has never answered anything.
+    //
+    // These are the tables **only a learner** can write. The content tables are excluded on purpose:
+    // they are seeded by the app itself and would answer "yes" on a phone nobody has used.
+    @Query("SELECT COUNT(*) FROM lesson_attempt")
+    suspend fun countLessonAttempts(): Int
+
+    @Query("SELECT COUNT(*) FROM question_attempt")
+    suspend fun countQuestionAttempts(): Int
+
+    @Query("SELECT COUNT(*) FROM knowledge_state")
+    suspend fun countKnowledgeStates(): Int
+
+    @Query("SELECT COUNT(*) FROM conversation_done")
+    suspend fun countConversationDone(): Int
+
+    /** Graded cards: a learner who only ever reviews has evidence here and nowhere else. */
+    @Query("SELECT COUNT(*) FROM review_attempt")
+    suspend fun countReviewAttempts(): Int
+
     @Query("SELECT * FROM skill_mastery")
     fun observeMastery(): Flow<List<SkillMasteryEntity>>
 

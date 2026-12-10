@@ -99,6 +99,53 @@ class TtsEnginePlanTest {
     }
 
     @Test
+    fun `a phone with no engine and no supported model has no voice at all`() {
+        // A Huawei on Android 10: no Google engine, 1.5 GB of RAM, no ARMv8.2. Every row is refused,
+        // and the screen has to say so in one sentence instead of leaving three reasons to add up.
+        val huawei = DeviceFacts(
+            sdkInt = 29,
+            abis = listOf("arm64-v8a", "armeabi-v7a"),
+            ramMb = 1500,
+            armV82 = false,
+            googleTtsInstalled = false,
+            googleTtsEnabled = false,
+        )
+        val plan = TtsEnginePlan.of(huawei)
+
+        assertTrue(plan.options.none { it.playable })
+        assertFalse("no voice today", plan.speaksToday)
+        assertFalse(
+            "and no download would give it one: the only model with a runtime needs Android 12",
+            plan.speaksAfterDownload,
+        )
+        assertTrue("so the screen must say the phone has no voice", plan.hasNoPath)
+    }
+
+    @Test
+    fun `the same phone on Android 12 has a voice after one download`() {
+        val huaweiNewer = DeviceFacts(
+            sdkInt = 31,
+            abis = listOf("arm64-v8a"),
+            ramMb = 1500,
+            armV82 = false,
+            googleTtsInstalled = false,
+            googleTtsEnabled = false,
+        )
+        val plan = TtsEnginePlan.of(huaweiNewer)
+
+        assertFalse("nothing speaks until the model is here", plan.speaksToday)
+        assertTrue("but a download would be a voice", plan.speaksAfterDownload)
+        assertFalse(plan.hasNoPath)
+    }
+
+    @Test
+    fun `a phone that already speaks needs no path out`() {
+        val plan = TtsEnginePlan.of(modernAndroid12())
+        assertTrue(plan.speaksToday)
+        assertFalse(plan.hasNoPath)
+    }
+
+    @Test
     fun `a phone too old for everything is offered nothing`() {
         val plan = TtsEnginePlan.of(
             DeviceFacts(
@@ -113,6 +160,7 @@ class TtsEnginePlanTest {
 
         assertNull(plan.recommended)
         assertTrue(plan.options.all { it.availability == TtsAvailability.INCOMPATIBLE })
+        assertTrue("and no download is offered either", plan.hasNoPath)
         assertEquals(
             "every reason is named, not just the first",
             listOf(TtsBlocker.ANDROID_TOO_OLD, TtsBlocker.ARM64_REQUIRED, TtsBlocker.ENGINE_NOT_INSTALLED),

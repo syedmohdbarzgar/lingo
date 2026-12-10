@@ -9,7 +9,7 @@ Date: 2026-12-03. Baseline commit `44ffd9f` + the uncommitted changes listed at 
 
 | Gate | Command | Result |
 |---|---|---|
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1014 tests / 108 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1064 tests / 114 classes, 0 failures** |
 | Doc/code consistency | `./gradlew :app:docGuard` | pass (the quoted counts match the sources) |
 | Content | `./gradlew validateContent --rerun` | pass — 192 lessons, 1154 words, 3159 exercises, 36 placement questions, 268 knowledge items, bundle v82 |
 | Lint | `./gradlew :app:lintBazaarDebug` | 0 errors, 8 accepted warnings |

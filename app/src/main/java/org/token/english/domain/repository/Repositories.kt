@@ -61,6 +61,16 @@ interface LessonRepository {
     suspend fun recentAttempts(limit: Int): List<LessonAttempt>
 
     suspend fun getLessonState(lessonId: String): LessonState?
+
+    /**
+     * The levels of the lessons this learner has **finished** (`v15 §I-9`).
+     *
+     * The settings record holds the chosen band, and it is excluded from Auto Backup with the rest
+     * of `datastore/` — so a restored install has progress and no band. The furthest finished
+     * lesson is the evidence for the band the learner was actually working in; an empty set means
+     * nothing has been finished and no band can be inferred.
+     */
+    suspend fun completedLevels(): Set<LearningLevel>
     suspend fun completeLesson(lessonId: String, at: Long)
     /** Ensures every vocabulary item of the lesson exists in the SRS queue. */
     suspend fun enqueueLessonVocabulary(lessonId: String, now: Long)
@@ -226,6 +236,17 @@ interface KnowledgeRepository {
 }
 
 interface ProgressRepository {
+
+    /**
+     * Whether the database already holds anything a learner did (`v15 §I-9`).
+     *
+     * The restore question, asked of the data instead of a preference: one row of answer history, a
+     * claim, a curriculum state, a finished dialogue or a graded card is proof this install is not
+     * new. Content tables are deliberately not consulted — they are seeded on every install and
+     * would answer "yes" for a phone nobody has ever used.
+     */
+    suspend fun hasLearnerData(): Boolean
+
     fun observeMastery(): Flow<Map<Skill, Float>>
     fun observeStats(): Flow<StudyStats>
     suspend fun applyAttempt(skill: Skill, correct: Boolean, source: String)

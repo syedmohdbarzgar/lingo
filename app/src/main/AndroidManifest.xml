@@ -2,8 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The ONLY online surface: in-app billing for the subscription
-         (store checkout / price lookup). Everything else stays offline. -->
+    <!-- Two online surfaces, both started by the learner and neither on the learning path:
+           1) in-app billing for the subscription (store checkout / price lookup);
+           2) the optional Kitten voice download in Settings — a WebView on the owner's
+              my.files.ir page, then the file transfer itself. The bytes are accepted only
+              when size and pinned SHA-256 match the build's identity (KittenCatalog).
+         Everything else — lessons, review, speech recognition — stays offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Normal permission (auto-granted): lets the daily review reminder

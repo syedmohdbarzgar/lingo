@@ -3,9 +3,11 @@ package org.token.english
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.core.audio.kitten.KittenCatalog
+import org.token.english.core.audio.kitten.KittenDownloadHost
 import org.token.english.core.audio.kitten.KittenManifest
 
 /**
@@ -30,6 +32,38 @@ class KittenCatalogTest {
             "e36a2b01e8ed708097a6b55b036f262b5218753006318c52ded5ec2379f71911",
         ),
     )
+
+    @Test
+    fun `every page is one the WebView is allowed to open`() {
+        // The screen loads these addresses directly, and the host rule only guarded navigations
+        // after the load. This pairs the catalog with that rule: an entry on another host is a
+        // download screen that opens nothing, so it must fail here, not on a phone.
+        KittenCatalog.DOWNLOADS.forEach { download ->
+            assertTrue(
+                "a page the WebView would refuse: ${download.pageUrl}",
+                KittenDownloadHost.allows(download.pageUrl),
+            )
+        }
+        assertFalse(
+            "and the rule is not a rubber stamp",
+            KittenDownloadHost.allows("https://example.com/voice.zip"),
+        )
+    }
+
+    @Test
+    fun `an installed digest names its variant, and an unknown one names nothing`() {
+        val pico = KittenCatalog.DOWNLOADS.first()
+        val nano = KittenCatalog.DOWNLOADS.last()
+
+        assertEquals(pico, KittenCatalog.variantFor(pico.manifest.files.single().sha256))
+        assertEquals(nano, KittenCatalog.variantFor(nano.manifest.files.single().sha256))
+        assertNull(
+            "a model from an older build is not guessed at",
+            KittenCatalog.variantFor("0".repeat(64)),
+        )
+        assertNull("and no marker is no variant", KittenCatalog.variantFor(null))
+        assertNull(KittenCatalog.variantFor("  "))
+    }
 
     @Test
     fun `both variants are https share pages with an identity to hold them to`() {
