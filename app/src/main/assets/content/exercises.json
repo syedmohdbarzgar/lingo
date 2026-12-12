@@ -1,5 +1,5 @@
 {
-  "contentVersion": 94,
+  "contentVersion": 95,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -9671,14 +9671,14 @@
       "lessonId": "a1.house-objects.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Please close the door.",
-      "questionFa": "چه چیزی را ببندد؟",
+      "difficulty": 2,
+      "text": "Please close the door, but leave the window open.",
+      "questionFa": "چه چیزی را باز بگذارد؟",
       "accepted": [
-        "door"
+        "window"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: Please close the door. — close با /z/ خوانده می‌شود نه /s/ و door واکهٔ بلند /ɔːr/ دارد"
+      "explanationFa": "به close the door … but leave the window open گوش کن: در بسته می‌شود و پنجره باز می‌ماند. close با /z/ خوانده می‌شود نه /s/."
     },
     {
       "id": "a1.house-objects.ex.09",
@@ -9814,14 +9814,14 @@
       "lessonId": "a1.food-drinks.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My son drinks milk at night.",
-      "questionFa": "پسر چه چیزی می‌نوشد؟",
+      "difficulty": 2,
+      "text": "My son drinks milk at night, but water in the morning.",
+      "questionFa": "صبح چه چیزی می‌نوشد؟",
       "accepted": [
-        "milk"
+        "water"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: My son drinks milk at night. — milk با /m/ شروع و با /k/ تمام می‌شود و drinks سوم‌شخص با s می‌آید"
+      "explanationFa": "به milk at night … but water in the morning گوش کن: شب شیر و صبح آب. drinks سوم‌شخص با s می‌آید."
     },
     {
       "id": "a1.food-drinks.ex.09",
@@ -9957,15 +9957,15 @@
       "lessonId": "a1.fruits-vegetables.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We put tomatoes in the salad.",
-      "questionFa": "چه چیزی در سالاد می‌ریزند؟",
+      "difficulty": 2,
+      "text": "We put tomatoes in the salad, but no onions.",
+      "questionFa": "چه چیزی در سالاد نمی‌گذارند؟",
       "accepted": [
-        "tomatoes",
-        "tomato"
+        "onions",
+        "onion"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: We put tomatoes in the salad. — tomato تکیه روی هجای دوم دارد و a پیش از آن کوتاه خوانده می‌شود"
+      "explanationFa": "به tomatoes … but no onions گوش کن: گوجه هست و پیاز نه. tomato تکیهٔ هجای دوم را دارد."
     },
     {
       "id": "a1.fruits-vegetables.ex.09",
@@ -10102,14 +10102,14 @@
       "lessonId": "a1.clothes.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "He is wearing a white shirt.",
+      "difficulty": 2,
+      "text": "His trousers are black, but he is wearing a white shirt.",
       "questionFa": "پیراهن چه رنگی است؟",
       "accepted": [
         "white"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: He is wearing a white shirt. — shirt با /ʃ/ شروع می‌شود و /ɜːr/ دارد؛ wearing با /w/"
+      "explanationFa": "به trousers are black … but white shirt گوش کن: شلوار سیاه و پیراهن سفید. shirt با /ʃ/ شروع می‌شود."
     },
     {
       "id": "a1.clothes.ex.09",
@@ -10245,14 +10245,14 @@
       "lessonId": "a1.body.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My foot hurts.",
+      "difficulty": 2,
+      "text": "My hand is fine, but my foot hurts.",
       "questionFa": "کدام عضو درد می‌کند؟",
       "accepted": [
         "foot"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: My foot hurts. — foot با /ʊ/ کوتاه است و hurts با /ɜːr/ و s سوم‌شخص می‌آید"
+      "explanationFa": "به hand is fine … but foot hurts گوش کن: دست خوب است و پا درد می‌کند. foot با /ʊ/ کوتاه و hurts با /ɜːr/."
     },
     {
       "id": "a1.body.ex.09",
@@ -10387,14 +10387,14 @@
       "lessonId": "a1.animals.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The cat is on the chair.",
+      "difficulty": 2,
+      "text": "The dog is under the table, and the cat is on the chair.",
       "questionFa": "گربه کجاست؟",
       "accepted": [
         "chair"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The cat is on the chair. — cat با /æ/ کوتاه است و drinks با /dr/ شروع می‌شود و s سوم‌شخص دارد"
+      "explanationFa": "به dog under the table … cat on the chair گوش کن: سگ زیر میز و گربه روی صندلی. cat با /æ/ کوتاه است."
     },
     {
       "id": "a1.animals.ex.09",
@@ -10529,15 +10529,14 @@
       "lessonId": "a1.hobbies.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We watch a film every Friday.",
-      "questionFa": "چه چیزی تماشا می‌کنند؟",
+      "difficulty": 2,
+      "text": "We usually watch a film on Friday, but this week on Saturday.",
+      "questionFa": "این هفته چه روزی فیلم می‌بینند؟",
       "accepted": [
-        "film",
-        "movie"
+        "saturday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: We watch a film every Friday. — film با /f/ شروع می‌شود و /lm/ پایانی دارد؛ funny تکیه روی اول"
+      "explanationFa": "به usually … but this week on Saturday گوش کن: معمولاً جمعه و این هفته شنبه. film با /f/ و /lm/ پایانی."
     },
     {
       "id": "a1.hobbies.ex.09",
@@ -10815,14 +10814,14 @@
       "lessonId": "a1.directions.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The station is far from here.",
+      "difficulty": 2,
+      "text": "The bank is near, but the station is far from here.",
       "questionFa": "ایستگاه نزدیک است یا دور؟",
       "accepted": [
         "far"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The station is far from here. — far با /ɑːr/ بلند است و station با /steɪʃn/ خوانده می‌شود"
+      "explanationFa": "به bank is near … but station is far گوش کن: بانک نزدیک است و ایستگاه دور. far با /ɑːr/ بلند خوانده می‌شود."
     },
     {
       "id": "a1.directions.ex.09",
