@@ -1,5 +1,5 @@
 {
-  "contentVersion": 95,
+  "contentVersion": 96,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -188,14 +188,13 @@
       "lessonId": "a1.daily-routine.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "We watch TV in the evening.",
-      "questionFa": "چه چیزی تماشا می‌کنند؟ یک کلمهٔ انگلیسی بنویس.",
+      "difficulty": 2,
+      "text": "We watch TV in the evening, but not in the morning.",
+      "questionFa": "چه زمانی تلویزیون تماشا می‌کنند؟",
       "accepted": [
-        "tv",
-        "television"
+        "evening"
       ],
-      "explanationFa": "به /w/ در watch و واکهٔ بلند /iː/ در evening گوش کن.",
+      "explanationFa": "به in the evening … but not in the morning گوش کن: شب تلویزیون و صبح نه. /w/ در watch و /iː/ بلند در evening.",
       "skill": "LISTENING"
     },
     {
@@ -292,13 +291,13 @@
       "lessonId": "a1.family.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "My father works at a bank.",
-      "questionFa": "پدر گوینده کجا کار می‌کند؟ یک کلمه بنویس.",
+      "difficulty": 2,
+      "text": "My mother works in a school, and my father works at a bank.",
+      "questionFa": "پدر گوینده کجا کار می‌کند؟",
       "accepted": [
         "bank"
       ],
-      "explanationFa": "به /ɑː/ در father و /æ/ در bank گوش کن.",
+      "explanationFa": "به mother in a school … father at a bank گوش کن: مادر مدرسه و پدر بانک. /ɑː/ در father و /æ/ در bank.",
       "skill": "LISTENING"
     },
     {
@@ -612,13 +611,13 @@
       "type": "listening",
       "order": 6,
       "difficulty": 2,
-      "text": "The supermarket is open until nine o'clock.",
-      "questionFa": "فروشگاه تا ساعت چند باز است؟ ساعت را با عدد بنویس.",
+      "text": "The bank closes at five, but the supermarket is open until nine.",
+      "questionFa": "فروشگاه تا ساعت چند باز است؟",
       "accepted": [
         "nine",
         "9"
       ],
-      "explanationFa": "به تکیهٔ supermarket و پیوند until nine گوش کن.",
+      "explanationFa": "به bank closes at five … but supermarket until nine گوش کن: بانک پنج و فروشگاه نه. تکیهٔ supermarket و پیوند until nine.",
       "skill": "LISTENING"
     },
     {
@@ -4815,13 +4814,13 @@
       "lessonId": "a1.pronouns.lesson-01",
       "type": "listening",
       "order": 7,
-      "difficulty": 1,
-      "text": "We met them at the station.",
+      "difficulty": 2,
+      "text": "We met her at the airport, but we met them at the station.",
       "questionFa": "آن‌ها را کجا دیدند؟",
       "accepted": [
         "station"
       ],
-      "explanationFa": "به /ðəm/ کوتاه در them و تکیهٔ فعلِ met گوش کن.",
+      "explanationFa": "به her at the airport … but them at the station گوش کن: «آن‌ها» در station بودند. /ðəm/ کوتاه در them.",
       "skill": "LISTENING"
     },
     {
@@ -6713,13 +6712,12 @@
       "id": "a1.spelling.ex.05",
       "lessonId": "a1.spelling.lesson-01",
       "type": "listening",
-      "text": "Can you spell your surname, please?",
+      "text": "Please spell your surname, not your first name.",
       "questionFa": "چه چیزی را باید هجی کند؟",
       "accepted": [
-        "surname",
-        "name"
+        "surname"
       ],
-      "explanationFa": "به نام حروف داخل surname و مکث بین واژه‌ها گوش کن؛ هجی‌کردن حرف‌ها را جدا و روشن می‌گوید.",
+      "explanationFa": "به spell your surname … not your first name گوش کن: نام خانوادگی. حروف هجی‌شده را جدا و روشن می‌شنوی.",
       "order": 13,
       "difficulty": 2,
       "skill": "LISTENING"
@@ -6903,13 +6901,13 @@
       "id": "a1.numbers.ex.08",
       "lessonId": "a1.numbers.lesson-01",
       "type": "listening",
-      "text": "There are twenty students in the class.",
-      "questionFa": "چند دانش‌آموز در کلاس است؟ عدد را بنویس.",
+      "text": "My class has twenty students, but my sister's class has thirty.",
+      "questionFa": "کلاس گوینده چند دانش‌آموز دارد؟",
       "accepted": [
         "twenty",
         "20"
       ],
-      "explanationFa": "به /tw/ در آغاز twenty و تکیه روی هجای اولش گوش کن؛ با twelve اشتباه نکن.",
+      "explanationFa": "به my class twenty … but my sister’s class thirty گوش کن: کلاس خودش بیست است. /tw/ در twenty و با twelve اشتباه نکن.",
       "order": 24,
       "difficulty": 2,
       "skill": "LISTENING"
@@ -9244,13 +9242,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "The nurse helps the doctor.",
+      "text": "The nurse helps the doctor, and the doctor helps the patients.",
       "questionFa": "پرستار به چه کسی کمک می‌کند؟",
       "accepted": [
         "doctor"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The nurse helps the doctor. — nurse با /nɜːrs/ کشیده شروع می‌شود و helps با /s/ پایانی می‌آید"
+      "explanationFa": "به nurse helps the doctor … doctor helps the patients گوش کن: پرستار به پزشک کمک می‌کند. nurse با /nɜːrs/ کشیده."
     },
     {
       "id": "a1.jobs.ex.09",
@@ -11387,13 +11385,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "The city is busy in the morning.",
+      "text": "The city is quiet at night, but busy in the morning.",
       "questionFa": "شهر صبح‌ها چه حالی دارد؟",
       "accepted": [
         "busy"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The city is busy in the morning. — busy با /z/ خوانده می‌شود و s آن شنیده نمی‌شود"
+      "explanationFa": "به quiet at night … but busy in the morning گوش کن: شب آرام و صبح شلوغ. busy با /z/ خوانده می‌شود."
     },
     {
       "id": "a1.where-i-live.ex.09",
