@@ -1,5 +1,5 @@
 {
-  "contentVersion": 82,
+  "contentVersion": 92,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -81,10 +81,11 @@
       "order": 5,
       "difficulty": 1,
       "text": "Thank you for your help.",
+      "questionFa": "دربارهٔ چه چیزی تشکر می‌کند؟ یک کلمهٔ انگلیسی بنویس.",
       "accepted": [
-        "thank you for your help"
+        "help"
       ],
-      "explanationFa": "عبارت تشکر: Thank you for your help — تکیهٔ جمله روی help است.",
+      "explanationFa": "جمله «Thank you for your help» یعنی «ممنون از کمکت». چیزی که تشکر برای آن است help است.",
       "skill": "LISTENING"
     },
     {
@@ -189,8 +190,10 @@
       "order": 5,
       "difficulty": 1,
       "text": "We watch TV in the evening.",
+      "questionFa": "چه چیزی تماشا می‌کنند؟ یک کلمهٔ انگلیسی بنویس.",
       "accepted": [
-        "we watch tv in the evening"
+        "tv",
+        "television"
       ],
       "explanationFa": "به /w/ در watch و واکهٔ بلند /iː/ در evening گوش کن.",
       "skill": "LISTENING"
@@ -291,8 +294,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "My father works at a bank.",
+      "questionFa": "پدر گوینده کجا کار می‌کند؟ یک کلمه بنویس.",
       "accepted": [
-        "my father works at a bank"
+        "bank"
       ],
       "explanationFa": "به /ɑː/ در father و /æ/ در bank گوش کن.",
       "skill": "LISTENING"
@@ -385,13 +389,14 @@
       "lessonId": "a2.airport.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "Where is gate twelve?",
+      "difficulty": 2,
+      "text": "Gate twelve is closed today, so your flight leaves from gate fourteen.",
+      "questionFa": "پرواز از کدام دروازه حرکت می‌کند؟ عدد را بنویس.",
       "accepted": [
-        "where is gate 12",
-        "where is gate twelve"
+        "fourteen",
+        "14"
       ],
-      "explanationFa": "gate twelve با تکیه روی twelve و پیوند صداها تلفظ می‌شود.",
+      "explanationFa": "به closed today و so گوش کن: دروازهٔ دوازده بسته است و پرواز از fourteen /ˌfɔːˈtiːn/ می‌رود؛ -teen تکیهٔ پایانی دارد.",
       "skill": "LISTENING"
     },
     {
@@ -482,13 +487,13 @@
       "lessonId": "a2.restaurant.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "Can I see the menu, please?",
+      "difficulty": 2,
+      "text": "We have already ordered, so we need the bill, not the menu.",
+      "questionFa": "چه چیزی لازم دارند؟",
       "accepted": [
-        "can i see the menu please",
-        "can i have the menu please"
+        "bill"
       ],
-      "explanationFa": "در گفتار سریع can به /kən/ ضعیف تبدیل می‌شود.",
+      "explanationFa": "به already ordered و not the menu گوش کن: غذا سفارش داده شده، پس bill /bɪl/ با /b/ پایانی لازم است.",
       "skill": "LISTENING"
     },
     {
@@ -608,10 +613,10 @@
       "order": 6,
       "difficulty": 2,
       "text": "The supermarket is open until nine o'clock.",
+      "questionFa": "فروشگاه تا ساعت چند باز است؟ ساعت را با عدد بنویس.",
       "accepted": [
-        "the supermarket is open until nine o'clock",
-        "the supermarket is open until nine oclock",
-        "the supermarket is open until nine o clock"
+        "nine",
+        "9"
       ],
       "explanationFa": "به تکیهٔ supermarket و پیوند until nine گوش کن.",
       "skill": "LISTENING"
@@ -700,12 +705,13 @@
       "type": "listening",
       "order": 6,
       "difficulty": 2,
-      "text": "Take the second turning on the right.",
+      "text": "The turning to the market is the first one, so take the second.",
+      "questionFa": "کدام پیچ به بازار می‌رود؟",
       "accepted": [
-        "take the second turning on the right",
-        "take the second turn on the right"
+        "first",
+        "the first"
       ],
-      "explanationFa": "به /ɜː/ در turning و تکیهٔ second گوش کن.",
+      "explanationFa": "به first و second با هم گوش کن: پیچ بازار اولی است و باید دومی را بگیری. /ɜː/ در turning و تکیهٔ اول در ˈfirst و ˈsecond را بشنو.",
       "skill": "LISTENING"
     },
     {
@@ -792,11 +798,12 @@
       "type": "listening",
       "order": 6,
       "difficulty": 2,
-      "text": "Take one pill after breakfast.",
+      "text": "Take one pill after breakfast and the other after dinner, never at lunch.",
+      "questionFa": "قرص دوم را بعد از کدام وعده بخورد؟",
       "accepted": [
-        "take one pill after breakfast"
+        "dinner"
       ],
-      "explanationFa": "به /p/ در pill و /br/ در breakfast گوش کن.",
+      "explanationFa": "به one … the other گوش کن: قرص اول breakfast و قرص دوم dinner است. /p/ در pill و /ˈdɪnə/ در dinner را بشنو.",
       "skill": "LISTENING"
     },
     {
@@ -884,8 +891,10 @@
       "order": 6,
       "difficulty": 1,
       "text": "I have worked in this field for over ten years.",
+      "questionFa": "چند سال در این زمینه کار کرده است؟ عدد را بنویس.",
       "accepted": [
-        "i have worked in this field for over ten years"
+        "ten",
+        "10"
       ],
       "explanationFa": "در گفتار سریع have به /əv/ ضعیف تبدیل می‌شود.",
       "skill": "LISTENING"
@@ -973,8 +982,9 @@
       "order": 6,
       "difficulty": 1,
       "text": "The new airport will be opened next year.",
+      "questionFa": "چه چیزی سال آینده افتتاح می‌شود؟",
       "accepted": [
-        "the new airport will be opened next year"
+        "airport"
       ],
       "explanationFa": "مجهول آینده در گفتار: will be opened با تکیه روی opened.",
       "skill": "LISTENING"
@@ -1066,9 +1076,9 @@
       "order": 6,
       "difficulty": 1,
       "text": "We are going to move house next month.",
+      "questionFa": "ماه آینده چه کاری می‌کنند؟ یک کلمه.",
       "accepted": [
-        "we are going to move house next month",
-        "we are going to move next month"
+        "move"
       ],
       "explanationFa": "going to در گفتار سریع به gonna تبدیل می‌شود.",
       "skill": "LISTENING"
@@ -1156,8 +1166,10 @@
       "order": 6,
       "difficulty": 1,
       "text": "We were watching TV when the lights went out.",
+      "questionFa": "وقتی برق رفت چه کار می‌کردند؟ یک کلمه.",
       "accepted": [
-        "we were watching tv when the lights went out"
+        "tv",
+        "television"
       ],
       "explanationFa": "به پیوند watching TV و تکیهٔ lights گوش کن.",
       "skill": "LISTENING"
@@ -1248,8 +1260,11 @@
       "order": 6,
       "difficulty": 1,
       "text": "Artificial intelligence is being used in almost every industry.",
+      "questionFa": "چه چیزی در بیشتر صناعت‌ها استفاده می‌شود؟",
       "accepted": [
-        "artificial intelligence is being used in almost every industry"
+        "intelligence",
+        "ai",
+        "artificial intelligence"
       ],
       "explanationFa": "به تکیهٔ intelligence و industry گوش کن.",
       "skill": "LISTENING"
@@ -1342,8 +1357,9 @@
       "order": 6,
       "difficulty": 1,
       "text": "Recycling can help reduce the amount of waste.",
+      "questionFa": "بازیافت چه چیزی را کم می‌کند؟",
       "accepted": [
-        "recycling can help reduce the amount of waste"
+        "waste"
       ],
       "explanationFa": "به /riːˈsaɪklɪŋ/ و can ضعیف گوش کن.",
       "skill": "LISTENING"
@@ -1432,9 +1448,10 @@
       "order": 6,
       "difficulty": 1,
       "text": "I was in charge of a team of fifteen people.",
+      "questionFa": "مدیر چند نفر بود؟ عدد را بنویس.",
       "accepted": [
-        "i was in charge of a team of fifteen people",
-        "i was in charge of a team of 15 people"
+        "fifteen",
+        "15"
       ],
       "explanationFa": "to be in charge of یعنی «مسئول بودن» و در گفتار پیوسته تلفظ می‌شود.",
       "skill": "LISTENING"
@@ -1525,8 +1542,9 @@
       "order": 6,
       "difficulty": 1,
       "text": "The newspaper has been published every day since 1850.",
+      "questionFa": "این روزنامه از چه سالی منتشر می‌شود؟",
       "accepted": [
-        "the newspaper has been published every day since 1850"
+        "1850"
       ],
       "explanationFa": "has been در گفتار به /həz bɪn/ ضعیف می‌شود.",
       "skill": "LISTENING"
@@ -1616,8 +1634,11 @@
       "order": 6,
       "difficulty": 2,
       "text": "The findings have been subject to considerable debate.",
+      "questionFa": "یافته‌ها قطعی‌اند یا محل بحث؟",
       "accepted": [
-        "the findings have been subject to considerable debate"
+        "debated",
+        "disputed",
+        "debatable"
       ],
       "explanationFa": "be subject to یعنی «مورد ... قرار گرفتن»؛ تکیه روی considerable است.",
       "skill": "LISTENING"
@@ -1706,8 +1727,10 @@
       "order": 6,
       "difficulty": 2,
       "text": "Had they known the cost, they would have chosen differently.",
+      "questionFa": "چرا جور دیگری انتخاب نکردند؟ چه چیزی را نمی‌دانستند؟",
       "accepted": [
-        "had they known the cost they would have chosen differently"
+        "cost",
+        "price"
       ],
       "explanationFa": "شرطی نوع سوم با وارونگی: Had they known … در آغاز جمله.",
       "skill": "LISTENING"
@@ -1797,9 +1820,9 @@
       "order": 6,
       "difficulty": 2,
       "text": "The film was not as good as I had expected.",
+      "questionFa": "فیلم بهتر از انتظارش بود یا بدتر؟",
       "accepted": [
-        "the film was not as good as i had expected",
-        "the movie was not as good as i had expected"
+        "worse"
       ],
       "explanationFa": "ساختار مقایسهٔ منفی: not as good as I had expected.",
       "skill": "LISTENING"
@@ -1889,8 +1912,9 @@
       "order": 6,
       "difficulty": 2,
       "text": "He ended up becoming a famous writer.",
+      "questionFa": "در نهایت چه شد؟ یک کلمه.",
       "accepted": [
-        "he ended up becoming a famous writer"
+        "writer"
       ],
       "explanationFa": "end up یعنی «سر از جایی درآوردن».",
       "skill": "LISTENING"
@@ -1983,8 +2007,10 @@
       "order": 6,
       "difficulty": 2,
       "text": "Her remarks were deliberately vague.",
+      "questionFa": "ابهام در گفته‌هایش عمدی بود یا تصادفی؟",
       "accepted": [
-        "her remarks were deliberately vague"
+        "deliberate",
+        "deliberately"
       ],
       "explanationFa": "deliberately یعنی «عمداً»؛ تکیهٔ جمله روی vague است.",
       "skill": "LISTENING"
@@ -2076,8 +2102,9 @@
       "order": 6,
       "difficulty": 2,
       "text": "The senator's rhetoric masked a striking lack of substance.",
+      "questionFa": "سخنرانی چه چیزی کم داشت؟ محتوا یا لحن؟",
       "accepted": [
-        "the senator's rhetoric masked a striking lack of substance"
+        "substance"
       ],
       "explanationFa": "mask یعنی «پنهان کردن»؛ تکیه روی striking است.",
       "skill": "LISTENING"
@@ -2170,8 +2197,11 @@
       "order": 6,
       "difficulty": 2,
       "text": "The results corroborate the initial hypothesis.",
+      "questionFa": "نتایج فرضیه را تأیید می‌کند یا رد؟",
       "accepted": [
-        "the results corroborate the initial hypothesis"
+        "corroborate",
+        "confirm",
+        "confirms"
       ],
       "explanationFa": "corroborate یعنی «تأیید کردن» — یافته‌ها فرضیهٔ اولیه را تأیید می‌کنند.",
       "skill": "LISTENING"
@@ -2262,8 +2292,9 @@
       "order": 6,
       "difficulty": 2,
       "text": "The novel explores the ambiguity of memory.",
+      "questionFa": "رمان دربارهٔ ابهام چه چیزی است؟",
       "accepted": [
-        "the novel explores the ambiguity of memory"
+        "memory"
       ],
       "explanationFa": "ambiguity یعنی «ابهام»؛ تکیهٔ جمله روی explores است.",
       "skill": "LISTENING"
@@ -2891,9 +2922,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "Nice to meet you. I am from Iran.",
+      "questionFa": "گوینده اهل کجاست؟ نام کشور را به انگلیسی بنویس.",
       "accepted": [
-        "nice to meet you i am from iran",
-        "nice to meet you im from iran"
+        "iran"
       ],
       "explanationFa": "به /aɪ/ در I و تکیهٔ Iran گوش کن.",
       "skill": "LISTENING"
@@ -2999,9 +3030,9 @@
       "order": 5,
       "difficulty": 2,
       "text": "It is raining and the wind is strong.",
+      "questionFa": "هوا بارانی است و چه چیزی شدید است؟",
       "accepted": [
-        "it is raining and the wind is strong",
-        "its raining and the wind is strong"
+        "wind"
       ],
       "explanationFa": "به /eɪ/ در raining و /ɪ/ کوتاه در wind گوش کن.",
       "skill": "LISTENING"
@@ -3107,9 +3138,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "I am a member of a chess club.",
+      "questionFa": "عضو چه باشگاهی است؟",
       "accepted": [
-        "i am a member of a chess club",
-        "im a member of a chess club"
+        "chess"
       ],
       "explanationFa": "به /tʃ/ در chess و تکیهٔ member گوش کن.",
       "skill": "LISTENING"
@@ -3214,9 +3245,9 @@
       "order": 5,
       "difficulty": 2,
       "text": "There is heavy traffic in the morning.",
+      "questionFa": "صبح‌ها چه چیزی سنگین است؟",
       "accepted": [
-        "there is heavy traffic in the morning",
-        "theres heavy traffic in the morning"
+        "traffic"
       ],
       "explanationFa": "heavy traffic یعنی «ترافیک سنگین» و در گفتار پیوسته تلفظ می‌شود.",
       "skill": "LISTENING"
@@ -3321,9 +3352,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "Rent is our biggest monthly expense.",
+      "questionFa": "بزرگ‌ترین هزینهٔ ماهانه چیست؟",
       "accepted": [
-        "rent is our biggest monthly expense",
-        "rent is our biggest expense"
+        "rent"
       ],
       "explanationFa": "به تکیهٔ biggest و expense گوش کن.",
       "skill": "LISTENING"
@@ -3430,9 +3461,10 @@
       "order": 5,
       "difficulty": 1,
       "text": "Most adults need eight hours of sleep.",
+      "questionFa": "بزرگسالان چند ساعت خواب نیاز دارند؟ عدد را بنویس.",
       "accepted": [
-        "most adults need eight hours of sleep",
-        "most adults need 8 hours of sleep"
+        "eight",
+        "8"
       ],
       "explanationFa": "به /ɑː/ در adults و پیوند eight hours گوش کن.",
       "skill": "LISTENING"
@@ -3538,9 +3570,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "The item has not been delivered yet.",
+      "questionFa": "چه چیزی هنوز نرسیده است؟",
       "accepted": [
-        "the item has not been delivered yet",
-        "the item hasnt been delivered yet"
+        "item"
       ],
       "explanationFa": "has not been در گفتار سریع به hasn't been تبدیل می‌شود.",
       "skill": "LISTENING"
@@ -3646,9 +3678,9 @@
       "order": 5,
       "difficulty": 1,
       "text": "The findings may suggest a link, but more data are needed.",
+      "questionFa": "برای نتیجهٔ قطعی چه چیزی لازم است؟ یک کلمه.",
       "accepted": [
-        "the findings may suggest a link but more data are needed",
-        "the findings may suggest a link but more data is needed"
+        "data"
       ],
       "explanationFa": "به تکیهٔ suggest و شکل جمعِ data گوش کن.",
       "skill": "LISTENING"
@@ -3754,9 +3786,11 @@
       "order": 5,
       "difficulty": 2,
       "text": "The report does not say so, but it implies a serious risk.",
+      "questionFa": "خطر جدی صریح گفته شده یا فقط اشاره شده؟",
       "accepted": [
-        "the report does not say so but it implies a serious risk",
-        "the report doesnt say so but it implies a serious risk"
+        "implied",
+        "implies",
+        "implied not stated"
       ],
       "explanationFa": "به /ɪmˈplaɪz/ در implies و تکیهٔ serious گوش کن.",
       "skill": "LISTENING"
@@ -3863,8 +3897,10 @@
       "order": 5,
       "difficulty": 2,
       "text": "We would be grateful for a formal reply at your earliest convenience.",
+      "questionFa": "چه چیزی می‌خواهد؟ پاسخ رسمی یا تماس تلفنی؟",
       "accepted": [
-        "we would be grateful for a formal reply at your earliest convenience"
+        "reply",
+        "response"
       ],
       "explanationFa": "at your earliest convenience عبارت رسمیِ «در اسرع وقت» است.",
       "skill": "LISTENING"
@@ -3969,8 +4005,11 @@
       "order": 5,
       "difficulty": 2,
       "text": "However, the evidence is far from conclusive.",
+      "questionFa": "مدرک به نتیجه رسیده یا هنوز نارس است؟",
       "accepted": [
-        "however the evidence is far from conclusive"
+        "inconclusive",
+        "not conclusive",
+        "unclear"
       ],
       "explanationFa": "far from conclusive یعنی «به‌هیچ‌وجه قاطع نیست».",
       "skill": "LISTENING"
@@ -4076,8 +4115,10 @@
       "order": 5,
       "difficulty": 2,
       "text": "She conceded the point, then moved on to the main issue.",
+      "questionFa": "او با نکته موافقت کرد یا مخالفت؟",
       "accepted": [
-        "she conceded the point then moved on to the main issue"
+        "conceded",
+        "agreed"
       ],
       "explanationFa": "concede یعنی «پذیرفتن» و move on to یعنی «پرداختن به».",
       "skill": "LISTENING"
@@ -4183,8 +4224,9 @@
       "order": 5,
       "difficulty": 2,
       "text": "A strong collocation sounds natural to native speakers.",
+      "questionFa": "برای گویشور بومی چه چیزی طبیعی به نظر می‌رسد؟",
       "accepted": [
-        "a strong collocation sounds natural to native speakers"
+        "collocation"
       ],
       "explanationFa": "a strong collocation یعنی هم‌نشینی طبیعی واژه‌ها که برای natives طبیعی به گوش می‌رسد.",
       "skill": "LISTENING"
@@ -4290,9 +4332,11 @@
       "order": 5,
       "difficulty": 2,
       "text": "Her self-deprecating humour put everyone at ease.",
+      "questionFa": "طنز او فضا را راحت کرد یا سنگین؟",
       "accepted": [
-        "her self-deprecating humour put everyone at ease",
-        "her self deprecating humour put everyone at ease"
+        "ease",
+        "relaxed",
+        "easy"
       ],
       "explanationFa": "self-deprecating یعنی طنز به خود؛ put everyone at ease یعنی «همه را آرام کردن».",
       "skill": "LISTENING"
@@ -4322,10 +4366,11 @@
       "order": 9,
       "difficulty": 1,
       "text": "Nice to meet you, Sara.",
+      "questionFa": "با چه کسی آشنا می‌شود؟ نام را به انگلیسی بنویس.",
       "accepted": [
-        "nice to meet you sara"
+        "sara"
       ],
-      "explanationFa": "به کشش واکهٔ /iː/ در meet و /aɪ/ در nice گوش کن.",
+      "explanationFa": "جمله «Nice to meet you, Sara» یعنی «از آشنایی با تو خوشحالم، سارا». نامی که شنیده می‌شود Sara است.",
       "skill": "LISTENING"
     },
     {
@@ -4335,8 +4380,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "I wake up at seven and take a shower.",
+      "questionFa": "ساعت چند بیدار می‌شود؟ ساعت را بنویس.",
       "accepted": [
-        "i wake up at seven and take a shower"
+        "seven",
+        "7"
       ],
       "explanationFa": "به واکهٔ دوهجایی /eɪ/ در wake و تکیهٔ usually در جمله گوش کن.",
       "skill": "LISTENING"
@@ -4348,8 +4395,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My sister lives with our father.",
+      "questionFa": "خواهر با چه کسی زندگی می‌کند؟",
       "accepted": [
-        "my sister lives with our father"
+        "father"
       ],
       "explanationFa": "به تکیهٔ هجای اول در sister و father و /ə/ کوتاهِ -er گوش کن.",
       "skill": "LISTENING"
@@ -4361,8 +4409,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "This shirt is cheap and that one is expensive.",
+      "questionFa": "پیراهن دوم گران است یا ارزان؟",
       "accepted": [
-        "this shirt is cheap and that one is expensive"
+        "expensive"
       ],
       "explanationFa": "به /iː/ بلند در cheap و expensive گوش کن.",
       "skill": "LISTENING"
@@ -4374,8 +4423,9 @@
       "order": 7,
       "difficulty": 2,
       "text": "My name is Amir and I am from Iran.",
+      "questionFa": "نام گوینده چیست؟",
       "accepted": [
-        "my name is amir and i am from iran"
+        "amir"
       ],
       "explanationFa": "به /eɪ/ در name و تکیهٔ جمله روی name گوش کن.",
       "skill": "LISTENING"
@@ -4387,8 +4437,9 @@
       "order": 7,
       "difficulty": 1,
       "text": "It is cold and rainy this morning.",
+      "questionFa": "امروز صبح هوا بارانی و … است؟ یک کلمه.",
       "accepted": [
-        "it is cold and rainy this morning"
+        "cold"
       ],
       "explanationFa": "به /eɪ/ در rainy و واکهٔ کوتاه /ɒ/ در hot و /əʊ/ در cold گوش کن.",
       "skill": "LISTENING"
@@ -4498,8 +4549,9 @@
       "order": 7,
       "difficulty": 1,
       "text": "The hotel is next to the bank.",
+      "questionFa": "هتل کنار چه چیزی است؟",
       "accepted": [
-        "the hotel is next to the bank"
+        "bank"
       ],
       "explanationFa": "به تلفظ the با صدای /ðə/ ضعیف و تکیهٔ hotel گوش کن.",
       "skill": "LISTENING"
@@ -4629,8 +4681,10 @@
       "order": 7,
       "difficulty": 1,
       "text": "There are three children in the park.",
+      "questionFa": "چند بچه در پارک است؟ عدد را بنویس.",
       "accepted": [
-        "there are three children in the park"
+        "three",
+        "3"
       ],
       "explanationFa": "به پایانِ /n/ در children و تکیهٔ جمله روی three گوش کن.",
       "skill": "LISTENING"
@@ -4763,8 +4817,9 @@
       "order": 7,
       "difficulty": 1,
       "text": "We met them at the station.",
+      "questionFa": "آن‌ها را کجا دیدند؟",
       "accepted": [
-        "we met them at the station"
+        "station"
       ],
       "explanationFa": "به /ðəm/ کوتاه در them و تکیهٔ فعلِ met گوش کن.",
       "skill": "LISTENING"
@@ -4893,8 +4948,10 @@
       "order": 7,
       "difficulty": 1,
       "text": "My father can cook very well.",
+      "questionFa": "پدر چه کاری را خوب انجام می‌دهد؟",
       "accepted": [
-        "my father can cook very well"
+        "cook",
+        "cooking"
       ],
       "explanationFa": "به /kən/ ضعیفِ can در جملهٔ خبری و تکیهٔ cook گوش کن.",
       "skill": "LISTENING"
@@ -5024,8 +5081,9 @@
       "order": 7,
       "difficulty": 2,
       "text": "Please sit down and listen.",
+      "questionFa": "باید بنشیند و چه کاری کند؟",
       "accepted": [
-        "please sit down and listen"
+        "listen"
       ],
       "explanationFa": "sit با /ɪ/ کوتاه و listen با تکیهٔ روی بخش اول /ˈlɪsən/ گفته می‌شود؛ حرف t در listen شنیده نمی‌شود.",
       "skill": "LISTENING"
@@ -5154,8 +5212,9 @@
       "order": 7,
       "difficulty": 2,
       "text": "What time does the train leave?",
+      "questionFa": "این پرسش دربارهٔ چه چیزی از قطار است؟ یک کلمه.",
       "accepted": [
-        "what time does the train leave"
+        "time"
       ],
       "explanationFa": "به تکیهٔ what و time و آهنگ بالاروندهٔ پایان پرسش گوش کن.",
       "skill": "LISTENING"
@@ -5285,8 +5344,9 @@
       "order": 7,
       "difficulty": 2,
       "text": "We went to the coast last weekend.",
+      "questionFa": "آخر هفته کجا رفتند؟",
       "accepted": [
-        "we went to the coast last weekend"
+        "coast"
       ],
       "explanationFa": "به کششِ /eɪ/ در coast و تکیهٔ weekend گوش کن.",
       "skill": "LISTENING"
@@ -6527,9 +6587,11 @@
       "lessonId": "a1.alphabet.lesson-01",
       "type": "listening",
       "text": "The English alphabet has twenty-six letters.",
+      "questionFa": "الفبای انگلیسی چند حرف دارد؟ عدد را بنویس.",
       "accepted": [
-        "the english alphabet has twenty six letters",
-        "the english alphabet has 26 letters"
+        "twenty-six",
+        "twenty six",
+        "26"
       ],
       "explanationFa": "به عدد twenty-six گوش کن و /s/ پایانی letters را بشنو — انتهای واژه‌ها در انگلیسی واضح‌تر از فارسی گفته می‌شود.",
       "order": 6,
@@ -6653,8 +6715,10 @@
       "lessonId": "a1.spelling.lesson-01",
       "type": "listening",
       "text": "Can you spell your surname, please?",
+      "questionFa": "چه چیزی را باید هجی کند؟",
       "accepted": [
-        "can you spell your surname please"
+        "surname",
+        "name"
       ],
       "explanationFa": "به نام حروف داخل surname و مکث بین واژه‌ها گوش کن؛ هجی‌کردن حرف‌ها را جدا و روشن می‌گوید.",
       "order": 13,
@@ -6841,8 +6905,10 @@
       "lessonId": "a1.numbers.lesson-01",
       "type": "listening",
       "text": "There are twenty students in the class.",
+      "questionFa": "چند دانش‌آموز در کلاس است؟ عدد را بنویس.",
       "accepted": [
-        "there are twenty students in the class"
+        "twenty",
+        "20"
       ],
       "explanationFa": "به /tw/ در آغاز twenty و تکیه روی هجای اولش گوش کن؛ با twelve اشتباه نکن.",
       "order": 24,
@@ -8275,8 +8341,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "My country is Iran and my nationality is Iranian.",
+      "questionFa": "ملیت گوینده چیست؟",
       "accepted": [
-        "my country is iran and my nationality is iranian"
+        "iranian"
       ],
       "skill": "LISTENING",
       "explanationFa": "به تکیهٔ na-tion-AL-i-ty در nationality و /ʌ/ کوتاه در country گوش کن."
@@ -8425,8 +8492,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "My sister is twelve years old and her birthday is in June.",
+      "questionFa": "خواهر چند ساله است؟ عدد را بنویس.",
       "accepted": [
-        "my sister is twelve years old and her birthday is in june"
+        "twelve",
+        "12"
       ],
       "skill": "LISTENING",
       "explanationFa": "به /ɜːr/ در birthday و /jɪr/ در years گوش کن؛ هر دو کشیده خوانده می‌شوند."
@@ -8575,8 +8644,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "I work from Monday to Friday and I rest at the weekend.",
+      "questionFa": "آخر هفته چه کار می‌کند؟",
       "accepted": [
-        "i work from monday to friday and i rest at the weekend"
+        "rest",
+        "rests"
       ],
       "skill": "LISTENING",
       "explanationFa": "به /deɪ/ در Monday و Friday و /iː/ در weekend گوش کن."
@@ -8727,8 +8798,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The clock says half past seven and the bus is late.",
+      "questionFa": "اتوبوس دیر است یا زود؟",
       "accepted": [
-        "the clock says half past seven and the bus is late"
+        "late"
       ],
       "skill": "LISTENING",
       "explanationFa": "به /klɒk/ در clock و /leɪt/ در late گوش کن؛ واکهٔ late کشیده است."
@@ -8879,8 +8951,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "My new bag is black and my old bag is white.",
+      "questionFa": "رنگ کیف جدید چیست؟",
       "accepted": [
-        "my new bag is black and my old bag is white"
+        "black"
       ],
       "skill": "LISTENING",
       "explanationFa": "به /æ/ کوتاه در black و /waɪt/ در white گوش کن؛ طول واکه آن‌ها را جدا می‌کند."
@@ -9031,8 +9104,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Open your book and write your name on the board.",
+      "questionFa": "نام را کجا بنویسد؟",
       "accepted": [
-        "open your book and write your name on the board"
+        "board"
       ],
       "skill": "LISTENING",
       "explanationFa": "به /bʊk/ کوتاه در book و /bɔːrd/ بلند در board گوش کن."
@@ -9172,8 +9246,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The nurse helps the doctor.",
+      "questionFa": "پرستار به چه کسی کمک می‌کند؟",
       "accepted": [
-        "the nurse helps the doctor"
+        "doctor"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The nurse helps the doctor. — nurse با /nɜːrs/ کشیده شروع می‌شود و helps با /s/ پایانی می‌آید"
@@ -9315,8 +9390,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "This key opens the front door.",
+      "questionFa": "کلید کدام در را باز می‌کند؟ یک کلمه.",
       "accepted": [
-        "this key opens the front door"
+        "front"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: This key opens the front door. — key با /iː/ بلند است و opens با /z/ پایانی خوانده می‌شود"
@@ -9456,8 +9532,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "We have a small garden.",
+      "questionFa": "باغ بزرگ است یا کوچک؟",
       "accepted": [
-        "we have a small garden"
+        "small"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: We have a small garden. — have با /h/ و /æ/ کوتاه می‌آید و garden تکیه روی هجای اول دارد"
@@ -9597,8 +9674,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Please close the door.",
+      "questionFa": "چه چیزی را ببندد؟",
       "accepted": [
-        "please close the door"
+        "door"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Please close the door. — close با /z/ خوانده می‌شود نه /s/ و door واکهٔ بلند /ɔːr/ دارد"
@@ -9739,8 +9817,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My son drinks milk at night.",
+      "questionFa": "پسر چه چیزی می‌نوشد؟",
       "accepted": [
-        "my son drinks milk at night"
+        "milk"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: My son drinks milk at night. — milk با /m/ شروع و با /k/ تمام می‌شود و drinks سوم‌شخص با s می‌آید"
@@ -9881,8 +9960,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "We put tomatoes in the salad.",
+      "questionFa": "چه چیزی در سالاد می‌ریزند؟",
       "accepted": [
-        "we put tomatoes in the salad"
+        "tomatoes",
+        "tomato"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: We put tomatoes in the salad. — tomato تکیه روی هجای دوم دارد و a پیش از آن کوتاه خوانده می‌شود"
@@ -10024,8 +10105,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "He is wearing a white shirt.",
+      "questionFa": "پیراهن چه رنگی است؟",
       "accepted": [
-        "he is wearing a white shirt"
+        "white"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: He is wearing a white shirt. — shirt با /ʃ/ شروع می‌شود و /ɜːr/ دارد؛ wearing با /w/"
@@ -10166,8 +10248,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My foot hurts.",
+      "questionFa": "کدام عضو درد می‌کند؟",
       "accepted": [
-        "my foot hurts"
+        "foot"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: My foot hurts. — foot با /ʊ/ کوتاه است و hurts با /ɜːr/ و s سوم‌شخص می‌آید"
@@ -10307,8 +10390,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The cat is on the chair.",
+      "questionFa": "گربه کجاست؟",
       "accepted": [
-        "the cat is on the chair"
+        "chair"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The cat is on the chair. — cat با /æ/ کوتاه است و drinks با /dr/ شروع می‌شود و s سوم‌شخص دارد"
@@ -10448,8 +10532,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "We watch a film every Friday.",
+      "questionFa": "چه چیزی تماشا می‌کنند؟",
       "accepted": [
-        "we watch a film every friday"
+        "film",
+        "movie"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: We watch a film every Friday. — film با /f/ شروع می‌شود و /lm/ پایانی دارد؛ funny تکیه روی اول"
@@ -10590,8 +10676,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Children play in the park.",
+      "questionFa": "بچه‌ها کجا بازی می‌کنند؟",
       "accepted": [
-        "children play in the park"
+        "park"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Children play in the park. — park با /ɑːr/ بلند است؛ next با /kst/ پایانی و hospital تکیه روی اول"
@@ -10731,8 +10818,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The station is far from here.",
+      "questionFa": "ایستگاه نزدیک است یا دور؟",
       "accepted": [
-        "the station is far from here"
+        "far"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The station is far from here. — far با /ɑːr/ بلند است و station با /steɪʃn/ خوانده می‌شود"
@@ -10873,8 +10961,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The train station is very big.",
+      "questionFa": "ایستگاه قطار بزرگ است یا کوچک؟",
       "accepted": [
-        "the train station is very big"
+        "big"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The train station is very big. — train با /tr/ و station با /steɪʃn/ خوانده می‌شود"
@@ -11016,8 +11105,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Can I take your order?",
+      "questionFa": "این جمله در رستوران چه می‌خواهد؟ سفارش یا صورت‌حساب؟",
       "accepted": [
-        "can i take your order"
+        "order"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Can I take your order? — order با /ɔːr/ بلند و take your در گفتار روان /teɪkjər/ شنیده می‌شود"
@@ -11157,8 +11247,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My grandfather is old.",
+      "questionFa": "پدربزرگ پیر است یا جوان؟",
       "accepted": [
-        "my grandfather is old"
+        "old"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: My grandfather is old. — grandfather تکیه روی هجای اول دارد و old با /oʊld/ خوانده می‌شود"
@@ -11299,8 +11390,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The city is busy in the morning.",
+      "questionFa": "شهر صبح‌ها چه حالی دارد؟",
       "accepted": [
-        "the city is busy in the morning"
+        "busy"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The city is busy in the morning. — busy با /z/ خوانده می‌شود و s آن شنیده نمی‌شود"
@@ -11441,8 +11533,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The room costs sixty euros per night.",
+      "questionFa": "هر شب چند یورو است؟ عدد را بنویس.",
       "accepted": [
-        "the room costs sixty euros per night"
+        "sixty",
+        "60"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The room costs sixty euros per night. — per /pər/ در per night کوتاه و بی‌تکیه است و sixty /ˈsɪksti/ تکیه روی هجای اول دارد"
@@ -11583,8 +11677,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "A one-way ticket to Rome, please.",
+      "questionFa": "بلیت به کدام شهر است؟",
       "accepted": [
-        "a one-way ticket to rome, please"
+        "rome"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: A one-way ticket to Rome, please. — one-way /ˌwʌnˈweɪ/ تکیه‌اش روی way است و ticket /ˈtɪkɪt/ تکیه روی هجای اول"
@@ -11725,8 +11820,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "Checkout is at eleven in the morning.",
+      "questionFa": "تخلیهٔ اتاق ساعت چند است؟",
       "accepted": [
-        "checkout is at eleven in the morning"
+        "eleven",
+        "11"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Checkout is at eleven in the morning. — checkout /ˈtʃekaʊt/ تکیه روی هجای اول است و eleven /ɪˈlevn/ با /ɪ/ کوتاه شروع می‌شود"
@@ -11864,13 +11961,15 @@
       "lessonId": "a2.train-bus.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The coach leaves every two hours.",
+      "difficulty": 2,
+      "text": "The coach leaves every two hours, so after nine the next is at eleven.",
+      "questionFa": "اتوبوس بعد از ساعت نه چه ساعتی حرکت می‌کند؟ عدد را بنویس.",
       "accepted": [
-        "the coach leaves every two hours"
+        "eleven",
+        "11"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The coach leaves every two hours. — coach با /oʊ/ کشیده و every /ˈevri/ با تکیه روی هجای اول تلفظ می‌شود"
+      "explanationFa": "به every two hours و so گوش کن: با فاصلهٔ دو ساعت، حرکت بعد از نه، eleven /ɪˈlevn/ است. coach /kəʊtʃ/."
     },
     {
       "id": "a2.train-bus.ex.09",
@@ -12007,8 +12106,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "I need some information about the museum.",
+      "questionFa": "دربارهٔ چه چیزی اطلاعات می‌خواهد؟",
       "accepted": [
-        "i need some information about the museum"
+        "museum"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: I need some information about the museum. — information /ˌɪnfərˈmeɪʃn/ تکیه‌اش روی meɪ است و museum /mjuˈziːəm/ با /mju/ شروع می‌شود"
@@ -12149,8 +12249,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "We will stay in a small hotel near the beach.",
+      "questionFa": "هتل کجا است؟",
       "accepted": [
-        "we will stay in a small hotel near the beach"
+        "beach"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: We will stay in a small hotel near the beach. — will /wɪl/ در گفتار سریع کوتاه می‌شود و hotel /həʊˈtel/ تکیه‌اش روی tel است"
@@ -12289,12 +12390,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "These jeans are too tight.",
+      "text": "The shirt fits well, but these jeans are too tight.",
+      "questionFa": "کدام لباس اندازه‌اش خوب است؟ یک کلمه.",
       "accepted": [
-        "these jeans are too tight"
+        "shirt"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: These jeans are too tight. — jeans /dʒiːnz/ همیشه جمع است و tight /taɪt/ با /t/ پایانی واضح گفته می‌شود"
+      "explanationFa": "به fits well و but گوش کن: shirt اندازهٔ خوبی دارد و jeans /dʒiːnz/ با tight /taɪt/ تنگ است."
     },
     {
       "id": "a2.buying-clothes.ex.09",
@@ -12431,8 +12533,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Do you have the receipt for this jacket?",
+      "questionFa": "رسید کدام کالا را می‌خواهد؟",
       "accepted": [
-        "do you have the receipt for this jacket"
+        "jacket"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Do you have the receipt for this jacket? — receipt /rɪˈsiːt/ با p بی‌صدا و jacket /ˈdʒækɪt/ با تکیه روی هجای اول"
@@ -12572,8 +12675,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The total is twelve dollars.",
+      "questionFa": "مبلغ کل چند دلار است؟ عدد را بنویس.",
       "accepted": [
-        "the total is twelve dollars"
+        "twelve",
+        "12"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The total is twelve dollars. — total /ˈtəʊtl/ با /əʊ/ و twelve /twelv/ با /tw/ آغاز می‌شود"
@@ -12712,12 +12817,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 1,
-      "text": "I have a bad cough.",
+      "text": "My sore throat is gone, but I still have a bad cough.",
+      "questionFa": "الان چه علامتی دارد؟ یک کلمه.",
       "accepted": [
-        "i have a bad cough"
+        "cough"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: I have a bad cough. — cough /kɒf/ با /f/ پایانی و bad /bæd/ با /æ/ کوتاه گفته می‌شود"
+      "explanationFa": "به gone و still گوش کن: گلودرد رفع شده و cough /kɒf/ با /f/ پایانی مانده است. bad /bæd/ با /æ/ کوتاه گفته می‌شود."
     },
     {
       "id": "a2.symptoms.ex.09",
@@ -12852,13 +12958,15 @@
       "lessonId": "a2.pharmacy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Take two pills after breakfast.",
+      "difficulty": 2,
+      "text": "Take one pill in the morning and two in the evening.",
+      "questionFa": "شب چند قرص باید بخورد؟ عدد را بنویس.",
       "accepted": [
-        "take two pills after breakfast"
+        "two",
+        "2"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: Take two pills after breakfast. — pills /pɪlz/ با /z/ پایانی و breakfast /ˈbrekfəst/ با تکیه روی هجای اول"
+      "explanationFa": "به one in the morning و two in the evening گوش کن: صبح یکی و شب دو. pills /pɪlz/ با /z/ پایانی."
     },
     {
       "id": "a2.pharmacy.ex.09",
@@ -12993,13 +13101,14 @@
       "lessonId": "a2.childhood.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "I grew up in a quiet neighbourhood.",
+      "difficulty": 2,
+      "text": "My neighbourhood was noisy, but our house had a quiet garden.",
+      "questionFa": "کدام جای خانه آرام بود؟ یک کلمه.",
       "accepted": [
-        "i grew up in a quiet neighbourhood"
+        "garden"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: I grew up in a quiet neighbourhood. — neighbourhood /ˈneɪbəhʊd/ سه هجا دارد و grew /ɡruː/ با /uː/ بلند گفته می‌شود"
+      "explanationFa": "به noisy و but گوش کن: محله شلوغ بود و garden /ˈɡɑːdn/ آرام. neighbourhood /ˈneɪbəhʊd/ سه هجا دارد."
     },
     {
       "id": "a2.childhood.ex.09",
@@ -13136,8 +13245,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "There were thirty guests at the wedding.",
+      "questionFa": "چند مهمان در عروسی بود؟ عدد را بنویس.",
       "accepted": [
-        "there were thirty guests at the wedding"
+        "thirty",
+        "30"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: There were thirty guests at the wedding. — guests /ɡests/ با خوشهٔ /sts/ و thirty /ˈθɜːti/ با /θ/ آغاز می‌شود"
@@ -13276,12 +13387,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "I am sorry, I cannot come on Friday.",
+      "text": "I am sorry, I cannot come on Friday, but Saturday is fine for me.",
+      "questionFa": "کدام روز می‌تواند بیاید؟",
       "accepted": [
-        "i am sorry, i cannot come on friday"
+        "saturday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: I am sorry, I cannot come on Friday. — sorry /ˈsɒri/ با /ɒ/ و Friday /ˈfraɪdeɪ/ با تکیه روی هجای اول"
+      "explanationFa": "به sorry و but گوش کن: جمعه نمی‌تواند و Saturday /ˈsætədeɪ/ را می‌تواند؛ تکیه روی هجای اول."
     },
     {
       "id": "a2.invitations.ex.09",
@@ -13418,8 +13530,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The line is busy, so I left a voicemail.",
+      "questionFa": "چرا پیام گذاشت؟ خط مشغول بود یا قطع بود؟",
       "accepted": [
-        "the line is busy, so i left a voicemail"
+        "busy"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: The line is busy, so I left a voicemail. — voicemail /ˈvɔɪsmeɪl/ دو بخش دارد و busy /ˈbɪzi/ با /ɪ/ کوتاه گفته می‌شود"
@@ -13560,8 +13673,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Please find the document attached to this email.",
+      "questionFa": "چه چیزی به ایمیل پیوست شده است؟",
       "accepted": [
-        "please find the document attached to this email"
+        "document"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و همان را بنویسید: Please find the document attached to this email. — document /ˈdɒkjumənt/ تکیه روی هجای اول دارد و attached /əˈtætʃt/ با /tʃ/ گفته می‌شود"
@@ -20461,8 +20575,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The rent includes water and electricity.",
+      "questionFa": "اجاره شامل آب و چه چیز دیگری است؟",
       "accepted": [
-        "the rent includes water and electricity"
+        "electricity"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و بنویسید: include /ɪnˈkluːdz/ با صدای /z/ پایان می‌یابد و electricity /ɪˌlekˈtrɪsəti/ تکیه روی هجای سوم دارد."
@@ -20674,8 +20789,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "There is a leak under the kitchen sink.",
+      "questionFa": "نشتی کجا است؟ زیر سینک یا در حمام؟",
       "accepted": [
-        "there is a leak under the kitchen sink"
+        "sink"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و بنویسید: under /ˈʌndə/ و kitchen /ˈkɪtʃɪn/؛ صدای /tʃ/ در kitchen مثل «چ» فارسی است."
@@ -20887,8 +21003,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "I will start a new course next month.",
+      "questionFa": "ماه آینده چه کاری را شروع می‌کند؟ یک کلمه.",
       "accepted": [
-        "i will start a new course next month"
+        "course"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و بنویسید: will /wɪl/ کوتاه خوانده می‌شود و course /kɔːs/ با /ɔː/ بلند است."
@@ -21099,12 +21216,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "The new chairs are more comfortable than the old ones.",
+      "text": "The new chairs are cheaper, but the old ones are more comfortable.",
+      "questionFa": "کدام صندلی‌ها راحت‌ترند، جدید یا قدیمی؟",
       "accepted": [
-        "the new chairs are more comfortable than the old ones"
+        "old"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و بنویسید: comfortable /ˈkʌmftəbl/ سه هجا خوانده می‌شود و ones جایگزین chairs است."
+      "explanationFa": "به cheaper و but more comfortable گوش کن: قدیمی‌ها راحت‌ترند. comfortable /ˈkʌmftəbl/ سه هجا خوانده می‌شود و ones جایگزین chairs است."
     },
     {
       "id": "a2.comparing.ex.09",
@@ -21312,12 +21430,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "I prefer tea to coffee in the morning.",
+      "text": "I drink coffee in the morning, but I prefer tea in the evening.",
+      "questionFa": "شب‌ها چه چیزی را ترجیح می‌دهد؟",
       "accepted": [
-        "i prefer tea to coffee in the morning"
+        "tea"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و بنویسید: prefer /prɪˈfɜː/ تکیه روی هجای دوم دارد و to /tə/ ضعیف خوانده می‌شود."
+      "explanationFa": "به in the morning و but in the evening گوش کن: صبح قهوه و شب tea /tiː/. prefer /prɪˈfɜː/ تکیه روی هجای دوم دارد."
     },
     {
       "id": "a2.opinions.ex.09",
@@ -21526,8 +21645,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Would you mind opening the window?",
+      "questionFa": "چه چیزی را باید باز کند؟",
       "accepted": [
-        "would you mind opening the window"
+        "window"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و بنویسید: mind /maɪnd/ با /aɪ/ و opening سه‌هجایی /ˈəʊpənɪŋ/ است."
@@ -21737,12 +21857,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 1,
-      "text": "The match starts at five on Saturday.",
+      "text": "The match was on Saturday, but it is now on Sunday at five.",
+      "questionFa": "مسابقه حالا چه روزی است؟",
       "accepted": [
-        "the match starts at five on saturday"
+        "sunday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و بنویسید: match /mætʃ/ با /æ/ و Saturday /ˈsætədeɪ/ تکیه روی هجای اول دارد."
+      "explanationFa": "به was on Saturday و but now on Sunday گوش کن: روز عوض شده. Sunday /ˈsʌndeɪ/ تکیه روی هجای اول دارد."
     },
     {
       "id": "a2.sports.ex.09",
@@ -21950,12 +22071,14 @@
       "type": "listening",
       "order": 8,
       "difficulty": 1,
-      "text": "The meeting starts at nine in the main room.",
+      "text": "The meeting moves from eight to nine, so we meet an hour later.",
+      "questionFa": "جلسه ساعت چند شروع می‌شود؟ عدد را بنویس.",
       "accepted": [
-        "the meeting starts at nine in the main room"
+        "nine",
+        "9"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و بنویسید: meeting /ˈmiːtɪŋ/ و main /meɪn/ با /eɪ/ خوانده می‌شوند."
+      "explanationFa": "به from eight to nine گوش کن: ساعت جلسه تغییر کرده است. meeting /ˈmiːtɪŋ/ با /iː/ بلند گفته می‌شود."
     },
     {
       "id": "a2.work.ex.09",
@@ -22164,8 +22287,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "I would like to complain about the noise.",
+      "questionFa": "دربارهٔ چه چیزی شکایت دارد؟ یک کلمه.",
       "accepted": [
-        "i would like to complain about the noise"
+        "noise"
       ],
       "skill": "LISTENING",
       "explanationFa": "جمله را بشنوید و بنویسید: complain /kəmˈpleɪn/ تکیه روی هجای دوم دارد و noise /nɔɪz/ با /ɔɪ/ خوانده می‌شود."
@@ -25291,8 +25415,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My background is in engineering.",
+      "questionFa": "زمینهٔ کاری یا تحصیلی او چیست؟ یک کلمه.",
       "accepted": [
-        "my background is in engineering"
+        "engineering"
       ],
       "skill": "LISTENING",
       "explanationFa": "به تکیهٔ کلمه گوش کنید: background /ˈbækɡraʊnd/ تکیه روی بخش اول دارد و engineering /ˌendʒɪˈnɪərɪŋ/ روی بخش سوم."
@@ -25558,8 +25683,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "I applied for a position in marketing.",
+      "questionFa": "برای کدام بخش درخواست داد؟",
       "accepted": [
-        "i applied for a position in marketing"
+        "marketing"
       ],
       "skill": "LISTENING",
       "explanationFa": "به پایان فعل گوش کنید: applied /əˈplaɪd/ با /d/ تمام می‌شود و position /pəˈzɪʃn/ تکیه روی بخش دوم دارد."
@@ -25806,8 +25932,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The lecture starts at nine.",
+      "questionFa": "سخنرانی ساعت چند شروع می‌شود؟",
       "accepted": [
-        "the lecture starts at nine"
+        "nine",
+        "9"
       ],
       "skill": "LISTENING",
       "explanationFa": "به صدای /tʃ/ در lecture /ˈlektʃə/ گوش کنید و تکیه را روی بخش اول بشنوید."
@@ -26085,8 +26213,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Practice will improve your speaking.",
+      "questionFa": "تمرین چه مهارتی را بهتر می‌کند؟",
       "accepted": [
-        "practice will improve your speaking"
+        "speaking"
       ],
       "skill": "LISTENING",
       "explanationFa": "به تکیهٔ improve /ɪmˈpruːv/ روی بخش دوم گوش کنید؛ practice /ˈpræktɪs/ اسم است و practise فعل."
@@ -26351,8 +26480,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My luggage did not arrive.",
+      "questionFa": "چه چیزی نرسید؟",
       "accepted": [
-        "my luggage did not arrive"
+        "luggage"
       ],
       "skill": "LISTENING",
       "explanationFa": "به luggage /ˈlʌɡɪdʒ/ گوش کنید: /ɡ/ وسط و /dʒ/ پایان، بدون /ɡ/ دوم."
@@ -26630,8 +26760,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "A handshake is a common greeting.",
+      "questionFa": "چه چیزی یک سلامِ رایج است؟",
       "accepted": [
-        "a handshake is a common greeting"
+        "handshake"
       ],
       "skill": "LISTENING",
       "explanationFa": "به handshake /ˈhændʃeɪk/ گوش کنید: تکیه روی بخش اول و /ʃ/ در وسط."
@@ -26909,8 +27040,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Our friendship started at school.",
+      "questionFa": "دوستی‌شان کجا شروع شد؟",
       "accepted": [
-        "our friendship started at school"
+        "school"
       ],
       "skill": "LISTENING",
       "explanationFa": "به friendship /ˈfrendʃɪp/ گوش کنید: تکیه روی بخش اول و /ʃ/ پیش از ɪp."
@@ -27175,8 +27307,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "It is good to express your feelings.",
+      "questionFa": "بیان چه چیزی خوب است؟",
       "accepted": [
-        "it is good to express your feelings"
+        "feelings"
       ],
       "skill": "LISTENING",
       "explanationFa": "به express /ɪkˈspres/ گوش کنید: تکیه روی بخش دوم و /s/ پایان، نه /z/."
@@ -27441,8 +27574,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "We reached a compromise after an hour.",
+      "questionFa": "بعد از چه مدت به توافق رسیدند؟",
       "accepted": [
-        "we reached a compromise after an hour"
+        "hour"
       ],
       "skill": "LISTENING",
       "explanationFa": "به compromise /ˈkɒmprəmaɪz/ گوش کنید: تکیه روی بخش اول و /aɪ/ در بخش آخر."
@@ -27689,8 +27823,11 @@
       "order": 8,
       "difficulty": 1,
       "text": "I respect your opinion, but I see it differently.",
+      "questionFa": "نظر طرف مقابل را چگونه می‌بیند؟ محترم یا بی‌ارزش؟",
       "accepted": [
-        "i respect your opinion, but i see it differently"
+        "respect",
+        "respectful",
+        "respects"
       ],
       "skill": "LISTENING",
       "explanationFa": "به respect /rɪˈspekt/ گوش کنید: تکیه روی بخش دوم و /spekt/ پایانی."
@@ -27968,8 +28105,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The main character learns an important lesson.",
+      "questionFa": "شخصیت اصلی چه چیزی یاد می‌گیرد؟",
       "accepted": [
-        "the main character learns an important lesson"
+        "lesson"
       ],
       "skill": "LISTENING",
       "explanationFa": "به character /ˈkærəktə/ گوش کنید: تکیه روی بخش اول و سه هجای کوتاه."
@@ -28234,8 +28372,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My battery is almost empty.",
+      "questionFa": "چه چیزی تقریباً خالی است؟",
       "accepted": [
-        "my battery is almost empty"
+        "battery"
       ],
       "skill": "LISTENING",
       "explanationFa": "به battery /ˈbætri/ گوش کنید: دو هجا با تکیه روی بخش اول."
@@ -28513,8 +28652,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "I have used this app since last year.",
+      "questionFa": "چه چیزی را از سال پیش استفاده می‌کند؟",
       "accepted": [
-        "i have used this app since last year"
+        "app"
       ],
       "skill": "LISTENING",
       "explanationFa": "به since /sɪns/ گوش کنید: با فعل حال کامل می‌آید و نقطهٔ شروع را می‌گوید."
@@ -28779,8 +28919,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Plastic waste can be recycled.",
+      "questionFa": "چه چیزی را می‌توان بازیافت کرد؟",
       "accepted": [
-        "plastic waste can be recycled"
+        "plastic"
       ],
       "skill": "LISTENING",
       "explanationFa": "به waste /weɪst/ و recycled /ˌriːˈsaɪkld/ گوش کنید: پایانهٔ -ed در recycled شنیده می‌شود."
@@ -29045,8 +29186,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "She used to eat sugary snacks every day.",
+      "questionFa": "قبلاً هر روز چه چیزی می‌خورد؟ یک کلمه.",
       "accepted": [
-        "she used to eat sugary snacks every day"
+        "snacks"
       ],
       "skill": "LISTENING",
       "explanationFa": "به used to گوش کنید: /ˈjuːstə/ یک‌جا تلفظ می‌شود و d شنیده نمی‌شود."
@@ -29291,13 +29433,15 @@
       "lessonId": "b1.time-management.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My phone is my biggest distraction.",
+      "difficulty": 2,
+      "text": "My phone used to be my biggest distraction, but now the television is.",
+      "questionFa": "الان بزرگ‌ترین عامل حواس‌پرتی چیست؟",
       "accepted": [
-        "my phone is my biggest distraction"
+        "television",
+        "tv"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به distraction /dɪˈstrækʃn/ گوش کنید: تکیه روی stræk و پایانهٔ /ʃn/."
+      "explanationFa": "به used to … but now گوش کن: وضعیت گذشته را با وضعیت الان عوض می‌کند. television /ˈtelɪvɪʒn/ با تکیهٔ اول و /ʒ/."
     },
     {
       "id": "b1.time-management.ex.09",
@@ -29558,13 +29702,14 @@
       "lessonId": "b1.banking.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The transfer was made this morning.",
+      "difficulty": 2,
+      "text": "The transfer left today, but it reaches the other bank on Wednesday.",
+      "questionFa": "پول چه روزی به بانک مقصد می‌رسد؟",
       "accepted": [
-        "the transfer was made this morning"
+        "wednesday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به was made گوش کنید: مجهول گذشتهٔ make، یعنی «انجام شد»."
+      "explanationFa": "به today و but on Wednesday گوش کن: ارسال امروز است و رسیدن چهارشنبه. Wednesday /ˈwenzdeɪ/ با /d/ نانویسا در وسط."
     },
     {
       "id": "b1.banking.ex.09",
@@ -29825,13 +29970,15 @@
       "lessonId": "b1.complaints.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The box arrived damaged, so we sent a replacement.",
+      "difficulty": 2,
+      "text": "The first box arrived damaged, so we sent a replacement; the second was fine.",
+      "questionFa": "کدام جعبه آسیب دیده بود؟",
       "accepted": [
-        "the box arrived damaged, so we sent a replacement"
+        "first",
+        "the first"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به so گوش کنید: نتیجه را بیان می‌کند و پیش از خودش ویرگول دارد."
+      "explanationFa": "به so و the second گوش کن: جعبهٔ اول damaged /ˈdæmɪdʒd/ بود و جعبهٔ دوم سالم رسید."
     },
     {
       "id": "b1.complaints.ex.09",
@@ -30094,8 +30241,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "If you could confirm the date, I would be grateful.",
+      "questionFa": "چه چیزی را باید تأیید کند؟",
       "accepted": [
-        "if you could confirm the date, i would be grateful"
+        "date"
       ],
       "skill": "LISTENING",
       "explanationFa": "به could و would گوش کنید: شرطی نوع دوم مؤدبانه، بدون will."
@@ -30387,8 +30535,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "I am going to talk about three points.",
+      "questionFa": "دربارهٔ چند نکته صحبت می‌کند؟ عدد را بنویس.",
       "accepted": [
-        "i am going to talk about three points"
+        "three",
+        "3"
       ],
       "skill": "LISTENING",
       "explanationFa": "به going to گوش کنید: در گفتار سریع /ɡənə/ شنیده می‌شود."
@@ -30667,8 +30817,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "We ought to start with the agenda.",
+      "questionFa": "با چه چیزی شروع کنند؟",
       "accepted": [
-        "we ought to start with the agenda"
+        "agenda"
       ],
       "skill": "LISTENING",
       "explanationFa": "به ought to گوش کنید: در گفتار سریع /ˈɔːtə/ شنیده می‌شود."
@@ -30960,8 +31111,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The chart shows the highest point in June.",
+      "questionFa": "بالاترین نقطه در کدام ماه است؟",
       "accepted": [
-        "the chart shows the highest point in june"
+        "june"
       ],
       "skill": "LISTENING",
       "explanationFa": "به highest گوش کنید: برترین صفت کوتاه با the و est ساخته می‌شود."
@@ -31241,8 +31393,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "If I save enough money, I will travel next year.",
+      "questionFa": "اگر پول کافی پس‌انداز کند چه کاری می‌کند؟",
       "accepted": [
-        "if i save enough money, i will travel next year"
+        "travel"
       ],
       "skill": "LISTENING",
       "explanationFa": "به will در بخش دوم گوش کنید: فقط نتیجه will می‌گیرد، نه شرط."
@@ -31508,8 +31661,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Poverty is a serious problem in this area.",
+      "questionFa": "مشکل جدی این منطقه چیست؟",
       "accepted": [
-        "poverty is a serious problem in this area"
+        "poverty"
       ],
       "skill": "LISTENING",
       "explanationFa": "به serious گوش کنید: صفتی است که شدت مسئله را می‌گوید."
@@ -31757,8 +31911,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "If we lowered the price, we would win the contract.",
+      "questionFa": "با پایین‌آوردن قیمت چه چیزی به دست می‌آید؟",
       "accepted": [
-        "if we lowered the price, we would win the contract"
+        "contract"
       ],
       "skill": "LISTENING",
       "explanationFa": "به lowered و would گوش کنید: هر دو بخش شرطی نوع دوم گذشته‌اند."
@@ -32024,8 +32179,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The report has been sent to the client.",
+      "questionFa": "گزارش برای چه کسی فرستاده شد؟",
       "accepted": [
-        "the report has been sent to the client"
+        "client"
       ],
       "skill": "LISTENING",
       "explanationFa": "به has been sent گوش کنید: حال کامل مجهول، بدون فاعل."
@@ -32291,8 +32447,11 @@
       "order": 8,
       "difficulty": 1,
       "text": "She might not know about the change.",
+      "questionFa": "چقدر مطمئن است که او خبر دارد؟",
       "accepted": [
-        "she might not know about the change"
+        "unsure",
+        "uncertain",
+        "not sure"
       ],
       "skill": "LISTENING",
       "explanationFa": "به might not گوش کنید: احتمال منفی، نه ممنوعیت."
@@ -32540,8 +32699,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "They pitched the idea to three investors.",
+      "questionFa": "ایده را به چند سرمایه‌گذار ارائه کردند؟ عدد را بنویس.",
       "accepted": [
-        "they pitched the idea to three investors"
+        "three",
+        "3"
       ],
       "skill": "LISTENING",
       "explanationFa": "به pitched گوش کنید: پایان /t/ در گفتار سریع ممکن است حذف شود."
@@ -32807,8 +32968,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "If we had bought in March, we would have doubled our money.",
+      "questionFa": "در کدام ماه باید می‌خریدند؟",
       "accepted": [
-        "if we had bought in march, we would have doubled our money"
+        "march"
       ],
       "skill": "LISTENING",
       "explanationFa": "به would have doubled گوش کنید: شرطی نوع سوم، نتیجهٔ نیمهٔ گذشته."
@@ -33074,8 +33236,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The country entered a recession last year.",
+      "questionFa": "کشور در چه وضعیتی قرار گرفت؟ یک کلمه.",
       "accepted": [
-        "the country entered a recession last year"
+        "recession"
       ],
       "skill": "LISTENING",
       "explanationFa": "به entered گوش کنید: enter a recession ترکیب ثابت است."
@@ -33341,8 +33504,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The model might be making the same mistake again.",
+      "questionFa": "چه چیزی ممکن است دوباره تکرار شود؟",
       "accepted": [
-        "the model might be making the same mistake again"
+        "mistake"
       ],
       "skill": "LISTENING",
       "explanationFa": "به might be making گوش کنید: might + استمراری یعنی حدس دربارهٔ حال."
@@ -33608,8 +33772,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "My password has been changed without my consent.",
+      "questionFa": "چه چیزی بدون اجازه عوض شد؟",
       "accepted": [
-        "my password has been changed without my consent"
+        "password"
       ],
       "skill": "LISTENING",
       "explanationFa": "به has been changed گوش کنید: مجهول حال کامل با has."
@@ -33875,8 +34040,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "If we invested in solar, bills would fall.",
+      "questionFa": "با سرمایه‌گذاری در انرژی خورشیدی چه چیزی کم می‌شود؟",
       "accepted": [
-        "if we invested in solar, bills would fall"
+        "bills"
       ],
       "skill": "LISTENING",
       "explanationFa": "به invested در نیمهٔ if گوش کنید: گذشتهٔ ساده نشانهٔ شرطی نوع دوم است."
@@ -34142,8 +34308,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Students learn best in classes where they can talk.",
+      "questionFa": "دانش‌آموزان در کلاس‌هایی که چه اجازه‌ای دارند بهتر یاد می‌گیرند؟",
       "accepted": [
-        "students learn best in classes where they can talk"
+        "talk"
       ],
       "skill": "LISTENING",
       "explanationFa": "به where گوش کنید: بند موصولی مکان را به classes وصل می‌کند."
@@ -34391,8 +34558,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "Therapy is not a sign of weakness.",
+      "questionFa": "درمان نشانهٔ ضعف است یا نشانهٔ چیز دیگری؟ یک کلمه.",
       "accepted": [
-        "therapy is not a sign of weakness"
+        "strength",
+        "courage"
       ],
       "skill": "LISTENING",
       "explanationFa": "به is not a sign of weakness گوش کنید: ساختار توصیفی منفی است، نه سفارش."
@@ -34659,8 +34828,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "A claim should be checked before it is shared.",
+      "questionFa": "پیش از بازنشر یک ادعا چه کاری باید کرد؟",
       "accepted": [
-        "a claim should be checked before it is shared"
+        "checked",
+        "check"
       ],
       "skill": "LISTENING",
       "explanationFa": "به should be checked گوش کنید: وجهی + be + قسمت سوم."
@@ -34939,8 +35110,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "One testimonial can sell more than a slogan.",
+      "questionFa": "کدام مؤثرتر است، شعار یا نظر یک مشتری؟",
       "accepted": [
-        "one testimonial can sell more than a slogan"
+        "testimonial"
       ],
       "skill": "LISTENING",
       "explanationFa": "به more than گوش کنید: مقایسهٔ نابرابر با more."
@@ -35219,8 +35391,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Nobody had prepared a statement.",
+      "questionFa": "چه چیزی آماده نشده بود؟",
       "accepted": [
-        "nobody had prepared a statement"
+        "statement"
       ],
       "skill": "LISTENING",
       "explanationFa": "به had prepared گوش کنید: گذشتهٔ کامل، نه گذشتهٔ ساده."
@@ -35486,8 +35659,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The summary fits on one page.",
+      "questionFa": "خلاصه در چند صفحه جا می‌شود؟ عدد را بنویس.",
       "accepted": [
-        "the summary fits on one page"
+        "one",
+        "1"
       ],
       "skill": "LISTENING",
       "explanationFa": "به fits گوش کنید: the summary مفرد است، پس فعل s می‌گیرد."
@@ -35773,8 +35948,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "Confidence comes from rehearsal.",
+      "questionFa": "اعتماد به نفس از چه چیزی می‌آید؟",
       "accepted": [
-        "confidence comes from rehearsal"
+        "rehearsal"
       ],
       "skill": "LISTENING",
       "explanationFa": "به comes from گوش کنید: ساختار ثابت confidence comes from…"
@@ -36040,8 +36216,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "Her argument rests on one weak assumption.",
+      "questionFa": "استدلال او روی چند فرض ضعیف بنا شده است؟ عدد را بنویس.",
       "accepted": [
-        "her argument rests on one weak assumption"
+        "one",
+        "1"
       ],
       "skill": "LISTENING",
       "explanationFa": "به rests on گوش کنید: استدلال بر یک چیز تکیه کردن."
@@ -36289,8 +36467,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The ending, which nobody expected, divides viewers.",
+      "questionFa": "پایان، بینندگان را به چند دسته تقسیم می‌کند؟ عدد را بنویس.",
       "accepted": [
-        "the ending, which nobody expected, divides viewers"
+        "two",
+        "2"
       ],
       "skill": "LISTENING",
       "explanationFa": "به کاماها گوش کنید: بند غیرتعریف‌کننده بین دو کاما می‌آید."
@@ -36556,8 +36736,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "You have to bite the bullet and apologise.",
+      "questionFa": "چه کاری باید بکند؟ عذرخواهی یا شکایت؟",
       "accepted": [
-        "you have to bite the bullet and apologise"
+        "apologise",
+        "apologize"
       ],
       "skill": "LISTENING",
       "explanationFa": "به bullet گوش کنید: اصطلاح با the bullet ثابت است."
@@ -36823,8 +37005,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "We need to carry out the survey in May.",
+      "questionFa": "نظرسنجی در کدام ماه اجرا می‌شود؟",
       "accepted": [
-        "we need to carry out the survey in may"
+        "may"
       ],
       "skill": "LISTENING",
       "explanationFa": "به carry out گوش کنید: یک واحد معنایی به معنی انجام دادن."
@@ -37090,8 +37273,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "She asked whether we shake hands.",
+      "questionFa": "دربارهٔ چه کاری پرسید؟ دست‌دادن یا خداحافظی؟",
       "accepted": [
-        "she asked whether we shake hands"
+        "hands",
+        "handshake"
       ],
       "skill": "LISTENING",
       "explanationFa": "به whether گوش کنید: نشانهٔ پرسش بله/خیر در نقل قول."
@@ -37357,8 +37542,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "She filed a formal grievance.",
+      "questionFa": "چه چیزی را رسماً ثبت کرد؟",
       "accepted": [
-        "she filed a formal grievance"
+        "grievance"
       ],
       "skill": "LISTENING",
       "explanationFa": "به filed گوش کنید: file a grievance ترکیب ثابت است."
@@ -37624,8 +37810,9 @@
       "order": 8,
       "difficulty": 1,
       "text": "The results will be measured monthly.",
+      "questionFa": "نتایج هر چند وقت اندازه‌گیری می‌شود؟",
       "accepted": [
-        "the results will be measured monthly"
+        "monthly"
       ],
       "skill": "LISTENING",
       "explanationFa": "به will be measured گوش کنید: وجهی + be + قسمت سوم."
@@ -37891,8 +38078,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "The report stays confidential for five years.",
+      "questionFa": "گزارش چند سال محرمانه می‌ماند؟ عدد را بنویس.",
       "accepted": [
-        "the report stays confidential for five years"
+        "five",
+        "5"
       ],
       "skill": "LISTENING",
       "explanationFa": "به stays confidential گوش کنید: صفت پس از فعل ربطی می‌آید."
@@ -38158,8 +38347,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Rarely has the board seen such a clear mandate.",
+      "questionFa": "اختیار روشن بود یا مبهم؟",
       "accepted": [
-        "rarely has the board seen such a clear mandate"
+        "clear"
       ],
       "skill": "LISTENING",
       "explanationFa": "به Rarely has the board گوش کنید: وارونگی، not rarely the board has."
@@ -38425,8 +38615,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "If we had settled in March, we would be in a stronger position now.",
+      "questionFa": "الان موقعیت‌شان قوی‌تر از آنچه می‌توانست باشد است یا ضعیف‌تر؟",
       "accepted": [
-        "if we had settled in march, we would be in a stronger position now"
+        "weaker"
       ],
       "skill": "LISTENING",
       "explanationFa": "به had settled و would be گوش کنید: دو زمان متفاوت در یک جمله."
@@ -38692,8 +38883,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The ministry should have consulted the unions first.",
+      "questionFa": "وزارت با چه کسی مشورت نکرد؟",
       "accepted": [
-        "the ministry should have consulted the unions first"
+        "unions"
       ],
       "skill": "LISTENING",
       "explanationFa": "به should have consulted گوش کنید؛ have در گفتار کوتاه می‌شود."
@@ -38941,8 +39133,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "They must have misread the signals from the summit.",
+      "questionFa": "سیگنال‌ها درست فهمیده شد یا بد فهمیده شد؟",
       "accepted": [
-        "they must have misread the signals from the summit"
+        "misread"
       ],
       "skill": "LISTENING",
       "explanationFa": "به must have misread گوش کنید: حدس دربارهٔ گذشته."
@@ -39208,8 +39401,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "If the bank had acted sooner, inflation would be lower now.",
+      "questionFa": "تورم الان پایین است یا بالا؟",
       "accepted": [
-        "if the bank had acted sooner, inflation would be lower now"
+        "higher",
+        "high"
       ],
       "skill": "LISTENING",
       "explanationFa": "به had acted و would be گوش کنید: دو زمان در یک جمله."
@@ -39488,8 +39683,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "Data should be deleted after ninety days.",
+      "questionFa": "داده‌ها بعد از چند روز پاک می‌شوند؟ عدد را بنویس.",
       "accepted": [
-        "data should be deleted after ninety days"
+        "ninety",
+        "90"
       ],
       "skill": "LISTENING",
       "explanationFa": "به should be deleted گوش کنید: وجهی + be + قسمت سوم."
@@ -39755,8 +39952,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "Not only does the premise fail, but the conclusion collapses too.",
+      "questionFa": "چند چیز فرو می‌ریزد، فقط مقدمه یا یکی دیگر هم؟ عدد را بنویس.",
       "accepted": [
-        "not only does the premise fail, but the conclusion collapses too"
+        "two",
+        "2",
+        "both"
       ],
       "skill": "LISTENING",
       "explanationFa": "به does the premise گوش کنید: وارونگی پس از not only."
@@ -40022,8 +40222,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The panel must have anchored on the first figure it saw.",
+      "questionFa": "روی کدام عدد لنگر انداختند، اولی یا آخری؟",
       "accepted": [
-        "the panel must have anchored on the first figure it saw"
+        "first"
       ],
       "skill": "LISTENING",
       "explanationFa": "به must have anchored گوش کنید: حدس دربارهٔ گذشته."
@@ -40289,8 +40490,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The data show that the effect is small.",
+      "questionFa": "اثر بزرگ است یا کوچک؟",
       "accepted": [
-        "the data show that the effect is small"
+        "small"
       ],
       "skill": "LISTENING",
       "explanationFa": "به data show گوش کنید: فعل جمع، نه shows."
@@ -40538,8 +40740,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The report that omitted the figure was published on Monday.",
+      "questionFa": "گزارش چه چیزی را حذف کرده بود؟",
       "accepted": [
-        "the report that omitted the figure was published on monday"
+        "figure"
       ],
       "skill": "LISTENING",
       "explanationFa": "به that omitted گوش کنید: بند موصولی تعریف‌کننده."
@@ -40818,8 +41021,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "Two teams have been merged into one.",
+      "questionFa": "در پایان چند تیم ماند؟ عدد را بنویس.",
       "accepted": [
-        "two teams have been merged into one"
+        "one",
+        "1"
       ],
       "skill": "LISTENING",
       "explanationFa": "به have been merged گوش کنید: مجهول حال کامل."
@@ -41098,8 +41303,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "If the supplier failed, we would lose two weeks.",
+      "questionFa": "اگر تأمین‌کننده شکست بخورد چند هفته از دست می‌رود؟ عدد را بنویس.",
       "accepted": [
-        "if the supplier failed, we would lose two weeks"
+        "two",
+        "2"
       ],
       "skill": "LISTENING",
       "explanationFa": "به failed و would lose گوش کنید: شرطی خیالی."
@@ -41365,8 +41572,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The survey was conducted in June.",
+      "questionFa": "نظرسنجی در کدام ماه انجام شد؟",
       "accepted": [
-        "the survey was conducted in june"
+        "june"
       ],
       "skill": "LISTENING",
       "explanationFa": "به was conducted گوش کنید: مجهول گذشتهٔ ساده."
@@ -41632,8 +41840,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The study should have controlled for age.",
+      "questionFa": "چه متغیری کنترل نشد؟ سن یا درآمد؟",
       "accepted": [
-        "the study should have controlled for age"
+        "age"
       ],
       "skill": "LISTENING",
       "explanationFa": "به should have controlled گوش کنید: نقد روش گذشته."
@@ -41912,8 +42121,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "This is the steepest fall since 2019.",
+      "questionFa": "افت از چه سالی شدیدتر نبوده است؟",
       "accepted": [
-        "this is the steepest fall since 2019"
+        "2019"
       ],
       "skill": "LISTENING",
       "explanationFa": "به the steepest fall گوش کنید: صفت عالی با the."
@@ -42192,8 +42402,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "People used to decide in meetings; now they decide in chat.",
+      "questionFa": "حالا کجا تصمیم می‌گیرند؟",
       "accepted": [
-        "people used to decide in meetings; now they decide in chat"
+        "chat"
       ],
       "skill": "LISTENING",
       "explanationFa": "به used to decide گوش کنید: عادت گذشته."
@@ -42442,8 +42653,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Participants must be told the purpose of the study.",
+      "questionFa": "به شرکت‌کنندگان چه چیزی باید گفته شود؟",
       "accepted": [
-        "participants must be told the purpose of the study"
+        "purpose"
       ],
       "skill": "LISTENING",
       "explanationFa": "به must be told گوش کنید: مجهول با وجهی."
@@ -42709,8 +42921,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Teams that listen to every voice make better decisions.",
+      "questionFa": "تیم‌هایی که به همه گوش می‌دهند چه تصمیمی می‌گیرند؟",
       "accepted": [
-        "teams that listen to every voice make better decisions"
+        "better"
       ],
       "skill": "LISTENING",
       "explanationFa": "به that listen گوش کنید: فعل بند موصولی با teams مطابق است."
@@ -42977,8 +43190,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "A circular model keeps materials in use.",
+      "questionFa": "در مدل چرخشی چه چیزی در استفاده می‌ماند؟",
       "accepted": [
-        "a circular model keeps materials in use"
+        "materials"
       ],
       "skill": "LISTENING",
       "explanationFa": "به circular model گوش کنید: طراحی چرخه‌ای، نه خطی."
@@ -43258,8 +43472,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The second word is softer than the first.",
+      "questionFa": "کدام کلمه نرم‌تر است، دومی یا اولی؟",
       "accepted": [
-        "the second word is softer than the first"
+        "second"
       ],
       "skill": "LISTENING",
       "explanationFa": "به softer than گوش کنید: تفضیلی برای مقایسهٔ نرمی واژه."
@@ -43539,8 +43754,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "Rarely is a single study enough to settle the question.",
+      "questionFa": "برای پاسخ به چند مطالعه نیاز است؟ یکی یا بیشتر؟",
       "accepted": [
-        "rarely is a single study enough to settle the question"
+        "more",
+        "several",
+        "many"
       ],
       "skill": "LISTENING",
       "explanationFa": "به Rarely is گوش کنید: وارونگی پس از قید منفی."
@@ -43839,8 +44057,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "If the budget changes, we will revise the timeline.",
+      "questionFa": "اگر بودجه عوض شود چه چیزی بازنگری می‌شود؟",
       "accepted": [
-        "if the budget changes, we will revise the timeline"
+        "timeline"
       ],
       "skill": "LISTENING",
       "explanationFa": "به will revise گوش کنید: تعهد در جملهٔ نتیجه."
@@ -44119,8 +44338,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The board asked when the pilot would start.",
+      "questionFa": "هیئت دربارهٔ شروع چه چیزی پرسید؟ یک کلمه.",
       "accepted": [
-        "the board asked when the pilot would start"
+        "pilot"
       ],
       "skill": "LISTENING",
       "explanationFa": "به would start گوش کنید: گذشته‌سازی در نقل غیرمستقیم."
@@ -44399,8 +44619,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "The visualisation replaced three tables.",
+      "questionFa": "تصویر جای چند جدول را گرفت؟ عدد را بنویس.",
       "accepted": [
-        "the visualisation replaced three tables"
+        "three",
+        "3"
       ],
       "skill": "LISTENING",
       "explanationFa": "به visualisation گوش کنید: تجسم داده، نه جدول."
@@ -44648,8 +44870,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "My notice period is one month.",
+      "questionFa": "مدت اطلاع چند ماه است؟ عدد را بنویس.",
       "accepted": [
-        "my notice period is one month"
+        "one",
+        "1"
       ],
       "skill": "LISTENING",
       "explanationFa": "به notice period گوش کنید: مدت اخطار پس از استعفا."
@@ -44915,8 +45139,10 @@
       "order": 8,
       "difficulty": 1,
       "text": "A one-sided summary convinces nobody.",
+      "questionFa": "خلاصه برای قانع‌کردن باید چند طرف را نشان دهد؟",
       "accepted": [
-        "a one-sided summary convinces nobody"
+        "both",
+        "two"
       ],
       "skill": "LISTENING",
       "explanationFa": "به one-sided گوش کنید: صفت مرکب با خط تیره."
@@ -45164,8 +45390,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "Her idiolect is full of half-finished sentences.",
+      "questionFa": "جمله‌های او کامل است یا نیمه‌کاره؟",
       "accepted": [
-        "her idiolect is full of half-finished sentences"
+        "half-finished",
+        "unfinished",
+        "half finished"
       ],
       "skill": "LISTENING",
       "explanationFa": "به idiolect گوش کنید: شیوهٔ گفتار یک فرد."
@@ -45412,8 +45641,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Turn-taking in that interview was controlled by the host.",
+      "questionFa": "در آن مصاحبه چه کسی نوبت‌گیری را کنترل می‌کرد؟",
       "accepted": [
-        "turn-taking in that interview was controlled by the host"
+        "host"
       ],
       "skill": "LISTENING",
       "explanationFa": "به turn-taking گوش کنید: نوبت‌گیری در گفتگو."
@@ -45660,8 +45890,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The ontology of the paper is deliberately minimal.",
+      "questionFa": "هستی‌شناسی مقاله پرشیاست یا کم؟ یک کلمه.",
       "accepted": [
-        "the ontology of the paper is deliberately minimal"
+        "minimal"
       ],
       "skill": "LISTENING",
       "explanationFa": "به ontology گوش کنید: هستی‌شناسی، یعنی اینکه متن چه چیزهایی را موجود می‌داند."
@@ -45908,8 +46139,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "His inflection turned a statement into a warning.",
+      "questionFa": "لحن گوینده یک خبر را به چه چیزی تبدیل کرد؟ هشدار یا شوخی؟",
       "accepted": [
-        "his inflection turned a statement into a warning"
+        "warning"
       ],
       "skill": "LISTENING",
       "explanationFa": "به inflection گوش کنید: آهنگ صدا که معنا را عوض می‌کند."
@@ -46156,8 +46388,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Logos carried the second half of the speech.",
+      "questionFa": "نیمهٔ دوم سخنرانی بر چه چیزی تکیه داشت؟",
       "accepted": [
-        "logos carried the second half of the speech"
+        "logos"
       ],
       "skill": "LISTENING",
       "explanationFa": "به logos گوش کنید: استدلال منطقی در برابر pathos."
@@ -46404,8 +46637,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The thesis has to be arguable, not obvious.",
+      "questionFa": "تز باید قابل بحث باشد یا بدیهی؟",
       "accepted": [
-        "the thesis has to be arguable, not obvious"
+        "arguable"
       ],
       "skill": "LISTENING",
       "explanationFa": "به thesis گوش کنید: ادعای اصلی که باید قابل بحث باشد."
@@ -46652,8 +46886,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Proofreading catches the errors that survive editing.",
+      "questionFa": "ویرایشِ نهایی چه چیزی را می‌گیرد؟ خطاهای باقی‌مانده یا همهٔ خطاها؟",
       "accepted": [
-        "proofreading catches the errors that survive editing"
+        "errors"
       ],
       "skill": "LISTENING",
       "explanationFa": "به proofreading گوش کنید: نمونه‌خوانی، آخرین مرحله پیش از چاپ."
@@ -46900,8 +47135,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "A synthesis answers a question the sources did not ask.",
+      "questionFa": "ترکیب به چه پرسشی پاسخ می‌دهد؟ پرسشی که منابع نپرسیده‌اند یا همان پرسش منابع؟",
       "accepted": [
-        "a synthesis answers a question the sources did not ask"
+        "sources",
+        "did not ask"
       ],
       "skill": "LISTENING",
       "explanationFa": "به synthesis گوش کنید: ترکیب منابع، نه خلاصهٔ یکی‌یکی."
@@ -47148,8 +47385,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The inference is valid but the premise is false.",
+      "questionFa": "مقدمه درست است یا نادرست؟",
       "accepted": [
-        "the inference is valid but the premise is false"
+        "false"
       ],
       "skill": "LISTENING",
       "explanationFa": "به valid و false گوش کنید: استدلال معتبر می‌تواند مقدمهٔ نادرست داشته باشد."
@@ -47396,8 +47634,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The isogloss runs just north of the river.",
+      "questionFa": "مرز زبانی کجای رودخانه است؟ شمال یا جنوب؟",
       "accepted": [
-        "the isogloss runs just north of the river"
+        "north"
       ],
       "skill": "LISTENING",
       "explanationFa": "به isogloss گوش کنید: مرز گویشی، نه مرز جغرافیایی."
@@ -47644,8 +47883,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "The implicature is that the answer is no.",
+      "questionFa": "پاسخ صریح گفته شده یا ضمنی؟",
       "accepted": [
-        "the implicature is that the answer is no"
+        "implicit",
+        "implied",
+        "implicature"
       ],
       "skill": "LISTENING",
       "explanationFa": "به implicature گوش کنید: معنای ضمنی از دل جمله بیرون می‌آید."
@@ -47892,8 +48134,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The proverb loses its force when translated word for word.",
+      "questionFa": "ترجمهٔ کلمه‌به‌کلمهٔ ضرب‌المثل چه چیزی را از دست می‌دهد؟",
       "accepted": [
-        "the proverb loses its force when translated word for word"
+        "force"
       ],
       "skill": "LISTENING",
       "explanationFa": "به word for word گوش کنید: ترجمهٔ کلمه‌به‌کلمه."
@@ -48140,8 +48383,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "The pastiche flatters the style it copies.",
+      "questionFa": "پاستیش با سبکی که تقلید می‌کند چه می‌کند؟ تحقیر یا چاپلوسی؟",
       "accepted": [
-        "the pastiche flatters the style it copies"
+        "flatters",
+        "flatter"
       ],
       "skill": "LISTENING",
       "explanationFa": "به pastiche گوش کنید: تقلید سبک، نه سرقت."
@@ -48388,8 +48633,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "A small distortion can reverse the writer's position.",
+      "questionFa": "یک تحریف کوچک چه چیزی را عوض می‌کند؟",
       "accepted": [
-        "a small distortion can reverse the writer's position"
+        "position"
       ],
       "skill": "LISTENING",
       "explanationFa": "به distortion گوش کنید: تحریف معنا، نه خطای نگارشی."
@@ -48636,8 +48882,10 @@
       "order": 8,
       "difficulty": 2,
       "text": "A transliteration keeps the sound and loses the sense.",
+      "questionFa": "آوانویسی چه چیزی را نگه می‌دارد و چه چیزی را از دست می‌دهد؟ پاسخ یک کلمه: چه چیزی از دست می‌رود؟",
       "accepted": [
-        "a transliteration keeps the sound and loses the sense"
+        "sense",
+        "meaning"
       ],
       "skill": "LISTENING",
       "explanationFa": "به transliteration گوش کنید: آوانویسی در برابر ترجمه."
@@ -48884,8 +49132,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "A non-paper lets an idea circulate without a signature.",
+      "questionFa": "کدام سند بدون امضا می‌چرخد؟ یک کلمه.",
       "accepted": [
-        "a non-paper lets an idea circulate without a signature"
+        "non-paper",
+        "nonpaper",
+        "non paper"
       ],
       "skill": "LISTENING",
       "explanationFa": "به non-paper گوش کنید: سندی بی‌امضا و غیررسمی."
@@ -49132,8 +49383,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Not only does the recap help the specialists, it also helps the beginners.",
+      "questionFa": "خلاصه به جز متخصصان به چه کسانی کمک می‌کند؟",
       "accepted": [
-        "not only does the recap help the specialists, it also helps the beginners"
+        "beginners"
       ],
       "skill": "LISTENING",
       "explanationFa": "به جای فعل کمکی گوش کنید: does پیش از فاعل، نشانهٔ inversion است."
@@ -49380,8 +49632,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The denouement answers the question the first chapter asked.",
+      "questionFa": "پایان داستان به پرسش کدام فصل پاسخ می‌دهد؟",
       "accepted": [
-        "the denouement answers the question the first chapter asked"
+        "first"
       ],
       "skill": "LISTENING",
       "explanationFa": "به the question the first chapter asked گوش کنید: ضمیر موصولی حذف‌شده است."
@@ -49628,8 +49881,11 @@
       "order": 8,
       "difficulty": 2,
       "text": "A robust estimate does not move when one assumption changes.",
+      "questionFa": "برآورد مقاوم با تغییر یک فرض چه می‌کند؟ جابه‌جا می‌شود یا نه؟",
       "accepted": [
-        "a robust estimate does not move when one assumption changes"
+        "does not move",
+        "stays",
+        "no"
       ],
       "skill": "LISTENING",
       "explanationFa": "به does not move گوش کنید: استحکام نتیجه با تغییر یک فرض سنجیده می‌شود."
@@ -49876,8 +50132,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "Candour helps only after the family has been heard.",
+      "questionFa": "صداقت چه زمانی کمک می‌کند؟ پیش از شنیدن خانواده یا بعد از آن؟",
       "accepted": [
-        "candour helps only after the family has been heard"
+        "after"
       ],
       "skill": "LISTENING",
       "explanationFa": "به has been heard گوش کنید: present perfect passive، شنیده شدن پیش از صراحت."
@@ -50124,8 +50381,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The unintended effect was a longer queue at the clinic.",
+      "questionFa": "اثر ناخواسته چه بود؟ صف کوتاه‌تر یا بلندتر؟",
       "accepted": [
-        "the unintended effect was a longer queue at the clinic"
+        "longer"
       ],
       "skill": "LISTENING",
       "explanationFa": "به unintended گوش کنید: نتیجه‌ای که کسی قصدش را نداشت."
@@ -50372,8 +50630,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "The plaintiff read the clause twice and still missed it.",
+      "questionFa": "خواهان بند را خواند؛ فهمید یا از دست داد؟",
       "accepted": [
-        "the plaintiff read the clause twice and still missed it"
+        "missed"
       ],
       "skill": "LISTENING",
       "explanationFa": "به still missed گوش کنید: با وجود دو بار خواندن، معافیت دیده نشد."
@@ -50620,8 +50879,9 @@
       "order": 8,
       "difficulty": 2,
       "text": "A patronising tone loses the reader in the first line.",
+      "questionFa": "لحن از بالا به پایین خواننده را در کدام خط از دست می‌دهد؟",
       "accepted": [
-        "a patronising tone loses the reader in the first line"
+        "first"
       ],
       "skill": "LISTENING",
       "explanationFa": "به patronising گوش کنید: لحنی که مخاطب را کوچک می‌کند."

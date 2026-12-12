@@ -72,21 +72,19 @@ class ContentRecoveryTest {
             assertTrue("the bundled assets must be readable here", bundleReadable)
 
             // A path SQLite cannot open as a database file: the first query throws.
-            val file = context.getDatabasePath("english.db")
-            // A previous test in this JVM can leave a real database here, and on Windows a closed-but-
-            // not-yet-collected handle keeps the file un-deletable for a moment: the first full-suite
-            // run that also assembled the flavors failed exactly here ("the unusable path must really
-            // be there"), while the class alone passed. Waiting is the fix; the assertion below is not
-            // relaxed — the path still has to become a directory this test can prove.
-            var attempts = 0
-            while (file.exists() && attempts++ < 20) {
-                file.delete()
-                if (file.exists()) Thread.sleep(25)
-            }
+            //
+            // The name is this test's own, not `english.db`. A real database left in the app's data
+            // directory by an earlier run stays held open on Windows for as long as its process lives,
+            // so the file could not be deleted and the path could not become a directory: the class
+            // passed alone and failed in a full suite three times, and waiting (20 tries, then 200) did
+            // not change that. A fresh name has no stale path to clear, so the setup is the same every
+            // run and the assertion below still proves what it says.
+            val name = "recovery-${'$'}{System.nanoTime()}.db"
+            val file = context.getDatabasePath(name)
             file.parentFile?.mkdirs()
             assertTrue("the unusable path must really be there", file.mkdirs() || file.isDirectory)
 
-            val container = AppContainer(context, scope)
+            val container = AppContainer(context, scope, databaseName = name)
 
             assertFalse("the seed reports its failure instead of throwing", container.seedContent())
             assertEquals(
@@ -126,12 +124,12 @@ class ContentRecoveryTest {
             val aside = context.noBackupFilesDir.resolve(AppContainer.CORRUPT_DATABASE_DIR)
             assertTrue(
                 "the damaged file is kept, so support can still read it",
-                aside.listFiles().orEmpty().any { it.name.startsWith(AppContainer.DATABASE_NAME) },
+                aside.listFiles().orEmpty().any { it.name.startsWith(name) },
             )
 
             // …and the next start (the container the restart builds) seeds normally,
             // which is what makes the rebuild a way out rather than a second dead end.
-            val restarted = AppContainer(context, scope)
+            val restarted = AppContainer(context, scope, databaseName = name)
             assertTrue("the fresh database accepts the bundle", restarted.seedContent())
             assertEquals(ContentStatus.READY, restarted.contentStatus.value)
         }

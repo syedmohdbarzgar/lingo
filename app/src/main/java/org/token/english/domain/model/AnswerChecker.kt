@@ -31,16 +31,47 @@ object AnswerChecker {
      */
     enum class Verdict { CORRECT, ALMOST, WRONG }
 
-    /** Digits that may stand in for their word form (0–20 + tens). */
-    private val numberWords = mapOf(
-        "0" to "zero", "1" to "one", "2" to "two", "3" to "three",
-        "4" to "four", "5" to "five", "6" to "six", "7" to "seven",
-        "8" to "eight", "9" to "nine", "10" to "ten", "11" to "eleven",
-        "12" to "twelve", "13" to "thirteen", "14" to "fourteen",
-        "15" to "fifteen", "16" to "sixteen", "17" to "seventeen",
-        "18" to "eighteen", "19" to "nineteen", "20" to "twenty",
-        "30" to "thirty", "40" to "forty", "50" to "fifty",
-        "60" to "sixty", "70" to "seventy", "80" to "eighty", "90" to "ninety",
+    /** Units zero–nineteen: the words 0–19 are written with, and the unit half of a compound. */
+    private val unitWords = listOf(
+        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+        "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+        "seventeen", "eighteen", "nineteen",
+    )
+
+    /** Tens twenty–ninety; index 0 is twenty. */
+    private val tensWords = listOf(
+        "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+    )
+
+    /**
+     * Digits that may stand in for their word form: every number 0–99, written as the
+     * words the learner would say.
+     *
+     * The table used to stop at 20 and the tens, so `26` stayed a digit run while the
+     * authored answer was `twenty-six` — a correct number was graded wrong on the
+     * listening items that ask for one. A compound is written space-separated, the same
+     * form the hyphen fold in [normalize] produces, so `26`, `twenty-six` and
+     * `twenty six` are one reading.
+     */
+    private val numberWords: Map<String, String> = buildMap {
+        unitWords.forEachIndexed { number, word -> put("$number", word) }
+        tensWords.forEachIndexed { index, word -> put("${(index + 2) * 10}", word) }
+        tensWords.forEachIndexed { index, tens ->
+            unitWords.subList(1, 10).forEachIndexed { offset, word ->
+                put("${(index + 2) * 10 + offset + 1}", "$tens $word")
+            }
+        }
+    }
+
+    /**
+     * A tens word hyphenated to a unit — `twenty-six` — is the same number as `26`, so
+     * the hyphen becomes the space [numberWords] writes. Only this one compound is
+     * folded: a hyphen anywhere else (`decision-making`, `well-known`) still separates
+     * two words that are not a number.
+     */
+    private val compoundNumber = Regex(
+        "\\b(?:" + tensWords.joinToString("|") + ")-(?=(?:" +
+            unitWords.subList(1, 10).joinToString("|") + ")\\b)",
     )
 
     /** Any run of digits; [normalize] decides whether it may become a word. */
@@ -299,9 +330,10 @@ object AnswerChecker {
         expansionVariants(normalized).flatMapTo(mutableSetOf()) { dialectVariants(it) }
 
     fun normalize(raw: String): String {
-        val stripped = raw
+        val stripped = foldDigits(raw)
             .trim()
             .lowercase()
+            .replace(compoundNumber) { m -> m.value.dropLast(1) + " " } // twenty-six → twenty six
             .replace(Regex("[\u2018\u2019\u02bc\u00b4`]"), "'") // curly/typographic apostrophes → straight
             .replace("\u200c", "") // ZWNJ removed (Persian)
             .replace('\u064a', '\u06cc') // Arabic yeh → Persian yeh (ی)
@@ -313,6 +345,7 @@ object AnswerChecker {
             .replace(SEPARATOR, ".")
         // "3" ≡ "three": digits normalize to their word form so a learner who
         // types the number gets credit against a word-form accepted answer (A-2).
+        // A compound (`26` → `twenty six`) is the same rule one level up.
         // A run that is glued to other digits or to a protected separator (`3.5`,
         // `9.30`) or to letters (`1st`, `30th`) is left exactly as typed.
         return stripped.replace(numberRun) { m ->
@@ -320,6 +353,26 @@ object AnswerChecker {
             val after = stripped.getOrNull(m.range.last + 1)
             if (glued(before) || glued(after)) m.value else numberWords[m.value] ?: m.value
         }
+    }
+
+    /**
+     * Persian (۰–۹) and Arabic-Indic (٠–٩) digits become their ASCII form.
+     *
+     * The keyboard on a Persian phone types either, and the app's own cues use the Persian
+     * digits («ساعت چند؟» answers are numbers). Without this, `۹` never reached
+     * [numberWords] — the digit runs are ASCII only — so a learner who answered correctly on a
+     * Persian keyboard was marked wrong, and with the comprehension items (bundle 84–90) many
+     * answers are exactly one number.
+     */
+    private fun foldDigits(raw: String): String {
+        if (raw.none { it in '\u06F0'..'\u06F9' || it in '\u0660'..'\u0669' }) return raw
+        return raw.map { c ->
+            when (c) {
+                in '\u06F0'..'\u06F9' -> '0' + (c - '\u06F0')
+                in '\u0660'..'\u0669' -> '0' + (c - '\u0660')
+                else -> c
+            }
+        }.joinToString("")
     }
 
     /** True when [c] would make a neighbouring digit run part of a bigger token. */

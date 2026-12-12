@@ -14,7 +14,7 @@
 | `libvosk.so` × 3 ABIs | ≈ 30.1 MB | same |
 | Debug code (3 dex) | ≈ 69.6 MB | same |
 | Content JSON | 1.95 MB | same |
-| Unit suite wall time | ~4–6 min warm, 1064 tests / 114 classes | `./gradlew :app:testBazaarDebugUnitTest` |
+| Unit suite wall time | ~4–6 min warm, 1069 tests / 114 classes | `./gradlew :app:testBazaarDebugUnitTest` |
 | Lint | 0 errors, 8 accepted warnings | `./gradlew :app:lintBazaarDebug` + `node scripts/lint_budget.mjs` |
 
 Those are build-time facts. They say nothing about frames.

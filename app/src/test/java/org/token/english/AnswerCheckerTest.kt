@@ -124,11 +124,54 @@ class AnswerCheckerTest {
     }
 
     /**
+     * The listening items ask for numbers and their authored answers are words
+     * (`twenty-six`). The digit table stopped at 20 and the tens, so `26` never became
+     * the word form and a correct number was graded wrong — the alphabet item accepted
+     * `twenty-six` and `26`, and every other number item accepted only the words.
+     */
+    @Test
+    fun `compound numbers 21 to 99 read the same as digits and hyphens`() {
+        assertEquals("twenty six", AnswerChecker.normalize("26"))
+        assertEquals("twenty six", AnswerChecker.normalize("twenty-six"))
+        assertEquals("twenty six", AnswerChecker.normalize("twenty six"))
+        assertEquals("ninety nine", AnswerChecker.normalize("99"))
+        assertTrue(AnswerChecker.isCorrect(fillBlank("twenty-six"), "26"))
+        assertTrue(AnswerChecker.isCorrect(fillBlank("twenty four"), "twenty-four"))
+        // A hyphen that is not a number still separates two words.
+        assertEquals("decision-making", AnswerChecker.normalize("decision-making"))
+        // The bundled alphabet item, through a Persian keyboard.
+        assertTrue(
+            AnswerChecker.matchesAny(listOf("twenty-six", "twenty six", "26"), "\u06F2\u06F6"),
+        )
+    }
+
+    /**
      * A-2b latent collision: the old normalizer stripped every dot and comma, so a
      * decimal collapsed into a whole number (`3.5` → `35`). Nothing in the bundle
      * has a price or a time yet, but the first price lesson would silently grade
      * `3.5` as `35`.
      */
+    @Test
+    fun `persian and arabic-indic digits answer a number question`() {
+        // Bundle 84–90 turned the listening items into questions, and many of their answers are
+        // one number. A Persian keyboard types ۰–۹ and an Arabic one ٠–٩, so both have to reach
+        // the same reading as `9` — otherwise a correct answer is marked wrong for its script.
+        assertEquals("nine", AnswerChecker.normalize("\u06F9"))
+        assertEquals("twelve", AnswerChecker.normalize("\u0661\u0662"))
+        // 26 is a compound, so it reaches the same word form an authored `twenty-six`
+        // has — an ASCII `26` and a Persian `۲۶` read the same.
+        assertEquals("twenty six", AnswerChecker.normalize("\u06F2\u06F6"))
+        val answer = Exercise.Listening(
+            id = "x",
+            lessonId = "l",
+            audioText = "The lecture starts at nine.",
+            accepted = listOf("nine", "9"),
+            questionFa = "سخنرانی ساعت چند شروع می‌شود؟",
+        )
+        assertTrue("a Persian ۹ answers a nine", AnswerChecker.isCorrect(answer, "\u06F9"))
+        assertFalse("and it is not a free pass", AnswerChecker.isCorrect(answer, "\u06F8"))
+    }
+
     @Test
     fun `a decimal point between digits is never swallowed`() {
         assertEquals("3.5", AnswerChecker.normalize("3.5"))

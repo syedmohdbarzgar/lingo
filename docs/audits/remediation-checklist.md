@@ -96,7 +96,7 @@ cost. Shortening it (or making it conditional on seeding) is a *product* decisio
 | Cold start, split into its two halves | **Measured on hardware** | Redmi Note 7 (API 29, debug, content already seeded), three cold launches after `am force-stop`: first frame 884 / 571 / 563 ms; `MainActivity` drawn 1663 / 1659 / 1659 ms after the splash; time-to-Home ≈ 2.2 s. The table, method and the reason the older 3676 ms figure differs are in `docs/performance/baseline.md` |
 | Is the 1500 ms brand floor necessary? | **Open — owner's call, now with a number** | the floor is ~68 % of time-to-Home on a mid-range phone; without it that phone would reach Home near 0.7 s. The only evidence that could justify keeping it is a first-install symptom (a white flash, an empty Home), never a warm-start figure |
 | Release-stop criteria | **Written** | `docs/release.md` § *When not to ship*: five build-level refusals (each run and watched to fail — Bazaar RSA key, companion digest, Vosk model, content validation, the test/docGuard/lint gates) and seven human stop conditions (a crash on a shipped ABI, an unverified model played, progress lost on upgrade, an entitlement without a purchase, a network needed offline, a take graded but not kept, an unexplained permission or host) |
-| Suite, content gate and lint on this tree | **Verified 2026-12-08** | `validateContent --rerun` + `:app:testBazaarDebugUnitTest` (1064 tests / 114 classes, 0 failures), `:app:lintBazaarDebug`, `node scripts/lint_budget.mjs` — all exit 0 |
+| Suite, content gate and lint on this tree | **Verified 2026-12-08** | `validateContent --rerun` + `:app:testBazaarDebugUnitTest` (1069 tests / 114 classes, 0 failures), `:app:lintBazaarDebug`, `node scripts/lint_budget.mjs` — all exit 0 |
 
 ## Phase 7 — who owns the speaker
 
@@ -357,3 +357,26 @@ cost. Shortening it (or making it conditional on seeding) is a *product* decisio
 | The first load skipped the host rule | **Fixed** | `shouldOverrideUrlLoading` guarded taps but `loadUrl(variant.pageUrl)` ran unchecked, so an entry on another host would open while every later navigation was refused. The load is now behind the same `KittenDownloadHost.allows` |
 | The catalog and the host rule agree | **Verified by test** | `KittenCatalogTest` (one new case): every `pageUrl` passes `KittenDownloadHost.allows`, and a foreign host still fails — so the pair cannot drift in one direction |
 | The error text on a phone | **Not viewed** | Compose + WebView state; no injected taps on this build, and the drive was not taken down to force the error |
+
+## Phase 25 — a listening item can ask a question, not only ask for a copy
+
+> P0 finding, measured: **198 of 198** listening items accepted their own transcript, so a right
+> answer proved a copy, not understanding. `docs/audits/p0-audit-2026-12-10.md` records the numbers.
+
+| Item | State | Evidence |
+|---|---|---|
+| The format has a comprehension mode | **Fixed** | `Exercise.Listening.questionFa`: a Persian question about the line, with `accepted` holding the answer to it |
+| An author cannot dress a dictation as comprehension | **Fixed** | `ContentValidator`: with a question set, an `accepted` equal to the spoken text is an error; with none, the Phase-3 rule still requires it |
+| The first items use it | **Done, 198 of 198** | `a1.greetings.ex.05` (what the thanks is for → `help`) and `a1.greetings.ex.09` (who is met → `sara`) in bundle 83; then **all 43 A1 items** in bundle 84 via `v84_a1_listening.mjs`, each asking a fact from its own line (where the father works, which hour the shop closes, how many children are in the park) |
+| A2 | **Done, bundle 85** | 32 more items via `v85_a2_listening.mjs`; each asks the fact its line states plainly |
+| B1 | **Done, bundle 86** | 30 items via `v86_b1_listening.mjs`; a quantity, a result, a contrast, and one yes/no for polite disagreement |
+| B2 | **Done, bundle 87** | 32 items via `v87_b2_listening.mjs`; mostly what the speaker committed to, not what they said |
+| C1 | **Done, bundle 88** | 31 items via `v88_c1_listening.mjs`; claims under debate, one asking stated-vs-implied |
+| C2 | **Done, bundle 89** | 30 items via `v89_c2_listening.mjs`; the term or turn the line hinges on |
+| The numbers cannot drift | **Verified by test** | `ContentValidationTest` bundle case: 198 comprehension, 0 dictations, and no item accepts its own line |
+| Coin-flip questions | **Fixed, bundle 90** | the 14 yes/no items now ask for the fact behind the answer; measured after: 0 yes/no; `ContentValidationTest` refuses a new one |
+| Question quality | **Open, measured nowhere** | 198 questions authored, none answered by a learner. The remaining weak shape is inherent to a one-clause item: 187 of 198 answers are a word the line also says |
+| The gate's two sides | **Verified by test** | two fixtures: a question that accepts the transcript fails, the same item with `door` passes |
+| The screens | **Implemented, not viewed** | «گوش کن و پاسخ بده» and the question above the answer field in the lesson step and the review card; Compose text, no injected taps |
+| The listening format | **No dictation left** | `ContentValidationTest` fails if a new item accepts its own line |
+| A1's questions | **Not tried by a learner** | the text is not viewed either: the lesson step renders it, but this build takes no injected taps |

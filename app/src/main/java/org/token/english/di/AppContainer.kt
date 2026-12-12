@@ -61,7 +61,17 @@ import org.token.english.domain.usecase.SubmitReviewUseCase
  * container-level wiring here — Hilt/KSP-Hilt is deliberately avoided to keep the
  * MVP's build simple under AGP 9 built-in Kotlin (see AGENTS.md).
  */
-class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
+class AppContainer(
+    context: Context,
+    appScope: CoroutineScope,
+    /**
+     * The database file this container owns. Always [DATABASE_NAME] in the app; a test
+     * passes its own name so it starts from a path nothing else can hold open — on
+     * Windows a database file left by an earlier run keeps the path un-deletable, which
+     * made the unreadable-database test fail on a full suite while passing alone.
+     */
+    private val databaseName: String = DATABASE_NAME,
+) : Speaker {
 
     private val appContext: Context = context.applicationContext
 
@@ -75,7 +85,7 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
 
     // Data
     val database: AppDatabase by lazy {
-        Room.databaseBuilder(appContext, AppDatabase::class.java, DATABASE_NAME)
+        Room.databaseBuilder(appContext, AppDatabase::class.java, databaseName)
             // Every migration must be registered here: Room throws at open time when
             // a path from the installed version is missing, which would crash an
             // upgrading install before the seeder ever runs. Taken as a whole from
@@ -516,12 +526,12 @@ class AppContainer(context: Context, appScope: CoroutineScope) : Speaker {
             runCatching { database.close() }
             val stamp = System.currentTimeMillis()
             val aside = File(appContext.noBackupFilesDir, CORRUPT_DATABASE_DIR).apply { mkdirs() }
-            val base = appContext.getDatabasePath(DATABASE_NAME).absolutePath
+            val base = appContext.getDatabasePath(databaseName).absolutePath
             var any = false
             listOf("", "-wal", "-shm").forEach { suffix ->
                 val from = File(base + suffix)
                 if (from.exists()) {
-                    any = from.renameTo(File(aside, "$DATABASE_NAME.$stamp$suffix")) || any
+                    any = from.renameTo(File(aside, "$databaseName.$stamp$suffix")) || any
                 }
             }
             any

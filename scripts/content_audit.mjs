@@ -118,13 +118,32 @@ const shortReadings = readingGroups
 check('reading', `reading passage shorter than ${PASSAGE_WORDS} words`, shortReadings);
 
 // ------------------------------------------------------------- listening
+// Two modes and two rules — the same pair `ContentValidator` enforces (bundle 90):
+//  - no `questionFa` → the item is a **dictation**, and an accepted answer must be the
+//    spoken line, or a correct transcription is marked wrong;
+//  - a `questionFa` → the item is **comprehension**, and the transcript must NOT be
+//    accepted, or a learner who understood nothing types the line back and the item
+//    proves nothing. This check read every item as a dictation until now, so the 198
+//    comprehension items were reported as findings that were the intended state.
 const listening = exercises.filter((e) => e.type === 'listening');
+const asksAboutAudio = (e) => Boolean(String(e.questionFa ?? '').trim());
+const hearsTranscript = (e) => typed(e).some((a) => normalize(a) === normalize(e.text));
+const dictations = listening.filter((e) => !asksAboutAudio(e));
+const comprehensions = listening.filter(asksAboutAudio);
 check(
   'listening',
-  'listening item whose accepted answers never match the spoken text',
-  listening
-    .filter((e) => !typed(e).some((a) => normalize(a) === normalize(e.text)))
-    .map((e) => e.id),
+  'dictation whose accepted answers never match the spoken text',
+  dictations.filter((e) => !hearsTranscript(e)).map((e) => e.id),
+);
+check(
+  'listening',
+  'comprehension item that accepts its own transcript (it proves nothing)',
+  comprehensions.filter(hearsTranscript).map((e) => e.id),
+);
+check(
+  'listening',
+  'listening item that asks for the line back instead of a question (a dictation)',
+  dictations.map((e) => e.id),
 );
 check(
   'listening',
@@ -266,6 +285,11 @@ out.push('');
 out.push(
   `${lessons.length} lessons · ${exercises.length} exercises · ${vocabulary.length} words · ` +
     `${knowledge.length} knowledge items · ${placement.length} placement questions`,
+);
+out.push('');
+out.push(
+  `Listening: **${comprehensions.length} comprehension** (a question about the line) · ` +
+    `**${dictations.length} dictation** (type the line back)`,
 );
 out.push('');
 out.push('## Inventory by level');

@@ -1,5 +1,6 @@
 package org.token.english
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -37,6 +38,45 @@ class ContentValidationTest {
         val report = ContentValidator.validate(contentDir())
         assertTrue(report.errors.joinToString("\n"), report.errors.isEmpty())
         assertTrue("summary should count the bundle", report.summary.contains("Content validation passed"))
+    }
+
+    @Test
+    fun `the bundle's comprehension listening items do not accept their transcript`() {
+        // Measured 2026-12-10: 198 listening items, every one a dictation (`accepted` was the
+        // line itself). Every level is comprehension now — 198 of 198 — so this pins the bundle and
+        // proves each item answers a question instead of echoing the audio. A future item added in
+        // dictation shape fails here rather than shipping a format that measures copying.
+        val exercises = org.json.JSONObject(contentDir().resolve("exercises.json").readText())
+            .getJSONArray("exercises")
+        var comprehension = 0
+        var dictation = 0
+        for (index in 0 until exercises.length()) {
+            val item = exercises.getJSONObject(index)
+            if (item.optString("type") != "listening") continue
+            val question = item.optString("questionFa")
+            val heard = item.optString("text").lowercase().trim('.', '!', '?', ' ')
+            val accepted = item.getJSONArray("accepted").let { answers ->
+                (0 until answers.length()).map { answers.getString(it).lowercase().trim('.', '!', '?', ' ') }
+            }
+            if (question.isBlank()) {
+                dictation++
+            } else {
+                comprehension++
+                assertTrue(
+                    "${item.optString("id")} accepts its transcript, so the question proves nothing",
+                    heard !in accepted,
+                )
+                // A yes/no answer is a coin flip: half of the guesses pass and the item then
+                // records understanding nobody showed. The 14 that did this were rewritten in
+                // bundle 90 to ask for the fact behind the answer instead.
+                assertTrue(
+                    "${item.optString("id")} accepts only yes/no, so a guess can pass it",
+                    accepted.any { it != "yes" && it != "no" },
+                )
+            }
+        }
+        assertEquals("every listening item asks a question now", 198, comprehension)
+        assertEquals("and none is left as a dictation", 0, dictation)
     }
 
     // --- mutation fixtures: the gate must actually fail ------------------
@@ -447,6 +487,35 @@ class ContentValidationTest {
             """{"id": "l1.ex.01", "lessonId": "l1", "type": "listening", "order": 6, "difficulty": 2, "text": "Close the door.", "accepted": ["shut the door"], "skill": "LISTENING", "explanationFa": "توضیح"}""",
         )
         assertFails(dir, "no accepted answer matches the spoken text")
+    }
+
+    @Test
+    fun `a question about the audio that accepts the transcript fails`() {
+        // The P0 finding, as a gate: a listening item that asks a question about the line
+        // but still accepts the line itself can be passed by copying the transcript, so it
+        // measures transcription and calls it comprehension.
+        val dir = writeValidBundle()
+        replaceFirstExercise(
+            dir,
+            """{"id": "l1.ex.01", "lessonId": "l1", "type": "listening", "order": 6, "difficulty": 2, "text": "Close the door.", "questionFa": "چه چیزی را ببندد؟", "accepted": ["close the door"], "skill": "LISTENING", "explanationFa": "توضیح"}""",
+        )
+        assertFails(dir, "accepts the transcript")
+    }
+
+    @Test
+    fun `the same item with the answer to the question passes`() {
+        // The other half of the rule: an answer that is NOT the transcript is what a
+        // comprehension item is allowed to accept.
+        val dir = writeValidBundle()
+        replaceFirstExercise(
+            dir,
+            """{"id": "l1.ex.01", "lessonId": "l1", "type": "listening", "order": 6, "difficulty": 2, "text": "Close the door.", "questionFa": "چه چیزی را ببندد؟", "accepted": ["door"], "skill": "LISTENING", "explanationFa": "توضیح"}""",
+        )
+        val report = ContentValidator.validate(dir)
+        assertTrue(
+            "an answer to the question is not a transcript: ${report.errors}",
+            report.errors.none { it.contains("accepts the transcript") || it.contains("matches the spoken text") },
+        )
     }
 
     @Test

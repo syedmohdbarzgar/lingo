@@ -272,6 +272,9 @@ object ContentParser {
                 lessonId = lessonId,
                 audioText = o.getString("text"),
                 accepted = o.acceptedList(),
+                // Present = the item asks a question about the line instead of asking for
+                // the line back (`Exercise.Listening`); the gate keeps the two apart.
+                questionFa = o.optString("questionFa").ifBlank { null },
                 skill = skill,
                 explanation = explanation,
                 difficulty = difficulty,

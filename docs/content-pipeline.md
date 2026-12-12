@@ -292,7 +292,9 @@
      `twenty-six`/`twenty six` and `'May'`/`May` never invent a finding.
   `scripts/content_audit.mjs` is the reporting counterpart: it measures the bundle and lists what a
   human should judge (short passages, a one-word dialogue turn), while the gate asserts only what
-  can never be right. The v64 audit itself is in [`review-v64.md`](review-v64.md).
+  can never be right. It reads the listening items by the same two modes the gate does — a dictation
+  must accept its own line, a comprehension item must not — and prints the split, so a dictation that
+  crept back in is reported as one instead of hiding among the questions. The v64 audit itself is in [`review-v64.md`](review-v64.md).
 - **Explain a miss (A-1):** every grammar and fill-in-the-blank exercise carries a one/two-sentence
   `explanationFa` saying *why* the answer is right (and, for the common wrong option, why it is not).
   Coverage is **every one of the 3159 exercises** (grammar/fill-blank core plus vocabulary meaning,
@@ -370,6 +372,20 @@
     card writes the take as a normal answer (`SubmitExerciseUseCase`, credited to its own `skill`),
     and a dialogue turn credits `SPEAKING` when spoken and `WRITING` when typed
     (`RecordConversationTurnUseCase`). A `RETRY` take writes nothing on either surface.
+  - `listening` has **two modes**, and the difference is what a right answer proves (v83–v90).
+    Without `questionFa` it is a **dictation**: `text` is heard and `accepted` holds that line. With
+    `questionFa` it is **comprehension**: a Persian question about the line, and `accepted` holds the
+    answer to that question — never the line. Two rules follow, and `validateContent` enforces both:
+    - a dictation must accept its own `text` (or a correct transcription is marked wrong), and a
+      comprehension item must **not** — otherwise a learner who understood nothing types the line
+      back and the app records understanding;
+    - a comprehension item must not accept **only** `yes`/`no`: a coin flip passes half of the
+      guesses. All 198 items are comprehension today, so a new listening item in dictation shape, or
+      one whose answer is a coin flip, fails the build rather than shipping.
+  The answers stay short and English so they grade offline, and the question is Persian like every
+  cue. `ContentValidationTest` pins the shipped count (198 comprehension, 0 dictations) and both
+  rules, so the prose above and the bundle cannot drift.
+
 - **Retrieval and production, not just recognition (P2).** Two shapes close the hole that every
   vocabulary item was multiple choice and the only "say something" item (`translation`) shipped a
   word bank in 21 of its 41 items:
@@ -413,7 +429,8 @@
   contraction too. Only same-meaning pairs are listed (and every inflection explicitly), so it
   cannot turn a different word into the right one — and it is a matching rule, not a spell-check:
   `practiceing` is still `ALMOST`, never `CORRECT`.
-- Typed-answer grading (A-2): digits normalize to words (0–20 + tens), so `3` ≡ `three`; a single
+- Typed-answer grading (A-2): digits normalize to words (0–99, compounds included — `26` ≡
+  `twenty-six` ≡ `twenty six`, and a hyphen that is not a number is left alone), so `3` ≡ `three`; a single
   word ≥ 5 letters that is one edit from an accepted answer is graded wrong but shown as
   «تقریباً درست — املای کلمه را بررسی کن» (`AnswerChecker.grade`). ALMOST is a **spelling** signal,
   so it never fires on a GRAMMAR item (A-2b): `listen` vs `listens` is a missing `-s`, not a typo,

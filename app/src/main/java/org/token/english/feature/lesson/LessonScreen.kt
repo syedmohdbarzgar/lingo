@@ -449,9 +449,24 @@ private fun ExerciseContent(
                 }
 
                 is Exercise.Listening -> {
+                    // Two asks, named by what they are: a dictation («بنویس»), or a question
+                    // about the line («پاسخ بده»). The transcript fallback keeps the same
+                    // distinction when the phone has no voice.
+                    val asksQuestion = exercise.questionFa != null
                     SectionHeader(
-                        if (state.audioUnavailable) "متن را بخوان و بنویس" else "گوش کن و بنویس",
+                        when {
+                            asksQuestion && state.audioUnavailable -> "متن را بخوان و پاسخ بده"
+                            asksQuestion -> "گوش کن و پاسخ بده"
+                            state.audioUnavailable -> "متن را بخوان و بنویس"
+                            else -> "گوش کن و بنویس"
+                        },
                     )
+                    exercise.questionFa?.let { question ->
+                        Text(
+                            text = question,
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
                     ListeningCard(
                         audioText = exercise.audioText,
                         isPlaying = state.isPlaying,

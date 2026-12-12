@@ -258,11 +258,33 @@ sealed interface Exercise {
         override val difficulty: Int = DEFAULT_DIFFICULTY,
     ) : Exercise
 
+    /**
+     * A line of English the learner hears, then answers.
+     *
+     * Two modes, and the difference is what the answer proves:
+     *
+     *  - **[questionFa] is null — dictation.** The learner writes back what was said, so
+     *    [accepted] holds the line itself. A right answer shows they transcribed it; it
+     *    cannot show they understood it, which is why the app marks the evidence when the
+     *    transcript was on screen (`EvidenceRule.transcriptShown`).
+     *  - **[questionFa] set — comprehension.** A short question *about* the line, with
+     *    [accepted] holding the answer to that question and **not** the line. The
+     *    transcript is then worth nothing as an answer, and the content gate refuses an
+     *    item that accepts it (`ContentValidator`).
+     *
+     * Every listening item in the shipped bundle was authored in the first mode, so a
+     * count of the second is a fact the docs can quote rather than a claim.
+     */
     data class Listening(
         override val id: String,
         override val lessonId: String,
         val audioText: String,
         val accepted: List<String>,
+        /**
+         * Persian question asked about the audio ("دربارهٔ چه چیزی تشکر می‌کند؟ یک کلمه
+         * بنویس"). Present = comprehension mode; null = the item is a dictation.
+         */
+        val questionFa: String? = null,
         override val skill: Skill? = null,
         override val explanation: String? = null,
         override val difficulty: Int = DEFAULT_DIFFICULTY,

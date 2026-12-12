@@ -617,7 +617,17 @@ private fun NodeCardBody(
                 // A listening card's question is its audio (listening-card pass): the
                 // same surface the lesson's step draws, so the learner hears one line
                 // and types what they heard in both places.
+                // A listening card's question is its audio (listening-card pass): the
+                // same surface the lesson's step draws, so the learner hears one line in
+                // both places. An item that asks a question about the line (comprehension
+                // mode) shows that question and asks for its answer instead.
                 is Exercise.Listening -> {
+                    exercise.questionFa?.let { question ->
+                        Text(
+                            text = question,
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
                     ListeningCard(
                         audioText = exercise.audioText,
                         isPlaying = state.isPlayingNodeAudio,
@@ -632,7 +642,7 @@ private fun NodeCardBody(
                         value = state.typedAnswer,
                         onValueChange = { vm.onEvent(ReviewEvent.AnswerChanged(it)) },
                         enabled = outcome == null,
-                        label = "آنچه شنیدی",
+                        label = if (exercise.questionFa == null) "آنچه شنیدی" else "پاسخ",
                     )
                 }
 

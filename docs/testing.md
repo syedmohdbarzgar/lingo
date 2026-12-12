@@ -3,6 +3,56 @@
 > Moved out of the root `AGENTS.md` (checklist v10). The everyday gate commands are also
 > repeated in the root file; this is the full inventory and how the suite is meant to grow.
 
+- **The bundle that reached the phone is the one in the repo (device checks, 2026-12-11).** On the
+  Redmi Note 7 (Android 10) the bazaar debug APK was installed over the previous build twice, and each
+  start was read from the device: bundle 89 (`seeded v89 in 1640 ms`) and then bundle 90 (`seeded v90
+  in 1143 ms`), with `mResumedActivity: org.token.english/.MainActivity` and no lines in `logcat -b
+  crash` both times. The database was pulled with `adb exec-out run-as org.token.english cat
+  databases/english.db` and read on the host: **198 listening rows, 198 with a `questionFa`, 0 with
+  only `yes`/`no`**, and the payloads carry the Persian question and the English answer
+  (`b2.leadership.ex.08` → «چقدر مطمئن است که او خبر دارد؟» / `unsure`; `c2.pragmatics.ex.08` → «پاسخ
+  صریح گفته شده یا ضمنی؟» / `implicit`). That proves the content arrived; it does **not** prove a
+  learner can answer the questions.
+
+- **`ContentRecoveryTest` owns its database name (same pass), and that is setup, not the assertion.**
+  The test makes a database path a directory to prove the app survives an unopenable database. It used
+  `english.db`, so a real database left in the app's data directory by an earlier run could keep the
+  path un-deletable on Windows — the class passed alone and the full suite failed on that setup line
+  three times, and lengthening the wait (20 tries, then 200) did not help. `AppContainer` now takes
+  `databaseName` (defaulted to `DATABASE_NAME`, so the app is unchanged) and the test passes a fresh
+  name per run; the assertion and the repair half are untouched. Measured after the change: full
+  suite green.
+
+- **A Persian keyboard answers a number question (digit-folding pass).** The comprehension items
+  (bundle 84–90) often ask for one number, and `AnswerChecker.normalize` only knew ASCII digits — so a
+  learner typing «۹» on a Persian keyboard, or «٩» on an Arabic one, was marked wrong for a correct
+  answer. Both ranges fold to ASCII before any other rule, so `۹` reaches the existing `9 → nine`
+  step. `AnswerCheckerTest` pins `۹ → nine`, `١٢ → twelve`, `۲۶ → twenty six`, a right answer counted
+  and a neighbouring wrong digit not. What is not covered: the Persian *word* «نُه» is not an answer —
+  the field asks for the number.
+
+- **A compound number reads as its words (compound-number pass).** The digit table stopped at 20 and the
+  tens, so `26` stayed a digit run: the alphabet item accepted `twenty-six`, `twenty six` and `26`, but
+  every other number item accepted only the words — a learner who typed the number was graded wrong for
+  a correct answer. `26` now folds to `twenty six` (0–99 built from the unit and tens lists), and a
+  hyphen between a tens word and a unit folds to the space the table writes, so `26` ≡ `twenty-six` ≡
+  `twenty six`. Only that compound is folded: `decision-making` keeps its hyphen. The new
+  `AnswerCheckerTest` case pins both directions and the Persian `۲۶`; `100` still stays a digit run.
+
+- **A listening question that accepts the transcript is refused (listening-comprehension pass)** is
+  pinned in `ContentValidationTest` (three new cases: the gate's two sides, and the bundle's own
+  numbers) and in `docs/CHANGELOG-content.md` for the bundle bump. The rule: a listening item with a
+  `questionFa` is **comprehension**, and its `accepted` must not contain the spoken line — otherwise a
+  learner who understood nothing types the line back and the app records understanding. The other
+  side is unchanged: an item with no question is a dictation and must still accept its own text (the
+  Phase-3 rule). The same case also refuses a comprehension item that accepts **only** `yes`/`no`,
+  because a coin flip passes half of the guesses (the 14 that did this became fact questions in
+  bundle 90). It pins what the docs quote — **198 comprehension items, 0 dictations** (A1–B2 in
+  bundles 84–87, C1 in 88, C2 in 89) — so a new item in dictation shape fails the same run instead of
+  shipping. What is
+  **not asserted**: the two screens' wording («گوش کن و پاسخ بده» and the question above the answer
+  field), which is Compose text, and the first human pass through the two rewritten items.
+
 - **The download page and the host rule agree (page-load pass)** is pinned in `KittenCatalogTest`
   (one new case). The rule: the screen loads `variant.pageUrl` itself, and `KittenDownloadHost`
   guarded only *navigations* after that load — so a catalog entry on another host would have opened
@@ -334,7 +384,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1064 tests / 114 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1069 tests / 114 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup

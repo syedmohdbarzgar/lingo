@@ -320,12 +320,22 @@ object ContentValidator {
                 "listening" -> {
                     if (text(o, "text").isEmpty()) report(id, "blank text")
                     if (array(o, "accepted").isEmpty()) report(id, "no accepted answers")
-                    // What is heard must be gradable as written: if no accepted answer
-                    // equals the spoken text, a correct transcription is marked wrong
-                    // (Phase 3). Numbers are the usual cause — "26" for "twenty-six".
                     val heard = normalize(text(o, "text"))
-                    if (heard.isNotEmpty() && array(o, "accepted").none { normalize(it.toString()) == heard }) {
-                        report(id, "no accepted answer matches the spoken text — the learner would type what they did not hear")
+                    val question = text(o, "questionFa")
+                    // Two modes and two rules, never one rule with a caveat:
+                    //  - no question → a dictation, and the spoken text must be gradable as
+                    //    written, or a correct transcription is marked wrong (Phase 3).
+                    //    Numbers are the usual cause — "26" for "twenty-six".
+                    //  - a question about the audio → comprehension, and the transcript must
+                    //    NOT be an accepted answer. Accepting it let a learner who understood
+                    //    nothing type the line back — which is the P0 finding this rule exists
+                    //    to stop new items from repeating.
+                    if (question.isEmpty()) {
+                        if (heard.isNotEmpty() && array(o, "accepted").none { normalize(it.toString()) == heard }) {
+                            report(id, "no accepted answer matches the spoken text — the learner would type what they did not hear")
+                        }
+                    } else if (array(o, "accepted").any { normalize(it.toString()) == heard }) {
+                        report(id, "a question about the audio accepts the transcript, so the question proves nothing")
                     }
                 }
                 // Speaking practice is graded on-device against the first accepted

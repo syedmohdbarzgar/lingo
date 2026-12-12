@@ -166,7 +166,7 @@ pinning decision and an ADR first.
 
 ## 8. Testing
 
-The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (1064 tests / 114 classes when this was
+The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (1069 tests / 114 classes when this was
 written; the live numbers are the ones `DocCodeConsistencyTest` enforces). It covers the pure
 engines, Room on a real SQLite, every ViewModel and the main screens under Robolectric; the class
 inventory and the device passes are in [`docs/testing.md`](docs/testing.md).
