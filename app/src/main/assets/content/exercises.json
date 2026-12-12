@@ -1,5 +1,5 @@
 {
-  "contentVersion": 93,
+  "contentVersion": 94,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -4393,13 +4393,13 @@
       "lessonId": "a1.family.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My sister lives with our father.",
+      "difficulty": 2,
+      "text": "My sister lives with our mother, but our father lives alone.",
       "questionFa": "خواهر با چه کسی زندگی می‌کند؟",
       "accepted": [
-        "father"
+        "mother"
       ],
-      "explanationFa": "به تکیهٔ هجای اول در sister و father و /ə/ کوتاهِ -er گوش کن.",
+      "explanationFa": "به lives with our mother … but our father گوش کن: خواهر با mother است. تکیهٔ هجای اول در sister و father.",
       "skill": "LISTENING"
     },
     {
@@ -4946,14 +4946,13 @@
       "lessonId": "a1.can.lesson-01",
       "type": "listening",
       "order": 7,
-      "difficulty": 1,
-      "text": "My father can cook very well.",
-      "questionFa": "پدر چه کاری را خوب انجام می‌دهد؟",
+      "difficulty": 2,
+      "text": "My father can cook very well, but my mother cannot.",
+      "questionFa": "چه کسی خوب آشپزی می‌کند؟",
       "accepted": [
-        "cook",
-        "cooking"
+        "father"
       ],
-      "explanationFa": "به /kən/ ضعیفِ can در جملهٔ خبری و تکیهٔ cook گوش کن.",
+      "explanationFa": "به can cook … but cannot گوش کن: پدر می‌تواند و مادر نه. /kən/ ضعیفِ can و تکیهٔ cook را بشنو.",
       "skill": "LISTENING"
     },
     {
@@ -9388,14 +9387,14 @@
       "lessonId": "a1.belongings.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "This key opens the front door.",
-      "questionFa": "کلید کدام در را باز می‌کند؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "This key opens the front door, but that key opens the back door.",
+      "questionFa": "کلید دوم کدام در را باز می‌کند؟",
       "accepted": [
-        "front"
+        "back"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: This key opens the front door. — key با /iː/ بلند است و opens با /z/ پایانی خوانده می‌شود"
+      "explanationFa": "به this … but that گوش کن: کلید اول front door و کلید دوم back door. opens /ˈəʊpənz/ با /z/ پایانی."
     },
     {
       "id": "a1.belongings.ex.09",
@@ -9530,14 +9529,14 @@
       "lessonId": "a1.home-rooms.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We have a small garden.",
-      "questionFa": "باغ بزرگ است یا کوچک؟",
+      "difficulty": 2,
+      "text": "We have a small garden, but our neighbours have a big one.",
+      "questionFa": "باغ ما کوچک است یا بزرگ؟",
       "accepted": [
         "small"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: We have a small garden. — have با /h/ و /æ/ کوتاه می‌آید و garden تکیه روی هجای اول دارد"
+      "explanationFa": "به small … but big one گوش کن: باغ ما small است و باغ همسایه‌ها big. garden تکیهٔ هجای اول دارد."
     },
     {
       "id": "a1.home-rooms.ex.09",
@@ -10959,14 +10958,14 @@
       "lessonId": "a1.transport.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The train station is very big.",
+      "difficulty": 2,
+      "text": "The bus station is small, but the train station is very big.",
       "questionFa": "ایستگاه قطار بزرگ است یا کوچک؟",
       "accepted": [
         "big"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: The train station is very big. — train با /tr/ و station با /steɪʃn/ خوانده می‌شود"
+      "explanationFa": "به bus station small … but train station very big گوش کن: ایستگاه قطار big است. train /treɪn/ و station /ˈsteɪʃn/."
     },
     {
       "id": "a1.transport.ex.09",
@@ -11245,14 +11244,14 @@
       "lessonId": "a1.describing-people.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My grandfather is old.",
+      "difficulty": 2,
+      "text": "My grandmother is young, but my grandfather is old.",
       "questionFa": "پدربزرگ پیر است یا جوان؟",
       "accepted": [
         "old"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: My grandfather is old. — grandfather تکیه روی هجای اول دارد و old با /oʊld/ خوانده می‌شود"
+      "explanationFa": "به grandmother young … but grandfather old گوش کن: مادربزرگ young و پدربزرگ old /oʊld/ است."
     },
     {
       "id": "a1.describing-people.ex.09",
