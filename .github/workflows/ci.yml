@@ -9,6 +9,9 @@ name: CI
 # runtime: the old set (checkout@v4, setup-java@v4, setup-android@v3,
 # setup-gradle@v4, upload-artifact@v4) targeted Node 20, which GitHub now forces
 # onto Node 24 — every run failed at "Set up Android SDK" because of it.
+# cache@v6 is the Node 24 major too (checked against actions/cache's own
+# `action.yml`: `runs.using: node24`), so the Robolectric cache below follows the
+# same rule instead of dragging Node 20 back in.
 # Re-check these refs when GitHub announces the next runtime deprecation.
 #
 # Two independent faults kept CI red, so fix one before concluding anything about
@@ -76,6 +79,20 @@ jobs:
             exit 1
           fi
 
+      # Robolectric downloads its `android-all` jar from Maven the first time a job uses
+      # it, and one network error there fails every Robolectric class at class level
+      # while nothing is wrong with the code (run 116, 2026-12-12: four transaction
+      # classes died in `MavenArtifactFetcher` and the same code passed a re-run).
+      # Cache the folder it downloads into so later runs reuse the jar instead of
+      # fetching it again. `actions/cache@v6` is the Node 24 action, like the rest here.
+      - name: Cache Robolectric's Android jars
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            robolectric-${{ runner.os }}-
+
       - name: Unit tests (bazaar debug)
         run: ./gradlew :app:testBazaarDebugUnitTest --console=plain
 
@@ -112,6 +129,16 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+
+      # Same jar, same network risk as the `verify` job — this job is the one that lost
+      # four classes to it in run 116, so it restores the cache first.
+      - name: Cache Robolectric's Android jars
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            robolectric-${{ runner.os }}-
 
       - name: Transaction rollback and coverage
         run: >-
