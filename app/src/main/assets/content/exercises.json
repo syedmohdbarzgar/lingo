@@ -1,5 +1,5 @@
 {
-  "contentVersion": 92,
+  "contentVersion": 93,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -3350,13 +3350,13 @@
       "lessonId": "b1.money.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "Rent is our biggest monthly expense.",
-      "questionFa": "بزرگ‌ترین هزینهٔ ماهانه چیست؟",
+      "difficulty": 2,
+      "text": "Food used to be our biggest monthly expense, but now rent is.",
+      "questionFa": "الان بزرگ‌ترین هزینهٔ ماهانه چیست؟",
       "accepted": [
         "rent"
       ],
-      "explanationFa": "به تکیهٔ biggest و expense گوش کن.",
+      "explanationFa": "به used to … but now گوش کن: هزینهٔ قبلی food بود و الان rent است. تکیهٔ biggest و expense /ɪkˈspens/ را بشنو.",
       "skill": "LISTENING"
     },
     {
@@ -3459,14 +3459,14 @@
       "lessonId": "b1.health-lifestyle.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "Most adults need eight hours of sleep.",
-      "questionFa": "بزرگسالان چند ساعت خواب نیاز دارند؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "Most adults need eight hours of sleep, but teenagers need nine.",
+      "questionFa": "نوجوانان چند ساعت خواب نیاز دارند؟ عدد را بنویس.",
       "accepted": [
-        "eight",
-        "8"
+        "nine",
+        "9"
       ],
-      "explanationFa": "به /ɑː/ در adults و پیوند eight hours گوش کن.",
+      "explanationFa": "به eight hours … but teenagers nine گوش کن: بزرگسال هشت ساعت و نوجوان نه. پیوند eight hours و /ɑː/ در adults را بشنو.",
       "skill": "LISTENING"
     },
     {
@@ -27572,14 +27572,15 @@
       "lessonId": "b1.conflicts.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We reached a compromise after an hour.",
-      "questionFa": "بعد از چه مدت به توافق رسیدند؟",
+      "difficulty": 2,
+      "text": "We argued for an hour, but we reached a compromise in the end.",
+      "questionFa": "چقدر بحث کردند؟",
       "accepted": [
-        "hour"
+        "hour",
+        "an hour"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به compromise /ˈkɒmprəmaɪz/ گوش کنید: تکیه روی بخش اول و /aɪ/ در بخش آخر."
+      "explanationFa": "به for an hour … but in the end گوش کن: یک ساعت بحث و در پایان توافق. compromise /ˈkɒmprəmaɪz/ با تکیهٔ اول."
     },
     {
       "id": "b1.conflicts.ex.09",
@@ -28370,14 +28371,14 @@
       "lessonId": "b1.technology.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My battery is almost empty.",
-      "questionFa": "چه چیزی تقریباً خالی است؟",
+      "difficulty": 2,
+      "text": "I gave the phone a full charge, but the battery is almost empty again.",
+      "questionFa": "وضعیت باتری الان چطور است؟",
       "accepted": [
-        "battery"
+        "empty"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به battery /ˈbætri/ گوش کنید: دو هجا با تکیه روی بخش اول."
+      "explanationFa": "به a full charge … but again گوش کن: شارژ کافی نبود. battery /ˈbætri/ دو هجا و empty /ˈempti/ با تکیهٔ اول."
     },
     {
       "id": "b1.technology.ex.09",
@@ -30533,15 +30534,15 @@
       "lessonId": "b1.presentation.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "I am going to talk about three points.",
-      "questionFa": "دربارهٔ چند نکته صحبت می‌کند؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "My overview has five points, but I will present three of them today.",
+      "questionFa": "امروز دربارهٔ چند نکته صحبت می‌کند؟ عدد را بنویس.",
       "accepted": [
         "three",
         "3"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به going to گوش کنید: در گفتار سریع /ɡənə/ شنیده می‌شود."
+      "explanationFa": "به five points … but three of them گوش کن: پنج نکته آماده است و امروز سه تا. overview /ˈəʊvəvjuː/ با تکیهٔ اول."
     },
     {
       "id": "b1.presentation.ex.09",
@@ -31659,14 +31660,14 @@
       "lessonId": "b1.social-issues.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Poverty is a serious problem in this area.",
-      "questionFa": "مشکل جدی این منطقه چیست؟",
+      "difficulty": 2,
+      "text": "Crime has fallen in this area, but poverty is still a serious problem.",
+      "questionFa": "کدام مشکل هنوز جدی است؟",
       "accepted": [
         "poverty"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به serious گوش کنید: صفتی است که شدت مسئله را می‌گوید."
+      "explanationFa": "به has fallen … but still گوش کن: جرم کم شده و poverty /ˈpɒvəti/ مانده. serious شدت مسئله را می‌گوید."
     },
     {
       "id": "b1.social-issues.ex.09",
