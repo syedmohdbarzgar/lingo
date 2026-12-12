@@ -3,7 +3,8 @@
 > Moved out of the root `AGENTS.md` (checklist v10). Everything here is a deliberate,
 > accepted trade-off, not a bug to fix silently.
 
-- **The Kitten voice is downloadable and verified, but it does not speak yet (2026-12-05).** The
+- **The Kitten voice is downloadable, verified, and it speaks — the owner heard it on a phone and
+  says the sound is clear and correct (2026-12-12).** The
   download half is built and tested: `KittenManifest` (the datacenter's strict file list),
   `KittenVoiceStore` (internal storage, size + SHA-256 before anything is installed, `.part` files
   discarded on failure), `KittenDownloader` (https only, streaming, bounded by the promised size)
@@ -398,6 +399,8 @@
   `isListening = false` — both from the take-generation counter in `SpeechRecognitionService` (which
   owns the mic) and the newest-START rule (which owns the screen state). The phone check that found
   the latter bug: «پایان پاسخ» closed the mic but the screen sat on «در حال صحبت…» forever.
+  **The owner's own check (2026-12-12):** spoken English is recognised correctly on the phone, so
+  the recogniser path is confirmed end to end by a person and not only by the host tests.
   **Still deliberately not done:** `VoskManager.release()` on screen exit — ~300 MB of native model
   memory lives until process death, and releasing it pays a reload on the next visit, so it needs a
   device measurement rather than a guess. The backup rule now excludes `filesDir/vosk/` — that one
