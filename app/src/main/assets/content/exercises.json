@@ -1,5 +1,5 @@
 {
-  "contentVersion": 97,
+  "contentVersion": 98,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -3243,12 +3243,12 @@
       "type": "listening",
       "order": 5,
       "difficulty": 2,
-      "text": "There is heavy traffic in the morning.",
-      "questionFa": "صبح‌ها چه چیزی سنگین است؟",
+      "text": "There is heavy traffic in the morning, but quiet streets at night.",
+      "questionFa": "ترافیک صبح‌ها سنگین است یا سبک؟",
       "accepted": [
-        "traffic"
+        "heavy"
       ],
-      "explanationFa": "heavy traffic یعنی «ترافیک سنگین» و در گفتار پیوسته تلفظ می‌شود.",
+      "explanationFa": "به heavy traffic … but quiet at night گوش کن: صبح ترافیک سنگین است و شب خیابان‌ها آرام. traffic /ˈtræfɪk/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -11671,14 +11671,15 @@
       "lessonId": "a2.plane-ticket.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "A one-way ticket to Rome, please.",
-      "questionFa": "بلیت به کدام شهر است؟",
+      "difficulty": 2,
+      "text": "A one-way ticket to Rome, please — not a return.",
+      "questionFa": "بلیت یک‌طرفه است یا رفت‌وبرگشت؟",
       "accepted": [
-        "rome"
+        "one-way",
+        "one way"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: A one-way ticket to Rome, please. — one-way /ˌwʌnˈweɪ/ تکیه‌اش روی way است و ticket /ˈtɪkɪt/ تکیه روی هجای اول"
+      "explanationFa": "به one-way … not a return گوش کن: بلیت یک‌طرفه است. one-way /ˌwʌnˈweɪ/ تکیه‌اش روی way و ticket /ˈtɪkɪt/ روی هجای اول."
     },
     {
       "id": "a2.plane-ticket.ex.09",
@@ -12100,14 +12101,14 @@
       "lessonId": "a2.travel-info.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "I need some information about the museum.",
-      "questionFa": "دربارهٔ چه چیزی اطلاعات می‌خواهد؟",
+      "difficulty": 2,
+      "text": "The museum is closed on Monday, so I need information about Tuesday.",
+      "questionFa": "موزه چه روزی تعطیل است؟",
       "accepted": [
-        "museum"
+        "monday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: I need some information about the museum. — information /ˌɪnfərˈmeɪʃn/ تکیه‌اش روی meɪ است و museum /mjuˈziːəm/ با /mju/ شروع می‌شود"
+      "explanationFa": "به closed on Monday … information about Tuesday گوش کن: دوشنبه تعطیل است. information /ˌɪnfərˈmeɪʃn/ تکیه روی meɪ."
     },
     {
       "id": "a2.travel-info.ex.09",
@@ -12528,13 +12529,14 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "Do you have the receipt for this jacket?",
-      "questionFa": "رسید کدام کالا را می‌خواهد؟",
+      "text": "Do you have the receipt? This jacket is the wrong size.",
+      "questionFa": "چرا کاپشن را برمی‌گرداند؟",
       "accepted": [
-        "jacket"
+        "wrong size",
+        "size"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: Do you have the receipt for this jacket? — receipt /rɪˈsiːt/ با p بی‌صدا و jacket /ˈdʒækɪt/ با تکیه روی هجای اول"
+      "explanationFa": "به the receipt … wrong size گوش کن: اندازه اشتباه است. receipt /rɪˈsiːt/ با p بی‌صدا و jacket /ˈdʒækɪt/."
     },
     {
       "id": "a2.returns.ex.09",
@@ -13240,14 +13242,14 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "There were thirty guests at the wedding.",
-      "questionFa": "چند مهمان در عروسی بود؟ عدد را بنویس.",
+      "text": "We invited forty guests, but thirty came to the wedding.",
+      "questionFa": "چند مهمان به عروسی آمدند؟",
       "accepted": [
         "thirty",
         "30"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و همان را بنویسید: There were thirty guests at the wedding. — guests /ɡests/ با خوشهٔ /sts/ و thirty /ˈθɜːti/ با /θ/ آغاز می‌شود"
+      "explanationFa": "به invited forty … but thirty came گوش کن: چهل نفر دعوت شدند و سی نفر آمدند. thirty /ˈθɜːti/ با /θ/ آغاز می‌شود."
     },
     {
       "id": "a2.celebrations.ex.09",
@@ -20784,13 +20786,13 @@
       "type": "listening",
       "order": 8,
       "difficulty": 2,
-      "text": "There is a leak under the kitchen sink.",
-      "questionFa": "نشتی کجا است؟ زیر سینک یا در حمام؟",
+      "text": "There is a leak under the kitchen sink, and the tap is broken too.",
+      "questionFa": "علاوه بر نشتی، چه چیز دیگری خراب است؟",
       "accepted": [
-        "sink"
+        "tap"
       ],
       "skill": "LISTENING",
-      "explanationFa": "جمله را بشنوید و بنویسید: under /ˈʌndə/ و kitchen /ˈkɪtʃɪn/؛ صدای /tʃ/ در kitchen مثل «چ» فارسی است."
+      "explanationFa": "به leak under the kitchen sink … tap is broken گوش کن: نشتی زیر سینک و شیر آب خراب است. kitchen /ˈkɪtʃɪn/ با /tʃ/."
     },
     {
       "id": "a2.house-problems.ex.09",
