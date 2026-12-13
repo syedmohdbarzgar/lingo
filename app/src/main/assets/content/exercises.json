@@ -1,5 +1,5 @@
 {
-  "contentVersion": 99,
+  "contentVersion": 100,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -979,13 +979,13 @@
       "lessonId": "b1.news.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "The new airport will be opened next year.",
-      "questionFa": "چه چیزی سال آینده افتتاح می‌شود؟",
+      "difficulty": 2,
+      "text": "The old airport closes in June, and the new airport opens next year.",
+      "questionFa": "فرودگاه قدیمی چه زمانی بسته می‌شود؟",
       "accepted": [
-        "airport"
+        "june"
       ],
-      "explanationFa": "مجهول آینده در گفتار: will be opened با تکیه روی opened.",
+      "explanationFa": "به old airport closes in June … new airport next year گوش کن: قدیمی در ژوئن بسته می‌شود. will be opened مجهول آینده با تکیه روی opened.",
       "skill": "LISTENING"
     },
     {
@@ -1073,13 +1073,13 @@
       "lessonId": "b1.plans.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "We are going to move house next month.",
-      "questionFa": "ماه آینده چه کاری می‌کنند؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "We planned to move in June, but the new flat was not ready.",
+      "questionFa": "قرار بود چه ماهی اسباب‌کشی کنند؟",
       "accepted": [
-        "move"
+        "june"
       ],
-      "explanationFa": "going to در گفتار سریع به gonna تبدیل می‌شود.",
+      "explanationFa": "به planned to move in June … but not ready گوش کن: قرار بود ژوئن باشد. going to در گفتار سریع /ɡənə/ شنیده می‌شود.",
       "skill": "LISTENING"
     },
     {
@@ -25412,14 +25412,14 @@
       "lessonId": "b1.personal-background.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My background is in engineering.",
-      "questionFa": "زمینهٔ کاری یا تحصیلی او چیست؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "My background is in engineering, but I work in sales now.",
+      "questionFa": "الان در چه کاری کار می‌کند؟",
       "accepted": [
-        "engineering"
+        "sales"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به تکیهٔ کلمه گوش کنید: background /ˈbækɡraʊnd/ تکیه روی بخش اول دارد و engineering /ˌendʒɪˈnɪərɪŋ/ روی بخش سوم."
+      "explanationFa": "به background engineering … but work in sales now گوش کن: تحصیلات مهندسی و کار فروش. background /ˈbækɡraʊnd/ تکیهٔ بخش اول."
     },
     {
       "id": "b1.personal-background.ex.09",
@@ -25680,14 +25680,14 @@
       "lessonId": "b1.job-hunting.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "I applied for a position in marketing.",
-      "questionFa": "برای کدام بخش درخواست داد؟",
+      "difficulty": 2,
+      "text": "I applied for a position in marketing, but they offered me sales.",
+      "questionFa": "چه سمتی پیشنهاد شد؟",
       "accepted": [
-        "marketing"
+        "sales"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به پایان فعل گوش کنید: applied /əˈplaɪd/ با /d/ تمام می‌شود و position /pəˈzɪʃn/ تکیه روی بخش دوم دارد."
+      "explanationFa": "به applied for marketing … but offered sales گوش کن: درخواست بازاریابی بود و پیشنهاد فروش. applied /əˈplaɪd/ و position /pəˈzɪʃn/."
     },
     {
       "id": "b1.job-hunting.ex.09",
@@ -26210,14 +26210,14 @@
       "lessonId": "b1.new-skills.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Practice will improve your speaking.",
-      "questionFa": "تمرین چه مهارتی را بهتر می‌کند؟",
+      "difficulty": 2,
+      "text": "Reading helps, but practice will improve your speaking.",
+      "questionFa": "چه چیزی speaking را بهتر می‌کند؟",
       "accepted": [
-        "speaking"
+        "practice"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به تکیهٔ improve /ɪmˈpruːv/ روی بخش دوم گوش کنید؛ practice /ˈpræktɪs/ اسم است و practise فعل."
+      "explanationFa": "به reading helps … but practice گوش کن: خواندن کمک می‌کند و تمرین بهتر می‌کند. improve /ɪmˈpruːv/ تکیهٔ بخش دوم."
     },
     {
       "id": "b1.new-skills.ex.09",
@@ -28650,14 +28650,14 @@
       "lessonId": "b1.social-media.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "I have used this app since last year.",
-      "questionFa": "چه چیزی را از سال پیش استفاده می‌کند؟",
+      "difficulty": 2,
+      "text": "I tried three apps, but I have used this one since last year.",
+      "questionFa": "از چه زمانی این برنامه را استفاده می‌کند؟",
       "accepted": [
-        "app"
+        "last year"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به since /sɪns/ گوش کنید: با فعل حال کامل می‌آید و نقطهٔ شروع را می‌گوید."
+      "explanationFa": "به tried three apps … but since last year گوش کن: از سال گذشته همین یکی. since /sɪns/ با حال کامل می‌آید."
     },
     {
       "id": "b1.social-media.ex.09",
