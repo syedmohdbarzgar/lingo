@@ -1,5 +1,5 @@
 {
-  "contentVersion": 100,
+  "contentVersion": 101,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -27037,14 +27037,15 @@
       "lessonId": "b1.friendship.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Our friendship started at school.",
-      "questionFa": "دوستی‌شان کجا شروع شد؟",
+      "difficulty": 2,
+      "text": "Our friendship started at school, and it has lasted twenty years.",
+      "questionFa": "دوستی چند سال دوام داشته؟ عدد را بنویس.",
       "accepted": [
-        "school"
+        "twenty",
+        "20"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به friendship /ˈfrendʃɪp/ گوش کنید: تکیه روی بخش اول و /ʃ/ پیش از ɪp."
+      "explanationFa": "به started at school … lasted twenty years گوش کن: از مدرسه تا حالا بیست سال. friendship /ˈfrendʃɪp/ تکیهٔ بخش اول."
     },
     {
       "id": "b1.friendship.ex.09",
@@ -27304,14 +27305,14 @@
       "lessonId": "b1.emotions.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "It is good to express your feelings.",
-      "questionFa": "بیان چه چیزی خوب است؟",
+      "difficulty": 2,
+      "text": "It is good to express your feelings, but not in anger.",
+      "questionFa": "احساسات را چگونه نباید بیان کرد؟",
       "accepted": [
-        "feelings"
+        "anger"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به express /ɪkˈspres/ گوش کنید: تکیه روی بخش دوم و /s/ پایان، نه /z/."
+      "explanationFa": "به express your feelings … but not in anger گوش کن: بیان احساس خوب است، ولی با خشم نه. express /ɪkˈspres/ تکیهٔ دوم."
     },
     {
       "id": "b1.emotions.ex.09",
@@ -28917,14 +28918,15 @@
       "lessonId": "b1.environment.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Plastic waste can be recycled.",
-      "questionFa": "چه چیزی را می‌توان بازیافت کرد؟",
+      "difficulty": 2,
+      "text": "Plastic waste can be recycled, but most of it is burned.",
+      "questionFa": "بیشتر زبالهٔ پلاستیکی چه می‌شود؟",
       "accepted": [
-        "plastic"
+        "burned",
+        "burnt"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به waste /weɪst/ و recycled /ˌriːˈsaɪkld/ گوش کنید: پایانهٔ -ed در recycled شنیده می‌شود."
+      "explanationFa": "به recycled … but most of it is burned گوش کن: بازیافت ممکن است، ولی بیشترش سوزانده می‌شود. waste /weɪst/ و recycled /ˌriːˈsaɪkld/."
     },
     {
       "id": "b1.environment.ex.09",
@@ -29184,14 +29186,15 @@
       "lessonId": "b1.eating-habits.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "She used to eat sugary snacks every day.",
-      "questionFa": "قبلاً هر روز چه چیزی می‌خورد؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "She used to eat sugary snacks every day, but now only on Fridays.",
+      "questionFa": "الان چه وقت‌هایی خوراکی شیرین می‌خورد؟",
       "accepted": [
-        "snacks"
+        "fridays",
+        "friday"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به used to گوش کنید: /ˈjuːstə/ یک‌جا تلفظ می‌شود و d شنیده نمی‌شود."
+      "explanationFa": "به used to … every day … but now only on Fridays گوش کن: قبلاً هر روز و الان فقط جمعه‌ها. used to /ˈjuːstə/ یک‌جا تلفظ می‌شود."
     },
     {
       "id": "b1.eating-habits.ex.09",
@@ -30815,14 +30818,14 @@
       "lessonId": "b1.meetings.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We ought to start with the agenda.",
-      "questionFa": "با چه چیزی شروع کنند؟",
+      "difficulty": 2,
+      "text": "The minutes are ready, but we ought to start with the agenda.",
+      "questionFa": "با چه چیزی باید شروع کنند؟",
       "accepted": [
         "agenda"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به ought to گوش کنید: در گفتار سریع /ˈɔːtə/ شنیده می‌شود."
+      "explanationFa": "به minutes are ready … but start with the agenda گوش کن: صورت‌جلسه آماده است و شروع با دستور جلسه. ought to /ˈɔːtə/."
     },
     {
       "id": "b1.meetings.ex.09",
