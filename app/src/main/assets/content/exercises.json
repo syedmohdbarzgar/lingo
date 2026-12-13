@@ -1,5 +1,5 @@
 {
-  "contentVersion": 98,
+  "contentVersion": 99,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -888,14 +888,14 @@
       "lessonId": "b1.work.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "I have worked in this field for over ten years.",
+      "difficulty": 2,
+      "text": "I have worked in this field for over ten years, not five.",
       "questionFa": "چند سال در این زمینه کار کرده است؟ عدد را بنویس.",
       "accepted": [
         "ten",
         "10"
       ],
-      "explanationFa": "در گفتار سریع have به /əv/ ضعیف تبدیل می‌شود.",
+      "explanationFa": "به over ten years … not five گوش کن: بیشتر از ده سال است. در گفتار سریع have به /əv/ ضعیف تبدیل می‌شود.",
       "skill": "LISTENING"
     },
     {
@@ -25929,15 +25929,15 @@
       "lessonId": "b1.university.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The lecture starts at nine.",
+      "difficulty": 2,
+      "text": "The lecture starts at nine, but the workshop starts at ten.",
       "questionFa": "سخنرانی ساعت چند شروع می‌شود؟",
       "accepted": [
         "nine",
         "9"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به صدای /tʃ/ در lecture /ˈlektʃə/ گوش کنید و تکیه را روی بخش اول بشنوید."
+      "explanationFa": "به lecture at nine … workshop at ten گوش کن: سخنرانی ساعت نه است. /tʃ/ در lecture /ˈlektʃə/ را بشنو."
     },
     {
       "id": "b1.university.ex.09",
@@ -26477,14 +26477,14 @@
       "lessonId": "b1.travel-problems.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My luggage did not arrive.",
-      "questionFa": "چه چیزی نرسید؟",
+      "difficulty": 2,
+      "text": "My luggage did not arrive, but my passport is safe.",
+      "questionFa": "چه چیزی سالم رسید؟",
       "accepted": [
-        "luggage"
+        "passport"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به luggage /ˈlʌɡɪdʒ/ گوش کنید: /ɡ/ وسط و /dʒ/ پایان، بدون /ɡ/ دوم."
+      "explanationFa": "به luggage did not arrive … but passport is safe گوش کن: چمدان نرسید و پاسپورت سالم است. luggage /ˈlʌɡɪdʒ/ با /dʒ/ پایانی."
     },
     {
       "id": "b1.travel-problems.ex.09",
@@ -26757,14 +26757,14 @@
       "lessonId": "b1.cultural-differences.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "A handshake is a common greeting.",
-      "questionFa": "چه چیزی یک سلامِ رایج است؟",
+      "difficulty": 2,
+      "text": "A handshake is common here, but a bow is polite there.",
+      "questionFa": "آن‌جا چه کاری مؤدبانه است؟",
       "accepted": [
-        "handshake"
+        "bow"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به handshake /ˈhændʃeɪk/ گوش کنید: تکیه روی بخش اول و /ʃ/ در وسط."
+      "explanationFa": "به handshake common here … but bow polite there گوش کن: این‌جا دست‌دادن و آن‌جا تعظیم. handshake /ˈhændʃeɪk/ با تکیهٔ بخش اول."
     },
     {
       "id": "b1.cultural-differences.ex.09",
@@ -28103,14 +28103,14 @@
       "lessonId": "b1.storytelling.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The main character learns an important lesson.",
+      "difficulty": 2,
+      "text": "The main character makes a mistake, and then learns an important lesson.",
       "questionFa": "شخصیت اصلی چه چیزی یاد می‌گیرد؟",
       "accepted": [
         "lesson"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به character /ˈkærəktə/ گوش کنید: تکیه روی بخش اول و سه هجای کوتاه."
+      "explanationFa": "به makes a mistake … then learns a lesson گوش کن: اول اشتباه و بعد درس. character /ˈkærəktə/ با تکیهٔ بخش اول."
     },
     {
       "id": "b1.storytelling.ex.09",
@@ -31109,14 +31109,14 @@
       "lessonId": "b1.charts.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The chart shows the highest point in June.",
+      "difficulty": 2,
+      "text": "The chart shows the lowest point in March and the highest in June.",
       "questionFa": "بالاترین نقطه در کدام ماه است؟",
       "accepted": [
         "june"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به highest گوش کنید: برترین صفت کوتاه با the و est ساخته می‌شود."
+      "explanationFa": "به lowest in March … highest in June گوش کن: پایین‌ترین در مارس و بالاترین در ژوئن. highest با the و est ساخته می‌شود."
     },
     {
       "id": "b1.charts.ex.09",
