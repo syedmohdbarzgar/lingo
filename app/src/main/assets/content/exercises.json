@@ -1,5 +1,5 @@
 {
-  "contentVersion": 101,
+  "contentVersion": 102,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -32180,14 +32180,14 @@
       "lessonId": "b2.projects.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The report has been sent to the client.",
-      "questionFa": "گزارش برای چه کسی فرستاده شد؟",
+      "difficulty": 2,
+      "text": "The report has been sent, but the timeline is still missing.",
+      "questionFa": "چه چیزی هنوز آماده نیست؟ یک کلمه.",
       "accepted": [
-        "client"
+        "timeline"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به has been sent گوش کنید: حال کامل مجهول، بدون فاعل."
+      "explanationFa": "به has been sent … but the timeline is missing گوش کن: گزارش فرستاده شد، ولی زمان‌بندی نیست. timeline /ˈtaɪmlaɪn/ تکیهٔ اول."
     },
     {
       "id": "b2.projects.ex.09",
@@ -32448,16 +32448,14 @@
       "lessonId": "b2.leadership.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "She might not know about the change.",
-      "questionFa": "چقدر مطمئن است که او خبر دارد؟",
+      "difficulty": 2,
+      "text": "The manager delegates well, but she forgets to check morale.",
+      "questionFa": "مدیر چه چیزی را فراموش می‌کند بررسی کند؟",
       "accepted": [
-        "unsure",
-        "uncertain",
-        "not sure"
+        "morale"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به might not گوش کنید: احتمال منفی، نه ممنوعیت."
+      "explanationFa": "به delegates well … but forgets to check morale گوش کن: واگذاری خوب است، ولی روحیه بررسی نمی‌شود. morale /məˈrɑːl/ تکیهٔ دوم."
     },
     {
       "id": "b2.leadership.ex.09",
@@ -32700,15 +32698,15 @@
       "lessonId": "b2.entrepreneurship.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "They pitched the idea to three investors.",
-      "questionFa": "ایده را به چند سرمایه‌گذار ارائه کردند؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "They pitched the idea to three investors, but only one agreed to meet.",
+      "questionFa": "چند سرمایه‌گذار قبول کرد جلسه بگذارد؟ عدد را بنویس.",
       "accepted": [
-        "three",
-        "3"
+        "one",
+        "1"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به pitched گوش کنید: پایان /t/ در گفتار سریع ممکن است حذف شود."
+      "explanationFa": "به three investors … but only one agreed گوش کن: سه نفر شنیدند و یک نفر جلسه پذیرفت. investors /ɪnˈvestəz/ تکیهٔ دوم."
     },
     {
       "id": "b2.entrepreneurship.ex.09",
@@ -33237,14 +33235,14 @@
       "lessonId": "b2.economy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The country entered a recession last year.",
-      "questionFa": "کشور در چه وضعیتی قرار گرفت؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "The country entered a recession last year, and exports fell by half.",
+      "questionFa": "صادرات چقدر کم شد؟ یک کلمه.",
       "accepted": [
-        "recession"
+        "half"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به entered گوش کنید: enter a recession ترکیب ثابت است."
+      "explanationFa": "به a recession … and exports fell by half گوش کن: رکود آمد و صادرات نصف شد. recession /rɪˈseʃn/ تکیهٔ دوم."
     },
     {
       "id": "b2.economy.ex.09",
@@ -33773,14 +33771,14 @@
       "lessonId": "b2.privacy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My password has been changed without my consent.",
-      "questionFa": "چه چیزی بدون اجازه عوض شد؟",
+      "difficulty": 2,
+      "text": "My password has been changed, but I never gave my consent.",
+      "questionFa": "کاربر چه چیزی نداده بود؟",
       "accepted": [
-        "password"
+        "consent"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به has been changed گوش کنید: مجهول حال کامل با has."
+      "explanationFa": "به has been changed … but I never gave my consent گوش کن: رمز عوض شد، ولی اجازه داده نشد. consent /kənˈsent/ تکیهٔ دوم."
     },
     {
       "id": "b2.privacy.ex.09",
@@ -34559,15 +34557,14 @@
       "lessonId": "b2.mental-health.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Therapy is not a sign of weakness.",
-      "questionFa": "درمان نشانهٔ ضعف است یا نشانهٔ چیز دیگری؟ یک کلمه.",
+      "difficulty": 2,
+      "text": "Therapy is not a sign of weakness, but it still carries a stigma.",
+      "questionFa": "درمان هنوز با چه چیزی همراه است؟",
       "accepted": [
-        "strength",
-        "courage"
+        "stigma"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به is not a sign of weakness گوش کنید: ساختار توصیفی منفی است، نه سفارش."
+      "explanationFa": "به not a sign of weakness … but it still carries a stigma گوش کن: درمان ضعف نیست، ولی هنوز برچسب دارد. stigma /ˈstɪɡmə/ تکیهٔ اول."
     },
     {
       "id": "b2.mental-health.ex.09",
