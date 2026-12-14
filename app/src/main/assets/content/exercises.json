@@ -1,5 +1,5 @@
 {
-  "contentVersion": 105,
+  "contentVersion": 106,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -39386,15 +39386,14 @@
       "lessonId": "c1.economy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "If the bank had acted sooner, inflation would be lower now.",
-      "questionFa": "تورم الان پایین است یا بالا؟",
+      "difficulty": 3,
+      "text": "The bank waited a year, so inflation is higher now.",
+      "questionFa": "تورم حالا در چه وضعی است؟ یک کلمه.",
       "accepted": [
-        "higher",
-        "high"
+        "higher"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به had acted و would be گوش کنید: دو زمان در یک جمله."
+      "explanationFa": "به waited a year … so inflation is higher now گوش کن: بانک صبر کرد و تورم بالا رفت. higher /ˈhaɪə/ تکیهٔ اول."
     },
     {
       "id": "c1.economy.ex.09",
@@ -39668,15 +39667,14 @@
       "lessonId": "c1.tech-ethics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Data should be deleted after ninety days.",
-      "questionFa": "داده‌ها بعد از چند روز پاک می‌شوند؟ عدد را بنویس.",
+      "difficulty": 3,
+      "text": "Data should be deleted after ninety days, but backups keep it forever.",
+      "questionFa": "نسخه‌های پشتیبان داده را چه مدت نگه می‌دارند؟ یک کلمه.",
       "accepted": [
-        "ninety",
-        "90"
+        "forever"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به should be deleted گوش کنید: وجهی + be + قسمت سوم."
+      "explanationFa": "به deleted after ninety days … but backups keep it forever گوش کن: پاک‌سازی نود روزه است، پشتیبان همیشگی. forever /fərˈevə/ تکیهٔ دوم."
     },
     {
       "id": "c1.tech-ethics.ex.09",
@@ -40207,14 +40205,14 @@
       "lessonId": "c1.cognitive-bias.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The panel must have anchored on the first figure it saw.",
-      "questionFa": "روی کدام عدد لنگر انداختند، اولی یا آخری؟",
+      "difficulty": 3,
+      "text": "The panel heard two figures, but it anchored on the first.",
+      "questionFa": "روی کدام عدد تکیه کرد؟ یک کلمه.",
       "accepted": [
         "first"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به must have anchored گوش کنید: حدس دربارهٔ گذشته."
+      "explanationFa": "به heard two figures … but anchored on the first گوش کن: دو عدد شنید و اولی را گرفت. first /fɜːst/ تکیهٔ اول."
     },
     {
       "id": "c1.cognitive-bias.ex.09",
@@ -40475,14 +40473,14 @@
       "lessonId": "c1.statistics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The data show that the effect is small.",
-      "questionFa": "اثر بزرگ است یا کوچک؟",
+      "difficulty": 3,
+      "text": "The sample is large, but the effect is still small.",
+      "questionFa": "نمونه چه وضعی دارد؟ یک کلمه.",
       "accepted": [
-        "small"
+        "large"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به data show گوش کنید: فعل جمع، نه shows."
+      "explanationFa": "به the sample is large … but the effect is small گوش کن: نمونه بزرگ است، اثر نه. large /lɑːdʒ/ یک هجا."
     },
     {
       "id": "c1.statistics.ex.09",
@@ -40725,14 +40723,14 @@
       "lessonId": "c1.media-analysis.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The report that omitted the figure was published on Monday.",
-      "questionFa": "گزارش چه چیزی را حذف کرده بود؟",
+      "difficulty": 3,
+      "text": "The report was published on Monday, but it omitted the figure.",
+      "questionFa": "گزارش چه چیزی را جا انداخت؟ یک کلمه.",
       "accepted": [
         "figure"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به that omitted گوش کنید: بند موصولی تعریف‌کننده."
+      "explanationFa": "به published on Monday … but it omitted the figure گوش کن: گزارش چاپ شد، عدد حذف شد. figure /ˈfɪɡə/ تکیهٔ اول."
     },
     {
       "id": "c1.media-analysis.ex.09",
@@ -41006,15 +41004,14 @@
       "lessonId": "c1.org-change.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Two teams have been merged into one.",
-      "questionFa": "در پایان چند تیم ماند؟ عدد را بنویس.",
+      "difficulty": 3,
+      "text": "Two teams were merged, but the old managers both stayed.",
+      "questionFa": "چه کسانی ماندند؟ یک کلمه.",
       "accepted": [
-        "one",
-        "1"
+        "managers"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به have been merged گوش کنید: مجهول حال کامل."
+      "explanationFa": "به two teams were merged … but the managers stayed گوش کن: تیم‌ها یکی شدند، مدیران ماندند. managers /ˈmænɪdʒəz/ تکیهٔ اول."
     },
     {
       "id": "c1.org-change.ex.09",
@@ -41288,15 +41285,15 @@
       "lessonId": "c1.risk.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "If the supplier failed, we would lose two weeks.",
-      "questionFa": "اگر تأمین‌کننده شکست بخورد چند هفته از دست می‌رود؟ عدد را بنویس.",
+      "difficulty": 3,
+      "text": "The supplier is stable, yet one delay would cost two weeks.",
+      "questionFa": "یک تأخیر چند هفته هزینه دارد؟ عدد را بنویس.",
       "accepted": [
         "two",
         "2"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به failed و would lose گوش کنید: شرطی خیالی."
+      "explanationFa": "به is stable … yet one delay would cost two weeks گوش کن: تأمین‌کننده پایدار است، ولی یک تأخیر دو هفته است. two /tuː/ یک هجا."
     },
     {
       "id": "c1.risk.ex.09",
@@ -41557,14 +41554,14 @@
       "lessonId": "c1.research-reports.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The survey was conducted in June.",
-      "questionFa": "نظرسنجی در کدام ماه انجام شد؟",
+      "difficulty": 3,
+      "text": "The survey was designed in April, but conducted in June.",
+      "questionFa": "نظرسنجی در چه ماهی اجرا شد؟ یک کلمه.",
       "accepted": [
         "june"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به was conducted گوش کنید: مجهول گذشتهٔ ساده."
+      "explanationFa": "به designed in April … but conducted in June گوش کن: طراحی آوریل بود، اجرا ژوئن. June /dʒuːn/ یک هجا."
     },
     {
       "id": "c1.research-reports.ex.09",
@@ -41825,14 +41822,14 @@
       "lessonId": "c1.research-method.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The study should have controlled for age.",
-      "questionFa": "چه متغیری کنترل نشد؟ سن یا درآمد؟",
+      "difficulty": 3,
+      "text": "The study controlled for income, but forgot age.",
+      "questionFa": "چه چیزی فراموش شد؟ یک کلمه.",
       "accepted": [
         "age"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به should have controlled گوش کنید: نقد روش گذشته."
+      "explanationFa": "به controlled for income … but forgot age گوش کن: درآمد کنترل شد، سن نه. age /eɪdʒ/ یک هجا."
     },
     {
       "id": "c1.research-method.ex.09",
@@ -42106,14 +42103,14 @@
       "lessonId": "c1.data-interpretation.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "This is the steepest fall since 2019.",
-      "questionFa": "افت از چه سالی شدیدتر نبوده است؟",
+      "difficulty": 3,
+      "text": "The fall is steep, but 2019 was steeper.",
+      "questionFa": "کدام سال شیب بیشتری داشت؟ یک کلمه.",
       "accepted": [
         "2019"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به the steepest fall گوش کنید: صفت عالی با the."
+      "explanationFa": "به the fall is steep … but 2019 was steeper گوش کن: افت تند است، ۲۰۱۹ تندتر. steeper /ˈstiːpə/ تکیهٔ اول."
     },
     {
       "id": "c1.data-interpretation.ex.09",
