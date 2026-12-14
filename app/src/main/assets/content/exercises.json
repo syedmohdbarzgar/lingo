@@ -1,5 +1,5 @@
 {
-  "contentVersion": 103,
+  "contentVersion": 104,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -35387,14 +35387,14 @@
       "lessonId": "b2.crisis.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Nobody had prepared a statement.",
-      "questionFa": "چه چیزی آماده نشده بود؟",
+      "difficulty": 2,
+      "text": "Nobody had prepared a statement, so the director spoke without notes.",
+      "questionFa": "مدیر بدون چه چیزی صحبت کرد؟ یک کلمه.",
       "accepted": [
-        "statement"
+        "notes"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به had prepared گوش کنید: گذشتهٔ کامل، نه گذشتهٔ ساده."
+      "explanationFa": "به had prepared … so spoke without notes گوش کن: بیانیه آماده نبود، پس بدون یادداشت صحبت شد. notes /nəʊts/ یک هجا."
     },
     {
       "id": "b2.crisis.ex.09",
@@ -35655,15 +35655,15 @@
       "lessonId": "b2.reports.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The summary fits on one page.",
-      "questionFa": "خلاصه در چند صفحه جا می‌شود؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "The summary fits on one page, but the appendices run to forty.",
+      "questionFa": "پیوست‌ها تا چند صفحه می‌رسند؟ عدد را بنویس.",
       "accepted": [
-        "one",
-        "1"
+        "forty",
+        "40"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به fits گوش کنید: the summary مفرد است، پس فعل s می‌گیرد."
+      "explanationFa": "به fits on one page … but the appendices run to forty گوش کن: خلاصه کوتاه است، پیوست‌ها بلند. forty /ˈfɔːti/ تکیهٔ اول."
     },
     {
       "id": "b2.reports.ex.09",
@@ -35944,14 +35944,14 @@
       "lessonId": "b2.presentations.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Confidence comes from rehearsal.",
-      "questionFa": "اعتماد به نفس از چه چیزی می‌آید؟",
+      "difficulty": 2,
+      "text": "Confidence comes from rehearsal, and the notes are a backup.",
+      "questionFa": "چه چیزی نقش پشتیبان دارد؟ یک کلمه.",
       "accepted": [
-        "rehearsal"
+        "notes"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به comes from گوش کنید: ساختار ثابت confidence comes from…"
+      "explanationFa": "به comes from rehearsal … and the notes are a backup گوش کن: تمرین اصلی است، یادداشت پشتیبان. backup /ˈbækʌp/ تکیهٔ اول."
     },
     {
       "id": "b2.presentations.ex.09",
@@ -36212,15 +36212,14 @@
       "lessonId": "b2.debate.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Her argument rests on one weak assumption.",
-      "questionFa": "استدلال او روی چند فرض ضعیف بنا شده است؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "Her argument rests on one weak assumption, so the rebuttal takes a minute.",
+      "questionFa": "رد کردن استدلال چقدر طول می‌کشد؟ یک کلمه.",
       "accepted": [
-        "one",
-        "1"
+        "minute"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به rests on گوش کنید: استدلال بر یک چیز تکیه کردن."
+      "explanationFa": "به one weak assumption … so the rebuttal takes a minute گوش کن: فرض ضعیف است و ردّش کوتاه. minute /ˈmɪnɪt/ تکیهٔ اول."
     },
     {
       "id": "b2.debate.ex.09",
@@ -36463,15 +36462,14 @@
       "lessonId": "b2.review.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The ending, which nobody expected, divides viewers.",
-      "questionFa": "پایان، بینندگان را به چند دسته تقسیم می‌کند؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "The ending divides viewers, but critics agree it is bold.",
+      "questionFa": "منتقدان پایان را چه می‌دانند؟ یک کلمه.",
       "accepted": [
-        "two",
-        "2"
+        "bold"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به کاماها گوش کنید: بند غیرتعریف‌کننده بین دو کاما می‌آید."
+      "explanationFa": "به divides viewers … but critics agree it is bold گوش کن: بینندگان دو دسته‌اند، منتقدان هم‌نظر. bold /bəʊld/ یک هجا."
     },
     {
       "id": "b2.review.ex.09",
@@ -36732,15 +36730,14 @@
       "lessonId": "b2.idioms.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "You have to bite the bullet and apologise.",
-      "questionFa": "چه کاری باید بکند؟ عذرخواهی یا شکایت؟",
+      "difficulty": 2,
+      "text": "You have to bite the bullet and apologise, even if you were right.",
+      "questionFa": "با وجود اینکه چه بودی، باید عذرخواهی کنی؟ یک کلمه.",
       "accepted": [
-        "apologise",
-        "apologize"
+        "right"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به bullet گوش کنید: اصطلاح با the bullet ثابت است."
+      "explanationFa": "به bite the bullet … even if you were right گوش کن: عذرخواهی می‌کنی، هرچند حق با تو بود. right /raɪt/ یک هجا."
     },
     {
       "id": "b2.idioms.ex.09",
@@ -37001,14 +36998,14 @@
       "lessonId": "b2.phrasal-verbs.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "We need to carry out the survey in May.",
-      "questionFa": "نظرسنجی در کدام ماه اجرا می‌شود؟",
+      "difficulty": 2,
+      "text": "We must carry out the survey in May, but results come later.",
+      "questionFa": "نتایج چه زمانی می‌آید؟ یک کلمه.",
       "accepted": [
-        "may"
+        "later"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به carry out گوش کنید: یک واحد معنایی به معنی انجام دادن."
+      "explanationFa": "به carry out the survey in May … but results come later گوش کن: نظرسنجی در مه اجرا می‌شود، نتیجه بعد. later /ˈleɪtə/ تکیهٔ اول."
     },
     {
       "id": "b2.phrasal-verbs.ex.09",
@@ -37269,15 +37266,14 @@
       "lessonId": "b2.intercultural.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "She asked whether we shake hands.",
-      "questionFa": "دربارهٔ چه کاری پرسید؟ دست‌دادن یا خداحافظی؟",
+      "difficulty": 2,
+      "text": "She asked whether we shake hands, and I said we bow.",
+      "questionFa": "من گفتم چه کاری انجام می‌دهیم؟ یک کلمه.",
       "accepted": [
-        "hands",
-        "handshake"
+        "bow"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به whether گوش کنید: نشانهٔ پرسش بله/خیر در نقل قول."
+      "explanationFa": "به whether we shake hands … and I said we bow گوش کن: پرسید دست می‌دهیم، گفتم تعظیم می‌کنیم. bow /baʊ/ یک هجا."
     },
     {
       "id": "b2.intercultural.ex.09",
@@ -37538,14 +37534,14 @@
       "lessonId": "b2.workplace-conflict.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "She filed a formal grievance.",
-      "questionFa": "چه چیزی را رسماً ثبت کرد؟",
+      "difficulty": 2,
+      "text": "She filed a formal grievance, but the manager offered a transfer.",
+      "questionFa": "مدیر چه چیزی پیشنهاد داد؟ یک کلمه.",
       "accepted": [
-        "grievance"
+        "transfer"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به filed گوش کنید: file a grievance ترکیب ثابت است."
+      "explanationFa": "به filed a formal grievance … but the manager offered a transfer گوش کن: شکایت ثبت شد، انتقال پیشنهاد شد. transfer /ˈtrænsfɜː/ تکیهٔ اول."
     },
     {
       "id": "b2.workplace-conflict.ex.09",
@@ -37806,14 +37802,14 @@
       "lessonId": "b2.strategy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The results will be measured monthly.",
-      "questionFa": "نتایج هر چند وقت اندازه‌گیری می‌شود؟",
+      "difficulty": 2,
+      "text": "The results will be measured monthly, and the targets change each quarter.",
+      "questionFa": "اهداف هر چند وقت عوض می‌شود؟ یک کلمه.",
       "accepted": [
-        "monthly"
+        "quarter"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به will be measured گوش کنید: وجهی + be + قسمت سوم."
+      "explanationFa": "به measured monthly … and the targets change each quarter گوش کن: سنجش ماهانه است، هدف‌ها فصلی عوض می‌شوند. quarter /ˈkwɔːtə/ تکیهٔ اول."
     },
     {
       "id": "b2.strategy.ex.09",
@@ -38074,15 +38070,14 @@
       "lessonId": "b2.ethics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The report stays confidential for five years.",
-      "questionFa": "گزارش چند سال محرمانه می‌ماند؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "The report stays confidential for five years, but the names are removed now.",
+      "questionFa": "الان چه چیزی حذف می‌شود؟ یک کلمه.",
       "accepted": [
-        "five",
-        "5"
+        "names"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به stays confidential گوش کنید: صفت پس از فعل ربطی می‌آید."
+      "explanationFa": "به confidential for five years … but the names are removed now گوش کن: گزارش می‌ماند، نام‌ها حذف می‌شوند. names /neɪmz/ یک هجا."
     },
     {
       "id": "b2.ethics.ex.09",
@@ -44866,15 +44861,15 @@
       "lessonId": "b2.career-decisions.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "My notice period is one month.",
-      "questionFa": "مدت اطلاع چند ماه است؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "My notice period is one month, but the new job starts in two.",
+      "questionFa": "شغل جدید در چند ماه شروع می‌شود؟ عدد را بنویس.",
       "accepted": [
-        "one",
-        "1"
+        "two",
+        "2"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به notice period گوش کنید: مدت اخطار پس از استعفا."
+      "explanationFa": "به notice period is one month … but the new job starts in two گوش کن: اطلاع یک ماه است، شروع دو ماه. two /tuː/ یک هجا."
     },
     {
       "id": "b2.career-decisions.ex.09",
@@ -45135,15 +45130,14 @@
       "lessonId": "b2.viewpoints.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "A one-sided summary convinces nobody.",
-      "questionFa": "خلاصه برای قانع‌کردن باید چند طرف را نشان دهد؟",
+      "difficulty": 2,
+      "text": "A one-sided summary convinces nobody, so we should include both.",
+      "questionFa": "خلاصه باید چند طرف را در خود داشته باشد؟ یک کلمه.",
       "accepted": [
-        "both",
-        "two"
+        "both"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به one-sided گوش کنید: صفت مرکب با خط تیره."
+      "explanationFa": "به a one-sided summary convinces nobody … so we should include both گوش کن: یک‌طرفه کسی را قانع نمی‌کند، هر دو طرف لازم است. both /bəʊθ/ یک هجا."
     },
     {
       "id": "b2.viewpoints.ex.09",
