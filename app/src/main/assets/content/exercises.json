@@ -1,5 +1,5 @@
 {
-  "contentVersion": 102,
+  "contentVersion": 103,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -1257,15 +1257,13 @@
       "lessonId": "b2.technology.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "Artificial intelligence is being used in almost every industry.",
-      "questionFa": "چه چیزی در بیشتر صناعت‌ها استفاده می‌شود؟",
+      "difficulty": 2,
+      "text": "Artificial intelligence writes our reports, but nobody checks its sources.",
+      "questionFa": "چه چیزی را هیچ‌کس بررسی نمی‌کند؟ یک کلمه.",
       "accepted": [
-        "intelligence",
-        "ai",
-        "artificial intelligence"
+        "sources"
       ],
-      "explanationFa": "به تکیهٔ intelligence و industry گوش کن.",
+      "explanationFa": "به writes … but nobody checks its sources گوش کن: هوش مصنوعی می‌نویسد، ولی منبع بررسی نمی‌شود. sources /sɔːsɪz/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -1354,13 +1352,13 @@
       "lessonId": "b2.environment.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "Recycling can help reduce the amount of waste.",
-      "questionFa": "بازیافت چه چیزی را کم می‌کند؟",
+      "difficulty": 2,
+      "text": "Recycling helps with plastic, but most food waste still goes to landfill.",
+      "questionFa": "بیشتر زبالهٔ غذایی کجا می‌رود؟ یک کلمه.",
       "accepted": [
-        "waste"
+        "landfill"
       ],
-      "explanationFa": "به /riːˈsaɪklɪŋ/ و can ضعیف گوش کن.",
+      "explanationFa": "به helps with plastic … but most food waste goes to landfill گوش کن: پلاستیک بازیافت می‌شود، ولی غذای دورریز دفن می‌شود. landfill /ˈlændfɪl/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -1445,14 +1443,13 @@
       "lessonId": "b2.interview.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "I was in charge of a team of fifteen people.",
-      "questionFa": "مدیر چند نفر بود؟ عدد را بنویس.",
+      "difficulty": 2,
+      "text": "I was in charge of fifteen people, but the team had no budget.",
+      "questionFa": "تیم چه چیزی نداشت؟ یک کلمه.",
       "accepted": [
-        "fifteen",
-        "15"
+        "budget"
       ],
-      "explanationFa": "to be in charge of یعنی «مسئول بودن» و در گفتار پیوسته تلفظ می‌شود.",
+      "explanationFa": "به in charge of fifteen people … but the team had no budget گوش کن: مدیریت بود، بودجه نبود. budget /ˈbʌdʒɪt/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -1539,13 +1536,13 @@
       "lessonId": "b2.media.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 1,
-      "text": "The newspaper has been published every day since 1850.",
-      "questionFa": "این روزنامه از چه سالی منتشر می‌شود؟",
+      "difficulty": 2,
+      "text": "The newspaper has printed since 1850, but its print edition stops in June.",
+      "questionFa": "نسخهٔ چاپی در چه ماهی متوقف می‌شود؟ یک کلمه.",
       "accepted": [
-        "1850"
+        "june"
       ],
-      "explanationFa": "has been در گفتار به /həz bɪn/ ضعیف می‌شود.",
+      "explanationFa": "به has printed since 1850 … but its print edition stops in June گوش کن: چاپ کاغذی در ژوئن تمام می‌شود. June /dʒuːn/ یک هجا.",
       "skill": "LISTENING"
     },
     {
@@ -3567,13 +3564,14 @@
       "lessonId": "b2.problems.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 1,
-      "text": "The item has not been delivered yet.",
-      "questionFa": "چه چیزی هنوز نرسیده است؟",
+      "difficulty": 2,
+      "text": "The item was delivered late, but the invoice charged for two.",
+      "questionFa": "فاکتور برای چند عدد حساب کرده بود؟ عدد را بنویس.",
       "accepted": [
-        "item"
+        "two",
+        "2"
       ],
-      "explanationFa": "has not been در گفتار سریع به hasn't been تبدیل می‌شود.",
+      "explanationFa": "به delivered late … but the invoice charged for two گوش کن: کالا رسید، ولی فاکتور دو عدد حساب کرده. two /tuː/ یک هجا.",
       "skill": "LISTENING"
     },
     {
@@ -31912,14 +31910,14 @@
       "lessonId": "b2.negotiation.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "If we lowered the price, we would win the contract.",
-      "questionFa": "با پایین‌آوردن قیمت چه چیزی به دست می‌آید؟",
+      "difficulty": 2,
+      "text": "Lowering the price would win the contract, but the margin would drop.",
+      "questionFa": "در این معامله چه چیزی کم می‌شود؟ یک کلمه.",
       "accepted": [
-        "contract"
+        "margin"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به lowered و would گوش کنید: هر دو بخش شرطی نوع دوم گذشته‌اند."
+      "explanationFa": "به win the contract … but the margin would drop گوش کن: قرارداد می‌آمد، ولی حاشیهٔ سود کم می‌شد. margin /ˈmɑːdʒɪn/ تکیهٔ اول."
     },
     {
       "id": "b2.negotiation.ex.09",
@@ -32967,14 +32965,14 @@
       "lessonId": "b2.finance.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "If we had bought in March, we would have doubled our money.",
-      "questionFa": "در کدام ماه باید می‌خریدند؟",
+      "difficulty": 2,
+      "text": "We bought in March and doubled our money, but the tax was huge.",
+      "questionFa": "چه چیزی بزرگ بود؟ یک کلمه.",
       "accepted": [
-        "march"
+        "tax"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به would have doubled گوش کنید: شرطی نوع سوم، نتیجهٔ نیمهٔ گذشته."
+      "explanationFa": "به doubled our money … but the tax was huge گوش کن: پول دو برابر شد، ولی مالیات سنگین بود. tax /tæks/ یک هجا."
     },
     {
       "id": "b2.finance.ex.09",
@@ -33503,14 +33501,14 @@
       "lessonId": "b2.ai.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "The model might be making the same mistake again.",
-      "questionFa": "چه چیزی ممکن است دوباره تکرار شود؟",
+      "difficulty": 2,
+      "text": "The model makes the same mistake again, but the team ignores the warning.",
+      "questionFa": "تیم چه چیزی را نادیده می‌گیرد؟ یک کلمه.",
       "accepted": [
-        "mistake"
+        "warning"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به might be making گوش کنید: might + استمراری یعنی حدس دربارهٔ حال."
+      "explanationFa": "به the same mistake … but the team ignores the warning گوش کن: خطا تکرار می‌شود و هشدار نادیده می‌ماند. warning /ˈwɔːnɪŋ/ تکیهٔ اول."
     },
     {
       "id": "b2.ai.ex.09",
@@ -34039,14 +34037,14 @@
       "lessonId": "b2.renewables.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "If we invested in solar, bills would fall.",
-      "questionFa": "با سرمایه‌گذاری در انرژی خورشیدی چه چیزی کم می‌شود؟",
+      "difficulty": 2,
+      "text": "Solar panels cut the bills, but the roof needs repairs first.",
+      "questionFa": "سقف اول به چه چیزی نیاز دارد؟ یک کلمه.",
       "accepted": [
-        "bills"
+        "repairs"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به invested در نیمهٔ if گوش کنید: گذشتهٔ ساده نشانهٔ شرطی نوع دوم است."
+      "explanationFa": "به cut the bills … but the roof needs repairs first گوش کن: صورتحساب کم می‌شود، ولی اول سقف تعمیر می‌خواهد. repairs /rɪˈpeəz/ تکیهٔ دوم."
     },
     {
       "id": "b2.renewables.ex.09",
@@ -34307,14 +34305,14 @@
       "lessonId": "b2.education.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "Students learn best in classes where they can talk.",
-      "questionFa": "دانش‌آموزان در کلاس‌هایی که چه اجازه‌ای دارند بهتر یاد می‌گیرند؟",
+      "difficulty": 2,
+      "text": "Students talk more in small classes, and they remember the lesson longer.",
+      "questionFa": "دانش‌آموزان درس را چه مدت به یاد می‌آورند؟ یک کلمه.",
       "accepted": [
-        "talk"
+        "longer"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به where گوش کنید: بند موصولی مکان را به classes وصل می‌کند."
+      "explanationFa": "به talk more in small classes … and remember the lesson longer گوش کن: کلاس کوچک گفتگو می‌دهد و یادگیری می‌ماند. longer /ˈlɒŋɡə/ تکیهٔ اول."
     },
     {
       "id": "b2.education.ex.09",
@@ -34826,15 +34824,14 @@
       "lessonId": "b2.media-literacy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "A claim should be checked before it is shared.",
-      "questionFa": "پیش از بازنشر یک ادعا چه کاری باید کرد؟",
+      "difficulty": 2,
+      "text": "Every claim is checked, but the photo is still unverified.",
+      "questionFa": "چه چیزی هنوز تأیید نشده است؟ یک کلمه.",
       "accepted": [
-        "checked",
-        "check"
+        "photo"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به should be checked گوش کنید: وجهی + be + قسمت سوم."
+      "explanationFa": "به every claim is checked … but the photo is still unverified گوش کن: ادعا بررسی شد، عکس نه. photo /ˈfəʊtəʊ/ تکیهٔ اول."
     },
     {
       "id": "b2.media-literacy.ex.09",
@@ -35108,14 +35105,15 @@
       "lessonId": "b2.persuasion.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 1,
-      "text": "One testimonial can sell more than a slogan.",
-      "questionFa": "کدام مؤثرتر است، شعار یا نظر یک مشتری؟",
+      "difficulty": 2,
+      "text": "One testimonial sold more than any slogan, but its numbers were invented.",
+      "questionFa": "در آن نظر مشتری چه چیزی ساختگی بود؟ یک کلمه.",
       "accepted": [
-        "testimonial"
+        "invented",
+        "numbers"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به more than گوش کنید: مقایسهٔ نابرابر با more."
+      "explanationFa": "به sold more than any slogan … but its numbers were invented گوش کن: نظر مؤثر بود، ولی عددها ساختگی بودند. invented /ɪnˈventɪd/ تکیهٔ دوم."
     },
     {
       "id": "b2.persuasion.ex.09",
