@@ -1,5 +1,5 @@
 {
-  "contentVersion": 109,
+  "contentVersion": 110,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -48606,14 +48606,14 @@
       "lessonId": "c2.paraphrasing.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A small distortion can reverse the writer's position.",
-      "questionFa": "یک تحریف کوچک چه چیزی را عوض می‌کند؟",
+      "difficulty": 3,
+      "text": "The wording changes little, but the writer's position is reversed.",
+      "questionFa": "با تغییر کوچک واژه‌ها، موضع نویسنده چه می‌شود؟ یک کلمه.",
       "accepted": [
-        "position"
+        "reversed"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به distortion گوش کنید: تحریف معنا، نه خطای نگارشی."
+      "explanationFa": "به the wording changes little … but the position is reversed گوش کن: واژه‌ها کم عوض شدند، موضع برعکس. reversed /rɪˈvɜːst/ تکیهٔ دوم."
     },
     {
       "id": "c2.paraphrasing.ex.09",
@@ -48855,15 +48855,15 @@
       "lessonId": "c2.translation.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A transliteration keeps the sound and loses the sense.",
-      "questionFa": "آوانویسی چه چیزی را نگه می‌دارد و چه چیزی را از دست می‌دهد؟ پاسخ یک کلمه: چه چیزی از دست می‌رود؟",
+      "difficulty": 3,
+      "text": "A transliteration keeps the sound, but the sense disappears.",
+      "questionFa": "آوانویسی چه چیزی را از دست می‌دهد؟ یک کلمه.",
       "accepted": [
         "sense",
         "meaning"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به transliteration گوش کنید: آوانویسی در برابر ترجمه."
+      "explanationFa": "به keeps the sound … but the sense disappears گوش کن: صدا می‌ماند، معنا می‌رود. sense /sens/ یک هجا."
     },
     {
       "id": "c2.translation.ex.09",
@@ -49105,16 +49105,14 @@
       "lessonId": "c2.diplomacy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A non-paper lets an idea circulate without a signature.",
-      "questionFa": "کدام سند بدون امضا می‌چرخد؟ یک کلمه.",
+      "difficulty": 3,
+      "text": "A non-paper carries no signature, so an idea can circulate freely.",
+      "questionFa": "ایده با سند بی‌امضا چگونه می‌چرخد؟ یک کلمه.",
       "accepted": [
-        "non-paper",
-        "nonpaper",
-        "non paper"
+        "freely"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به non-paper گوش کنید: سندی بی‌امضا و غیررسمی."
+      "explanationFa": "به carries no signature … so an idea can circulate freely گوش کن: امضا نیست و ایده آزاد می‌چرخد. freely /ˈfriːli/ تکیهٔ اول."
     },
     {
       "id": "c2.diplomacy.ex.09",
@@ -49356,14 +49354,14 @@
       "lessonId": "c2.specialist-audiences.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Not only does the recap help the specialists, it also helps the beginners.",
-      "questionFa": "خلاصه به جز متخصصان به چه کسانی کمک می‌کند؟",
+      "difficulty": 3,
+      "text": "The recap helps the specialists, and it also helps the beginners.",
+      "questionFa": "علاوه بر متخصصان به چه کسانی کمک می‌کند؟ یک کلمه.",
       "accepted": [
         "beginners"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به جای فعل کمکی گوش کنید: does پیش از فاعل، نشانهٔ inversion است."
+      "explanationFa": "به helps the specialists … and it also helps the beginners گوش کن: خلاصه برای هر دو گروه است. beginners /bɪˈɡɪnəz/ تکیهٔ دوم."
     },
     {
       "id": "c2.specialist-audiences.ex.09",
@@ -49605,14 +49603,14 @@
       "lessonId": "c2.narrative.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The denouement answers the question the first chapter asked.",
-      "questionFa": "پایان داستان به پرسش کدام فصل پاسخ می‌دهد؟",
+      "difficulty": 3,
+      "text": "The first chapter asks a question, and the denouement answers it.",
+      "questionFa": "چه چیزی به پرسش فصل اول پاسخ می‌دهد؟ یک کلمه.",
       "accepted": [
-        "first"
+        "denouement"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به the question the first chapter asked گوش کنید: ضمیر موصولی حذف‌شده است."
+      "explanationFa": "به the first chapter asks … and the denouement answers گوش کن: پرسش در آغاز، پاسخ در پایان. denouement /deɪˈnuːmɒ̃/ تکیهٔ دوم."
     },
     {
       "id": "c2.narrative.ex.09",
@@ -49854,8 +49852,8 @@
       "lessonId": "c2.uncertainty.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A robust estimate does not move when one assumption changes.",
+      "difficulty": 3,
+      "text": "One assumption changes, but the robust estimate does not move.",
       "questionFa": "برآورد مقاوم با تغییر یک فرض چه می‌کند؟ جابه‌جا می‌شود یا نه؟",
       "accepted": [
         "does not move",
@@ -49863,7 +49861,7 @@
         "no"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به does not move گوش کنید: استحکام نتیجه با تغییر یک فرض سنجیده می‌شود."
+      "explanationFa": "به one assumption changes … but the estimate does not move گوش کن: فرض عوض شد، برآورد نماند سر جایش. robust /rəʊˈbʌst/ تکیهٔ دوم."
     },
     {
       "id": "c2.uncertainty.ex.09",
@@ -50105,14 +50103,14 @@
       "lessonId": "c2.sensitive.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Candour helps only after the family has been heard.",
-      "questionFa": "صداقت چه زمانی کمک می‌کند؟ پیش از شنیدن خانواده یا بعد از آن؟",
+      "difficulty": 3,
+      "text": "Candour is useful, but only after the family has been heard.",
+      "questionFa": "صداقت چه زمانی کمک می‌کند؟ پیش از شنیدن خانواده یا بعد از آن؟ یک کلمه.",
       "accepted": [
         "after"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به has been heard گوش کنید: present perfect passive، شنیده شدن پیش از صراحت."
+      "explanationFa": "به candour is useful … but only after the family has been heard گوش کن: صراحت بعد از شنیدن خانواده. after /ˈɑːftə/ تکیهٔ اول."
     },
     {
       "id": "c2.sensitive.ex.09",
@@ -50354,14 +50352,14 @@
       "lessonId": "c2.policy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The unintended effect was a longer queue at the clinic.",
-      "questionFa": "اثر ناخواسته چه بود؟ صف کوتاه‌تر یا بلندتر؟",
+      "difficulty": 3,
+      "text": "The policy aimed at shorter waits, but the clinic queue grew longer.",
+      "questionFa": "صف کلینیک چه شد؟ کوتاه‌تر یا بلندتر؟ یک کلمه.",
       "accepted": [
         "longer"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به unintended گوش کنید: نتیجه‌ای که کسی قصدش را نداشت."
+      "explanationFa": "به aimed at shorter waits … but the queue grew longer گوش کن: هدف کوتاه‌تر بود، نتیجه بلندتر. longer /ˈlɒŋɡə/ تکیهٔ اول."
     },
     {
       "id": "c2.policy.ex.09",
@@ -50603,14 +50601,14 @@
       "lessonId": "c2.legal.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The plaintiff read the clause twice and still missed it.",
-      "questionFa": "خواهان بند را خواند؛ فهمید یا از دست داد؟",
+      "difficulty": 3,
+      "text": "The plaintiff read the clause twice, but still missed it.",
+      "questionFa": "خواهان بند را خواند؛ فهمید یا از دست داد؟ یک کلمه.",
       "accepted": [
         "missed"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به still missed گوش کنید: با وجود دو بار خواندن، معافیت دیده نشد."
+      "explanationFa": "به read the clause twice … but still missed it گوش کن: دو بار خواند و باز ندید. missed /mɪst/ یک هجا."
     },
     {
       "id": "c2.legal.ex.09",
@@ -50852,14 +50850,14 @@
       "lessonId": "c2.audience.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A patronising tone loses the reader in the first line.",
-      "questionFa": "لحن از بالا به پایین خواننده را در کدام خط از دست می‌دهد؟",
+      "difficulty": 3,
+      "text": "A patronising tone is common, but it loses the reader immediately.",
+      "questionFa": "لحن از بالا به پایین خواننده را چه زمانی از دست می‌دهد؟ یک کلمه.",
       "accepted": [
-        "first"
+        "immediately"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به patronising گوش کنید: لحنی که مخاطب را کوچک می‌کند."
+      "explanationFa": "به a patronising tone … but it loses the reader immediately گوش کن: این لحن رایج است و خواننده را فوری می‌پراند. immediately /ɪˈmiːdiətli/ تکیهٔ دوم."
     },
     {
       "id": "c2.audience.ex.09",
