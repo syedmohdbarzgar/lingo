@@ -1,5 +1,5 @@
 {
-  "contentVersion": 106,
+  "contentVersion": 107,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -42635,14 +42635,14 @@
       "lessonId": "c1.research-ethics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Participants must be told the purpose of the study.",
-      "questionFa": "به شرکت‌کنندگان چه چیزی باید گفته شود؟",
+      "difficulty": 3,
+      "text": "Participants must be told the purpose, but the risks are never explained.",
+      "questionFa": "چه چیزی هیچ‌وقت توضیح داده نمی‌شود؟ یک کلمه.",
       "accepted": [
-        "purpose"
+        "risks"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به must be told گوش کنید: مجهول با وجهی."
+      "explanationFa": "به must be told the purpose … but the risks are never explained گوش کن: هدف گفته می‌شود، خطر نه. risks /rɪsks/ یک هجا."
     },
     {
       "id": "c1.research-ethics.ex.09",
@@ -42903,14 +42903,14 @@
       "lessonId": "c1.diversity-inclusion.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Teams that listen to every voice make better decisions.",
-      "questionFa": "تیم‌هایی که به همه گوش می‌دهند چه تصمیمی می‌گیرند؟",
+      "difficulty": 3,
+      "text": "Teams that listen to every voice decide slowly, but they decide better.",
+      "questionFa": "این تیم‌ها در پایان چه تصمیمی می‌گیرند؟ یک کلمه.",
       "accepted": [
         "better"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به that listen گوش کنید: فعل بند موصولی با teams مطابق است."
+      "explanationFa": "به decide slowly … but they decide better گوش کن: کند تصمیم می‌گیرند، ولی بهتر. better /ˈbetə/ تکیهٔ اول."
     },
     {
       "id": "c1.diversity-inclusion.ex.09",
@@ -43172,14 +43172,14 @@
       "lessonId": "c1.business-sustainability.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A circular model keeps materials in use.",
-      "questionFa": "در مدل چرخشی چه چیزی در استفاده می‌ماند؟",
+      "difficulty": 3,
+      "text": "A circular model keeps materials in use, but recycling alone is not enough.",
+      "questionFa": "چه چیزی به‌تنهایی کافی نیست؟ یک کلمه.",
       "accepted": [
-        "materials"
+        "recycling"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به circular model گوش کنید: طراحی چرخه‌ای، نه خطی."
+      "explanationFa": "به keeps materials in use … but recycling alone is not enough گوش کن: مواد در چرخه می‌مانند و بازیافت تنها کافی نیست. recycling /riːˈsaɪklɪŋ/ تکیهٔ دوم."
     },
     {
       "id": "c1.business-sustainability.ex.09",
@@ -43454,14 +43454,14 @@
       "lessonId": "c1.semantic-nuance.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The second word is softer than the first.",
-      "questionFa": "کدام کلمه نرم‌تر است، دومی یا اولی؟",
+      "difficulty": 3,
+      "text": "The second word is softer, but the first is blunt.",
+      "questionFa": "کدام کلمه تندتر است؟ یک کلمه.",
       "accepted": [
-        "second"
+        "first"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به softer than گوش کنید: تفضیلی برای مقایسهٔ نرمی واژه."
+      "explanationFa": "به the second word is softer … but the first is blunt گوش کن: دومی نرم است، اولی تند. blunt /blʌnt/ یک هجا."
     },
     {
       "id": "c1.semantic-nuance.ex.09",
@@ -43736,16 +43736,14 @@
       "lessonId": "c1.argumentation.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Rarely is a single study enough to settle the question.",
-      "questionFa": "برای پاسخ به چند مطالعه نیاز است؟ یکی یا بیشتر؟",
+      "difficulty": 3,
+      "text": "One study is never enough, and several are usually needed.",
+      "questionFa": "معمولاً چند مطالعه لازم است؟ یک کلمه.",
       "accepted": [
-        "more",
-        "several",
-        "many"
+        "several"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به Rarely is گوش کنید: وارونگی پس از قید منفی."
+      "explanationFa": "به one study is never enough … and several are usually needed گوش کن: یک مطالعه کافی نیست، چند لازم است. several /ˈsevrəl/ تکیهٔ اول."
     },
     {
       "id": "c1.argumentation.ex.09",
@@ -44039,14 +44037,14 @@
       "lessonId": "c1.proposals.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "If the budget changes, we will revise the timeline.",
-      "questionFa": "اگر بودجه عوض شود چه چیزی بازنگری می‌شود؟",
+      "difficulty": 3,
+      "text": "The budget is fixed, but the timeline will be revised.",
+      "questionFa": "چه چیزی بازنگری می‌شود؟ یک کلمه.",
       "accepted": [
         "timeline"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به will revise گوش کنید: تعهد در جملهٔ نتیجه."
+      "explanationFa": "به the budget is fixed … but the timeline will be revised گوش کن: بودجه ثابت است، زمان‌بندی عوض می‌شود. timeline /ˈtaɪmlaɪn/ تکیهٔ اول."
     },
     {
       "id": "c1.proposals.ex.09",
@@ -44320,14 +44318,14 @@
       "lessonId": "c1.stakeholders.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The board asked when the pilot would start.",
+      "difficulty": 3,
+      "text": "The board approved the budget, but asked when the pilot would start.",
       "questionFa": "هیئت دربارهٔ شروع چه چیزی پرسید؟ یک کلمه.",
       "accepted": [
         "pilot"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به would start گوش کنید: گذشته‌سازی در نقل غیرمستقیم."
+      "explanationFa": "به approved the budget … but asked when the pilot would start گوش کن: بودجه تصویب شد، پرسش دربارهٔ پایلوت بود. pilot /ˈpaɪlət/ تکیهٔ اول."
     },
     {
       "id": "c1.stakeholders.ex.09",
@@ -44601,15 +44599,14 @@
       "lessonId": "c1.specialist-presentations.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The visualisation replaced three tables.",
-      "questionFa": "تصویر جای چند جدول را گرفت؟ عدد را بنویس.",
+      "difficulty": 3,
+      "text": "The visualisation replaced three tables, but it hides the exact numbers.",
+      "questionFa": "چه چیزی پنهان می‌ماند؟ یک کلمه.",
       "accepted": [
-        "three",
-        "3"
+        "numbers"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به visualisation گوش کنید: تجسم داده، نه جدول."
+      "explanationFa": "به replaced three tables … but it hides the exact numbers گوش کن: سه جدول جایش را داد، عدد دقیق پنهان شد. numbers /ˈnʌmbəz/ تکیهٔ اول."
     },
     {
       "id": "c1.specialist-presentations.ex.09",
