@@ -1,5 +1,5 @@
 {
-  "contentVersion": 108,
+  "contentVersion": 109,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -46113,14 +46113,14 @@
       "lessonId": "c2.speeches.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "His inflection turned a statement into a warning.",
-      "questionFa": "لحن گوینده یک خبر را به چه چیزی تبدیل کرد؟ هشدار یا شوخی؟",
+      "difficulty": 3,
+      "text": "The words were neutral, but his inflection turned them into a warning.",
+      "questionFa": "لحن، جمله را به چه چیزی تبدیل کرد؟ یک کلمه.",
       "accepted": [
         "warning"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به inflection گوش کنید: آهنگ صدا که معنا را عوض می‌کند."
+      "explanationFa": "به words were neutral … but his inflection گوش کن: واژه‌ها خنثی بودند، لحن هشدار ساخت. warning /ˈwɔːnɪŋ/ تکیهٔ اول."
     },
     {
       "id": "c2.speeches.ex.09",
@@ -46362,14 +46362,14 @@
       "lessonId": "c2.advanced-persuasion.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Logos carried the second half of the speech.",
-      "questionFa": "نیمهٔ دوم سخنرانی بر چه چیزی تکیه داشت؟",
+      "difficulty": 3,
+      "text": "The opening relied on pathos, but logos carried the second half.",
+      "questionFa": "نیمهٔ دوم سخنرانی بر چه چیزی تکیه داشت؟ یک کلمه.",
       "accepted": [
         "logos"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به logos گوش کنید: استدلال منطقی در برابر pathos."
+      "explanationFa": "به relied on pathos … but logos carried the second half گوش کن: آغاز احساسی بود، نیمهٔ دوم استدلالی. logos /ˈləʊɡɒs/ تکیهٔ اول."
     },
     {
       "id": "c2.advanced-persuasion.ex.09",
@@ -46611,14 +46611,14 @@
       "lessonId": "c2.academic-writing.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The thesis has to be arguable, not obvious.",
-      "questionFa": "تز باید قابل بحث باشد یا بدیهی؟",
+      "difficulty": 3,
+      "text": "A report can summarise, but a thesis has to be arguable.",
+      "questionFa": "تز باید چه ویژگی داشته باشد؟ یک کلمه.",
       "accepted": [
         "arguable"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به thesis گوش کنید: ادعای اصلی که باید قابل بحث باشد."
+      "explanationFa": "به a report can summarise … but a thesis has to be arguable گوش کن: گزارش خلاصه می‌شود، تز باید قابل بحث باشد. arguable /ˈɑːɡjuəbl/ تکیهٔ اول."
     },
     {
       "id": "c2.academic-writing.ex.09",
@@ -46860,14 +46860,14 @@
       "lessonId": "c2.editing.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Proofreading catches the errors that survive editing.",
-      "questionFa": "ویرایشِ نهایی چه چیزی را می‌گیرد؟ خطاهای باقی‌مانده یا همهٔ خطاها؟",
+      "difficulty": 3,
+      "text": "Editing fixes the structure, but proofreading catches the errors.",
+      "questionFa": "نمونه‌خوانی چه چیزی را می‌گیرد؟ یک کلمه.",
       "accepted": [
         "errors"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به proofreading گوش کنید: نمونه‌خوانی، آخرین مرحله پیش از چاپ."
+      "explanationFa": "به editing fixes the structure … but proofreading catches the errors گوش کن: ویرایش ساختار را، نمونه‌خوانی خطاها را. errors /ˈerəz/ تکیهٔ اول."
     },
     {
       "id": "c2.editing.ex.09",
@@ -47109,15 +47109,14 @@
       "lessonId": "c2.synthesis.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "A synthesis answers a question the sources did not ask.",
-      "questionFa": "ترکیب به چه پرسشی پاسخ می‌دهد؟ پرسشی که منابع نپرسیده‌اند یا همان پرسش منابع؟",
+      "difficulty": 3,
+      "text": "A summary repeats the sources, but a synthesis answers a new question.",
+      "questionFa": "ترکیب چه پرسشی را پاسخ می‌دهد؟ تازه یا همان؟ یک کلمه.",
       "accepted": [
-        "sources",
-        "did not ask"
+        "new"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به synthesis گوش کنید: ترکیب منابع، نه خلاصهٔ یکی‌یکی."
+      "explanationFa": "به a summary repeats the sources … but a synthesis answers a new question گوش کن: خلاصه تکرار است، ترکیب پرسش تازه. new /njuː/ یک هجا."
     },
     {
       "id": "c2.synthesis.ex.09",
@@ -47359,14 +47358,14 @@
       "lessonId": "c2.argument-analysis.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The inference is valid but the premise is false.",
-      "questionFa": "مقدمه درست است یا نادرست؟",
+      "difficulty": 3,
+      "text": "The inference is valid, but the premise is false.",
+      "questionFa": "مقدمه درست است یا نادرست؟ یک کلمه.",
       "accepted": [
         "false"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به valid و false گوش کنید: استدلال معتبر می‌تواند مقدمهٔ نادرست داشته باشد."
+      "explanationFa": "به the inference is valid … but the premise is false گوش کن: استدلال معتبر است، مقدمه نادرست. false /fɔːls/ یک هجا."
     },
     {
       "id": "c2.argument-analysis.ex.09",
@@ -47608,14 +47607,14 @@
       "lessonId": "c2.dialects.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The isogloss runs just north of the river.",
-      "questionFa": "مرز زبانی کجای رودخانه است؟ شمال یا جنوب؟",
+      "difficulty": 3,
+      "text": "The isogloss follows the river, but it runs just north of it.",
+      "questionFa": "مرز زبانی کجای رودخانه است؟ شمال یا جنوب؟ یک کلمه.",
       "accepted": [
         "north"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به isogloss گوش کنید: مرز گویشی، نه مرز جغرافیایی."
+      "explanationFa": "به follows the river … but it runs just north of it گوش کن: مرز گویشی شمال رودخانه است. north /nɔːθ/ یک هجا."
     },
     {
       "id": "c2.dialects.ex.09",
@@ -47857,16 +47856,16 @@
       "lessonId": "c2.pragmatics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The implicature is that the answer is no.",
-      "questionFa": "پاسخ صریح گفته شده یا ضمنی؟",
+      "difficulty": 3,
+      "text": "She never said no, but the implicature was clear.",
+      "questionFa": "پاسخ صریح گفته شد یا ضمنی؟ یک کلمه.",
       "accepted": [
         "implicit",
         "implied",
         "implicature"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به implicature گوش کنید: معنای ضمنی از دل جمله بیرون می‌آید."
+      "explanationFa": "به never said no … but the implicature was clear گوش کن: «نه» گفته نشد، ولی ضمنی بود. implicature /ˈɪmplɪkətʃə/ تکیهٔ اول."
     },
     {
       "id": "c2.pragmatics.ex.09",
@@ -48108,14 +48107,14 @@
       "lessonId": "c2.culture-expressions.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The proverb loses its force when translated word for word.",
-      "questionFa": "ترجمهٔ کلمه‌به‌کلمهٔ ضرب‌المثل چه چیزی را از دست می‌دهد؟",
+      "difficulty": 3,
+      "text": "The proverb is short, but word for word translation loses its force.",
+      "questionFa": "ترجمهٔ کلمه‌به‌کلمه چه چیزی را از دست می‌دهد؟ یک کلمه.",
       "accepted": [
         "force"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به word for word گوش کنید: ترجمهٔ کلمه‌به‌کلمه."
+      "explanationFa": "به the proverb is short … but word for word translation loses its force گوش کن: ضرب‌المثل کوتاه است و ترجمهٔ لفظی زورش را می‌برد. force /fɔːs/ یک هجا."
     },
     {
       "id": "c2.culture-expressions.ex.09",
@@ -48357,15 +48356,15 @@
       "lessonId": "c2.allusions.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The pastiche flatters the style it copies.",
-      "questionFa": "پاستیش با سبکی که تقلید می‌کند چه می‌کند؟ تحقیر یا چاپلوسی؟",
+      "difficulty": 3,
+      "text": "The pastiche is not mockery, because it flatters the style it copies.",
+      "questionFa": "پاستیش با سبک اصلی چه می‌کند؟ یک کلمه.",
       "accepted": [
         "flatters",
         "flatter"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به pastiche گوش کنید: تقلید سبک، نه سرقت."
+      "explanationFa": "به is not mockery … because it flatters the style گوش کن: پاستیش تمسخر نیست، ستایش است. flatters /ˈflætəz/ تکیهٔ اول."
     },
     {
       "id": "c2.allusions.ex.09",
