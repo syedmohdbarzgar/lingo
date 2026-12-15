@@ -1,5 +1,5 @@
 {
-  "contentVersion": 107,
+  "contentVersion": 108,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -1998,14 +1998,13 @@
       "lessonId": "c2.nuance.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 2,
-      "text": "Her remarks were deliberately vague.",
-      "questionFa": "ابهام در گفته‌هایش عمدی بود یا تصادفی؟",
+      "difficulty": 3,
+      "text": "Her remarks were vague, and the vagueness was deliberate.",
+      "questionFa": "ابهام در گفته‌هایش عمدی بود یا تصادفی؟ یک کلمه.",
       "accepted": [
-        "deliberate",
-        "deliberately"
+        "deliberate"
       ],
-      "explanationFa": "deliberately یعنی «عمداً»؛ تکیهٔ جمله روی vague است.",
+      "explanationFa": "به were vague … the vagueness was deliberate گوش کن: جمله مبهم است و ابهام عمدی. deliberate /dɪˈlɪbərət/ تکیهٔ دوم.",
       "skill": "LISTENING"
     },
     {
@@ -2093,13 +2092,13 @@
       "lessonId": "c2.rhetoric.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 2,
-      "text": "The senator's rhetoric masked a striking lack of substance.",
-      "questionFa": "سخنرانی چه چیزی کم داشت؟ محتوا یا لحن؟",
+      "difficulty": 3,
+      "text": "The senator's rhetoric was polished, but the speech lacked substance.",
+      "questionFa": "سخنرانی چه چیزی کم داشت؟ یک کلمه.",
       "accepted": [
         "substance"
       ],
-      "explanationFa": "mask یعنی «پنهان کردن»؛ تکیه روی striking است.",
+      "explanationFa": "به rhetoric was polished … but lacked substance گوش کن: لحن آراسته بود، محتوا نه. substance /ˈsʌbstəns/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -2188,15 +2187,13 @@
       "lessonId": "c2.science.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 2,
-      "text": "The results corroborate the initial hypothesis.",
-      "questionFa": "نتایج فرضیه را تأیید می‌کند یا رد؟",
+      "difficulty": 3,
+      "text": "The first trial failed, but the new results corroborate the hypothesis.",
+      "questionFa": "نتایج تازه با فرضیه چه می‌کنند؟ یک کلمه.",
       "accepted": [
-        "corroborate",
-        "confirm",
-        "confirms"
+        "corroborate"
       ],
-      "explanationFa": "corroborate یعنی «تأیید کردن» — یافته‌ها فرضیهٔ اولیه را تأیید می‌کنند.",
+      "explanationFa": "به the first trial failed … but the new results corroborate گوش کن: آزمون اول شکست خورد، نتیجهٔ تازه تأیید کرد. corroborate /kəˈrɒbəreɪt/ تکیهٔ دوم.",
       "skill": "LISTENING"
     },
     {
@@ -2283,13 +2280,13 @@
       "lessonId": "c2.literature.lesson-01",
       "type": "listening",
       "order": 6,
-      "difficulty": 2,
-      "text": "The novel explores the ambiguity of memory.",
-      "questionFa": "رمان دربارهٔ ابهام چه چیزی است؟",
+      "difficulty": 3,
+      "text": "The novel explores memory, but it never resolves the ambiguity.",
+      "questionFa": "رمان دربارهٔ حافظه است و چه چیزی را حل نمی‌کند؟ یک کلمه.",
       "accepted": [
-        "memory"
+        "ambiguity"
       ],
-      "explanationFa": "ambiguity یعنی «ابهام»؛ تکیهٔ جمله روی explores است.",
+      "explanationFa": "به explores memory … but never resolves the ambiguity گوش کن: حافظه موضوع است و ابهام می‌ماند. ambiguity /ˌæmbɪˈɡjuːəti/ تکیهٔ سوم.",
       "skill": "LISTENING"
     },
     {
@@ -4104,14 +4101,13 @@
       "lessonId": "c2.argumentation.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 2,
-      "text": "She conceded the point, then moved on to the main issue.",
-      "questionFa": "او با نکته موافقت کرد یا مخالفت؟",
+      "difficulty": 3,
+      "text": "She conceded the point, but returned to the main issue.",
+      "questionFa": "او به چه چیزی برگشت؟ یک کلمه.",
       "accepted": [
-        "conceded",
-        "agreed"
+        "issue"
       ],
-      "explanationFa": "concede یعنی «پذیرفتن» و move on to یعنی «پرداختن به».",
+      "explanationFa": "به conceded the point … but returned to the main issue گوش کن: نکته را پذیرفت و به موضوع اصلی برگشت. issue /ˈɪʃuː/ تکیهٔ اول.",
       "skill": "LISTENING"
     },
     {
@@ -4213,13 +4209,13 @@
       "lessonId": "c2.collocation.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 2,
-      "text": "A strong collocation sounds natural to native speakers.",
-      "questionFa": "برای گویشور بومی چه چیزی طبیعی به نظر می‌رسد؟",
+      "difficulty": 3,
+      "text": "A strong collocation sounds natural, but a weak one sounds translated.",
+      "questionFa": "هم‌نشینی ضعیف چگونه به گوش می‌رسد؟ یک کلمه.",
       "accepted": [
-        "collocation"
+        "translated"
       ],
-      "explanationFa": "a strong collocation یعنی هم‌نشینی طبیعی واژه‌ها که برای natives طبیعی به گوش می‌رسد.",
+      "explanationFa": "به sounds natural … but a weak one sounds translated گوش کن: قوی طبیعی است، ضعیف ترجمه‌شده. translated /trænsˈleɪtɪd/ تکیهٔ دوم.",
       "skill": "LISTENING"
     },
     {
@@ -4321,15 +4317,15 @@
       "lessonId": "c2.irony.lesson-01",
       "type": "listening",
       "order": 5,
-      "difficulty": 2,
-      "text": "Her self-deprecating humour put everyone at ease.",
-      "questionFa": "طنز او فضا را راحت کرد یا سنگین؟",
+      "difficulty": 3,
+      "text": "Her self-deprecating humour was sharp, yet it put everyone at ease.",
+      "questionFa": "این طنز چه اثری داشت؟ یک کلمه.",
       "accepted": [
         "ease",
         "relaxed",
         "easy"
       ],
-      "explanationFa": "self-deprecating یعنی طنز به خود؛ put everyone at ease یعنی «همه را آرام کردن».",
+      "explanationFa": "به was sharp … yet it put everyone at ease گوش کن: طنز تیز بود، ولی فضا را آرام کرد. ease /iːz/ یک هجا.",
       "skill": "LISTENING"
     },
     {
@@ -45368,16 +45364,16 @@
       "lessonId": "c2.sociolinguistics.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Her idiolect is full of half-finished sentences.",
-      "questionFa": "جمله‌های او کامل است یا نیمه‌کاره؟",
+      "difficulty": 3,
+      "text": "Her idiolect is formal in writing, but full of half-finished sentences.",
+      "questionFa": "در گفتار چه جمله‌هایی دارد؟ یک کلمه.",
       "accepted": [
         "half-finished",
         "unfinished",
         "half finished"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به idiolect گوش کنید: شیوهٔ گفتار یک فرد."
+      "explanationFa": "به formal in writing … but full of half-finished sentences گوش کن: نوشتار رسمی، گفتار نیمه‌کاره. half-finished /ˌhɑːfˈfɪnɪʃt/ تکیهٔ دوم."
     },
     {
       "id": "c2.sociolinguistics.ex.09",
@@ -45619,14 +45615,14 @@
       "lessonId": "c2.discourse.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "Turn-taking in that interview was controlled by the host.",
-      "questionFa": "در آن مصاحبه چه کسی نوبت‌گیری را کنترل می‌کرد؟",
+      "difficulty": 3,
+      "text": "The guest tried to interrupt, but the host controlled the turn-taking.",
+      "questionFa": "چه کسی نوبت‌گیری را کنترل می‌کرد؟ یک کلمه.",
       "accepted": [
         "host"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به turn-taking گوش کنید: نوبت‌گیری در گفتگو."
+      "explanationFa": "به the guest tried to interrupt … but the host controlled گوش کن: مهمان قطع کرد، میزبان کنترل داشت. host /həʊst/ یک هجا."
     },
     {
       "id": "c2.discourse.ex.09",
@@ -45868,14 +45864,14 @@
       "lessonId": "c2.philosophy.lesson-01",
       "type": "listening",
       "order": 8,
-      "difficulty": 2,
-      "text": "The ontology of the paper is deliberately minimal.",
-      "questionFa": "هستی‌شناسی مقاله پرشیاست یا کم؟ یک کلمه.",
+      "difficulty": 3,
+      "text": "The paper's ontology is deliberately minimal, and its prose stays clear.",
+      "questionFa": "نثر مقاله چه ویژگی دارد؟ یک کلمه.",
       "accepted": [
-        "minimal"
+        "clear"
       ],
       "skill": "LISTENING",
-      "explanationFa": "به ontology گوش کنید: هستی‌شناسی، یعنی اینکه متن چه چیزهایی را موجود می‌داند."
+      "explanationFa": "به ontology is deliberately minimal … and its prose stays clear گوش کن: هستی‌شناسی کم است و نثر روشن. clear /klɪə/ یک هجا."
     },
     {
       "id": "c2.philosophy.ex.09",
