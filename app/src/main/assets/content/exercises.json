@@ -1,5 +1,5 @@
 {
-  "contentVersion": 110,
+  "contentVersion": 111,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -53043,6 +53043,125 @@
       "correctIndex": 3,
       "skill": "GRAMMAR",
       "explanationFa": "«since» با پیامدِ کنونی، حال کامل مجهول می‌خواهد: has been amended."
+    },
+    {
+      "id": "a1.articles.ex.10",
+      "lessonId": "a1.articles.lesson-01",
+      "type": "sentence_production",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "یک سیب روی میز است.",
+      "mustUse": [
+        "an",
+        "apple"
+      ],
+      "minWords": 5,
+      "accepted": [
+        "there is an apple on the table",
+        "an apple is on the table"
+      ],
+      "hintFa": "پیش از واژه‌ای که با صدای مصوت شروع می‌شود a به an تبدیل می‌شود.",
+      "skill": "GRAMMAR",
+      "explanationFa": "apple با صدای مصوت شروع می‌شود، پس an apple درست است، نه a apple."
+    },
+    {
+      "id": "a1.plurals.ex.10",
+      "lessonId": "a1.plurals.lesson-01",
+      "type": "sentence_production",
+      "order": 14,
+      "difficulty": 1,
+      "prompt": "دو کودک در پارک هستند.",
+      "mustUse": [
+        "children"
+      ],
+      "minWords": 5,
+      "accepted": [
+        "there are two children in the park",
+        "two children are in the park"
+      ],
+      "hintFa": "جمع بی‌قاعدهٔ child را به یاد بیاور.",
+      "skill": "GRAMMAR",
+      "explanationFa": "جمع child می‌شود children، نه childs."
+    },
+    {
+      "id": "a1.pronouns.ex.12",
+      "lessonId": "a1.pronouns.lesson-01",
+      "type": "sentence_production",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "او معلم من است.",
+      "mustUse": [
+        "she",
+        "my"
+      ],
+      "minWords": 4,
+      "accepted": [
+        "she is my teacher",
+        "she is my teacher at school"
+      ],
+      "hintFa": "برای زن از she و برای مالکیت از my استفاده کن.",
+      "skill": "GRAMMAR",
+      "explanationFa": "she ضمیر فاعلی و my ضمیر ملکی پیش از اسم است."
+    },
+    {
+      "id": "a1.can.ex.10",
+      "lessonId": "a1.can.lesson-01",
+      "type": "sentence_production",
+      "order": 14,
+      "difficulty": 1,
+      "prompt": "من می‌توانم شنا کنم.",
+      "mustUse": [
+        "can",
+        "swim"
+      ],
+      "minWords": 3,
+      "accepted": [
+        "i can swim",
+        "i can swim well"
+      ],
+      "hintFa": "can پیش از فعل ساده می‌آید و -s نمی‌گیرد.",
+      "skill": "GRAMMAR",
+      "explanationFa": "can + فعل ساده: I can swim، نه I can swims."
+    },
+    {
+      "id": "a1.imperatives.ex.09",
+      "lessonId": "a1.imperatives.lesson-01",
+      "type": "sentence_production",
+      "order": 13,
+      "difficulty": 1,
+      "prompt": "لطفاً در را باز کن.",
+      "mustUse": [
+        "open",
+        "door"
+      ],
+      "minWords": 4,
+      "accepted": [
+        "open the door please",
+        "please open the door"
+      ],
+      "hintFa": "دستور مثبت با شکل سادهٔ فعل شروع می‌شود.",
+      "skill": "GRAMMAR",
+      "explanationFa": "در امر مثبت فاعل حذف می‌شود: Open the door."
+    },
+    {
+      "id": "a1.question-words.ex.09",
+      "lessonId": "a1.question-words.lesson-01",
+      "type": "sentence_production",
+      "order": 13,
+      "difficulty": 1,
+      "prompt": "اسم تو چیست؟",
+      "mustUse": [
+        "what",
+        "your"
+      ],
+      "minWords": 3,
+      "accepted": [
+        "what is your name",
+        "what's your name"
+      ],
+      "hintFa": "برای پرسیدن اسم از what و برای مالکیت از your استفاده کن.",
+      "skill": "GRAMMAR",
+      "explanationFa": "پرسش درست با کلمهٔ پرسشی what شروع می‌شود: What is your name?"
     }
   ]
 }
