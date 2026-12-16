@@ -1058,7 +1058,7 @@ private fun openSystemTtsSettings(context: Context) {
     val tts = Intent("com.android.settings.TTS_SETTINGS")
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     if (runCatching { context.startActivity(tts) }.isSuccess) return // runCatching-ok: not a suspend call (B-9)
-    runCatching {
+    runCatching { // runCatching-ok: not a suspend call (B-9)
         context.startActivity(
             Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
