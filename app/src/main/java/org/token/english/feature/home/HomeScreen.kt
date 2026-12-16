@@ -277,6 +277,10 @@ fun HomeScreen(
 
             StaggeredReveal(reveal, slot++) { SkillsCard(profiles = state.profiles) }
 
+            StaggeredReveal(reveal, slot++) {
+                FeedbackCard(onOpenStore = { StorePage.open(context) })
+            }
+
             state.stats?.let { stats ->
                 if (stats.streakDays > 0) {
                     Row(
@@ -770,6 +774,28 @@ private fun TodayLessonCard(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun FeedbackCard(onOpenStore: () -> Unit) {
+    // A plain invitation to the store page this build ships to: progress happens in
+    // the app, but a review is written in the marketplace, so the card opens the same
+    // store page StorePage already owns (flavor deep link, then web fallback).
+    AppCard(onClick = onOpenStore) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+            SectionHeader("نظر شما")
+            Text(
+                text = "تجربه، پیشنهاد یا انتقاد خود را دربارهٔ این برنامه در بخش نظرات فروشگاه بنویسید. " +
+                    "همین نظرها راه بهتر شدن درس‌ها و تمرین‌ها را نشان می‌دهد.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = "با یک ضربه به بخش نظرات فروشگاه می‌روید.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
