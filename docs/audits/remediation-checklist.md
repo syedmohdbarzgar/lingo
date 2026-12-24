@@ -32,7 +32,7 @@ cost. Shortening it (or making it conditional on seeding) is a *product* decisio
 | New-word use in a new sentence | **Designed** | same endpoint, per-word scoring |
 | Listening comprehension without the text | **Falsified by the content** | 196 of 198 listening items accept *the spoken line itself* as the answer, and 0 carry a separate question (`docs/education/content-review.md` §4). No study can measure this until the item type encodes a question |
 | Speech judged beyond transcription | **Not possible today** | the only signal is the Vosk transcript; no pronunciation model exists |
-| Semantic quality of writing | **Not possible today** | 12 writing items, graded on shape only (`writingStructuralOnly`) |
+| Semantic quality of writing | **Not possible offline; structure criteria now named** | 18 writing items. The prompt lists the word floor, sentence floor and required structures; a miss names the open criterion (`AnswerChecker.writingReport`, four new cases). Meaning is still not judged — that needs a model or a teacher |
 | Placement vs real performance after weeks | **Designed** | day-0 placement + day-7 outcomes in the protocol |
 | Record real learning, not lessons completed | **Designed** | the protocol scores recall and production off-device; the app's own counters are explicitly not the ground truth |
 
@@ -96,7 +96,7 @@ cost. Shortening it (or making it conditional on seeding) is a *product* decisio
 | Cold start, split into its two halves | **Measured on hardware** | Redmi Note 7 (API 29, debug, content already seeded), three cold launches after `am force-stop`: first frame 884 / 571 / 563 ms; `MainActivity` drawn 1663 / 1659 / 1659 ms after the splash; time-to-Home ≈ 2.2 s. The table, method and the reason the older 3676 ms figure differs are in `docs/performance/baseline.md` |
 | Is the 1500 ms brand floor necessary? | **Open — owner's call, now with a number** | the floor is ~68 % of time-to-Home on a mid-range phone; without it that phone would reach Home near 0.7 s. The only evidence that could justify keeping it is a first-install symptom (a white flash, an empty Home), never a warm-start figure |
 | Release-stop criteria | **Written** | `docs/release.md` § *When not to ship*: five build-level refusals (each run and watched to fail — Bazaar RSA key, companion digest, Vosk model, content validation, the test/docGuard/lint gates) and seven human stop conditions (a crash on a shipped ABI, an unverified model played, progress lost on upgrade, an entitlement without a purchase, a network needed offline, a take graded but not kept, an unexplained permission or host) |
-| Suite, content gate and lint on this tree | **Verified 2026-12-08** | `validateContent --rerun` + `:app:testBazaarDebugUnitTest` (1069 tests / 114 classes, 0 failures), `:app:lintBazaarDebug`, `node scripts/lint_budget.mjs` — all exit 0 |
+| Suite, content gate and lint on this tree | **Verified 2026-12-08** | `validateContent --rerun` + `:app:testBazaarDebugUnitTest` (1073 tests / 114 classes, 0 failures), `:app:lintBazaarDebug`, `node scripts/lint_budget.mjs` — all exit 0 |
 
 ## Phase 7 — who owns the speaker
 

@@ -230,4 +230,72 @@ class WritingExerciseTest {
 
         assertEquals(item.accepted.first(), AnswerChecker.correctAnswerText(item))
     }
+
+    @Test
+    fun `the report names the floors and structures a text missed`() {
+        // The screen says which criterion is still open instead of only showing the
+        // exemplar: too short, too few sentences, or a structure never used.
+        val item = writing()
+        val answer = "The parcel is late. I wrote twice. Nobody answered me."
+
+        val report = AnswerChecker.writingReport(item, answer)
+
+        assertFalse(report.wordsMet)
+        assertEquals(10, report.wordCount)
+        assertEquals(14, report.minWords)
+        assertTrue(report.sentencesMet)
+        assertEquals(3, report.sentenceCount)
+        assertEquals(listOf("has not been", "refund"), report.missingAnchors)
+        assertFalse(report.shapeMet)
+    }
+
+    @Test
+    fun `the report separates too few sentences from a missing structure`() {
+        val item = writing()
+        val answer = "My parcel has not been delivered yet and I wrote twice and I want a refund"
+
+        val report = AnswerChecker.writingReport(item, answer)
+
+        assertTrue(report.wordsMet)
+        assertFalse(report.sentencesMet)
+        assertTrue(report.structuresMet)
+        assertTrue(report.missingAnchors.isEmpty())
+        assertFalse(report.shapeMet)
+    }
+
+    @Test
+    fun `the report has no open criterion only when the shape is met`() {
+        val item = writing()
+        val answer = "My parcel has not been delivered yet. I wrote to the shop twice. Please send me a full refund."
+
+        val report = AnswerChecker.writingReport(item, answer)
+
+        assertTrue(report.wordsMet)
+        assertTrue(report.sentencesMet)
+        assertTrue(report.structuresMet)
+        assertTrue(report.missingAnchors.isEmpty())
+        assertTrue(report.shapeMet)
+    }
+
+    @Test
+    fun `the report agrees with the grader on every answer`() {
+        // The report is the same check as writingMatches, criterion by criterion, so
+        // it can never tell a learner the shape passed while the grader fails it.
+        val item = writing()
+        val answers = listOf(
+            item.accepted.first(),
+            "My parcel has not been delivered yet. I wrote to the shop twice. Please send me a full refund.",
+            "I am here.",
+            "The parcel is late. I wrote twice. Nobody answered me.",
+            "has not been refund",
+        )
+
+        answers.forEach { answer ->
+            assertEquals(
+                "shape pass must equal the grader: $answer",
+                AnswerChecker.isCorrect(item, answer),
+                AnswerChecker.writingReport(item, answer).shapeMet,
+            )
+        }
+    }
 }

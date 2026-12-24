@@ -82,6 +82,7 @@ import org.token.english.core.designsystem.component.CorrectBanner
 import org.token.english.core.designsystem.component.EnglishText
 import org.token.english.core.designsystem.component.ExerciseOption
 import org.token.english.core.designsystem.component.ExercisePrompt
+import org.token.english.core.designsystem.component.WritingCriteria
 import org.token.english.core.designsystem.component.IncorrectBanner
 import org.token.english.core.designsystem.component.InfoBanner
 import org.token.english.core.designsystem.component.ListeningCard
@@ -612,6 +613,15 @@ private fun ExerciseContent(
                                     textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
                                 ),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        // A written text is graded on floors and anchors, so a miss
+                        // names the criterion still open instead of only the exemplar.
+                        if (exercise is Exercise.Writing) {
+                            WritingCriteria(
+                                exercise = exercise,
+                                answer = state.textAnswer,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }

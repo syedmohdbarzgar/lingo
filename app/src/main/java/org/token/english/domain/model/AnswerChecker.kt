@@ -541,19 +541,50 @@ object AnswerChecker {
     fun writingStructuralOnly(exercise: Exercise.Writing, answer: String): Boolean =
         writingMatches(exercise, answer) && !matchesAny(exercise.accepted, answer)
 
-    internal fun writingMatches(exercise: Exercise.Writing, answer: String): Boolean {
+    /**
+     * What a writing answer met, and which criterion it missed.
+     *
+     * The grader is honest about judging only the shape ([writingMatches]); this report
+     * is the same check, criterion by criterion, so the screen can name what the text
+     * did not reach — a word floor, a sentence floor, or one structure — instead of
+     * showing only the exemplar. It is not a semantic judgement and does not claim to be.
+     */
+    data class WritingReport(
+        val wordCount: Int,
+        val minWords: Int,
+        val sentenceCount: Int,
+        val minSentences: Int,
+        /** The authored anchors that do not appear in the answer, as written. */
+        val missingAnchors: List<String>,
+        /** False when the item carries no usable anchor — then the shape never passes. */
+        val hasAnchors: Boolean,
+    ) {
+        val wordsMet: Boolean get() = wordCount > 0 && wordCount >= minWords
+        val sentencesMet: Boolean get() = sentenceCount >= minSentences
+        val structuresMet: Boolean get() = hasAnchors && missingAnchors.isEmpty()
+        val shapeMet: Boolean get() = wordsMet && sentencesMet && structuresMet
+    }
+
+    fun writingReport(exercise: Exercise.Writing, answer: String): WritingReport {
         val words = expandContractions(normalize(answer)).split(' ').filter { it.isNotEmpty() }
-        if (words.isEmpty() || words.size < exercise.minWords) return false
-        if (sentencesIn(answer) < exercise.minSentences) return false
-        val anchors = exercise.mustUse
-            .map { anchor -> explainWords(anchor) }
-            .filter { it.isNotEmpty() }
-        if (anchors.isEmpty()) return false
         // A text may use its structures in any order and in any sentence, but each
         // structure has to be there *as written*: adjacency and internal order are
         // what tell `was collected` from `was … collected`.
-        return anchors.all { phrase -> words.containsPhrase(phrase) }
+        val anchors = exercise.mustUse
+            .map { anchor -> anchor to explainWords(anchor) }
+            .filter { it.second.isNotEmpty() }
+        return WritingReport(
+            wordCount = words.size,
+            minWords = exercise.minWords,
+            sentenceCount = sentencesIn(answer),
+            minSentences = exercise.minSentences,
+            missingAnchors = anchors.filterNot { (_, phrase) -> words.containsPhrase(phrase) }.map { it.first },
+            hasAnchors = anchors.isNotEmpty(),
+        )
     }
+
+    internal fun writingMatches(exercise: Exercise.Writing, answer: String): Boolean =
+        writingReport(exercise, answer).shapeMet
 
     /** A phrase as the words the grader compares: normalised, contractions expanded. */
     private fun explainWords(phrase: String): List<String> =

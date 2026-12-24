@@ -194,7 +194,11 @@
   text gets no credit toward the WRITING meter or any node — the app cannot tell that text from
   nonsense, and inventing credit would be the accusation in the other direction. A writing answer's
   only other record is the lesson attempt log (correct, for history and the miss taxonomy), which is
-  not evidence about mastery. If the model ever learns to judge prose, this is the seam to change.
+  not evidence about mastery. What the offline grader *can* say, it now says plainly: the prompt lists
+  the word floor, the sentence floor and the required structures before the learner types, and a miss
+  names the open criterion through `AnswerChecker.writingReport` (word count, sentence count, unused
+  anchors) instead of only showing the exemplar. Meaning and relevance are still not judged; if the
+  model ever learns to judge prose, this is the seam to change.
 - **The difficulty audit reads the log and nothing surfaces it yet (P1).** `DifficultyAudit` +
   `GetDifficultyAuditUseCase` turn the answers `lesson_attempt` already keeps into per-item accuracy,
   thinking time and a bounded suggestion, and sixteen cases in `DifficultyAuditTest` read it on a fake

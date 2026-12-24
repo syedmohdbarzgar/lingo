@@ -40,7 +40,7 @@ Per level (A1 → C2), totals are 544 / 527 / 517 / 549 / 534 / 500 and each lev
 | `multiple_choice`, `fill_blank` | `AnswerChecker.grade` on the option/text | Exact/near match, digits ≡ words; no meaning |
 | `translation`, `sentence_production`, `word_recall` | `AnswerChecker.grade` + authored accepted answers | One authored phrasing (plus its accepted list); a correct but differently-worded sentence can fail |
 | `speaking` | `ConversationScorer` over the Vosk transcript, then `AnswerChecker` | **Transcription accuracy, not pronunciation**: a good sentence in a heavy accent can come back `RETRY`, and a wrong sound the recogniser normalises away can pass |
-| `writing` | `AnswerChecker.writingStructuralOnly` | Floors + anchors **only**; `SubmitExerciseUseCase` returns before any write, so it credits no claim, no meter, no node |
+| `writing` | `AnswerChecker.writingStructuralOnly` + `writingReport` | Floors + anchors **only**; the prompt lists them and a miss names the open criterion; `SubmitExerciseUseCase` returns before any write, so it credits no claim, no meter, no node |
 | `listening` | The lesson asks a comprehension question on the played line; the review card offers a transcript when no English voice exists | Whether the learner *understood* vs *remembered the transcript* is not distinguishable in the review card's typing step |
 
 ## The five questions the brief asks, answered honestly

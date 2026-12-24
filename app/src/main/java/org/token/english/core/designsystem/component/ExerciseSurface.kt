@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.LearningTargetStyle
+import org.token.english.domain.model.AnswerChecker
 import org.token.english.domain.model.Exercise
 
 /**
@@ -255,14 +256,85 @@ fun ExercisePrompt(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                // The criteria the grader will check, named before the learner writes:
+                // a word floor, a sentence floor and the structures the item asks for.
                 Text(
-                    text = "حداقل ${exercise.minSentences} جمله",
+                    text = "حداقل ${exercise.minWords} واژه و ${exercise.minSentences} جمله",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (exercise.mustUse.isNotEmpty()) {
+                    Text(
+                        text = "ساختارهای خواسته‌شده:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    exercise.mustUse.forEach { anchor ->
+                        EnglishText(
+                            text = "• $anchor",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
 
             is Exercise.Listening, is Exercise.Speaking -> Unit
+        }
+    }
+}
+
+/**
+ * Writing feedback by criterion: which floor or structure the text did not reach.
+ *
+ * The writing grader cannot judge meaning, so it says exactly what it did check. After a
+ * miss the exemplar is shown as the reference; this list names the gap the learner has
+ * to close — a word floor, a sentence floor, or an unused structure — so the next
+ * attempt is guided by the same criteria the prompt listed. It renders nothing when
+ * the shape was met (that case has its own banner in the caller).
+ */
+@Composable
+fun WritingCriteria(
+    exercise: Exercise.Writing,
+    answer: String,
+    modifier: Modifier = Modifier,
+) {
+    val report = remember(exercise, answer) { AnswerChecker.writingReport(exercise, answer) }
+    if (report.shapeMet) return
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+    ) {
+        Text(
+            text = "معیارهای ساختار:",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (!report.wordsMet) {
+            Text(
+                text = "• کف واژه: ${report.wordCount} از ${report.minWords} واژه",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (!report.sentencesMet) {
+            Text(
+                text = "• کف جمله: ${report.sentenceCount} از ${report.minSentences} جمله",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        report.missingAnchors.forEach { anchor ->
+            Text(
+                text = "• ساختار استفاده نشده:",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            EnglishText(
+                text = anchor,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

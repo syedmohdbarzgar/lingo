@@ -67,6 +67,7 @@ import org.token.english.core.designsystem.component.SecondaryButton
 import org.token.english.core.designsystem.component.AnswerField
 import org.token.english.core.designsystem.component.ExerciseOption
 import org.token.english.core.designsystem.component.ExercisePrompt
+import org.token.english.core.designsystem.component.WritingCriteria
 import org.token.english.core.designsystem.component.OptionVisual
 import org.token.english.core.designsystem.component.SectionHeader
 import org.token.english.core.designsystem.component.stepChange
@@ -724,6 +725,14 @@ private fun NodeCardBody(
                                 textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    // The same criterion feedback the lesson shows for a written text.
+                    if (exercise is Exercise.Writing) {
+                        WritingCriteria(
+                            exercise = exercise,
+                            answer = state.typedAnswer,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
