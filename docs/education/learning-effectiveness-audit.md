@@ -7,30 +7,30 @@
 
 ## The shipped material (measured from `assets/content`)
 
-3159 exercises across 192 lessons, bundle v82:
+3171 exercises across 192 lessons, bundle v112:
 
 | Format | Items | Share | What a learner actually does |
 |---|---|---|---|
-| `speaking` | 1052 | 33.3 % | Says a sentence out loud; graded from the recogniser's transcript |
-| `multiple_choice` | 896 | 28.4 % | Picks one of four; recognition |
+| `speaking` | 1052 | 33.2 % | Says a sentence out loud; graded from the recogniser's transcript |
+| `multiple_choice` | 896 | 28.3 % | Picks one of four; recognition |
 | `fill_blank` | 371 | 11.7 % | Types or picks the missing word; recognition with production |
 | `word_recall` | 289 | 9.1 % | Recalls the English word from its meaning |
-| `listening` | 198 | 6.3 % | Hears a line, answers on it |
-| `translation` | 185 | 5.9 % | Produces an English sentence from Persian |
-| `sentence_production` | 156 | 4.9 % | Produces a sentence from a cue |
-| `writing` | 12 | 0.38 % | Writes 2–3 connected sentences |
+| `listening` | 198 | 6.2 % | Hears a line, answers on it |
+| `translation` | 185 | 5.8 % | Produces an English sentence from Persian |
+| `sentence_production` | 162 | 5.1 % | Produces a sentence from a cue |
+| `writing` | 18 | 0.57 % | Writes 2–3 connected sentences |
 
-Per level (A1 → C2), totals are 537 / 526 / 516 / 548 / 533 / 499 and each level carries exactly
-**two** `writing` items. Free production (`translation` + `sentence_production` + `writing`) is 353 items
-= **11.2 %**; recognition (`multiple_choice` + `fill_blank`) is **40.1 %**.
+Per level (A1 → C2), totals are 544 / 527 / 517 / 549 / 534 / 500 and each level carries exactly
+**three** `writing` items. Free production (`translation` + `sentence_production` + `writing`) is 365 items
+= **11.5 %**; recognition (`multiple_choice` + `fill_blank`) is **40.0 %**.
 
 ### What that mix means for the complaint
 
 - **Recognition does not dominate absolutely, but it dominates the easy path.** A learner can move
   through a lesson answering only choices and blanks; production items exist but are a minority and are
   never the gate: the lesson's stages carry them, and a stage can be skipped when it is optional.
-- **Writing is nearly absent.** 12 items in 3159, two per level. Even if graded perfectly it could not
-  move a level's outcome; as graded (below) it credits nothing.
+- **Writing is thin.** 18 items in 3171, three per level. Even if graded perfectly it could not
+  move a level's outcome; as graded (below) it credits only the shape of the text.
 - **Oral production is the biggest category**, which is the right shape — but see the grading limitation.
 
 ## How answers are actually judged (read from the engines)
@@ -50,7 +50,7 @@ Per level (A1 → C2), totals are 537 / 526 / 516 / 548 / 533 / 499 and each lev
    ~54 %, but production is graded against authored phrasings, so "recall" mostly means "recall one of
    the accepted strings".
 2. **Can a learner produce original sentences without examples?** Yes in format — `sentence_production`
-   and `writing` ask for text with no options — but 168 items across six levels is thin, and the writing
+   and `writing` ask for text with no options — but 180 items across six levels is thin, and the writing
    grader does not read meaning.
 3. **Does writing evaluation measure meaning and relevance?** **No.** Verified: it measures shape (word
    and sentence floors, contiguous anchors) and says so on screen («ساختار درست است — محتوا داوری نشده»).
@@ -77,7 +77,7 @@ Per level (A1 → C2), totals are 537 / 526 / 516 / 548 / 533 / 499 and each lev
 ## Verdict
 
 The complaint «انگلیسی‌ام بهتر نمی‌شود» is **consistent with the shipped design in three measurable
-ways**: writing is 0.38 % of the bundle and ungraded for meaning; production is judged against authored
+ways**: writing is 0.57 % of the bundle and ungraded for meaning; production is judged against authored
 strings; and the only oral signal is a transcript. None of the three is a bug — they are the honest
 limits of an offline app without an LLM in the loop — and none can be repaired by changing thresholds.
 What can be repaired is the *balance* (more free production per lesson) and the *honesty* (already done

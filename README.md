@@ -138,7 +138,7 @@ therefore reopens on the first question of that step it has **no** answer for �
 how far, the log says what was actually done — and a lesson from before the log keeps its saved
 cursor instead of pretending it starts over.
 
-**Content bundle (JSON `contentVersion` 82)**
+**Content bundle (JSON `contentVersion` 112)**
 
 | | Count |
 |---|---|
@@ -557,7 +557,7 @@ Nothing here is committed to a date; it is the order in which the pieces make se
   ([`docs/debt.md`](docs/debt.md)).
 - Extend the `writing` type. It shipped in bundle v79 — a short **connected text**, graded offline on
   anchors anywhere, a word floor and a sentence floor (`AnswerChecker.writingMatches`), its own
-  evidence format and the `PRODUCTION` dimension — with six items, one per level, each written from
+  evidence format and the `PRODUCTION` dimension — with eighteen items, three per level, each written from
   its lesson's own words and grammar tip. What it cannot do is judge the prose: it checks the shape
   that was asked for, not whether the text is correct, relevant or well written
   ([`docs/debt.md`](docs/debt.md)), so the type grows by authoring, never by bulk generation.
