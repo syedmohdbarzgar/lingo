@@ -23,6 +23,15 @@
   name per run; the assertion and the repair half are untouched. Measured after the change: full
   suite green.
 
+- **A dialogue's turn count is held to its level's band (dialogue-length pass).** Every lesson's
+  conversation already matched the docs — A1 exactly four turns, A2–C2 five or six (1052 turns in
+  192 lessons) — but `validateContent` and `DialogueContentTest` only refused a lesson below four,
+  so a fifth A1 turn or a seventh A2 turn would have passed. `ContentValidator` now reads the
+  lesson's level and fails a count outside its band, and `DialogueContentTest`'s case checks the
+  same band against the shipped bundle. Two `ContentValidationTest` fixtures pin the gate: an A1
+  lesson with a fifth turn, and an A2 lesson with four or seven turns beside a five-turn bundle
+  that passes. Not asserted: the quality of a turn's English, which no gate can read.
+
 - **A Persian keyboard answers a number question (digit-folding pass).** The comprehension items
   (bundle 84–90) often ask for one number, and `AnswerChecker.normalize` only knew ASCII digits — so a
   learner typing «۹» on a Persian keyboard, or «٩» on an Arabic one, was marked wrong for a correct
@@ -394,7 +403,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1074 tests / 114 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1076 tests / 114 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
@@ -828,7 +837,7 @@
   two levels — each beside a negative case that a hyphen (`twenty-six` / `twenty six`) must never be
   a finding), `DialogueContentTest` (the dialogue turns the practice
   screen consumes: every `speaking` item still parses, a `question` is English and always carries a
-  Persian `questionFa`, a question is never its own answer, **every lesson has at least four turns**,
+  Persian `questionFa`, a question is never its own answer, **every lesson's dialogue sits in its level's turn band (A1 = 4, A2–C2 = 5 or 6)**,
   every turn names its `sceneFa` and the partner's `partnerFa`, and the authored spread still reaches
   A1, A2, B1 and B2), `DailyGoalCopyTest` (the Home ring's «از ۱۵ دقیقه»: the number is direction-
   isolated, its space before «دقیقه» is non-breaking so the device cannot split the pair across a

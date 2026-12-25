@@ -314,8 +314,9 @@
   that lesson puts them opposite. A turn carries the partner's English line (`question`), its Persian
   gloss (`questionFa`), the graded replies (`accepted`), a Persian task (`prompt`) and a usage note
   (`explanationFa`); `sceneFa` and `partnerFa` name the situation and the role, and the practice
-  screen shows them above the exchange. `validateContent` fails a lesson below four turns, a turn
-  without `sceneFa`/`partnerFa`, and a question repeated as its own answer; `DialogueContentTest`
+  screen shows them above the exchange. `validateContent` fails an A1 lesson not on
+  exactly four turns and an A2–C2 lesson outside five or six, a turn without `sceneFa`/`partnerFa`,
+  and a question repeated as its own answer; `DialogueContentTest`
   checks the same rules against the shipped bundle, and `SpeechVocabularyTest` keeps every spoken
   answer inside what the bundled recogniser can hear (no personal names, digits or letter-by-letter
   spelling — `tools/speech-names-allowed.txt` holds the reviewed exceptions). Dialogue turns are not

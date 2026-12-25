@@ -19,12 +19,14 @@ import java.io.File
  *    is spoken to in a language they may not understand yet;
  *  - the question is English (it is spoken by TTS) and is not the answer (that
  *    would be an echo, and the scorer would pass the partner's line back);
- *  - the dialogue spread stays CEFR-wide, so practice is not all A2 directions.
+ *  - the dialogue spread stays CEFR-wide, so practice is not all A2 directions;
+ *  - every lesson's turn count sits in its level's band: exactly four at A1, five
+ *    or six at A2–C2 (docs/content-pipeline.md).
  */
 class DialogueContentTest {
 
-    /** A question and its answer is a repetition drill; a conversation has more. */
-    private val MIN_TURNS = 4
+    /** Exactly four at A1, whose replies are single clauses; five or six at A2–C2. */
+    private fun allowedTurns(level: String): IntRange = if (level == "A1") 4..4 else 5..6
 
     private fun contentFile(name: String): File {
         val candidates = listOf(
@@ -88,16 +90,16 @@ class DialogueContentTest {
     }
 
     @Test
-    fun `every lesson has a dialogue long enough to be a conversation`() {
-        val lessonIds = levelOf().keys
+    fun `every lesson's dialogue sits in its level's turn band`() {
+        val levels = levelOf()
         val turnsByLesson = speakingItems().groupBy { it.lessonId }
-        val short = lessonIds
-            .map { it to turnsByLesson[it].orEmpty().size }
-            .filter { (_, turns) -> turns < MIN_TURNS }
+        val outside = levels
+            .map { (lessonId, level) -> Triple(lessonId, turnsByLesson[lessonId].orEmpty().size, level) }
+            .filter { (_, turns, level) -> turns !in allowedTurns(level) }
 
         assertTrue(
-            "these lessons have fewer than $MIN_TURNS dialogue turns: $short",
-            short.isEmpty(),
+            "these lessons have a dialogue outside their level's band (A1 = 4, A2–C2 = 5 or 6): $outside",
+            outside.isEmpty(),
         )
     }
 

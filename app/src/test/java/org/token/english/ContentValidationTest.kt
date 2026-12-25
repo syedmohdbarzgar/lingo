@@ -83,7 +83,9 @@ class ContentValidationTest {
 
     /** A minimal but fully valid bundle: one lesson with one word, one exercise, one node. */
     private fun writeValidBundle(): File {
-        val dir = tmp.newFolder("content")
+        // An unnamed folder, so a case that writes two bundles (the A2 band's failing
+        // and passing sides) gets two directories instead of colliding on one name.
+        val dir = tmp.newFolder()
         dir.resolve("lessons.json").writeText(
             """
             {"contentVersion": 1, "lessons": [
@@ -162,6 +164,55 @@ class ContentValidationTest {
     fun `a valid fixture passes`() {
         val report = ContentValidator.validate(writeValidBundle())
         assertTrue(report.errors.joinToString("\n"), report.errors.isEmpty())
+    }
+
+    // --- the dialogue turn band -----------------------------------------
+
+    private fun dialogueTurn(number: Int, question: String, answer: String) =
+        """{"id": "l1.dlg.0$number", "lessonId": "l1", "type": "speaking", "order": ${number + 1}, "difficulty": 2,
+            "sceneFa": "کلاس", "partnerFa": "معلم", "prompt": "جواب بده",
+            "question": "$question", "questionFa": "سؤال",
+            "accepted": ["$answer"], "skill": "SPEAKING", "explanationFa": "توضیح"}"""
+
+    private fun a2Bundle(): File = writeValidBundle().also { dir ->
+        dir.resolve("lessons.json").writeText(
+            """
+            {"contentVersion": 1, "lessons": [
+              {"id": "l1", "level": "A2", "title": "T", "titleFa": "ت", "topic": "greetings",
+               "order": 1, "difficulty": 2, "estimatedMinutes": 5}
+            ]}
+            """.trimIndent(),
+        )
+    }
+
+    @Test
+    fun `an A1 dialogue with a fifth turn fails`() {
+        // A1 replies are single clauses, so the band is exactly four turns: the old
+        // floor let a fifth turn through, and the docs already said four.
+        val dir = writeValidBundle()
+        withExercise(dir, dialogueTurn(5, "Are you a student?", "Yes, I am."))
+        assertFails(dir, "lesson has 5 dialogue turns — A1 lesson needs exactly 4")
+    }
+
+    @Test
+    fun `an A2 lesson with four or seven turns fails and five passes`() {
+        // A2–C2 carry five or six: four is the drill the old floor rejected, seven
+        // stretches one exchange past the authored band, and five is the valid middle.
+        assertFails(a2Bundle(), "lesson has 4 dialogue turns — A2 lesson needs 5 or 6")
+
+        val seven = a2Bundle()
+        withExercise(
+            seven,
+            """${dialogueTurn(5, "Are you a student?", "Yes, I am.")},
+               ${dialogueTurn(6, "Where do you live?", "I live in Tehran.")},
+               ${dialogueTurn(7, "Do you like tea?", "Yes, I do.")}""",
+        )
+        assertFails(seven, "lesson has 7 dialogue turns — A2 lesson needs 5 or 6")
+
+        val five = a2Bundle()
+        withExercise(five, dialogueTurn(5, "Are you a student?", "Yes, I am."))
+        val report = ContentValidator.validate(five)
+        assertTrue("five turns is inside the A2 band: ${report.errors}", report.errors.isEmpty())
     }
 
     /** Appends an exercises.json entry to the minimal bundle, before the first item. */

@@ -37,10 +37,13 @@ object ContentValidator {
     private val LEVELS = setOf("A1", "A2", "B1", "B2", "C1", "C2")
 
     /**
-     * Floor for a lesson's dialogue. A question and its answer is a repetition
-     * drill; a conversation has an opening, a middle and a close.
+     * Turns a lesson's dialogue must contain, per the authoring rule: exactly four at
+     * A1, whose replies are single clauses, and five or six at A2–C2 (v35). A question
+     * and its answer is a repetition drill; a conversation has an opening, a middle
+     * and a close.
      */
-    private const val MIN_DIALOGUE_TURNS = 4
+    private const val A1_DIALOGUE_TURNS = 4
+    private val HIGHER_DIALOGUE_TURNS = 5..6
 
     /** Mirrors ContentParser.supportedTypes. */
     private val EXERCISE_TYPES = setOf(
@@ -638,15 +641,25 @@ object ContentValidator {
         // Conversation practice is the last step of every lesson, so every lesson
         // needs a real exchange: a two-line pair is a repetition drill, not a
         // dialogue, and the lesson path will not open the next lesson until this
-        // one has been spoken.
+        // one has been spoken. The count is per level, as the docs state: A1 replies
+        // are single clauses, so A1 keeps exactly four turns, and A2–C2 carry five or
+        // six.
+        val levelOfLesson = lessons.associate { text(it, "id") to text(it, "level") }
         val dialogueTurns = exercises
             .filter { text(it, "type") == "speaking" }
             .groupBy { text(it, "lessonId") }
         lessonIds.sorted().forEach { lessonId ->
             if (lessonId !in exerciseLessonIds) report(lessonId, "lesson has no exercises")
             val turns = dialogueTurns[lessonId].orEmpty().size
-            if (turns < MIN_DIALOGUE_TURNS) {
-                report(lessonId, "lesson has $turns dialogue turns — a conversation needs $MIN_DIALOGUE_TURNS")
+            val level = levelOfLesson[lessonId].orEmpty()
+            val band = if (level == "A1") A1_DIALOGUE_TURNS..A1_DIALOGUE_TURNS else HIGHER_DIALOGUE_TURNS
+            if (turns !in band) {
+                val need = if (level == "A1") {
+                    "$level lesson needs exactly $A1_DIALOGUE_TURNS"
+                } else {
+                    "$level lesson needs ${HIGHER_DIALOGUE_TURNS.first} or ${HIGHER_DIALOGUE_TURNS.last}"
+                }
+                report(lessonId, "lesson has $turns dialogue turns — $need")
             }
             if (lessonId !in vocabularyLessonIds) report(lessonId, "lesson has no vocabulary")
             if (lessonId !in taughtLessonIds) report(lessonId, "no knowledge item teaches this lesson")
