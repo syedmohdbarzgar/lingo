@@ -1,5 +1,6 @@
 package org.token.english.feature.paywall
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -34,6 +35,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -46,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.token.english.R
 import org.token.english.core.common.persianMeasure
+import org.token.english.core.billing.AccessLevel
 import org.token.english.core.billing.AccessReason
 import org.token.english.core.billing.CompanionApp
 import org.token.english.core.billing.CompanionOffer
@@ -82,7 +87,9 @@ fun PaywallScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     val context = LocalContext.current
-    val locked = state.access == org.token.english.core.billing.AccessLevel.LOCKED
+    // Until the stored record and the companion lookup have answered, the state's
+    // defaults (LOCKED / ABSENT) are not facts: the offer and the close action wait.
+    val locked = state.accessKnown && state.access == AccessLevel.LOCKED
 
     // Purchase/restore succeeded → hand back to the app.
     LaunchedEffect(state.purchased) {
@@ -91,6 +98,23 @@ fun PaywallScreen(
             onPurchased()
         }
     }
+
+    // The companion app was installed (or the subscription was restored) while the paywall
+    // was open — the gate is open now, so the paywall closes itself instead of asking the
+    // learner to press ✕ after they return from the store.
+    var wasLocked by remember { mutableStateOf(false) }
+    LaunchedEffect(state.accessKnown, state.access) {
+        if (!state.accessKnown) return@LaunchedEffect
+        if (state.access == AccessLevel.LOCKED) {
+            wasLocked = true
+        } else if (wasLocked) {
+            onClose()
+        }
+    }
+
+    // System Back while locked does what ✕ does: a locked paywall is not dismissed onto a
+    // screen the gate would redirect again.
+    BackHandler(enabled = locked) { onLockedExit() }
 
     Scaffold(
         topBar = {
@@ -113,6 +137,22 @@ fun PaywallScreen(
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
             Hero(state)
+
+            // The free route first: a learner who does not want to pay should not have to
+            // scroll past the price to find it. Hidden until the access record is known, so
+            // a subscriber or a granted install never sees the offer flash for a frame.
+            if (state.accessKnown && CompanionOffer.isOffered(
+                    state.companionStatus,
+                    state.access,
+                    state.accessReason,
+                    storeLinkAllowed = org.token.english.BuildConfig.EXTERNAL_COMPANION_OFFER,
+                )
+            ) {
+                FreeAccessOffer(
+                    untrusted = state.companionStatus == CompanionStatus.UNTRUSTED,
+                    onDownload = { CompanionApp.openDownloadPage(context) },
+                )
+            }
 
             when {
                 state.isLoading -> LoadingBlock()
@@ -176,22 +216,6 @@ fun PaywallScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-            }
-
-            // The free route, stated next to the price (checklist N-2). A learner
-            // without the companion had no way to learn the subscription can cost
-            // nothing; the offer is dropped once it no longer applies.
-            if (CompanionOffer.isOffered(
-                    state.companionStatus,
-                    state.access,
-                    state.accessReason,
-                    storeLinkAllowed = org.token.english.BuildConfig.EXTERNAL_COMPANION_OFFER,
-                )
-            ) {
-                FreeAccessOffer(
-                    untrusted = state.companionStatus == CompanionStatus.UNTRUSTED,
-                    onDownload = { CompanionApp.openDownloadPage(context) },
-                )
             }
 
             Benefits()

@@ -193,8 +193,10 @@ removed. The install is trusted only when its signing certificate matches
 active the app states the free access and **shows no download button** — the companion is already on
 the device. The Cafe Bazaar link (`bazaar://details?id=org.token.zaribar`) belongs to the
 not-installed state, where the paywall, the Settings subscription card and Home's free-route card all
-name the free route; **one pure rule decides that** — `CompanionOffer.isOffered`, so the offer can
-never come back on a device that already has the companion. The check is a single local `PackageManager` lookup: no server, no permission,
+name the free route (in the `bazaar` build only — `myket` and `googlePlay` gate it out with
+`EXTERNAL_COMPANION_OFFER = false`); **one pure rule decides that** — `CompanionOffer.isOffered`,
+and its surfaces wait for `accessKnown`, so the offer can never come back on a device that already
+has the companion or flash for a paying subscriber. The check is a single local `PackageManager` lookup: no server, no permission,
 and it is declared in the manifest `<queries>` block for API 30+ visibility.
 
 ---
@@ -411,7 +413,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1076 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
+1086 unit tests across 115 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and subscription math, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,

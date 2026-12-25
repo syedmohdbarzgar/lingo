@@ -77,8 +77,11 @@ android {
             buildConfigField("String", "STORE_DEEP_LINK", "\"myket://details?id=\"")
             buildConfigField("String", "STORE_WEB_BASE", "\"https://myket.ir/app/\"")
             buildConfigField("String", "STORE_PACKAGE", "\"\"")
-            // The free-route offer may open Cafe Bazaar from this build (N-4).
-            buildConfigField("boolean", "EXTERNAL_COMPANION_OFFER", "true")
+            // Myket: the free-route offer opens Cafe Bazaar, and Zaribar has no verified
+            // Myket listing (docs/debt.md), so this build shows no offer and builds no
+            // store intent — a Myket learner pays through Myket or already holds the grant
+            // from an install made anywhere (the grant follows the package, not the store).
+            buildConfigField("boolean", "EXTERNAL_COMPANION_OFFER", "false")
             // Public key from developer.myket.ir (optional but recommended)
             buildConfigField("String", "MYKET_PUBLIC_KEY", "\"${keystoreProp("myketPublicKey")}\"")
             // Required by myket-billing-client's bundled manifest (official sample values)

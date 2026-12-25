@@ -279,7 +279,10 @@
   the check. A future key change would still fail closed (no free access — never a bypass), so
   re-read the digest from the store build before each release — the procedure is in
   [`release.md`](release.md). The Myket/Play builds of Zaribar (if any) remain unverified: both
-  stores' copies can only be pulled from a device that installed them there. **Settled (N-2):** where the Bazaar link lives. Every download button used to sit in the
+  stores' copies can only be pulled from a device that installed them there. That is why the
+  `myket` flavor now ships `EXTERNAL_COMPANION_OFFER = false`: the offer's only link is Cafe
+  Bazaar's page, so until Zaribar has a verified Myket listing the Myket build shows no offer.
+  **Settled (N-2):** where the Bazaar link lives. Every download button used to sit in the
   installed state (Home, paywall, settings), where it offered the learner what they already had; the
   link now belongs to the not-installed state, and one pure rule — `CompanionOffer.isOffered` —
   decides it for the paywall, the Settings subscription card and Home's free-route card, so a device

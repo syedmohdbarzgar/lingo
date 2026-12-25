@@ -82,13 +82,14 @@ Lingo برای فارسی‌زبانان ساخته شده است: رابط کا
 همین حالا شروع کن — اولین درس چند دقیقه بیشتر طول نمی‌کشد.
 ```
 
-**Play listing: drop the companion sentence.** The line «اگر برنامهٔ «زریبار» را نصب داشته باشی،
-همهٔ درس‌ها بدون هیچ پرداختی باز است» belongs to the Bazaar and Myket listings only. Since v65 the
-`googlePlay` flavor ships with `EXTERNAL_COMPANION_OFFER = false` (N-4, section *Google Play ships
-no Bazaar link* in [`release.md`](release.md)): no
-screen shows the offer, so a Play listing that advertises it describes a door the build does not
-open. Remove it from the `fa` translation and from the English full description before publishing
-there.
+**Play and Myket listings: drop the companion sentence.** The line «اگر برنامهٔ «زریبار» را نصب داشته باشی،
+همهٔ درس‌ها بدون هیچ پرداختی باز است» belongs to the Bazaar listing only. Since v65 the
+`googlePlay` flavor ships with `EXTERNAL_COMPANION_OFFER = false`, and since the navigation pass
+`myket` does too (N-4, section *Only the Bazaar build carries the companion offer* in
+[`release.md`](release.md)): no
+screen shows the offer, so a Play or Myket listing that advertises it describes a door the build
+does not open. Remove it from the `fa` translation and from the English full description before
+publishing there.
 
 ---
 
@@ -152,7 +153,7 @@ No account, no ads, no behavioural tracking. Your learning data stays on your ph
 
 Subscription, only if it earns it
 Full access with a monthly or yearly subscription purchased through the store you
-installed from — cancel any time from the same store. (Bazaar/Myket only — see the note above.) If the Zaribar app is installed on
+installed from — cancel any time from the same store. (Bazaar only — see the note above.) If the Zaribar app is installed on
 the device, everything is unlocked at no cost.
 
 Start now: the first lesson takes a few minutes.

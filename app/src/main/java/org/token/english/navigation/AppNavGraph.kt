@@ -218,16 +218,16 @@ fun AppNavGraph(startDestination: String) {
             LockGate.describe(locked, paywallOpen, lockExempt, restsOnHome),
         )
         if (LockGate.redirects(locked, paywallOpen, lockExempt, restsOnHome)) {
-            navController.navigate(Routes.PAYWALL) { launchSingleTop = true }
+            // The locked screen leaves the stack: a paywall sitting on top of it was a
+            // loop, because Back closed the paywall onto the screen the gate then
+            // redirected again.
+            AppNavigation.redirectToPaywall(navController, currentRoute)
         }
     }
 
-    fun open(route: String) {
-        navController.navigate(route) {
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
+    // The shell's moves with the lock check built in: a locked tap goes straight to the
+    // paywall, before the screen it asked for loads and fades in.
+    val shell = ShellNavigation(navController, locked)
 
     Scaffold(
         // The shell only reserves space for the bottom bar; each screen's own
@@ -243,7 +243,7 @@ fun AppNavGraph(startDestination: String) {
                         val selected = tab.route == currentRoute
                         NavigationBarItem(
                             selected = selected,
-                            onClick = { open(tab.route) },
+                            onClick = { shell.openTab(tab.route) },
                             icon = {
                                 Icon(
                                     imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
@@ -298,12 +298,12 @@ fun AppNavGraph(startDestination: String) {
             // The dismissal flag lives in AppNavGraph's scope (the gate reads it);
             // the route extension only receives the setter it needs.
             paywall(navController) { paywallDismissed = true }
-            home(navController)
+            home(navController, shell)
             lesson(navController)
-            review(navController)
+            review(navController, shell)
             vocabulary(navController)
             conversation(navController)
-            progress(navController)
+            progress(navController, shell)
             settings(navController)
         }
     }
@@ -322,23 +322,15 @@ private fun NavGraphBuilder.paywall(
                 // Closing the paywall while locked lands on Home — never on
                 // Settings as the root, whose back gesture then killed the app.
                 onDismissLocked()
-                navController.navigate(Routes.HOME) {
-                    popUpTo(0) { inclusive = true }
-                }
+                AppNavigation.toHomeRoot(navController)
             },
             onLockedSettings = {
                 // A deliberate trip to settings (restore purchases, account);
                 // back from there returns to Home, not out of the app.
                 onDismissLocked()
-                navController.navigate(Routes.SETTINGS) {
-                    popUpTo(Routes.HOME)
-                }
+                AppNavigation.toSettingsFromPaywall(navController)
             },
-            onPurchased = {
-                navController.navigate(Routes.HOME) {
-                    popUpTo(0) { inclusive = true }
-                }
-            },
+            onPurchased = { AppNavigation.toHomeRoot(navController) },
         )
     }
 }
@@ -369,18 +361,19 @@ private fun NavGraphBuilder.placement(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.home(navController: NavHostController) {
+private fun NavGraphBuilder.home(navController: NavHostController, shell: ShellNavigation) {
     composable(Routes.HOME) {
         HomeScreen(
-            onOpenLesson = { navController.navigate(Routes.lesson(it)) },
-            onOpenSettings = { navController.navigate(Routes.SETTINGS) },
-            onOpenReview = { navController.navigate(Routes.REVIEW) },
-            onOpenPaywall = { navController.navigate(Routes.PAYWALL) },
+            onOpenLesson = { shell.push(Routes.lesson(it)) },
+            // Settings is exempt from the gate, so it is reachable while locked.
+            onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
+            onOpenReview = { shell.openTab(Routes.REVIEW) },
+            onOpenPaywall = { AppNavigation.push(navController, Routes.PAYWALL) },
             onOpenConversation = { lessonId ->
-                navController.navigate(Routes.conversation(lessonId))
+                shell.push(Routes.conversation(lessonId))
             },
             onOpenFocus = { lessonId, itemId ->
-                navController.navigate(Routes.focusLesson(lessonId, itemId))
+                shell.push(Routes.focusLesson(lessonId, itemId))
             },
         )
     }
@@ -407,15 +400,15 @@ private fun NavGraphBuilder.lesson(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.review(navController: NavHostController) {
+private fun NavGraphBuilder.review(navController: NavHostController, shell: ShellNavigation) {
     composable(Routes.REVIEW) {
         ReviewScreen(
-            onBrowseVocabulary = { navController.navigate(Routes.VOCABULARY) },
-            onGoHome = { navController.navigate(Routes.HOME) },
+            onBrowseVocabulary = { shell.openTab(Routes.VOCABULARY) },
+            onGoHome = { AppNavigation.backToHome(navController) },
             // A due node opens the focused drill of its own exercises — the same
             // destination Home's weak-spot card uses.
             onOpenFocus = { lessonId, itemId ->
-                navController.navigate(Routes.focusLesson(lessonId, itemId))
+                shell.push(Routes.focusLesson(lessonId, itemId))
             },
         )
     }
@@ -457,11 +450,11 @@ private fun NavGraphBuilder.conversation(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.progress(navController: NavHostController) {
+private fun NavGraphBuilder.progress(navController: NavHostController, shell: ShellNavigation) {
     composable(Routes.PROGRESS) {
         // A recent miss opens the lesson it came from: the row already says what was
         // wrong, and the drill on Progress' own card is where it gets fixed.
-        ProgressScreen(onOpenLesson = { lessonId -> navController.navigate(Routes.lesson(lessonId)) })
+        ProgressScreen(onOpenLesson = { lessonId -> shell.push(Routes.lesson(lessonId)) })
     }
 }
 
@@ -473,7 +466,7 @@ private fun NavGraphBuilder.settings(navController: NavHostController) {
         SettingsScreen(
             onBack = { navController.popBackStack() },
             onReTakePlacement = { navController.navigate(Routes.PLACEMENT) },
-            onOpenPaywall = { navController.navigate(Routes.PAYWALL) },
+            onOpenPaywall = { AppNavigation.push(navController, Routes.PAYWALL) },
             onOpenKittenVoice = { navController.navigate(Routes.KITTEN_VOICE) },
             kittenInstalled = { container.kittenVoiceReady() },
             kittenUnsaid = container.kittenUnsaid,

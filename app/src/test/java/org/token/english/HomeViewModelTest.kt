@@ -1,5 +1,6 @@
 package org.token.english
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -174,6 +175,27 @@ class HomeViewModelTest {
                 vm.state.value.accessReason,
             ),
         )
+    }
+
+    @Test
+    fun `access is unknown until the stored record arrives`() {
+        // Before the record lands the defaults (LOCKED / ABSENT) are not facts: Home's
+        // free-route card waits for `accessKnown`, so a subscriber never sees it flash.
+        val settings = FakeSettingsRepository().apply { trialGate = CompletableDeferred() }
+        val vm = harness(settings = settings).vm
+
+        assertFalse("no record yet, so access is not known", vm.state.value.accessKnown)
+        assertFalse(
+            "the offer must not be decided from the default",
+            vm.state.value.accessKnown && CompanionOffer.isOffered(
+                vm.state.value.companionStatus,
+                vm.state.value.access,
+                vm.state.value.accessReason,
+            ),
+        )
+
+        settings.trialGate!!.complete(Unit)
+        assertTrue("the record has landed", vm.state.value.accessKnown)
     }
 
     @Test

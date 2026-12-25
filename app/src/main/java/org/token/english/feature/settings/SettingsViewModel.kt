@@ -36,6 +36,8 @@ data class SettingsUiState(
     val accessReason: AccessReason = AccessReason.NONE,
     /** What the companion lookup found — only TRUSTED earns the free grant (N-3). */
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
+    /** True once the stored subscription record and the companion lookup have been folded in. */
+    val accessKnown: Boolean = false,
     /** A read threw — the screen says so instead of showing default switches. */
     val loadFailed: Boolean = false,
 ) {
@@ -150,6 +152,7 @@ class SettingsViewModel(
                 accessReason = entitlement.reason,
                 companionStatus = companion,
                 subscriptionUntil = ts.subscriptionUntil,
+                accessKnown = true,
             )
         }
     }

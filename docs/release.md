@@ -63,18 +63,17 @@ prints this reminder (with the fallback) on every pre-flight, so the re-read can
 4 minutes — the cap stands as a confirmed product decision. Daily totals and streaks earned under
 the old auto-counting were left untouched, not corrected; the release notes should say so once.
 
-**Google Play ships no Bazaar link (N-4, decided v14, executed v65).** The free-route offer opens
-Cafe Bazaar from the `bazaar` and `myket` builds, and the `googlePlay` flavor declares
-`EXTERNAL_COMPANION_OFFER = false` — the offer card is hidden on Home/Paywall/Settings/Onboarding
-and `CompanionApp.openDownloadPage` returns before it builds an intent, so a Play build neither
-shows the route nor reaches Bazaar if a future call site forgets the flag.
-
-That is the outcome of the v14 decision, not a new one: Play's external-content-links program is
-US-only and needs enrollment plus destination disclosure, so complying with it was the alternative
-and gating it out is what shipped. `PlayStoreLinkGateTest` fails if the Play flag flips back, if
-`bazaar`/`myket` lose the offer, if a surface stops reading the flag, or if this paragraph stops
-naming it. Re-enabling the offer in Play means enrolling in that program first
-([`billing.md`](billing.md)).
+**Only the Bazaar build carries the companion offer (N-4, decided v14, executed v65; narrowed in
+the navigation pass).** The free-route offer opens Cafe Bazaar from the `bazaar` build. `googlePlay`
+and `myket` declare `EXTERNAL_COMPANION_OFFER = false` — the offer card is hidden on
+Home/Paywall/Settings/Onboarding and `CompanionApp.openDownloadPage` returns before it builds an
+intent, so those builds neither show the route nor reach Bazaar if a future call site forgets the
+flag. Play is gated because Play's external-content-links program is US-only and needs enrollment
+plus destination disclosure; Myket is gated because the link opens *Cafe Bazaar* and Zaribar has no
+verified Myket listing ([`debt.md`](debt.md)) — the grant itself still follows the package on any
+install. `PlayStoreLinkGateTest` fails if the Play or Myket flag flips back, if `bazaar` loses the
+offer, if a surface stops reading the flag, or if this paragraph stops naming it. Re-enabling the
+offer in Play means enrolling in that program first ([`billing.md`](billing.md)).
 
 ## Readiness check (Phase 4, Nov 2026)
 
@@ -84,7 +83,7 @@ assertion of intent:
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content | `./gradlew validateContent --rerun` | pass |
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1076 tests / 114 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1086 tests / 115 classes, 0 failures** |
 | Lint | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | **0 errors**, 8 warnings, all accepted by the budget (7 version nags + 1 `CustomSplashScreen`, one of them a documented false positive); `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` are all zero |
 | Flavors | `assembleBazaarDebug`, `assembleMyketDebug`, `assembleGooglePlayDebug` | 3/3 build; the only permission difference is the marketplace billing one |
 | DB upgrade | `DatabaseUpgradeTest`, `RoomMigrationTest` (in the unit suite) | v1→v11 chain executed on real SQLite with learner rows; every value survives, the tables each step introduces arrive empty |

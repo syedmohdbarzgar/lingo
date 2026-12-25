@@ -23,6 +23,30 @@
   name per run; the assertion and the repair half are untouched. Measured after the change: full
   suite green.
 
+- **The shell's back stack and the offer's states (navigation pass).** Three faults in `AppNavGraph`
+  and the paywall, pinned on a real `NavHostController` by the new `AppNavigationTest` (three cases)
+  and on the screens by `ScreenSmokeTest` (four new cases) — the shell's moves now live in
+  `AppNavigation`, which the graph and the test both call. (1) A locked redirect sat on top of the
+  locked screen, so Back closed the paywall onto the screen the gate sent straight back to;
+  `redirectToPaywall` pops the locked screen, and a `BackHandler` on a locked paywall is the same
+  act as ✕. (2) Tabs pushed with `launchSingleTop` and `restoreState` but no `popUpTo(HOME)` with
+  `saveState`, so each tab piled up and Review's «خانه» pushed a second Home; `openTab` keeps one
+  Home root, and Home/Settings/Review moves carry `launchSingleTop`. (3) A locked tab tap now goes
+  to the paywall before the tab loads. The offer side: `accessKnown` (in `PaywallUiState`,
+  `HomeUiState`, `SettingsUiState`) waits for the stored record and the companion lookup — before
+  it, the LOCKED/ABSENT defaults made `CompanionOffer.isOffered` true for every learner; the
+  paywall's free card stands above the plans, closes itself when the grant unlocks the app, hands
+  back to Home only when the store confirms the purchase, and Home's card downloads directly
+  («دریافت از کافه بازار») with «مشاهدهٔ اشتراک» as the second choice. `myket` now declares
+  `EXTERNAL_COMPANION_OFFER = false` (Zaribar has no verified Myket listing; the link opens
+  Bazaar), and `PlayStoreLinkGateTest` holds the split. Pinned by: `AppNavigationTest` (tab stack,
+  Back on a locked paywall, no offer for a known subscriber), `ScreenSmokeTest` (the offer waits
+  for the record, a subscriber sees no offer on the paywall or Home, the paywall closes itself on
+  the companion grant), `PaywallViewModelTest` (access unknown until the record; an unconfirmed
+  purchase stays open with a message) and `HomeViewModelTest` (access unknown until the record).
+  Not covered: the Myket flavor itself is not built or driven here; whether a device's system
+  Back reaches the paywall's `BackHandler` is not observed on a phone.
+
 - **A dialogue's turn count is held to its level's band (dialogue-length pass).** Every lesson's
   conversation already matched the docs — A1 exactly four turns, A2–C2 five or six (1052 turns in
   192 lessons) — but `validateContent` and `DialogueContentTest` only refused a lesson below four,
@@ -403,7 +427,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1076 tests / 114 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1086 tests / 115 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
@@ -811,7 +835,7 @@
   `declaredValue`/`declarationIsConfigured` are asserted against the real source so a
   valid digest can never silently start failing the release build) + `PlayStoreLinkGateTest`
   (v15 N-4: the `EXTERNAL_COMPANION_OFFER` flag is declared by all three flavors, `googlePlay`
-  declares it `false` while `bazaar`/`myket` keep `true`, every offer surface and
+  and `myket` declare it `false` while `bazaar` keeps `true`, every offer surface and
   `CompanionApp.openDownloadPage` read it, and `docs/release.md` names it — so the Play build
   cannot link to Bazaar even if a surface forgets the flag, and the split cannot drift) + `DocCodeConsistencyTest`
   (v15 B-12: `docs/debt.md` states the production overlap floor the code actually grades with;

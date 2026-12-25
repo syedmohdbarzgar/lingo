@@ -6,15 +6,17 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Checklist v15 N-4: the free-route offer opens Cafe Bazaar from the `bazaar` and
- * `myket` builds, and is gated **out** of `googlePlay` (executed v65 — Play's
+ * Checklist v15 N-4: the free-route offer opens Cafe Bazaar from the `bazaar`
+ * build only. `googlePlay` gates it out (executed v65 — Play's
  * external-content-links program is US-only and needs enrollment, so a link to
- * another store is not something to leave to a policy read). This test is what
- * makes both halves provable:
+ * another store is not something to leave to a policy read), and `myket` gates it
+ * out too (Zaribar has no verified Myket listing, and the link opens Cafe Bazaar,
+ * not Myket). This test is what makes every half provable:
  *
  *  - every flavor declares the flag, so gating is one value, never a code change;
- *  - `googlePlay` declares it `false` and the other two `true`, so neither a
- *    forgotten revert nor a careless copy-paste can re-open the link in Play;
+ *  - `bazaar` declares it `true` and the other two `false`, so neither a
+ *    forgotten revert nor a careless copy-paste can re-open the link in a store
+ *    that must not carry it;
  *  - every surface that shows the offer or opens the store reads the flag, so a
  *    gated build cannot still link to Bazaar through a call site that ignores it;
  *  - `docs/release.md` names the flag, so the rule survives doc rewrites and
@@ -67,19 +69,20 @@ class PlayStoreLinkGateTest {
     }
 
     @Test
-    fun `the Play build gates the Bazaar offer out and the other stores keep it`() {
-        assertTrue(
-            "the googlePlay flavor must declare EXTERNAL_COMPANION_OFFER false — a Play build " +
-                "that shows the offer links to another store (N-4, executed v65)",
-            flavorBlock("googlePlay").contains("\"EXTERNAL_COMPANION_OFFER\", \"false\""),
-        )
-        for (store in listOf("bazaar", "myket")) {
+    fun `only the Bazaar build carries the companion offer`() {
+        for (store in listOf("googlePlay", "myket")) {
             assertTrue(
-                "the $store flavor must keep EXTERNAL_COMPANION_OFFER true — the free route is " +
-                    "that flavor's offer, and Bazaar's policy allows it",
-                flavorBlock(store).contains("\"EXTERNAL_COMPANION_OFFER\", \"true\""),
+                "the $store flavor must declare EXTERNAL_COMPANION_OFFER false — the offer opens " +
+                    "Cafe Bazaar, which a Play build may not link to (N-4, executed v65) and a " +
+                    "Myket build has no verified Zaribar listing for",
+                flavorBlock(store).contains("\"EXTERNAL_COMPANION_OFFER\", \"false\""),
             )
         }
+        assertTrue(
+            "the bazaar flavor must keep EXTERNAL_COMPANION_OFFER true — the free route is " +
+                "that flavor's offer, and Bazaar's policy allows it",
+            flavorBlock("bazaar").contains("\"EXTERNAL_COMPANION_OFFER\", \"true\""),
+        )
     }
 
     @Test

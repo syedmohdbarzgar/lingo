@@ -166,6 +166,10 @@ class ScreenSmokeTest {
         // N-3 at screen level: a Zaribar under an untrusted key must be told to
         // UPDATE it — the copy the ViewModel tests cannot see.
         compose.onNodeWithText("تأییدنشده", substring = true).assertIsDisplayed()
+        // The card's own action is the download it describes, and the subscription is
+        // the second choice rather than the only tap.
+        compose.onNodeWithText("به‌روزرسانی از کافه بازار").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("مشاهدهٔ اشتراک").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -689,13 +693,168 @@ class ScreenSmokeTest {
             }
         }
 
-        // The priced plans the store answered with…
+        // The free route (N-2) comes first, above the price, so it needs no scroll.
+        compose.onNodeWithText("دریافت زریبار از کافه بازار").assertIsDisplayed()
+        // …and the priced plans the store answered with follow it.
+        compose.onNodeWithText("اشتراک سالانه", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    /**
+     * The paywall's offer must wait for the access record: before it lands, the state's
+     * defaults (LOCKED / ABSENT) made `CompanionOffer.isOffered` true for every learner,
+     * so a subscriber saw the free-route card flash for a frame.
+     */
+    @Test
+    fun `the paywall's free-route offer waits for the access record`() {
+        val settings = FakeSettingsRepository().apply { trialGate = CompletableDeferred() }
+        val vm = PaywallViewModel(
+            billing = FakeBillingGateway(),
+            settingsRepository = settings,
+            companionStatus = MutableStateFlow(CompanionStatus.ABSENT),
+            refreshCompanion = { false },
+            refreshEntitlements = {},
+            accessTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                PaywallScreen(
+                    onClose = {},
+                    onLockedExit = {},
+                    onLockedSettings = {},
+                    onPurchased = {},
+                    vm = vm,
+                )
+            }
+        }
+
         compose.onNodeWithText("اشتراک سالانه", substring = true).assertIsDisplayed()
-        // …and the free route (N-2): the offer a locked learner cannot currently
-        // take without it, rendered below the price (hence the scroll).
-        compose.onNodeWithText("دریافت زریبار از کافه بازار")
-            .performScrollTo()
-            .assertIsDisplayed()
+        compose.onNodeWithText("دریافت زریبار از کافه بازار").assertDoesNotExist()
+
+        settings.trialGate!!.complete(Unit)
+        compose.waitForIdle()
+        compose.onNodeWithText("دریافت زریبار از کافه بازار").assertIsDisplayed()
+    }
+
+    /** A known subscription is never upsold the free route. */
+    @Test
+    fun `a subscriber sees no free-route offer on the paywall`() {
+        val vm = PaywallViewModel(
+            billing = FakeBillingGateway(),
+            settingsRepository = FakeSettingsRepository(
+                trial = TrialAndSubscription(0L, System.currentTimeMillis() + 86_400_000L, 0L, 0L, 0L),
+            ),
+            companionStatus = MutableStateFlow(CompanionStatus.ABSENT),
+            refreshCompanion = { false },
+            refreshEntitlements = {},
+            accessTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                PaywallScreen(
+                    onClose = {},
+                    onLockedExit = {},
+                    onLockedSettings = {},
+                    onPurchased = {},
+                    vm = vm,
+                )
+            }
+        }
+
+        compose.onNodeWithText("اشتراک شما فعال است", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("دریافت زریبار از کافه بازار").assertDoesNotExist()
+    }
+
+    /**
+     * After the companion is installed the learner returns from the store already unlocked:
+     * the paywall closes itself instead of waiting for ✕.
+     */
+    @Test
+    fun `the paywall closes itself when the companion install unlocks the app`() {
+        val companion = MutableStateFlow(CompanionStatus.ABSENT)
+        val vm = PaywallViewModel(
+            billing = FakeBillingGateway(),
+            settingsRepository = FakeSettingsRepository(),
+            companionStatus = companion,
+            refreshCompanion = { companion.value == CompanionStatus.TRUSTED },
+            refreshEntitlements = {},
+            accessTickMillis = 0,
+        )
+        var closed = 0
+
+        compose.setContent {
+            AppTheme {
+                PaywallScreen(
+                    onClose = { closed++ },
+                    onLockedExit = {},
+                    onLockedSettings = {},
+                    onPurchased = {},
+                    vm = vm,
+                )
+            }
+        }
+
+        compose.onNodeWithText("دریافت زریبار از کافه بازار").assertIsDisplayed()
+        assertEquals("the locked paywall is open", 0, closed)
+
+        companion.value = CompanionStatus.TRUSTED
+        compose.waitForIdle()
+        assertEquals("the grant closes the paywall itself", 1, closed)
+    }
+
+    /** A known subscriber gets no free-route card on Home either. */
+    @Test
+    fun `a subscriber gets no free-route card on Home`() {
+        val lessons = FakeLessonRepository()
+        val progress = FakeProgressRepository()
+        val reviews = FakeReviewRepository()
+        val knowledge = FakeKnowledgeRepository()
+        val companion = MutableStateFlow(CompanionStatus.ABSENT)
+        val planner = DefaultLearningPlanner()
+        val vm = HomeViewModel(
+            settingsRepository = FakeSettingsRepository(
+                trial = TrialAndSubscription(0L, System.currentTimeMillis() + 86_400_000L, 0L, 0L, 0L),
+            ),
+            lessonRepository = lessons,
+            conversationRepository = FakeConversationRepository(),
+            progressRepository = progress,
+            reviewRepository = reviews,
+            studyStats = progress.statsFlow,
+            planner = planner,
+            getTodayPlan = GetTodayPlanUseCase(
+                lessons, reviews, progress, FakeSettingsRepository(), planner, knowledge,
+                GetMissProfileUseCase(lessons, reviews),
+            ),
+            getFocusPlan = GetFocusPlanUseCase(knowledge, lessons),
+            getSkillProfiles = GetSkillProfilesUseCase(knowledge, progress, reviews),
+            companionStatus = companion,
+            refreshCompanion = { false },
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            contentFailure = MutableStateFlow(null),
+            seedContent = {},
+            rebuildDatabase = { true },
+            restartApp = { true },
+            accessTickMillis = 0,
+            dueTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                HomeScreen(
+                    vm = vm,
+                    onOpenLesson = {},
+                    onOpenSettings = {},
+                    onOpenReview = {},
+                    onOpenPaywall = {},
+                    onOpenConversation = { _ -> },
+                    onOpenFocus = { _, _ -> },
+                )
+            }
+        }
+
+        compose.onNodeWithText("آماده یادگیری امروز؟", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("دریافت از کافه بازار").assertDoesNotExist()
     }
 
     /**

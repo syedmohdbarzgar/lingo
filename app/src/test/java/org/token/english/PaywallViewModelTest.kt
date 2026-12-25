@@ -1,6 +1,7 @@
 package org.token.english
 
 import android.app.Activity
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,13 +46,14 @@ class PaywallViewModelTest {
     private class Harness(
         companion: CompanionStatus = CompanionStatus.ABSENT,
         val billing: FakeBillingGateway = FakeBillingGateway(),
+        val settings: FakeSettingsRepository = FakeSettingsRepository(),
     ) {
         val companionFlow = MutableStateFlow(companion)
         var entitlementRefreshes = 0
 
         fun build(): PaywallViewModel = PaywallViewModel(
             billing = billing,
-            settingsRepository = FakeSettingsRepository(),
+            settingsRepository = settings,
             companionStatus = companionFlow,
             refreshCompanion = { companionFlow.value == CompanionStatus.TRUSTED },
             refreshEntitlements = { entitlementRefreshes++ },
@@ -174,7 +176,12 @@ class PaywallViewModelTest {
 
     @Test
     fun `a successful purchase syncs store truth and can be consumed`() {
-        val h = Harness(billing = FakeBillingGateway(purchaseOutcome = PurchaseOutcome.Success))
+        val h = Harness(
+            billing = FakeBillingGateway(
+                purchaseOutcome = PurchaseOutcome.Success,
+                subscriptionActive = true,
+            ),
+        )
         val vm = h.build()
 
         vm.purchase(activity())
@@ -182,10 +189,47 @@ class PaywallViewModelTest {
         assertEquals(listOf(ProductIds.YEARLY), h.billing.purchased.map { it.productId })
         assertEquals("the store is re-read after a purchase", 1, h.billing.checkCalls)
         assertEquals("local entitlement is refreshed", 1, h.entitlementRefreshes)
-        assertTrue(vm.state.value.purchased)
+        assertTrue("the confirmed purchase closes the paywall", vm.state.value.purchased)
+        assertNull(vm.state.value.errorMessage)
 
         vm.consumePurchased()
         assertFalse("the sheet must not re-close on recompose", vm.state.value.purchased)
+    }
+
+    @Test
+    fun `a purchase the store has not confirmed yet stays on the paywall with a message`() {
+        // The store's answer closes the paywall, not the checkout returning: handing a
+        // learner back to a still-locked Home only sends them to the paywall again.
+        val h = Harness(
+            billing = FakeBillingGateway(
+                purchaseOutcome = PurchaseOutcome.Success,
+                subscriptionActive = false,
+            ),
+        )
+        val vm = h.build()
+
+        vm.purchase(activity())
+
+        assertEquals("the store was asked", 1, h.billing.checkCalls)
+        assertFalse("no close without a confirmed purchase", vm.state.value.purchased)
+        assertTrue(
+            "the message names the next step: ${vm.state.value.errorMessage}",
+            vm.state.value.errorMessage!!.contains("بازیابی خرید قبلی"),
+        )
+    }
+
+    @Test
+    fun `access is unknown until the stored record arrives`() {
+        // The defaults (LOCKED / ABSENT) must not be read as facts by the screen: before
+        // the record lands, the offer and the close action wait.
+        val settings = FakeSettingsRepository().apply { trialGate = CompletableDeferred() }
+        val vm = Harness(settings = settings).build()
+
+        assertFalse("no record yet, so access is not known", vm.state.value.accessKnown)
+        assertEquals("and the default reads LOCKED meanwhile", AccessLevel.LOCKED, vm.state.value.access)
+
+        settings.trialGate!!.complete(Unit)
+        assertTrue("the record has landed", vm.state.value.accessKnown)
     }
 
     @Test

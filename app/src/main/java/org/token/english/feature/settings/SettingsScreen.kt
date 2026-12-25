@@ -933,7 +933,7 @@ private fun SubscriptionCard(
             // The screen a learner opens to check their subscription is also where
             // the free route belongs (checklist N-2) — but only while it can be
             // taken: a device that already holds the grant gets no button back.
-            if (CompanionOffer.isOffered(
+            if (state.accessKnown && CompanionOffer.isOffered(
                     state.companionStatus,
                     state.access,
                     state.accessReason,

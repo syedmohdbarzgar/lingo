@@ -71,9 +71,10 @@ object CompanionApp {
      * the store installed). Never throws — a failed launch is not user-visible
      * beyond nothing happening.
      *
-     * Shown from the `bazaar` and `myket` builds; gated out of `googlePlay` (N-4,
-     * executed v65), because a Play build that opens another store's page is
-     * steering under Google's payments policy. The
+     * Shown from the `bazaar` build only; gated out of `googlePlay` (N-4, executed
+     * v65), because a Play build that opens another store's page is steering under
+     * Google's payments policy, and out of `myket` because Zaribar has no verified
+     * Myket listing (docs/debt.md) and the link opens Cafe Bazaar, not Myket. The
      * [BuildConfig.EXTERNAL_COMPANION_OFFER] gate lives here as well as on every
      * screen, so no caller — present or future — can route around the flavor
      * decision by invoking this directly.

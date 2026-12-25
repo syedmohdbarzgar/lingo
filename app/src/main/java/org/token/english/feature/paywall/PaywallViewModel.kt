@@ -40,6 +40,12 @@ data class PaywallUiState(
     val accessReason: AccessReason = AccessReason.NONE,
     /** What the companion lookup found — only TRUSTED earns the free grant (N-3). */
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
+    /**
+     * True once the stored subscription record and the companion lookup have been folded in.
+     * Before that, [access] (LOCKED) and [companionStatus] (ABSENT) are defaults, not facts —
+     * the screen must not decide the offer or the close action from them.
+     */
+    val accessKnown: Boolean = false,
 )
 
 /**
@@ -104,6 +110,7 @@ class PaywallViewModel(
                 access = entitlement.level,
                 accessReason = entitlement.reason,
                 companionStatus = companion,
+                accessKnown = true,
             )
         }
     }
@@ -164,9 +171,20 @@ class PaywallViewModel(
             ) {
                 PurchaseOutcome.Success -> {
                     // Sync store truth into local entitlement (also updates the gating flow).
-                    runCatchingCancellable { billing.checkSubscription() }
+                    // The store's answer is the one that closes the paywall: a purchase the
+                    // store has not recorded yet would otherwise hand the learner back to a
+                    // still-locked Home, which sends them to the paywall again.
+                    val active = runCatchingCancellable { billing.checkSubscription() }
+                        .getOrDefault(false)
                     refreshEntitlements()
-                    _state.update { it.copy(isPurchasing = false, purchased = true) }
+                    _state.update {
+                        it.copy(
+                            isPurchasing = false,
+                            purchased = active,
+                            errorMessage = if (active) null else
+                                "پرداخت ثبت شد ولی هنوز تأیید نشده؛ چند لحظه بعد «بازیابی خرید قبلی» را بزنید.",
+                        )
+                    }
                 }
 
                 PurchaseOutcome.Cancelled ->

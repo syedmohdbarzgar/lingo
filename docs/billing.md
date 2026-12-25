@@ -47,26 +47,36 @@ Rules:
   three-way `CompanionStatus` (N-3): a device holding a Zaribar signed by an **untrusted** key is
   told to *update* it from the store — never granted, and never told to install what it already
   has.
-- **Store policy on the Bazaar link (N-4, checked Oct 2026, executed v65).** The offer opens Cafe
-  Bazaar from the `bazaar` and `myket` builds; the `googlePlay` flavor declares
-  `EXTERNAL_COMPANION_OFFER = false`, so it shows no offer and builds no store intent. Google Play:
+- **Store policy on the Bazaar link (N-4, checked Oct 2026, executed v65; narrowed in the
+  navigation pass).** The offer opens Cafe Bazaar from the `bazaar` build only; `googlePlay` and
+  `myket` declare `EXTERNAL_COMPANION_OFFER = false`, so they show no offer and build no store
+  intent. Google Play:
   for US users, linking out to another store's app download is allowed under the
   external-content-links program (enrollment, US-only links, destination disclosure —
   support.google.com/googleplay/android-developer/answer/16470497); outside the US no blanket
   permission is established, so a `googlePlay` build must not ship the offer until that program is
   met — the switch is the flavor's `EXTERNAL_COMPANION_OFFER` build flag (wired through
   `CompanionOffer.isOffered(storeLinkAllowed = …)` and `CompanionApp.openDownloadPage`, proved by
-  `PlayStoreLinkGateTest`; checklist v15 N-4). Myket: no published rule was found that prohibits pointing at a
-  competitor store (its clause 6.9 concerns paid-service payment routing) — keep the offer, and
-  get written confirmation before a Myket release if the risk matters. **Decision (v14,
-  user-confirmed; actioned v65):** the offer stays in the two Iranian-store flavors and is gated
-  out of `googlePlay`. Turning it back on for Play is a policy decision — enroll in that program
-  first, and [`release.md`](release.md) carries the reasoning.
+  `PlayStoreLinkGateTest`; checklist v15 N-4). Myket: no published rule prohibits pointing at a
+  competitor store (its clause 6.9 concerns paid-service payment routing), but the link opens
+  **Cafe Bazaar** and Zaribar has no verified Myket listing ([`debt.md`](debt.md)), so a Myket
+  learner would be sent to Bazaar or the browser — the offer is off there until Zaribar has a
+  Myket page of its own. The grant itself still follows the package on any install. **Decision
+  (v14, user-confirmed; actioned v65):** the offer belongs to the Bazaar flavor only. Turning it
+  back on for Play is a policy decision — enroll in that program first, and
+  [`release.md`](release.md) carries the reasoning.
 - Gating: `AppNavGraph` redirects any non-exempt route to `Routes.PAYWALL` when LOCKED;
-  exempt routes are onboarding/placement/settings. Home carries one small free-route card
-  (shown only while `CompanionOffer.isOffered`, so a paying learner never sees it) and — when the
-  companion grant is active — a "subscription is free" banner **without** a store link. There is
-  no trial countdown anywhere: the countdown UI went with the trial.
+  exempt routes are onboarding/placement/settings. The shell's moves live in `AppNavigation`: the
+  redirect pops the locked screen off the stack (so Back on the paywall cannot land on it and be
+  sent straight back), and a `BackHandler` on a locked paywall is the same act as ✕. Bottom-bar
+  tabs keep one Home root (`popUpTo(HOME)` with `saveState`/`restoreState`), and a locked tab tap
+  goes to the paywall before the tab's ViewModel loads. Home carries one small free-route card —
+  shown only while `CompanionOffer.isOffered` and the access record is known (`accessKnown`), so a
+  paying learner never sees it — whose primary button opens the companion's store page directly
+  («دریافت از کافه بازار»), with «مشاهدهٔ اشتراک» as the second choice. The paywall's free card
+  stands above the plans, and the paywall closes itself when the companion grant unlocks the app.
+  When the companion grant is active, a "subscription is free" banner appears **without** a store
+  link. There is no trial countdown anywhere: the countdown UI went with the trial.
 - The paywall's small print is **storefront-aware** (P3 honesty pass): only Bazaar/Play
   promise auto-renewal and cancellation; Myket says what it actually is — a fixed-length
   consumable with no auto-renew and nothing to cancel. `PaywallUiState.storefront` (from

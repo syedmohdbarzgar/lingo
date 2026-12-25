@@ -78,6 +78,12 @@ data class HomeUiState(
     /** What the companion lookup found — only TRUSTED earns the free grant (N-3). */
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
     /**
+     * True once the stored subscription record and the companion lookup have been folded in.
+     * Before that, [access] (LOCKED) and [companionStatus] (ABSENT) are defaults, not facts —
+     * the free-route card must not flash for a subscriber or a granted install.
+     */
+    val accessKnown: Boolean = false,
+    /**
      * Where the offline bundle stands. [ContentStatus.FAILED] is shown, never
      * swallowed: the lessons are local, so an empty Home must say why it is empty.
      */
@@ -168,6 +174,7 @@ class HomeViewModel(
     private var access: AccessLevel = AccessLevel.LOCKED
     private var accessReason: AccessReason = AccessReason.NONE
     private var companion: CompanionStatus = CompanionStatus.ABSENT
+    private var accessKnown = false
     private var trialAndSubscription: TrialAndSubscription? = null
 
     private var content: ContentStatus = ContentStatus.READY
@@ -366,6 +373,7 @@ class HomeViewModel(
         )
         access = entitlement.level
         accessReason = entitlement.reason
+        accessKnown = true
         rebuild()
     }
 
@@ -413,6 +421,7 @@ class HomeViewModel(
             access = access,
             accessReason = accessReason,
             companionStatus = companion,
+            accessKnown = accessKnown,
             levelComplete = levelComplete,
             nextLevel = nextLevel,
             dialogueDue = dialogueDue,

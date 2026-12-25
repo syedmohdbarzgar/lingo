@@ -84,6 +84,12 @@ class FakeSettingsRepository(
      */
     var settingsGate: CompletableDeferred<Unit>? = null
 
+    /**
+     * Set to hold the subscription record until the test releases it — the only way to
+     * see the "access not known yet" state, because the real record answers at once.
+     */
+    var trialGate: CompletableDeferred<Unit>? = null
+
     override val settings: Flow<AppSettings>
         get() = failSettingsWith?.let { error ->
             flow { throw error }
@@ -93,7 +99,13 @@ class FakeSettingsRepository(
                 emitAll(settingsFlow)
             }
         } ?: settingsFlow
-    override fun observeTrialAndSubscription(): Flow<TrialAndSubscription> = trialFlow
+    override fun observeTrialAndSubscription(): Flow<TrialAndSubscription> =
+        trialGate?.let { gate ->
+            flow {
+                gate.await()
+                emitAll(trialFlow)
+            }
+        } ?: trialFlow
 
     override suspend fun completeFirstLaunch() {
         settingsFlow.value = settingsFlow.value.copy(isFirstLaunch = false)

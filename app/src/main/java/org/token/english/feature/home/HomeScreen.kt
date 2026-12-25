@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.token.english.core.billing.CompanionApp
 import org.token.english.core.billing.StorePage
 import org.token.english.core.common.ContentStatus
 import org.token.english.core.common.persianMeasure
@@ -56,6 +57,7 @@ import org.token.english.core.designsystem.component.EnglishText
 import org.token.english.core.designsystem.component.LevelHeroCard
 import org.token.english.core.designsystem.component.PrimaryButton
 import org.token.english.core.designsystem.component.ProgressRing
+import org.token.english.core.designsystem.component.SecondaryButton
 import org.token.english.core.designsystem.component.SectionHeader
 import org.token.english.core.designsystem.component.StaggeredReveal
 import org.token.english.core.designsystem.component.rememberPageReveal
@@ -394,6 +396,9 @@ private fun CompanionFreeBanner(state: HomeUiState) {
  */
 @Composable
 private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) {
+    // Not before the stored record lands: the defaults (LOCKED / ABSENT) would show the
+    // offer to a subscriber or a granted install for a frame.
+    if (!state.accessKnown) return
     val offered = org.token.english.core.billing.CompanionOffer.isOffered(
         companionStatus = state.companionStatus,
         access = state.access,
@@ -404,30 +409,37 @@ private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) 
     // Installed but untrusted (N-3): the build on the device is not one we can
     // grant for — say "update", never "install it again".
     val untrusted = state.companionStatus == org.token.english.core.billing.CompanionStatus.UNTRUSTED
+    val context = LocalContext.current
 
-    AppCard(onClick = onOpenPaywall) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                Text(
-                    text = if (untrusted) "نسخهٔ «زریبار» تأییدنشده است" else "راه رایگان: «زریبار»",
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                Text(
-                    text = if (untrusted) {
-                        "«زریبار» روی این دستگاه هست اما نسخه‌اش تأیید نمی‌شود؛ آن را از کافه " +
-                            "بازار به‌روزرسانی کنید تا همهٔ درس‌ها رایگان شود."
-                    } else {
-                        "با نصب «زریبار» از کافه بازار، همهٔ درس‌ها روی این دستگاه رایگان می‌شود."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            PrimaryButton(text = "اشتراک", onClick = onOpenPaywall)
+    // The card's own action is the free route it describes: one tap opens the companion's
+    // store page. The subscription stays a second, honest choice for a learner who would
+    // rather pay than install another app.
+    AppCard {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+            Text(
+                text = if (untrusted) "نسخهٔ «زریبار» تأییدنشده است" else "راه رایگان: «زریبار»",
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = if (untrusted) {
+                    "«زریبار» روی این دستگاه هست اما نسخه‌اش تأیید نمی‌شود؛ آن را از کافه " +
+                        "بازار به‌روزرسانی کنید تا همهٔ درس‌ها رایگان شود."
+                } else {
+                    "با نصب «زریبار» از کافه بازار، همهٔ درس‌ها روی این دستگاه رایگان می‌شود."
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            PrimaryButton(
+                text = if (untrusted) "به‌روزرسانی از کافه بازار" else "دریافت از کافه بازار",
+                onClick = { CompanionApp.openDownloadPage(context) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SecondaryButton(
+                text = "مشاهدهٔ اشتراک",
+                onClick = onOpenPaywall,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
