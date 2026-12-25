@@ -2,9 +2,13 @@ package org.token.english
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -319,6 +323,81 @@ class ScreenSmokeTest {
 
         vm.onEvent(LessonEvent.StartExercises)
         compose.onNodeWithText("Choose", substring = true).assertIsDisplayed()
+    }
+
+    /**
+     * The writing step shows its criteria before the learner types (a word floor, a
+     * sentence floor, the required structures), and a miss names the criterion left
+     * open instead of only showing the exemplar. The grader is shape-only, so what the
+     * screen says is exactly what it checked.
+     */
+    @Test
+    fun `a writing exercise lists its criteria and names the missed one`() {
+        val lessonId = "a1.test.lesson-01"
+        val exemplar = "The order has not been delivered yet. I have contacted support twice. " +
+            "I would like a full refund."
+        val lessonRepo = FakeLessonRepository(lessons = listOf(Lesson(lessonId, LearningLevel.A1, "t", "ت", "topic", 5, 1)))
+            .apply {
+                exercises[lessonId] = listOf(
+                    Exercise.Writing(
+                        id = "$lessonId.ex.01",
+                        lessonId = lessonId,
+                        prompt = "یک شکایت رسمی کوتاه بنویس",
+                        mustUse = listOf("has not been", "refund"),
+                        minWords = 14,
+                        minSentences = 3,
+                        accepted = listOf(exemplar),
+                        skill = Skill.WRITING,
+                    ),
+                )
+            }
+        val progress = FakeProgressRepository()
+        val knowledge = FakeKnowledgeRepository()
+        val vm = LessonViewModel(
+            lessonId = lessonId,
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            seedContent = { true },
+            lessonRepository = lessonRepo,
+            progressRepository = progress,
+            submitExercise = SubmitExerciseUseCase(progress, knowledge),
+            completeLesson = CompleteLessonUseCase(lessonRepo, progress),
+            audioPlayer = FakeAudioPlayer(),
+            speaker = RecordingSpeaker(),
+            voiceNote = FakeVoiceNote(),
+            speechState = FakeSpeech().state,
+            startRecognition = {},
+            stopRecognition = {},
+            isAppInForeground = { true },
+            getFocusPlan = GetFocusPlanUseCase(knowledge, lessonRepo),
+            profileEngine = DefaultMasteryProfileEngine(),
+            selector = AdaptiveExerciseSelector(),
+            focusItemId = null,
+        )
+
+        compose.setContent {
+            AppTheme {
+                LessonScreen(lessonId = lessonId, onExit = {}, vm = vm)
+            }
+        }
+
+        vm.onEvent(LessonEvent.StartExercises)
+        compose.waitForIdle()
+        // The criteria stand in front of the field, before anything is typed.
+        compose.onNodeWithText("حداقل 14 واژه و 3 جمله").assertIsDisplayed()
+        compose.onNodeWithText("has not been", substring = true).assertIsDisplayed()
+
+        // Too short and without either structure: the feedback names the word floor and
+        // the unused structures, and stays silent about the sentence floor it did meet.
+        compose.onNode(hasSetTextAction()).performTextInput("The parcel is late. I wrote twice. Nobody answered me.")
+        compose.waitForIdle()
+        // Submit through the ViewModel so the click does not depend on the button's offset
+        // in the long scrolling page; the rendering under test is the feedback block.
+        vm.onEvent(LessonEvent.Submit)
+        compose.waitForIdle()
+        compose.onNodeWithText("10 از 14 واژه", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithText("ساختار استفاده نشده", substring = true).onFirst()
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("کف جمله", substring = true).assertDoesNotExist()
     }
 
     /**

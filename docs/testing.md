@@ -187,7 +187,9 @@
   seven questions before and after `Start`, so the list cannot under-promise. What is not covered: the screen's two strings themselves (the JVM suite has no Compose
   assertion here), so the wording is held by review, the arithmetic by the tests.
 - **A written text's miss names the criterion it left open (writing-report pass)** is pinned in
-  `WritingExerciseTest` (four cases). The rule: `AnswerChecker.writingReport` returns the same check
+  `WritingExerciseTest` (four cases) and `ScreenSmokeTest` (one case: the prompt lists the criteria,
+  and a short text without its structures shows the word floor and the unused-structure lines while
+  the sentence floor it met stays out). The rule: `AnswerChecker.writingReport` returns the same check
   as `writingMatches`, criterion by criterion — word count against `minWords`, sentence count against
   `minSentences`, and the anchors that do not appear — and `ExercisePrompt` now lists the word floor
   and the required structures before the learner types. After a miss, `WritingCriteria` names each
@@ -392,7 +394,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1073 tests / 114 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1074 tests / 114 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
