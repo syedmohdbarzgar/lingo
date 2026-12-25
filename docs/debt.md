@@ -299,6 +299,22 @@
   happens in the store and cannot be observed offline, so it is neither granted nor renewed: access
   is strictly bounded by the last reconciled expiry (`SubscriptionRecoveryTest` pins that a revoked
   purchase loses access once that mirror runs out). A server would be needed to revoke on demand.
+- **A Bazaar checkout interrupted by rotation is not proven either way.** `PlatformBillingGateway`
+  hands Poolakey the Activity's `ActivityResultRegistry` and keeps its continuation in the gateway
+  (`purchaseInFlight`). If the Activity is recreated mid-checkout (rotation, theme change) the old
+  registry is gone and the callback may never arrive — the next `purchase()` then answers «a
+  purchase is already in progress» until the process restarts (cancelling the paywall does reset
+  the flag through coroutine cancellation). Needs a manual device check (start checkout, rotate,
+  finish), then either a fix or a recorded answer; no device run yet.
+- **Wall-clock time is trusted for the local mirrors.** The Myket expiry, the streak day key and
+  the subscription grace read `System.currentTimeMillis()` / the default `Calendar`, so moving the
+  phone clock moves them. The removed trial recorded an `elapsedRealtime` checkpoint against
+  exactly that, and nothing does now. Accepted for Myket (see the bullet above); if clock
+  tampering matters, the mitigation is the same paired checkpoint, not a server.
+- **The daily reminder is scheduled in-process and inexact.** `EnglishApp` re-applies it only when
+  `dailyReminderEnabled` / `dailyReminderHour` actually change (`distinctUntilChanged`), not on
+  every settings write; the alarm is still inexact and Doze/MIUI may delay or drop it. There is no
+  «test reminder» button or battery-whitelist guide yet.
 - `bazaarRsaKey` unset → Poolakey verification disabled; the build falls back to
   `SecurityCheck.Disable`. Set it in `keystore.properties` before publishing to Bazaar (the
   Bazaar release tasks already refuse to assemble without it — same gate as the companion digest).

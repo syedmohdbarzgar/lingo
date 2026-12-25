@@ -6,6 +6,16 @@ import kotlinx.coroutines.flow.Flow
 /** The marketplace this binary ships to (one per product flavor). */
 enum class Storefront { BAZAAR, MYKET, GOOGLE_PLAY }
 
+/**
+ * How long one store call may wait before the gateway treats the store as unreachable.
+ *
+ * The marketplace billing services bind over IPC and can hang without answering (MIUI is
+ * known to do it). Every call used to be an unbounded `suspendCancellableCoroutine`, so a
+ * hung store left the paywall on its loading state forever. Checkout itself
+ * ([BillingGateway.purchase]) is NOT under this timeout: the learner may take minutes.
+ */
+const val STORE_CALL_TIMEOUT_MS = 15_000L
+
 data class SubscriptionPlan(
     val productId: String,
     val titleFa: String,

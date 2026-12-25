@@ -12,10 +12,12 @@ import ir.cafebazaar.poolakey.entity.PurchaseState
 import ir.cafebazaar.poolakey.request.PurchaseRequest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import org.token.english.BuildConfig
 import org.token.english.core.billing.BillingGateway
 import org.token.english.core.billing.ProductIds
 import org.token.english.core.billing.PurchaseOutcome
+import org.token.english.core.billing.STORE_CALL_TIMEOUT_MS
 import org.token.english.core.billing.Storefront
 import org.token.english.core.billing.SubscriptionMath
 import org.token.english.core.billing.SubscriptionPlan
@@ -33,6 +35,8 @@ import kotlin.coroutines.resume
  * - The local mirror tracks the store's real renewal boundary (purchase time
  *   rolled forward in calendar months) and is only rewritten when Bazaar
  *   actually answers — an unreachable store never zeroes an offline learner (P3).
+ * - Every store call except checkout itself is bounded by [STORE_CALL_TIMEOUT_MS];
+ *   checkout stays open for as long as the learner needs it.
  */
 class PlatformBillingGateway(
     context: Context,
@@ -65,35 +69,41 @@ class PlatformBillingGateway(
     override suspend fun initialize(): Boolean {
         if (connected) return true
         val p = ensurePayment()
-        return suspendCancellableCoroutine { cont ->
-            p.connect {
-                connectionSucceed {
-                    connected = true
-                    if (cont.isActive) cont.resume(true)
-                }
-                connectionFailed {
-                    if (cont.isActive) cont.resume(false)
-                }
-                disconnected {
-                    connected = false
+        // Bounded: a Bazaar service that binds and never answers reads as unreachable
+        // instead of holding the paywall on its spinner (see STORE_CALL_TIMEOUT_MS).
+        return withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
+            suspendCancellableCoroutine { cont ->
+                p.connect {
+                    connectionSucceed {
+                        connected = true
+                        if (cont.isActive) cont.resume(true)
+                    }
+                    connectionFailed {
+                        if (cont.isActive) cont.resume(false)
+                    }
+                    disconnected {
+                        connected = false
+                    }
                 }
             }
-        }
+        } ?: false
     }
 
     override suspend fun fetchPlans(): List<SubscriptionPlan> {
         if (!connected) initialize()
         val p = payment ?: return emptyList()
-        val prices = suspendCancellableCoroutine<Map<String, String>> { cont ->
-            p.getSubscriptionSkuDetails(listOf(ProductIds.MONTHLY, ProductIds.YEARLY)) {
-                getSkuDetailsSucceed { list ->
-                    if (cont.isActive) cont.resume(list.associate { it.sku to it.price })
-                }
-                getSkuDetailsFailed {
-                    if (cont.isActive) cont.resume(emptyMap())
+        val prices = withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
+            suspendCancellableCoroutine<Map<String, String>> { cont ->
+                p.getSubscriptionSkuDetails(listOf(ProductIds.MONTHLY, ProductIds.YEARLY)) {
+                    getSkuDetailsSucceed { list ->
+                        if (cont.isActive) cont.resume(list.associate { it.sku to it.price })
+                    }
+                    getSkuDetailsFailed {
+                        if (cont.isActive) cont.resume(emptyMap())
+                    }
                 }
             }
-        }
+        } ?: throw IllegalStateException("فروشگاه به موقع پاسخ نداد")
         priceById = prices
         return listOf(ProductIds.MONTHLY, ProductIds.YEARLY).mapNotNull { id ->
             ProductIds.planFor(id, prices[id].orEmpty())
@@ -150,13 +160,15 @@ class PlatformBillingGateway(
             return subscriptionUntil() > System.currentTimeMillis()
         }
         val p = payment ?: return subscriptionUntil() > System.currentTimeMillis()
-        val result = suspendCancellableCoroutine<Result<List<PurchaseInfo>>> { cont ->
-            p.getSubscribedProducts {
-                querySucceed { products -> if (cont.isActive) cont.resume(Result.success(products)) }
-                queryFailed { throwable -> if (cont.isActive) cont.resume(Result.failure(throwable)) }
+        val result = withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
+            suspendCancellableCoroutine<Result<List<PurchaseInfo>>> { cont ->
+                p.getSubscribedProducts {
+                    querySucceed { products -> if (cont.isActive) cont.resume(Result.success(products)) }
+                    queryFailed { throwable -> if (cont.isActive) cont.resume(Result.failure(throwable)) }
+                }
             }
         }
-        val products = result.getOrNull()
+        val products = result?.getOrNull()
         if (products == null) {
             // Query failed — a network/store problem is not "no subscription".
             return subscriptionUntil() > System.currentTimeMillis()

@@ -15,9 +15,11 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import org.token.english.core.billing.BillingGateway
 import org.token.english.core.billing.ProductIds
 import org.token.english.core.billing.PurchaseOutcome
+import org.token.english.core.billing.STORE_CALL_TIMEOUT_MS
 import org.token.english.core.billing.Storefront
 import org.token.english.core.billing.SubscriptionMath
 import org.token.english.core.billing.SubscriptionPlan
@@ -31,6 +33,7 @@ import kotlin.coroutines.resume
  * renewal boundary (purchase time rolled forward in calendar months, see
  * [SubscriptionMath]) and is only rewritten when the store actually answers —
  * an unreachable store never zeroes an offline learner's entitlement (P3).
+ * Every store call except checkout itself is bounded by [STORE_CALL_TIMEOUT_MS].
  */
 class PlatformBillingGateway(
     context: Context,
@@ -74,17 +77,21 @@ class PlatformBillingGateway(
             .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
             .build()
             .also { client = it }
-        return suspendCancellableCoroutine { cont ->
-            created.startConnection(object : BillingClientStateListener {
-                override fun onBillingSetupFinished(result: BillingResult) {
-                    if (cont.isActive) cont.resume(result.responseCode == BillingClient.BillingResponseCode.OK)
-                }
+        // Bounded like every other store call (see STORE_CALL_TIMEOUT_MS): a service that
+        // never answers reads as unreachable instead of holding the paywall spinner.
+        return withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
+            suspendCancellableCoroutine { cont ->
+                created.startConnection(object : BillingClientStateListener {
+                    override fun onBillingSetupFinished(result: BillingResult) {
+                        if (cont.isActive) cont.resume(result.responseCode == BillingClient.BillingResponseCode.OK)
+                    }
 
-                override fun onBillingServiceDisconnected() {
-                    if (cont.isActive) cont.resume(false)
-                }
-            })
-        }
+                    override fun onBillingServiceDisconnected() {
+                        if (cont.isActive) cont.resume(false)
+                    }
+                })
+            }
+        } ?: false
     }
 
     override suspend fun fetchPlans(): List<SubscriptionPlan> {
@@ -103,11 +110,13 @@ class PlatformBillingGateway(
                 },
             )
             .build()
-        val list = suspendCancellableCoroutine<List<ProductDetails>> { cont ->
-            c.queryProductDetailsAsync(params) { _, result ->
-                if (cont.isActive) cont.resume(result.productDetailsList)
+        val list = withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
+            suspendCancellableCoroutine<List<ProductDetails>> { cont ->
+                c.queryProductDetailsAsync(params) { _, result ->
+                    if (cont.isActive) cont.resume(result.productDetailsList)
+                }
             }
-        }
+        } ?: throw IllegalStateException("فروشگاه به موقع پاسخ نداد")
         detailsById = list.associateBy { it.productId }
         return detailsById.mapNotNull { (id, details) -> planOf(id, details) }
     }
@@ -175,12 +184,14 @@ class PlatformBillingGateway(
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.SUBS)
             .build()
-        val (responseCode, purchases) =
+        val result = withTimeoutOrNull(STORE_CALL_TIMEOUT_MS) {
             suspendCancellableCoroutine<Pair<Int, List<Purchase>>> { cont ->
                 c.queryPurchasesAsync(params) { result, list ->
                     if (cont.isActive) cont.resume(result.responseCode to list)
                 }
             }
+        } ?: return subscriptionUntil() > System.currentTimeMillis()
+        val (responseCode, purchases) = result
         if (responseCode != BillingClient.BillingResponseCode.OK) {
             // Network/service problem is not "no subscription": local mirror stays.
             return subscriptionUntil() > System.currentTimeMillis()

@@ -1,12 +1,20 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+# Project R8 keep rules. AGP combines every file in src/main/keepRules; the default
+# Android rules come built in. The release build enables R8
+# (app/build.gradle.kts `optimization { enable = true }`).
 #
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# Vosk, JNA (the native bridge Vosk uses) and ONNX Runtime (the Kitten voice) find
+# their classes by name from JNI and by reflection. Shrinking or renaming them fails
+# at runtime with UnsatisfiedLinkError / ClassNotFoundException — a release-only
+# crash no debug build can show. Keep them whole: they are small next to their .so
+# files, and a debug APK does not run R8, so this file is the only guard.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# JNA — com.sun.jna.Native loads libraries and maps interfaces reflectively.
+-keep class com.sun.jna.** { *; }
+-keepclassmembers class * extends com.sun.jna.** { public *; }
+-dontwarn com.sun.jna.**
+
+# Vosk — org.vosk.Model / Recognizer / LibVosk register native methods and callbacks.
+-keep class org.vosk.** { *; }
+
+# ONNX Runtime — OrtSession / OnnxTensor / OnnxValue are built from JNI and reflection.
+-keep class ai.onnxruntime.** { *; }

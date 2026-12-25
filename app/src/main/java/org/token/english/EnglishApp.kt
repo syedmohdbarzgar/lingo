@@ -6,6 +6,8 @@ import android.os.Bundle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.token.english.core.audio.SpeechBus
 import org.token.english.core.audio.VoskLifecycle
@@ -115,14 +117,20 @@ class EnglishApp : Application() {
                 // or uninstall one while the app is closed (then the stored name resolves to the
                 // device default and the player is told so instead of failing to bind).
                 container.applyTtsEngine(it.ttsEngine)
-                if (it.dailyReminderEnabled) {
-                    // Scheduled on every settings emission, so a changed hour reaches
-                    // the alarm: setInexactRepeating replaces the pending intent.
-                    DailyReminder.schedule(this@EnglishApp, it.dailyReminderHour)
-                } else {
-                    DailyReminder.cancel(this@EnglishApp)
-                }
             }
+        }
+        appScope.launch {
+            // Only a change of the reminder itself reschedules the alarm: this used to sit
+            // in the settings collector above, so toggling sound or moving the pace replaced
+            // the PendingIntent too. It is also applied on the first emission, which is what
+            // post-reboot re-application has always relied on.
+            container.settingsRepository.settings
+                .map { it.dailyReminderEnabled to it.dailyReminderHour }
+                .distinctUntilChanged()
+                .collect { (enabled, hour) ->
+                    if (enabled) DailyReminder.schedule(this@EnglishApp, hour)
+                    else DailyReminder.cancel(this@EnglishApp)
+                }
         }
         // Store subscription check (payment is the only online surface).
         appScope.launch {

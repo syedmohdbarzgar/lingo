@@ -23,6 +23,26 @@
   name per run; the assertion and the repair half are untouched. Measured after the change: full
   suite green.
 
+- **Release-only guards and store timeouts (release-guards pass).** Three things no debug build can
+  show, pinned by the new `ReleaseKeepRulesTest` (three cases). (1) `src/main/keepRules/rules.keep`
+  was still the stock Android Studio template while the release enables R8: Vosk, JNA and ONNX
+  Runtime load their classes by name from JNI, so the file now keeps `com.sun.jna.**`,
+  `org.vosk.**` and `ai.onnxruntime.**` whole. (2) Every store call except checkout is bounded by
+  `STORE_CALL_TIMEOUT_MS` (15 s) in all three flavor gateways — `initialize`, `fetchPlans` and
+  `checkSubscription` — because a store service that binds and never answers left the paywall on
+  its spinner forever; a timeout reads as unreachable (`initialize` false, `fetchPlans`
+  «فروشگاه به موقع پاسخ نداد», `checkSubscription` keeps the local mirror); `purchase()` stays
+  unbounded. (3) The Myket gateway no longer consumes owned purchases before checkout — that
+  deleted a running period's only reinstall-proof receipt even when checkout was cancelled; now
+  only an **expired** receipt is consumed, and only after a successful purchase. Checked against
+  the Myket AAR with `javap`: `IabHelper` 1.19 has no `handleActivityResult` (checkout returns
+  through the SDK's own `ProxyBillingActivity` / `IABReceiver`), so `MainActivity` gains no
+  override. Also `EnglishApp` now reschedules the daily reminder only when its own flag/hour
+  change (`distinctUntilChanged`) instead of on every settings write. Not covered here: the
+  unsigned release APK is packaged but **not installed or run on a device** (a speaking take and
+  one Kitten voice are the checks that prove the keep rules), no real Myket purchase yet,
+  rotation during a Bazaar checkout is unproven, and wall-clock tampering is still accepted.
+
 - **The shell's back stack and the offer's states (navigation pass).** Three faults in `AppNavGraph`
   and the paywall, pinned on a real `NavHostController` by the new `AppNavigationTest` (three cases)
   and on the screens by `ScreenSmokeTest` (four new cases) — the shell's moves now live in
@@ -427,7 +447,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1086 tests / 115 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1089 tests / 116 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
@@ -837,7 +857,10 @@
   (v15 N-4: the `EXTERNAL_COMPANION_OFFER` flag is declared by all three flavors, `googlePlay`
   and `myket` declare it `false` while `bazaar` keeps `true`, every offer surface and
   `CompanionApp.openDownloadPage` read it, and `docs/release.md` names it — so the Play build
-  cannot link to Bazaar even if a surface forgets the flag, and the split cannot drift) + `DocCodeConsistencyTest`
+  cannot link to Bazaar even if a surface forgets the flag, and the split cannot drift) +
+  `ReleaseKeepRulesTest` (three cases: the R8 keep rules name JNA/Vosk/ONNX and the template is
+  gone, every flavor gateway bounds its store calls with `STORE_CALL_TIMEOUT_MS`, and the Myket
+  gateway has no pre-checkout consume) + `DocCodeConsistencyTest`
   (v15 B-12: `docs/debt.md` states the production overlap floor the code actually grades with;
   the doc had drifted to "60%" while the constant said 0.5 — plus, since v65, the Room schema
   number quoted in README and the bundle counts quoted in README *and* both listing languages,

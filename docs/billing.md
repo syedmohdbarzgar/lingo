@@ -12,7 +12,7 @@ below. Each release build targets one market and embeds only that market's billi
 | Flavor | Store | SDK (verified via javap/docs Oct 2026) | Notes |
 |---|---|---|---|
 | `bazaar` | کافه بازار | `com.github.cafebazaar.Poolakey:poolakey:2.2.0` | Real subscriptions (`subscribeProduct`). Local RSA key via `keystore.properties` → `bazaarRsaKey`; falls back to `SecurityCheck.Disable` until set — **must be set before release**. |
-| `myket` | مایکت | `com.github.myketstore:myket-billing-client:1.19` | Myket has **no subscription products** (official KB). Plans are consumables: 30/365-day local expiry, consumed after purchase so renewal can re-buy. Public key → `myketPublicKey`. Its manifest needs `manifestPlaceholders` (`marketApplicationId`/`marketBindAddress`/`marketPermission`, official sample values) — already set in `app/build.gradle.kts`. |
+| `myket` | مایکت | `com.github.myketstore:myket-billing-client:1.19` | Myket has **no subscription products** (official KB). Plans are consumables: 30/365-day local expiry; an owned purchase is the reinstall-proof receipt and only an **expired** one is consumed (after a successful purchase or in `checkSubscription`), never before checkout. SDK 1.19 has no `handleActivityResult` on `IabHelper` — checkout runs in the SDK's own `ProxyBillingActivity` and the result returns through `IABReceiver`, so `MainActivity` needs no override (checked with `javap` against the AAR). Public key → `myketPublicKey`. Its manifest needs `manifestPlaceholders` (`marketApplicationId`/`marketBindAddress`/`marketPermission`, official sample values) — already set in `app/build.gradle.kts`. |
 | `googlePlay` | Google Play | `com.android.billingclient:billing:9.1.0` | Subs (`SUBS`), first offer, acknowledge + purchase listener, 32-day grace mirrored locally. |
 
 Rules:
@@ -65,6 +65,15 @@ Rules:
   (v14, user-confirmed; actioned v65):** the offer belongs to the Bazaar flavor only. Turning it
   back on for Play is a policy decision — enroll in that program first, and
   [`release.md`](release.md) carries the reasoning.
+- **Store calls are bounded; checkout is not.** `STORE_CALL_TIMEOUT_MS` (15 s) wraps every
+  `initialize`, `fetchPlans` and `checkSubscription` in all three gateways, because a store service
+  that binds and never answers (MIUI does it) used to leave the paywall on its spinner forever. A
+  timeout reads as unreachable: `initialize` → false (the «ارتباط با فروشگاه برقرار نشد» message),
+  `fetchPlans` → «فروشگاه به موقع پاسخ نداد», `checkSubscription` → the local mirror is kept.
+  `purchase()` stays unbounded because the learner may take minutes in checkout.
+  `ReleaseKeepRulesTest` pins the timeout on all three gateways, the R8 keep rules for Vosk, JNA
+  and ONNX Runtime (`src/main/keepRules/rules.keep` — the release enables R8 and those libraries
+  load by name from JNI), and the Myket consume rule (no pre-checkout consume).
 - Gating: `AppNavGraph` redirects any non-exempt route to `Routes.PAYWALL` when LOCKED;
   exempt routes are onboarding/placement/settings. The shell's moves live in `AppNavigation`: the
   redirect pops the locked screen off the stack (so Back on the paywall cannot land on it and be
