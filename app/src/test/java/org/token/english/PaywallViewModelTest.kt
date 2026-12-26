@@ -293,6 +293,32 @@ class PaywallViewModelTest {
         assertFalse("a free grant is not a purchase", vm.state.value.purchased)
     }
 
+    @Test
+    fun `rotation during checkout clears the spinner so the learner can try again`() {
+        // The store callback belongs to the old Activity's result registry. When that
+        // Activity is recreated the pending coroutine can never resume; it must not leave
+        // the buy button locked on "در حال خرید…" until the process restarts.
+        val gate = CompletableDeferred<Unit>()
+        val h = Harness(billing = FakeBillingGateway().apply { purchaseGate = gate })
+        val vm = h.build()
+
+        vm.purchase(activity())
+        assertTrue("checkout is pending", vm.state.value.isPurchasing)
+
+        vm.onHostActivityChanged()
+
+        assertFalse("the stale checkout is dropped", vm.state.value.isPurchasing)
+        assertFalse("no purchase is claimed", vm.state.value.purchased)
+        assertTrue(
+            "the message says what happened: ${vm.state.value.errorMessage}",
+            vm.state.value.errorMessage!!.contains("نیمه‌کاره"),
+        )
+        // A second attempt is allowed again.
+        h.billing.purchaseGate = null
+        vm.purchase(activity())
+        assertEquals("the learner can retry", 2, h.billing.purchased.size)
+    }
+
     /** A bare Activity instance: the gateway double never touches it. */
     private fun activity(): Activity = Activity()
 }

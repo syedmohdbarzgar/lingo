@@ -2,6 +2,7 @@ package org.token.english.feature.paywall
 
 import android.app.Activity
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.Job
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,6 +68,9 @@ class PaywallViewModel(
 
     private var trialAndSubscription: TrialAndSubscription? = null
     private var companion: CompanionStatus = CompanionStatus.ABSENT
+
+    /** The running checkout coroutine, so a recreated host Activity can drop it. */
+    private var purchaseJob: Job? = null
 
     init {
         _state.update { it.copy(storeName = STORE_NAME, storefront = billing.storefront) }
@@ -164,43 +168,68 @@ class PaywallViewModel(
         val plan = _state.value.plans.firstOrNull { it.productId == _state.value.selectedPlanId }
             ?: return
         if (_state.value.isPurchasing) return
-        viewModelScope.launch {
-            _state.update { it.copy(isPurchasing = true, errorMessage = null) }
-            when (val outcome = runCatchingCancellable { billing.purchase(activity, plan) }
-                .getOrElse { PurchaseOutcome.Failure(it.message) }
-            ) {
-                PurchaseOutcome.Success -> {
-                    // Sync store truth into local entitlement (also updates the gating flow).
-                    // The store's answer is the one that closes the paywall: a purchase the
-                    // store has not recorded yet would otherwise hand the learner back to a
-                    // still-locked Home, which sends them to the paywall again.
-                    val active = runCatchingCancellable { billing.checkSubscription() }
-                        .getOrDefault(false)
-                    refreshEntitlements()
-                    _state.update {
-                        it.copy(
-                            isPurchasing = false,
-                            purchased = active,
-                            errorMessage = if (active) null else
-                                "پرداخت ثبت شد ولی هنوز تأیید نشده؛ چند لحظه بعد «بازیابی خرید قبلی» را بزنید.",
-                        )
+        purchaseJob = viewModelScope.launch {
+            try {
+                _state.update { it.copy(isPurchasing = true, errorMessage = null) }
+                when (val outcome = runCatchingCancellable { billing.purchase(activity, plan) }
+                    .getOrElse { PurchaseOutcome.Failure(it.message) }
+                ) {
+                    PurchaseOutcome.Success -> {
+                        // Sync store truth into local entitlement (also updates the gating flow).
+                        // The store's answer is the one that closes the paywall: a purchase the
+                        // store has not recorded yet would otherwise hand the learner back to a
+                        // still-locked Home, which sends them to the paywall again.
+                        val active = runCatchingCancellable { billing.checkSubscription() }
+                            .getOrDefault(false)
+                        refreshEntitlements()
+                        _state.update {
+                            it.copy(
+                                isPurchasing = false,
+                                purchased = active,
+                                errorMessage = if (active) null else
+                                    "پرداخت ثبت شد ولی هنوز تأیید نشده؛ چند لحظه بعد «بازیابی خرید قبلی» را بزنید.",
+                            )
+                        }
                     }
+
+                    PurchaseOutcome.Cancelled ->
+                        _state.update { it.copy(isPurchasing = false) }
+
+                    is PurchaseOutcome.Failure ->
+                        _state.update {
+                            it.copy(
+                                isPurchasing = false,
+                                errorMessage = outcome.message
+                                    ?.takeIf { m -> m.isNotBlank() }
+                                    ?.let { m -> "خرید انجام نشد: $m" }
+                                    ?: "خرید انجام نشد. دوباره تلاش کنید.",
+                            )
+                        }
                 }
-
-                PurchaseOutcome.Cancelled ->
-                    _state.update { it.copy(isPurchasing = false) }
-
-                is PurchaseOutcome.Failure ->
-                    _state.update {
-                        it.copy(
-                            isPurchasing = false,
-                            errorMessage = outcome.message
-                                ?.takeIf { m -> m.isNotBlank() }
-                                ?.let { m -> "خرید انجام نشد: $m" }
-                                ?: "خرید انجام نشد. دوباره تلاش کنید.",
-                        )
-                    }
+            } finally {
+                purchaseJob = null
             }
+        }
+    }
+
+    /**
+     * The Activity that hosts checkout was recreated (rotation, theme change). The store
+     * callback is bound to the old ActivityResultRegistry and will never reach the pending
+     * coroutine, so drop it and unlock the buy button instead of spinning forever.
+     */
+    fun onHostActivityChanged() {
+        val job = purchaseJob ?: return
+        if (!job.isActive) {
+            purchaseJob = null
+            return
+        }
+        job.cancel()
+        purchaseJob = null
+        _state.update {
+            it.copy(
+                isPurchasing = false,
+                errorMessage = "صفحه دوباره ساخته شد و خرید نیمه‌کاره ماند. دوباره دکمهٔ خرید را بزن.",
+            )
         }
     }
 

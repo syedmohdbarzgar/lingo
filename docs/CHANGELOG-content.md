@@ -2,8 +2,8 @@
 
 > Split out of `AGENTS.md` §5 (checklist v10). The current content **rules** live in
 > [`docs/content-pipeline.md`](content-pipeline.md); this file is only the record of which
-> `contentVersion` bump shipped what. The one-shot batches that applied each change are
-> catalogued in [`scripts/archive/README.md`](../scripts/archive/README.md) — **never re-run one.**
+> `contentVersion` bump shipped what. The one-shot batches that applied each change lived in
+> `scripts/archive/` (deleted; still in git history) — **never re-run one.**
 
 Every content change bumps `contentVersion` **identically in all five** JSON files
 (`lessons`, `vocabulary`, `exercises`, `placement`, `knowledge`); the current bundle is **112**.

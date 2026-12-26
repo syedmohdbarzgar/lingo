@@ -29,7 +29,9 @@ android {
         applicationId = "org.token.english"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
+        // Bump versionCode by at least 1 for every store upload (docs/release.md
+        // "Version number policy"); versionName is the human "MAJOR.MINOR".
+        versionCode = 2
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

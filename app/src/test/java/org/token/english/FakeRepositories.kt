@@ -557,6 +557,8 @@ class FakeBillingGateway(
     var subscriptionActive: Boolean = false,
     /** When set, every call throws it — how a store failure reaches the UI. */
     var throwOnCall: Throwable? = null,
+    /** When set, checkout waits on it — how a rotation mid-checkout is held open. */
+    var purchaseGate: CompletableDeferred<Unit>? = null,
 ) : BillingGateway {
 
     var initializeCalls = 0
@@ -581,6 +583,7 @@ class FakeBillingGateway(
     override suspend fun purchase(activity: Activity, plan: SubscriptionPlan): PurchaseOutcome {
         purchased += plan
         crashIfAsked()
+        purchaseGate?.await()
         return purchaseOutcome
     }
 

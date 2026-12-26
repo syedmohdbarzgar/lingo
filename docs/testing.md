@@ -472,7 +472,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1092 tests / 116 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1093 tests / 116 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup

@@ -26,7 +26,7 @@ import java.io.File
  *    (inflection-tolerant) in their English, or is one of their accepted answers. Before
  *    v78, 133 words across 75 lessons were taught and then not asked until the review queue.
  *
- * 2. A machine-generated "What does X mean?" choice (`scripts/archive/enrich_content.mjs`
+ * 2. A machine-generated "What does X mean?" choice (the one-shot `enrich_content.mjs` batch, now deleted)
  *    writes exactly one per lesson, always at `*.ex.07`) must draw every option
  *    from the lesson's own vocabulary. It used to pick distractors from a
  *    global cursor, so an A1 question could offer a C2 gloss (and vice versa),

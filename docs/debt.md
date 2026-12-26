@@ -299,13 +299,15 @@
   happens in the store and cannot be observed offline, so it is neither granted nor renewed: access
   is strictly bounded by the last reconciled expiry (`SubscriptionRecoveryTest` pins that a revoked
   purchase loses access once that mirror runs out). A server would be needed to revoke on demand.
-- **A Bazaar checkout interrupted by rotation is not proven either way.** `PlatformBillingGateway`
-  hands Poolakey the Activity's `ActivityResultRegistry` and keeps its continuation in the gateway
-  (`purchaseInFlight`). If the Activity is recreated mid-checkout (rotation, theme change) the old
-  registry is gone and the callback may never arrive — the next `purchase()` then answers «a
-  purchase is already in progress» until the process restarts (cancelling the paywall does reset
-  the flag through coroutine cancellation). Needs a manual device check (start checkout, rotate,
-  finish), then either a fix or a recorded answer; no device run yet.
+- **A checkout interrupted by rotation unlocks the button now; a real rotation is still untested on a device.** `PlatformBillingGateway` hands Poolakey the Activity's `ActivityResultRegistry` and keeps
+  its continuation in the gateway (`purchaseInFlight`); if the Activity is recreated mid-checkout
+  the old registry is gone and the callback never arrives. `PaywallViewModel` now tracks the
+  checkout coroutine (`purchaseJob`), and `PaywallScreen` calls `onHostActivityChanged()` whenever
+  the host Activity changes: the stale coroutine is cancelled (the gateway's `finally` clears
+  `purchaseInFlight`), the spinner stops and the screen says the purchase was interrupted and can
+  be tried again. Pinned by a new `PaywallViewModelTest` case. What remains a device check is a
+  real rotation while the Bazaar checkout Activity is open (the store flow itself is outside the
+  app).
 - **Wall-clock time is trusted for the local mirrors.** The Myket expiry, the streak day key and
   the subscription grace read `System.currentTimeMillis()` / the default `Calendar`, so moving the
   phone clock moves them. The removed trial recorded an `elapsedRealtime` checkpoint against
@@ -660,6 +662,14 @@
   time on Home's first frame and across a tab change — recorded beside the splash hand-off that is
   already owed (the entry above). If it is ever automated it belongs in a `benchmark` module, not the
   unit suite: a timing assertion in CI is a flake that reports a pass.
+- **`phonon-tts/` is a standalone experiment, not part of the app.** Its own Gradle project
+  (`settings.gradle.kts`, `PLAN.md`) was never added to the root `settings.gradle.kts`, so no app
+  build, test or release task reads it; it stays in the repo as a reference for the Phonon runtime
+  work and can be deleted with no app change.
+- **`scripts/archive/` (155 one-shot content batches) was deleted.** The JSON bundle is the source
+  of truth and every batch had already been applied; the files stay reachable in git history
+  (`git log -- scripts/archive`) and must never be re-run. The docs that pointed at the folder now
+  name it as removed.
 - Single `:app` module; split into `:core:*` / `:feature:*` when build times or ownership demand it.
 - Persian UI strings are inline in composables instead of `strings.xml` (single-locale MVP) —
   extract when a second locale lands.

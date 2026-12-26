@@ -48,7 +48,7 @@ The root file is deliberately short; the deep material is in `docs/`:
   migration, or a product decision (gating, pricing).
 - **Never:** commit secrets (`keystore.properties`, `*.jks`); hardcode design tokens; put raw English
   in the RTL layout; `runCatching { }` around a suspend call; apply `org.jetbrains.kotlin.android`;
-  re-run a `scripts/archive/` batch; add a backend-dependent feature unconfirmed.
+  re-run a deleted one-shot content batch; add a backend-dependent feature unconfirmed.
 
 ## 1. What this project is
 
@@ -166,7 +166,7 @@ pinning decision and an ADR first.
 
 ## 8. Testing
 
-The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (1092 tests / 116 classes when this was
+The fast gate is `./gradlew :app:testBazaarDebugUnitTest` (1093 tests / 116 classes when this was
 written; the live numbers are the ones `DocCodeConsistencyTest` enforces). It covers the pure
 engines, Room on a real SQLite, every ViewModel and the main screens under Robolectric; the class
 inventory and the device passes are in [`docs/testing.md`](docs/testing.md).

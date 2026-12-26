@@ -4,6 +4,15 @@
 > `validateContent`, and `scripts/install_debug.sh`) stays in the root file; this is the
 > release-point ritual and the toolchain facts not to "fix" casually.
 
+## Version number policy
+
+`versionCode` in `app/build.gradle.kts` is a positive integer that **must go up by at least 1 for
+every APK uploaded to any store** (Cafe Bazaar, Myket and Google Play all reject a repeated
+`versionCode` for the same `applicationId`). `versionName` is the human version shown in the store
+listing: `MAJOR.MINOR`, bumped per store release. Raise `versionCode` in the same commit that
+prepares the release, before `assemble*Release`/`bundle*Release` — no Gradle gate checks it, so a
+forgotten bump only fails at upload time. Current: `versionCode 2`, `versionName "1.0"`.
+
 ## Release points only
 
 ```bash
@@ -83,7 +92,7 @@ assertion of intent:
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content | `./gradlew validateContent --rerun` | pass |
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1092 tests / 116 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1093 tests / 116 classes, 0 failures** |
 | Lint | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | **0 errors**, 8 warnings, all accepted by the budget (7 version nags + 1 `CustomSplashScreen`, one of them a documented false positive); `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` are all zero |
 | Flavors | `assembleBazaarDebug`, `assembleMyketDebug`, `assembleGooglePlayDebug` | 3/3 build; the only permission difference is the marketplace billing one |
 | DB upgrade | `DatabaseUpgradeTest`, `RoomMigrationTest` (in the unit suite) | v1→v11 chain executed on real SQLite with learner rows; every value survives, the tables each step introduces arrive empty |

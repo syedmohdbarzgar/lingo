@@ -320,7 +320,11 @@ private fun NavGraphBuilder.paywall(
 ) {
     composable(Routes.PAYWALL) {
         PaywallScreen(
-            onClose = { navController.popBackStack() },
+            // If nothing is beneath the paywall (it was the only entry), close to Home
+            // instead of popping the last screen and leaving a blank window.
+            onClose = {
+                if (!navController.popBackStack()) AppNavigation.toHomeRoot(navController)
+            },
             onLockedExit = {
                 // Closing the paywall while locked lands on Home — never on
                 // Settings as the root, whose back gesture then killed the app.

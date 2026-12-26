@@ -1,9 +1,9 @@
 # Content pipeline
 
 > Moved out of the root `AGENTS.md` (checklist v10). The **rules** live here; the
-> "which bundle gained what" history lives in [`docs/CHANGELOG-content.md`](CHANGELOG-content.md),
-> and the one-shot batches that applied each change are catalogued in
-> [`scripts/archive/README.md`](../scripts/archive/README.md).
+> "which bundle gained what" history lives in [`docs/CHANGELOG-content.md`](CHANGELOG-content.md).
+> The one-shot batches that applied each change lived in `scripts/archive/`; that folder was
+> deleted and the files remain in git history (`git log -- scripts/archive`).
 
 - **The plan and the bundle are separate things.** [`curriculum.md`](curriculum.md) is the product
   curriculum — 30 topics per CEFR band, 180 in total — and records which topics actually ship; the
@@ -349,8 +349,8 @@
 - `exercise.payloadJson` stores the authored JSON verbatim; `ContentParser.exerciseFromPayload` maps
   it to the sealed `Exercise`. Unknown types are skipped, never crash a lesson.
 - Adding content = JSON only (no Kotlin changes), per technical spec §61/§63.
-- **The JSON files are the source of truth, not the scripts (A-12).** Applied batches live in
-  `scripts/archive/` (see its README) purely as the record of *how* a change was made — **never
+- **The JSON files are the source of truth, not the scripts (A-12).** The applied one-shot batches
+  that used to live in `scripts/archive/` were deleted (they remain in git history) — **never
   re-run one**, it would overwrite later hand edits. `scripts/` itself holds only what you still
   run: `balance_answer_positions.mjs`, `content_audit.mjs`, `install_debug.sh` and `release_check.sh`.
   After any content
@@ -420,8 +420,8 @@
   untagged one. The heuristic default (GRAMMAR) used to decide whether a near-miss was reported as a
   spelling slip, which is a pedagogical call the author has to make: word-choice blanks are
   `VOCABULARY` (a typo gets the hint), form blanks are `GRAMMAR` (no hint). Tagging them honestly
-  left 13 grammar topics under the six-exercise bar, so `scripts/archive/p1_grammar_topup.mjs` added
-  real form practice rather than letting a fallback define the bar.
+  left 13 grammar topics under the six-exercise bar, so the one-shot `p1_grammar_topup.mjs` batch
+  added real form practice rather than letting a fallback define the bar.
 - **Neither variety of English is a wrong answer (P1-4).** The bundle teaches British English
   (`neighbour`, `practise`, `favourite`, `grey`), so before this a US learner who spelled correctly
   was shown a miss. `AnswerChecker` now folds a curated US/UK table word-by-word on **both** sides

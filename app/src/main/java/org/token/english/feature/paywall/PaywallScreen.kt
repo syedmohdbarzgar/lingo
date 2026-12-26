@@ -87,6 +87,9 @@ fun PaywallScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     val context = LocalContext.current
+    // A recreated Activity cannot receive the store's answer for a checkout that started in
+    // the old one; unlock the button instead of leaving it spinning (docs/debt.md).
+    LaunchedEffect(activity) { vm.onHostActivityChanged() }
     // Until the stored record and the companion lookup have answered, the state's
     // defaults (LOCKED / ABSENT) are not facts: the offer and the close action wait.
     val locked = state.accessKnown && state.access == AccessLevel.LOCKED
