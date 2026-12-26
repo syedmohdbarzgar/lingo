@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -57,12 +58,25 @@ import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VocabularyScreen(onOpenDetail: (String) -> Unit) {
+fun VocabularyScreen(
+    onOpenDetail: (String) -> Unit,
+    /** Settings from every tab's top bar (design audit, item 6). */
+    onOpenSettings: () -> Unit = {},
+) {
     val vm: VocabularyViewModel = viewModel(factory = vocabularyViewModelFactory())
     val state by vm.state.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("واژگان", style = MaterialTheme.typography.titleMedium) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("واژگان", style = MaterialTheme.typography.titleMedium) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Outlined.Settings, contentDescription = "تنظیمات")
+                    }
+                },
+            )
+        },
     ) { padding ->
         Column(
             Modifier

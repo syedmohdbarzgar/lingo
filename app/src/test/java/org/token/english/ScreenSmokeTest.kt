@@ -31,6 +31,7 @@ import org.token.english.core.billing.CompanionStatus
 import org.token.english.core.billing.TrialAndSubscription
 import org.token.english.core.common.ContentFailure
 import org.token.english.core.common.ContentStatus
+import org.token.english.core.common.persianMeasure
 import org.token.english.domain.engine.AdaptiveExerciseSelector
 import org.token.english.domain.engine.DefaultLearningPlanner
 import org.token.english.domain.engine.DefaultMasteryProfileEngine
@@ -61,6 +62,7 @@ import org.token.english.feature.review.ReviewScreen
 import org.token.english.feature.review.ReviewViewModel
 import org.token.english.feature.settings.SettingsScreen
 import org.token.english.feature.settings.SettingsViewModel
+import org.token.english.feature.settings.SoundScreen
 import org.token.english.core.designsystem.AppTheme
 
 /**
@@ -386,8 +388,11 @@ class ScreenSmokeTest {
 
         vm.onEvent(LessonEvent.StartExercises)
         compose.waitForIdle()
-        // The criteria stand in front of the field, before anything is typed.
-        compose.onNodeWithText("حداقل 14 واژه و 3 جمله").assertIsDisplayed()
+        // The criteria stand in front of the field, before anything is typed — in the
+        // same Persian-digit form the count helpers build (design audit, item 4).
+        compose.onNodeWithText(
+            "حداقل ${persianMeasure(14, "واژه")} و ${persianMeasure(3, "جمله")}",
+        ).assertIsDisplayed()
         compose.onNodeWithText("has not been", substring = true).assertIsDisplayed()
 
         // Too short and without either structure: the feedback names the word floor and
@@ -398,7 +403,10 @@ class ScreenSmokeTest {
         // in the long scrolling page; the rendering under test is the feedback block.
         vm.onEvent(LessonEvent.Submit)
         compose.waitForIdle()
-        compose.onNodeWithText("10 از 14 واژه", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "${persianMeasure(10, "واژه")} از ${persianMeasure(14, "واژه")}",
+            substring = true,
+        ).performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("ساختار استفاده نشده", substring = true).onFirst()
             .performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("کف جمله", substring = true).assertDoesNotExist()
@@ -901,5 +909,91 @@ class ScreenSmokeTest {
             .performScrollTo()
             .assertExists()
         compose.onNodeWithText("در حال خواندن تنظیمات…").assertDoesNotExist()
+        // Design audit, item 7: Settings links to the sound page instead of holding the engine list.
+        compose.onNodeWithText("صدا و گفتار").assertExists()
+        compose.onNodeWithText("موتور صدا").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the sound page holds the engine list on its own`() {
+        val vm = SettingsViewModel(
+            settingsRepository = FakeSettingsRepository(),
+            progressRepository = FakeProgressRepository(),
+            knowledgeRepository = FakeKnowledgeRepository(),
+            conversationRepository = FakeConversationRepository(),
+            voiceNote = FakeVoiceNote(),
+            companionStatus = MutableStateFlow(CompanionStatus.ABSENT),
+            refreshCompanion = { false },
+            accessTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                SoundScreen(onBack = {}, vm = vm)
+            }
+        }
+
+        compose.waitForIdle()
+        compose.onNodeWithText("صدا و گفتار").assertExists()
+        compose.onNodeWithText("موتور صدا").assertExists()
+        compose.onNodeWithText("سرعت صدا").assertExists()
+    }
+
+    @Test
+    fun `home hides its secondary cards behind more until asked`() {
+        val lessons = FakeLessonRepository()
+        val progress = FakeProgressRepository()
+        val reviews = FakeReviewRepository()
+        val knowledge = FakeKnowledgeRepository()
+        val companion = MutableStateFlow(CompanionStatus.ABSENT)
+        val planner = DefaultLearningPlanner()
+        val vm = HomeViewModel(
+            settingsRepository = FakeSettingsRepository(trial = liveTrial()),
+            lessonRepository = lessons,
+            conversationRepository = FakeConversationRepository(),
+            progressRepository = progress,
+            reviewRepository = reviews,
+            studyStats = progress.statsFlow,
+            planner = planner,
+            getTodayPlan = GetTodayPlanUseCase(
+                lessons, reviews, progress, FakeSettingsRepository(), planner, knowledge,
+                GetMissProfileUseCase(lessons, reviews),
+            ),
+            getFocusPlan = GetFocusPlanUseCase(knowledge, lessons),
+            getSkillProfiles = GetSkillProfilesUseCase(knowledge, progress, reviews),
+            companionStatus = companion,
+            refreshCompanion = { false },
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            contentFailure = MutableStateFlow(null),
+            seedContent = {},
+            rebuildDatabase = { true },
+            restartApp = { true },
+            accessTickMillis = 0,
+            dueTickMillis = 0,
+        )
+
+        compose.setContent {
+            AppTheme {
+                HomeScreen(
+                    vm = vm,
+                    onOpenLesson = {},
+                    onOpenSettings = {},
+                    onOpenReview = {},
+                    onOpenPaywall = {},
+                    onOpenConversation = { _ -> },
+                    onOpenFocus = { _, _ -> },
+                )
+            }
+        }
+
+        compose.onNodeWithText("آماده یادگیری امروز؟", substring = true).assertIsDisplayed()
+        // Design audit, item 5: the secondary cards start folded away, so the day's
+        // own action is the only prominent call to action on Home.
+        compose.onNodeWithText("شروع گفتگو").assertDoesNotExist()
+        compose.onNodeWithText("بیشتر: مکالمه، مهارت‌ها و نظر شما")
+            .performScrollTo()
+            .performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("شروع گفتگو").performScrollTo().assertIsDisplayed()
     }
 }

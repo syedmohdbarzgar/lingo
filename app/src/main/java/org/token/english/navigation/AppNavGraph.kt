@@ -55,6 +55,7 @@ import org.token.english.feature.progress.ProgressScreen
 import org.token.english.feature.review.ReviewScreen
 import org.token.english.feature.settings.KittenVoiceScreen
 import org.token.english.feature.settings.SettingsScreen
+import org.token.english.feature.settings.SoundScreen
 import org.token.english.feature.vocabulary.VocabularyDetailScreen
 import org.token.english.feature.vocabulary.VocabularyScreen
 
@@ -122,6 +123,8 @@ object Routes {
     const val VOCABULARY_DETAIL = "vocabulary/{vocabId}"
     const val PROGRESS = "progress"
     const val SETTINGS = "settings"
+    /** Sound and speech settings (design audit, item 7): one level below Settings. */
+    const val SOUND = "sound"
     /** The Kitten voice's download screen (the model is served by the datacenter, not shipped). */
     const val KITTEN_VOICE = "kitten-voice"
     const val PAYWALL = "paywall"
@@ -405,6 +408,7 @@ private fun NavGraphBuilder.review(navController: NavHostController, shell: Shel
         ReviewScreen(
             onBrowseVocabulary = { shell.openTab(Routes.VOCABULARY) },
             onGoHome = { AppNavigation.backToHome(navController) },
+            onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
             // A due node opens the focused drill of its own exercises — the same
             // destination Home's weak-spot card uses.
             onOpenFocus = { lessonId, itemId ->
@@ -418,6 +422,7 @@ private fun NavGraphBuilder.vocabulary(navController: NavHostController) {
     composable(Routes.VOCABULARY) {
         VocabularyScreen(
             onOpenDetail = { navController.navigate(Routes.vocabularyDetail(it)) },
+            onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
         )
     }
     composable(
@@ -454,7 +459,10 @@ private fun NavGraphBuilder.progress(navController: NavHostController, shell: Sh
     composable(Routes.PROGRESS) {
         // A recent miss opens the lesson it came from: the row already says what was
         // wrong, and the drill on Progress' own card is where it gets fixed.
-        ProgressScreen(onOpenLesson = { lessonId -> shell.push(Routes.lesson(lessonId)) })
+        ProgressScreen(
+            onOpenLesson = { lessonId -> shell.push(Routes.lesson(lessonId)) },
+            onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
+        )
     }
 }
 
@@ -467,6 +475,15 @@ private fun NavGraphBuilder.settings(navController: NavHostController) {
             onBack = { navController.popBackStack() },
             onReTakePlacement = { navController.navigate(Routes.PLACEMENT) },
             onOpenPaywall = { AppNavigation.push(navController, Routes.PAYWALL) },
+            onOpenSound = { navController.navigate(Routes.SOUND) },
+        )
+    }
+    // Sound and speech live on their own page (design audit, item 7): the engine list and the
+    // voice download are advanced settings, not peers of «ظاهر» and «هدف روزانه».
+    composable(Routes.SOUND) {
+        val container = (LocalContext.current.applicationContext as EnglishApp).container
+        SoundScreen(
+            onBack = { navController.popBackStack() },
             onOpenKittenVoice = { navController.navigate(Routes.KITTEN_VOICE) },
             kittenInstalled = { container.kittenVoiceReady() },
             kittenUnsaid = container.kittenUnsaid,

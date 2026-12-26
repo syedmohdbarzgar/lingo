@@ -34,10 +34,15 @@ Persian coverage; the app keeps Vazirmatn for Persian UI and the system face for
 | Accent (`colorScheme.primary`) | `#2169EF` (`Brand.Primary600`) | Actions, selection, progress — never a whole background |
 | Filled surface with white text (`brandStrong`) | `#1856C7` (`Brand.Primary700`) | White on `#2169EF` is 4.0:1; on this it is 5.5:1 |
 | Soft callout (`primaryContainer`) | `#E8F2FF` | Ink `#0F2D6B` |
-| Canvas | `#FFFFFF` | `#F5F6F8` for grouping |
-| Ink / body / muted | `#191919` / `#222222` / `#6B7280` | |
-| Border | `#D9DEE5` | Hairline, always paired with the shadow |
-| Dark canvas / surface / border | `#0E0E10` / `#17171A` / `#2B2B31` | Accent lightens to `#60A5FA` (`Brand.Primary400`), container `#17366F` |
+| Canvas | `#FFFFFF` | `#F5F6F8` for grouping (`CanvasMuted`) |
+| Ink / muted | `#191919` / `#6B7280` | (`Ink` / `MutedInk`; body copy uses Material `onSurface`) |
+| Border | `#D9DEE5` | (`Border`) Hairline, always paired with the shadow |
+| Dark canvas / surface / border | `#0E0E10` / `#17171A` / `#2B2B31` | (`DarkCanvas` / `DarkSurface` / `DarkBorder`) Accent lightens to `#60A5FA` (`Brand.Primary400`), container `#17366F` |
+
+**One palette only.** The orange `XiaoOrange*`/`XiaoGreen` tokens an earlier pass carried were
+never used after the accent reverted to blue, and were deleted (design audit, item 8). The host
+theme is `Theme.Material3.DayNight.NoActionBar` with no fixed `statusBarColor` — `enableEdgeToEdge()`
+paints the bars from the Compose window, so the old blue status bar could outlive a dark theme.
 
 **Shape:** cards 22dp (`shapes.large`), fields 14dp, **buttons and chips are pills** — and
 **dialogs 20dp / bottom sheets 22dp top corners** (`DialogShape` / `SheetShape`). Material3's dialog
@@ -77,9 +82,12 @@ every value here lives behind `MaterialTheme`/`LocalAppExtendedColors`.
 goes through `core/common/BidiText.kt` (`bidiNumber`, `persianMeasure`, `persianPercent`,
 `persianCountPair`, `persianStepLabel`), never string interpolation: those helpers add a directional
 isolate and a non-breaking space, so «۱۵ دقیقه» cannot become «دقیقه ۱۵» or break across lines on
-device. Engines that author Persian (`reasonFa`) use the same functions, since `core/common` is the
-one place both layers may depend on. Pinned by `BidiTextTest`, `BidiNumbersTest` and
-`DailyGoalCopyTest`.
+device. The digits themselves are **Persian digits (۰–۹)** — `bidiNumber` maps each ASCII digit, so
+the UI reads «۰ دقیقه از ۱۵ دقیقه» as the screenshots in these docs did, not the Latin digits the
+screens used to show (design audit, item 4). Engines that author Persian (`reasonFa`) use the same
+functions, since `core/common` is the one place both layers may depend on. Pinned by
+`BidiTextTest`, `DailyGoalCopyTest` (one case rejects any ASCII digit from every helper) and the
+rest of the suite.
 
 ## Open follow-ups
 

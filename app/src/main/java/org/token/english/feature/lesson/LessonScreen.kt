@@ -56,6 +56,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -321,13 +323,23 @@ private fun ExerciseContent(
     // the offset the reader had scrolled the previous question to — the animation would
     // be revealing a line they cannot see the start of.
     val scroll = remember(exercise.id) { ScrollState(0) }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(scroll)
-            .padding(AppSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
-    ) {
+    // Read the outcome once: a second null check on the same state was dead (the
+    // compiler said so) and hid which branch actually runs. Hoisted above the scroll
+    // column because the pinned footer reads it too.
+    val outcome = state.outcome
+    // The question and its feedback are two blocks now, and the way forward is pinned
+    // to the bottom like every teaching step (design audit, item 2). Before, the
+    // verdict was the last row of the question card — same width, same shape as an
+    // option — and «ادامه» floated mid-screen with the lower half empty.
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                .padding(AppSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+        ) {
         StageRail(state = state)
         StageHeader(state = state)
         Text(
@@ -511,10 +523,17 @@ private fun ExerciseContent(
                 }
             }
 
-            // Read the outcome once: a second null check on the same state was
-            // dead (the compiler said so) and hid which branch actually runs.
-            val outcome = state.outcome
-            if (outcome != null) {
+        }
+
+        // The verdict is drawn below the question card, under its own heading, with
+        // the page's spacing.
+        if (outcome != null) {
+            Text(
+                text = "بازخورد",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { heading() },
+            )
                 // A spoken item has three outcomes, not two: the sentence said back,
                 // the sentence said with a slip, and a take the scorer could not match.
                 // None of them is a spelling slip, so the A-2 copy never applies here.
@@ -627,9 +646,8 @@ private fun ExerciseContent(
                     }
                 }
             }
-        }
 
-        if (state.outcome == null) {
+        if (outcome == null) {
             if (exercise is Exercise.Speaking) {
                 // One action row for the take, the way every other item has one: the
                 // card holds the sentence and what was heard, the button holds the mic.
@@ -680,9 +698,12 @@ private fun ExerciseContent(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-        } else {
-            // Same rule as the teaching step: the verdict stays in the card, and the way
-            // forward is the last thing but never touches the navigation strip.
+        }
+        }
+
+        if (outcome != null) {
+            // Same rule as the teaching step: the verdict stays in the scroll, and the
+            // way forward is pinned to the bottom — never inside the navigation strip.
             StageFooter {
                 StageNav(
                     state = state,

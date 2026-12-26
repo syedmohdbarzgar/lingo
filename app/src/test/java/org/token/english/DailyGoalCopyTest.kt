@@ -27,8 +27,11 @@ class DailyGoalCopyTest {
     private val pdi = "\u2069"
     private val nbsp = "\u00A0"
 
+    /** Latin → Persian digits, the form UI copy renders (design audit, item 4). */
+    private fun fa(value: Int): String = value.toString().map { c -> '۰' + (c - '0') }.joinToString("")
+
     /** «۱۵ دقیقه» as the card must build it: isolated number, glued unit. */
-    private fun measure(value: Int) = "$lri$value$pdi${nbsp}دقیقه"
+    private fun measure(value: Int) = "$lri${fa(value)}$pdi${nbsp}دقیقه"
 
     @Test
     fun `the ring label reads as the goal, not a slash`() {
@@ -44,8 +47,8 @@ class DailyGoalCopyTest {
     fun `the number keeps its place in the phrase`() {
         val label = dailyGoalRingLabel(15)
 
-        assertTrue("the number must come after «از»", label.indexOf("15") > label.indexOf("از"))
-        assertTrue("the unit must follow the number", label.indexOf("دقیقه") > label.indexOf("15"))
+        assertTrue("the number must come after «از»", label.indexOf(fa(15)) > label.indexOf("از"))
+        assertTrue("the unit must follow the number", label.indexOf("دقیقه") > label.indexOf(fa(15)))
     }
 
     @Test
@@ -63,8 +66,8 @@ class DailyGoalCopyTest {
         val label = dailyGoalProgressLabel(7, 15)
 
         assertEquals("${measure(7)} از ${measure(15)}", label)
-        assertTrue("done must be named first", label.indexOf("7") < label.indexOf("از"))
-        assertTrue("the goal must be named last", label.indexOf("15") > label.indexOf("از"))
+        assertTrue("done must be named first", label.indexOf(fa(7)) < label.indexOf("از"))
+        assertTrue("the goal must be named last", label.indexOf(fa(15)) > label.indexOf("از"))
     }
 
     @Test
@@ -77,8 +80,34 @@ class DailyGoalCopyTest {
 
     @Test
     fun `a number is isolated exactly once`() {
-        assertEquals("$lri" + "0" + pdi, bidiNumber(0))
-        assertEquals("$lri" + "15" + pdi, bidiNumber(15))
+        assertEquals("$lri" + fa(0) + pdi, bidiNumber(0))
+        assertEquals("$lri" + fa(15) + pdi, bidiNumber(15))
         assertEquals("${measure(1)} و ${measure(2)}", "${persianMeasure(1, "دقیقه")} و ${persianMeasure(2, "دقیقه")}")
+    }
+
+    @Test
+    fun `every count renders in persian digits, never ASCII`() {
+        // The screenshots that opened the design audit read «0 دقیقه از 15 دقیقه»:
+        // the isolate kept the ASCII run in place but the digits themselves were
+        // Latin. Every helper now emits ۰–۹ and no ASCII digit survives it.
+        val samples = listOf(
+            bidiNumber(0),
+            bidiNumber(15),
+            bidiNumber(1089),
+            persianMeasure(7, "دقیقه"),
+            org.token.english.core.common.persianPercent(40),
+            org.token.english.core.common.persianCountPair(2, 20),
+            org.token.english.core.common.persianStepLabel("تمرین", 2, 20),
+            dailyGoalRingLabel(15),
+            dailyGoalProgressLabel(7, 15),
+        )
+        for (sample in samples) {
+            assertFalse("ASCII digit leaked into «$sample»", sample.any { it in '0'..'9' })
+            assertTrue("no Persian digit in «$sample»", sample.any { it in '۰'..'۹' })
+        }
+        assertEquals(
+            "${bidiNumber(2)} از ${bidiNumber(20)}",
+            org.token.english.core.common.persianCountPair(2, 20),
+        )
     }
 }

@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.token.english.core.common.persianMeasure
 import org.token.english.core.common.persianPercent
@@ -164,6 +165,9 @@ private fun SkillProfile.evidenceLineFa(compact: Boolean): String = buildString 
  * [color] follows the surface it sits on: the themed `onSurface` by default, or the
  * card's own ink when the card is tinted (the coloured Home cards), where the
  * default would be dark-on-tint instead of the card's readable pair.
+ *
+ * Carries `heading()` semantics so TalkBack can jump from section to section
+ * (design audit, item 3).
  */
 @Composable
 fun SectionHeader(
@@ -175,7 +179,7 @@ fun SectionHeader(
         text = title,
         style = MaterialTheme.typography.titleMedium,
         color = color,
-        modifier = modifier,
+        modifier = modifier.semantics { heading() },
     )
 }
 

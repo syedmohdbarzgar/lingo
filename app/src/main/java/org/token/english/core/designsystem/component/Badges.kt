@@ -2,11 +2,16 @@ package org.token.english.core.designsystem.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -141,5 +146,43 @@ fun AppChip(
                 )
                 .padding(horizontal = AppSpacing.compact, vertical = 6.dp),
         )
+    }
+}
+
+/**
+ * A filled, tinted tag with an optional icon — for labels that carry a **kind**, not a
+ * control state (the plan's review / lesson / prerequisite tags).
+ *
+ * `AppChip` unselected is a pale neutral label, which read as disabled next to the
+ * plan's text (design audit, item 9). A TagChip pairs an icon with a semantic colour
+ * pair so the kind of an action is legible before the label is read, and the colour
+ * comes from the theme (`LocalAppExtendedColors` / `colorScheme`), never a raw value.
+ */
+@Composable
+fun TagChip(
+    label: String,
+    containerColor: Color,
+    contentColor: Color,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+) {
+    val shape = MaterialTheme.shapes.extraLarge
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(containerColor)
+            .padding(horizontal = AppSpacing.compact, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = contentColor,
+                modifier = Modifier.size(14.dp),
+            )
+        }
+        Text(text = label, style = MaterialTheme.typography.labelMedium, color = contentColor)
     }
 }

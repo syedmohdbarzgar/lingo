@@ -17,6 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import org.token.english.core.designsystem.AppSpacing
@@ -74,6 +77,10 @@ private fun FeedbackSurface(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            // TalkBack announces the verdict by itself (design audit, item 3): the banner
+            // appears after the answer is checked, and a learner who cannot see it must
+            // not have to hunt for the change. Polite = waits for the current sentence.
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .clip(MaterialTheme.shapes.medium)
             .background(container)
             .padding(AppSpacing.md),

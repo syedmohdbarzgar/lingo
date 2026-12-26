@@ -12,8 +12,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -43,12 +46,25 @@ import org.token.english.domain.engine.MissTaxonomy
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onOpenLesson: (String) -> Unit) {
+fun ProgressScreen(
+    onOpenLesson: (String) -> Unit,
+    /** Settings from every tab's top bar (design audit, item 6). */
+    onOpenSettings: () -> Unit = {},
+) {
     val vm: ProgressViewModel = viewModel(factory = progressViewModelFactory())
     val state by vm.state.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("پیشرفت", style = MaterialTheme.typography.titleMedium) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("پیشرفت", style = MaterialTheme.typography.titleMedium) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Outlined.Settings, contentDescription = "تنظیمات")
+                    }
+                },
+            )
+        },
     ) { padding ->
         if (state.isLoading) {
             Box(

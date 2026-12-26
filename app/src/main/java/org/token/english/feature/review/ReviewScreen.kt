@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -92,6 +93,11 @@ fun ReviewScreen(
      */
     onOpenFocus: (lessonId: String, itemId: String) -> Unit = { _, _ -> },
     /**
+     * Settings from every tab's top bar (design audit, item 6): it used to be reachable
+     * only from the small icon on Home, so a learner on this tab had to go back first.
+     */
+    onOpenSettings: () -> Unit = {},
+    /**
      * Screen-level seam (checklist v15 B-6): the smoke tests inject a ViewModel
      * built from fakes; production omits this and gets the container-wired one.
      */
@@ -130,7 +136,16 @@ fun ReviewScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("مرور", style = MaterialTheme.typography.titleMedium) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("مرور", style = MaterialTheme.typography.titleMedium) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Outlined.Settings, contentDescription = "تنظیمات")
+                    }
+                },
+            )
+        },
     ) { padding ->
         Box(
             Modifier

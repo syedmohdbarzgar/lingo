@@ -23,6 +23,31 @@
   name per run; the assertion and the repair half are untouched. Measured after the change: full
   suite green.
 
+- **Design audit fixes (design-audit pass).** Ten screen faults from a design review, where testable
+  pinned by unit and screen cases: (1) Home's free-access banner was a full-width brand-blue card
+  above «برنامهٔ امروز» — now one quiet status line with a check mark and no store link, and both
+  Home banners sit inside the page's `StaggeredReveal` order; (2) the practice verdict sat inside
+  the option card like a fifth choice and «ادامه» floated mid-screen — the verdict is drawn below
+  the card under its own heading, «ادامه» is pinned in `StageFooter` like a teaching step, and the
+  correct option's border is the success colour, not the accent blue; (3) accessibility —
+  `FeedbackSurface` carries `liveRegion = Polite` (+ merged descendants), `SectionHeader` carries
+  `heading()`, `ExerciseOption` is a `Role.RadioButton` with `selected` set; (4) all UI numbers now
+  render as Persian digits through `BidiText` (`bidiNumber` maps 0–9 to ۰–۹; the practice prompt and
+  writing criteria stop interpolating raw `Int`s), pinned by a new `DailyGoalCopyTest` case that
+  rejects any ASCII digit from every helper; (5) Home's daily-goal card lost the duplicate
+  `AppLinearProgress` (the ring stays) and the conversation, skills and feedback cards fold behind
+  «بیشتر: مکالمه، مهارت‌ها و نظر شما» (new `ScreenSmokeTest` case); (6) Review, Vocabulary and
+  Progress top bars carry the settings icon, wired through `AppNavGraph`; (7) Settings keeps
+  «اشتراک» first and links to a new `SoundScreen` («صدا و گفتار») that owns the pronunciation
+  switch, pace and engine list (new `ScreenSmokeTest` case; the old Settings case now also pins
+  that «موتور صدا» is absent there); (8) the dead orange `Xiao*` palette is gone from `Color.kt`,
+  the theme parent is `Theme.Material3.DayNight.NoActionBar`, and the fixed `statusBarColor` is
+  removed from both `themes.xml` files (edge-to-edge already paints the bars); (9) the plan's
+  action labels became `TagChip`s — tinted container, content colour and icon per action type;
+  (10) the paywall artwork veil dropped from 62% to 32% (the free offer was already above the
+  plans). Not covered: no device or screenshot check ran, so contrast, spacing and the collapsed
+  Home layout are unverified pixels.
+
 - **Release-only guards and store timeouts (release-guards pass).** Three things no debug build can
   show, pinned by the new `ReleaseKeepRulesTest` (three cases). (1) `src/main/keepRules/rules.keep`
   was still the stock Android Studio template while the release enables R8: Vosk, JNA and ONNX
@@ -447,7 +472,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1089 tests / 116 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1092 tests / 116 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup

@@ -13,11 +13,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MicNone
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,10 +38,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,6 +52,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.token.english.core.billing.CompanionApp
 import org.token.english.core.billing.StorePage
 import org.token.english.core.common.ContentStatus
+import org.token.english.core.common.bidiNumber
 import org.token.english.core.common.persianMeasure
 import org.token.english.core.common.persianPercent
 import org.token.english.core.designsystem.AppSpacing
@@ -51,7 +61,6 @@ import org.token.english.core.designsystem.LocalAppExtendedColors
 import org.token.english.core.designsystem.component.AppCard
 import org.token.english.core.designsystem.component.AppChip
 import org.token.english.core.designsystem.component.AppEmptyState
-import org.token.english.core.designsystem.component.AppLinearProgress
 import org.token.english.core.designsystem.component.CefrBadge
 import org.token.english.core.designsystem.component.EnglishText
 import org.token.english.core.designsystem.component.LevelHeroCard
@@ -60,6 +69,7 @@ import org.token.english.core.designsystem.component.ProgressRing
 import org.token.english.core.designsystem.component.SecondaryButton
 import org.token.english.core.designsystem.component.SectionHeader
 import org.token.english.core.designsystem.component.StaggeredReveal
+import org.token.english.core.designsystem.component.TagChip
 import org.token.english.core.designsystem.component.rememberPageReveal
 import org.token.english.core.designsystem.component.SkillTrackProgress
 import org.token.english.di.homeViewModelFactory
@@ -237,9 +247,23 @@ fun HomeScreen(
                 }
             }
 
-            CompanionOfferBanner(state, onOpenPaywall = onOpenPaywall)
+            // Both banners take their place in the reveal order (design audit, item 5):
+            // they used to appear instantly while every card around them rose in.
+            if (state.accessKnown && org.token.english.core.billing.CompanionOffer.isOffered(
+                    state.companionStatus,
+                    state.access,
+                    state.accessReason,
+                    storeLinkAllowed = org.token.english.BuildConfig.EXTERNAL_COMPANION_OFFER,
+                )
+            ) {
+                StaggeredReveal(reveal, slot++) {
+                    CompanionOfferBanner(state, onOpenPaywall = onOpenPaywall)
+                }
+            }
 
-            CompanionFreeBanner(state)
+            if (state.accessReason == org.token.english.core.billing.AccessReason.COMPANION_APP) {
+                StaggeredReveal(reveal, slot++) { CompanionFreeStatus() }
+            }
 
             state.plan?.let { plan ->
                 StaggeredReveal(reveal, slot++) {
@@ -270,17 +294,31 @@ fun HomeScreen(
                 }
             }
 
-            StaggeredReveal(reveal, slot++) {
-                ConversationCard(
-                    lessonTitleFa = state.dialogueDue?.titleFa,
-                    onStart = { onOpenConversation(state.dialogueDue?.id) },
-                )
+            // Secondary cards sit behind «بیشتر» (design audit, item 5): Home had ten
+            // cards at once and the one thing to do now («شروع مرور» / «شروع درس»)
+            // stopped being the obvious next tap. The three below are still one tap
+            // away, and the choice survives rotation.
+            var showMore by rememberSaveable { mutableStateOf(false) }
+            TextButton(
+                onClick = { showMore = !showMore },
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            ) {
+                Text(if (showMore) "کمتر" else "بیشتر: مکالمه، مهارت‌ها و نظر شما")
             }
 
-            StaggeredReveal(reveal, slot++) { SkillsCard(profiles = state.profiles) }
+            if (showMore) {
+                StaggeredReveal(reveal, slot++) {
+                    ConversationCard(
+                        lessonTitleFa = state.dialogueDue?.titleFa,
+                        onStart = { onOpenConversation(state.dialogueDue?.id) },
+                    )
+                }
 
-            StaggeredReveal(reveal, slot++) {
-                FeedbackCard(onOpenStore = { StorePage.open(context) })
+                StaggeredReveal(reveal, slot++) { SkillsCard(profiles = state.profiles) }
+
+                StaggeredReveal(reveal, slot++) {
+                    FeedbackCard(onOpenStore = { StorePage.open(context) })
+                }
             }
 
             state.stats?.let { stats ->
@@ -351,39 +389,33 @@ private fun LevelUpCard(
 }
 
 /**
- * Free-access companion (org.token.zaribar): while it is installed the
- * subscription costs nothing. Say so plainly and stop there — no store link,
- * because the companion is by definition already on the device and asking the
- * learner to download it again reads as a mistake. The Bazaar link belongs to
- * the not-installed state (`CompanionApp.openDownloadPage` stays the entry point
- * for it) — the free access simply ends if the companion is removed.
+ * Free-access companion (org.token.zaribar): while it is installed the subscription
+ * costs nothing. This is a status, not a task and not an announcement — it used to be
+ * a full-width brand-blue card above «برنامهٔ امروز», louder than the day's own action
+ * (design audit, item 1; docs/design-direction.md: the accent is never a whole
+ * background). Now it is one quiet neutral line with a check mark, at the bottom of
+ * Home, and it carries no store link: the companion is already on the device.
  */
 @Composable
-private fun CompanionFreeBanner(state: HomeUiState) {
-    if (state.accessReason != org.token.english.core.billing.AccessReason.COMPANION_APP) return
-
-    // The one card on Home that is the brand itself: full-strength brand fill with
-    // white ink, so "your access is free" reads as a status, not as another task.
-    val extended = LocalAppExtendedColors.current
-    AppCard(
-        containerColor = extended.brandStrong,
-        contentColor = extended.onBrandStrong,
+private fun CompanionFreeStatus() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            Text(
-                text = "اشتراک رایگان فعال است",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(
-                text = "برنامهٔ «زریبار» روی این دستگاه نصب است، بنابراین دسترسی شما به همهٔ درس‌ها رایگان است.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                text = "تا زمانی که «زریبار» نصب بماند، اشتراک رایگان ادامه دارد.",
-                style = MaterialTheme.typography.bodySmall,
-                color = extended.onBrandStrong.copy(alpha = 0.85f),
-            )
-        }
+        Icon(
+            imageVector = Icons.Filled.CheckCircle,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(16.dp),
+        )
+        Text(
+            text = "اشتراک رایگان فعال است — «زریبار» روی این دستگاه نصب است.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -531,13 +563,16 @@ private fun DailyGoalCard(state: HomeUiState) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
+            // One indicator, not two (design audit, item 5): the ring and the bar under
+            // it showed the same 0..1 value side by side. The ring stays — it is the
+            // card's mark — and the body states the same fact in words.
             ProgressRing(
                 progress = progress,
                 modifier = Modifier.size(84.dp),
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "$doneMinutes",
+                        text = bidiNumber(doneMinutes.toInt()),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -562,7 +597,6 @@ private fun DailyGoalCard(state: HomeUiState) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                AppLinearProgress(progress = progress, contentDescription = "پیشرفت هدف روزانه")
             }
         }
     }
@@ -608,6 +642,14 @@ private fun FocusSpotCard(focus: FocusPlan, onStart: () -> Unit) {
     }
 }
 
+/** One plan action's tag: its label, the theme pair behind it, and its icon. */
+private data class ActionTag(
+    val label: String,
+    val container: Color,
+    val content: Color,
+    val icon: ImageVector,
+)
+
 /**
  * "Today's plan" (checklist B-1): the adaptive planner's ordered actions, each
  * with the reason the engine chose it. The screen renders the decision — it never
@@ -640,13 +682,24 @@ private fun TodayPlanCard(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    AppChip(label = when (action.type) {
-                        org.token.english.domain.model.LearningActionType.REVIEW -> "مرور"
-                        org.token.english.domain.model.LearningActionType.REMEDIATE -> "پیش‌نیاز"
-                        org.token.english.domain.model.LearningActionType.RETEST -> "بازآزمایی"
-                        org.token.english.domain.model.LearningActionType.LEARN -> "درس جدید"
-                        org.token.english.domain.model.LearningActionType.PRACTISE -> "تمرین"
-                    })
+                    // A TagChip, not a pale AppChip: the kind of each action must read
+                    // before the label does, and «غیرفعال» was the wrong impression
+                    // (design audit, item 9). Colour + icon, both from the theme.
+                    val type = action.type
+                    val ext = LocalAppExtendedColors.current
+                    val (label, container, content, icon) = when (type) {
+                        org.token.english.domain.model.LearningActionType.REVIEW ->
+                            ActionTag("مرور", ext.infoContainer, ext.onInfo, Icons.Outlined.Replay)
+                        org.token.english.domain.model.LearningActionType.REMEDIATE ->
+                            ActionTag("پیش‌نیاز", ext.warningContainer, ext.onWarning, Icons.Outlined.WarningAmber)
+                        org.token.english.domain.model.LearningActionType.RETEST ->
+                            ActionTag("بازآزمایی", ext.violetContainer, ext.onViolet, Icons.Outlined.Refresh)
+                        org.token.english.domain.model.LearningActionType.LEARN ->
+                            ActionTag("درس جدید", ext.successContainer, ext.onSuccess, Icons.AutoMirrored.Outlined.MenuBook)
+                        org.token.english.domain.model.LearningActionType.PRACTISE ->
+                            ActionTag("تمرین", MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer, Icons.Outlined.Edit)
+                    }
+                    TagChip(label = label, containerColor = container, contentColor = content, icon = icon)
                 }
             }
             val lead = plan.actions.first()

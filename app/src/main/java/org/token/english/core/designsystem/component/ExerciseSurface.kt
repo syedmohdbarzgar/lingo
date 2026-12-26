@@ -33,14 +33,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.token.english.core.common.persianMeasure
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.LearningTargetStyle
+import org.token.english.core.designsystem.LocalAppExtendedColors
 import org.token.english.domain.model.AnswerChecker
 import org.token.english.domain.model.Exercise
 
@@ -76,13 +82,14 @@ fun ExerciseOption(
     enabled: Boolean = true,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val ext = LocalAppExtendedColors.current
     val (borderColor, backgroundColor, contentColor) = when (visual) {
         OptionVisual.DEFAULT -> Triple(scheme.outlineVariant, scheme.surface, scheme.onSurface)
         OptionVisual.SELECTED -> Triple(scheme.primary, scheme.primaryContainer, scheme.onPrimaryContainer)
-        OptionVisual.CORRECT -> {
-            val ext = org.token.english.core.designsystem.LocalAppExtendedColors.current
-            Triple(scheme.primary, ext.successContainer, ext.onSuccess)
-        }
+        // The correct option used to wear the accent's blue border around its green
+        // fill, so "selected" and "correct" looked the same at once (design audit,
+        // item 2). After grading, the correct state speaks only in the success pair.
+        OptionVisual.CORRECT -> Triple(ext.success, ext.successContainer, ext.onSuccess)
         OptionVisual.INCORRECT -> Triple(
             scheme.error,
             scheme.errorContainer,
@@ -97,6 +104,12 @@ fun ExerciseOption(
             .border(BorderStroke(if (visual == OptionVisual.DEFAULT) 1.dp else 1.5.dp, borderColor), MaterialTheme.shapes.medium)
             .background(backgroundColor, MaterialTheme.shapes.medium)
             .clickable(enabled = enabled, onClick = onClick)
+            // One option of a single-choice list, with its chosen state spoken
+            // (design audit, item 3). The verdict icons keep their own labels.
+            .semantics {
+                role = Role.RadioButton
+                selected = visual == OptionVisual.SELECTED || visual == OptionVisual.CORRECT
+            }
             .padding(AppSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
@@ -259,7 +272,8 @@ fun ExercisePrompt(
                 // The criteria the grader will check, named before the learner writes:
                 // a word floor, a sentence floor and the structures the item asks for.
                 Text(
-                    text = "حداقل ${exercise.minWords} واژه و ${exercise.minSentences} جمله",
+                    text = "حداقل ${persianMeasure(exercise.minWords, "واژه")} و " +
+                        persianMeasure(exercise.minSentences, "جمله"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -312,14 +326,16 @@ fun WritingCriteria(
         )
         if (!report.wordsMet) {
             Text(
-                text = "• کف واژه: ${report.wordCount} از ${report.minWords} واژه",
+                text = "• کف واژه: ${persianMeasure(report.wordCount, "واژه")} از " +
+                    persianMeasure(report.minWords, "واژه"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (!report.sentencesMet) {
             Text(
-                text = "• کف جمله: ${report.sentenceCount} از ${report.minSentences} جمله",
+                text = "• کف جمله: ${persianMeasure(report.sentenceCount, "جمله")} از " +
+                    persianMeasure(report.minSentences, "جمله"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

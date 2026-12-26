@@ -124,7 +124,8 @@ class AdaptiveLearningPlannerTest {
         )
         assertEquals(LearningActionType.REVIEW, decision.actions.first().type)
         assertEquals(12, decision.dueReviewCount)
-        assertTrue(decision.actions.first().reasonFa.contains("12"))
+        // Persian digits in UI copy (design audit, item 4): the reason reads «۱۲ ...».
+        assertTrue(decision.actions.first().reasonFa.contains(org.token.english.core.common.persianDigits(12)))
     }
 
     @Test

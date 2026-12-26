@@ -17,9 +17,14 @@ package org.token.english.core.common
  *  - a **non-breaking space** (`U+00A0`) glues the number to its unit, so «۱۵ دقیقه»
  *    wraps and renders as one piece.
  *
+ * The digits themselves are **Persian digits** (۰–۹), the form the design copy and
+ * every screenshot in the docs use. They used to be ASCII: the isolate kept them in
+ * place but the screen still read «0 دقیقه از 15 دقیقه» where the docs said
+ * «۰ دقیقه از ۱۵ دقیقه» (design audit, item 4).
+ *
  * Pure Kotlin, no Compose and no Android: the same rule is used by the UI and by
  * the domain engines that author Persian `reasonFa` text. Pinned by
- * `BidiNumbersTest` and `DailyGoalCopyTest`.
+ * `BidiTextTest`, `DailyGoalCopyTest` and the rest of the suite.
  */
 
 /** U+2066 LEFT-TO-RIGHT ISOLATE. */
@@ -31,8 +36,15 @@ private const val PDI = "\u2069"
 /** U+00A0 NO-BREAK SPACE — the glue between a number and its unit. */
 private const val NBSP = "\u00A0"
 
-/** [value] as a self-contained LTR number inside an RTL sentence. */
-fun bidiNumber(value: Int): String = "$LRI$value$PDI"
+/** [value] in Persian digits (۰–۹) — the only digit form Persian UI copy shows. */
+fun persianDigits(value: Int): String = buildString {
+    for (c in value.toString()) {
+        if (c in '0'..'9') append('۰' + (c - '0')) else append(c)
+    }
+}
+
+/** [value] as a self-contained LTR number (Persian digits) inside an RTL sentence. */
+fun bidiNumber(value: Int): String = "$LRI${persianDigits(value)}$PDI"
 
 /**
  * A Persian measure — number + unit — that can neither reorder nor break:

@@ -268,14 +268,14 @@ private fun Hero(state: PaywallUiState) {
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize(),
             )
-            // A near-white veil rather than a dark scrim. It keeps the pastel and
-            // the crown/gift shapes visible (the artwork shows through at ~38%) while
-            // lifting the darkest part of the picture to a field the dark ink can
-            // sit on — the colours are tokens, so both themes read the same.
+            // A light veil rather than a dark scrim. It used to be 62% near-white,
+            // which hid the artwork almost completely and wasted the hero's space
+            // (design audit, item 10); at 32% the pastel and the crown/gift shapes
+            // show through while the dark ink still sits on a readable field.
             Box(
                 Modifier
                     .matchParentSize()
-                    .background(extended.artworkVeil.copy(alpha = 0.62f)),
+                    .background(extended.artworkVeil.copy(alpha = 0.32f)),
             )
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
