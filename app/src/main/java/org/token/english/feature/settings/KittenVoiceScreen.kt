@@ -169,7 +169,7 @@ fun KittenVoiceScreen(
             progress = null
             downloading = false
             message = if (ok) {
-                "مدل ذخیره و بررسی شد. حالا می‌توانی از Settings ← «موتور صدا» انتخابش کنی."
+                "مدل ذخیره و بررسی شد. حالا می‌توانی از «تنظیمات ← صدا و گفتار» انتخابش کنی."
             } else {
                 "دانلود کامل نشد یا فایل با فهرست نمی‌خواند؛ چیزی ذخیره نشد."
             }
@@ -248,10 +248,10 @@ fun KittenVoiceScreen(
                     // Saying it only when nothing is stored let «نصب است» read as «آماده است».
                     Text(
                         text = if (install is KittenInstall.Installed) {
-                            "مدل ذخیره شده و آماده است: در Settings ← «موتور صدا» می‌توانی همین صدا را " +
+                            "مدل ذخیره شده و آماده است: در «تنظیمات ← صدا و گفتار» می‌توانی همین صدا را " +
                                 "انتخاب کنی تا درس‌ها با آن خوانده شوند."
                         } else {
-                            "بعد از ذخیرهٔ مدل، در Settings ← «موتور صدا» می‌توانی این صدا را انتخاب کنی."
+                            "بعد از ذخیرهٔ مدل، در «تنظیمات ← صدا و گفتار» می‌توانی این صدا را انتخاب کنی."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

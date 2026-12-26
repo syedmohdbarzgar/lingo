@@ -230,6 +230,15 @@ fun PaywallScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
+            // A clear way out besides the small ✕ in the top bar (design audit, item 10).
+            // The free-grant card already brings its own «بستن» button, so it is skipped there.
+            if (state.plans.isNotEmpty() || locked) {
+                SecondaryButton(
+                    text = "بازگشت به برنامه",
+                    onClick = { if (locked) onLockedExit() else onClose() },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             Spacer(Modifier.height(AppSpacing.sm))
         }
     }
