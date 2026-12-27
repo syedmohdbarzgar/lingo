@@ -138,7 +138,7 @@ therefore reopens on the first question of that step it has **no** answer for â€
 how far, the log says what was actually done â€” and a lesson from before the log keeps its saved
 cursor instead of pretending it starts over.
 
-**Content bundle (JSON `contentVersion` 112)**
+**Content bundle (JSON `contentVersion` 113)**
 
 | | Count |
 |---|---|

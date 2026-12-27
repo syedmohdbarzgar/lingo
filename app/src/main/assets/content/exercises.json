@@ -1,5 +1,5 @@
 {
-  "contentVersion": 112,
+  "contentVersion": 113,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -136,7 +136,7 @@
         "have",
         "take"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در زمان حال ساده با فاعل I فعل پایه می‌آید، بدون s: I usually drink coffee."
     },
     {
@@ -773,7 +773,7 @@
         "drink",
         "have"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از should فعل ساده می‌آید: should drink plenty of water."
     },
     {
@@ -1179,16 +1179,16 @@
       "type": "multiple_choice",
       "order": 1,
       "difficulty": 3,
-      "question": "The device ___ was invented last year has changed our lives.",
-      "questionFa": "دستگاهی که سال گذشته اختراع شد زندگی ما را تغییر داده است.",
+      "question": "This device is ___ efficient than the old one.",
+      "questionFa": "این دستگاه از دستگاه قبلی کارآمدتر است.",
       "options": [
-        "that",
-        "who",
-        "whose",
-        "what"
+        "more",
+        "the most",
+        "most",
+        "much"
       ],
       "correctIndex": 0,
-      "explanationFa": "برای اشاره به یک شیء (the device) از that استفاده می‌شود، نه who که برای انسان است.",
+      "explanationFa": "برای مقایسهٔ دو چیز با صفت بلند more + صفت + than می‌آید: more efficient than.",
       "skill": "GRAMMAR"
     },
     {
@@ -1197,16 +1197,16 @@
       "type": "multiple_choice",
       "order": 2,
       "difficulty": 3,
-      "question": "Most of the world's data ___ stored in data centers.",
-      "questionFa": "بیشتر داده‌های جهان در مراکز داده نگهداری می‌شود.",
+      "question": "Of all the tools in the lab, this one is ___ useful.",
+      "questionFa": "در میان همهٔ ابزارهای آزمایشگاه، این یکی بیشترین کاربرد را دارد.",
       "options": [
-        "has stored",
-        "is stored",
-        "are stored",
-        "stores"
+        "the most",
+        "more",
+        "most",
+        "the more"
       ],
-      "correctIndex": 1,
-      "explanationFa": "data غیرقابل‌شمارش و مفرد است، پس مجهول با is stored می‌آید.",
+      "correctIndex": 0,
+      "explanationFa": "برای برترین میان سه چیز یا بیشتر، the most + صفت بلند می‌آید: the most useful.",
       "skill": "GRAMMAR"
     },
     {
@@ -1215,14 +1215,13 @@
       "type": "fill_blank",
       "order": 3,
       "difficulty": 3,
-      "sentence": "The company ___ I work for develops artificial intelligence.",
+      "sentence": "A smartphone ___ store thousands of photos.",
       "accepted": [
-        "that",
-        "which",
-        "for which"
+        "can",
+        "could"
       ],
       "skill": "GRAMMAR",
-      "explanationFa": "ضمیر موصولی برای شیء that/which است: the company that I work for."
+      "explanationFa": "can توانایی یا امکان در زمان حال را با فعل ساده نشان می‌دهد: can store. could گذشتهٔ همین معنی است."
     },
     {
       "id": "b2.technology.ex.04",
@@ -1230,13 +1229,12 @@
       "type": "fill_blank",
       "order": 4,
       "difficulty": 3,
-      "sentence": "This technology can be ___ in many different ways.",
+      "sentence": "Before the update, the app ___ not open large files.",
       "accepted": [
-        "used",
-        "applied"
+        "could"
       ],
       "skill": "GRAMMAR",
-      "explanationFa": "مجهول با be + قسمت سوم فعل: can be used."
+      "explanationFa": "گذشتهٔ can برای توانایی در گذشته could است و با فعل ساده می‌آید: could not open."
     },
     {
       "id": "b2.technology.ex.05",
@@ -1314,7 +1312,7 @@
         "increase",
         "go up"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از might فعل ساده می‌آید: might rise."
     },
     {
@@ -1734,16 +1732,16 @@
       "type": "multiple_choice",
       "order": 1,
       "difficulty": 3,
-      "question": "If I ___ to the party last night, I would have met her.",
-      "questionFa": "اگر دیشب به مهمانی رفته بودم، او را می‌دیدم.",
+      "question": "I ___ TV when the power went off.",
+      "questionFa": "وقتی برق قطع شد، داشتم تلویزیون تماشا می‌کردم.",
       "options": [
-        "had gone",
-        "went",
-        "would go",
-        "have gone"
+        "watched",
+        "was watching",
+        "were watching",
+        "watch"
       ],
-      "correctIndex": 0,
-      "explanationFa": "شرطی نوع سوم: if + ماضی بعید، نتیجه با would have + قسمت سوم.",
+      "correctIndex": 1,
+      "explanationFa": "گذشتهٔ استمراری برای کار پس‌زمینه‌ای که رویداد دیگری آن را قطع کرد: I was watching TV when the power went off.",
       "skill": "GRAMMAR"
     },
     {
@@ -1752,16 +1750,16 @@
       "type": "multiple_choice",
       "order": 2,
       "difficulty": 3,
-      "question": "If only he ___ quieter during the film!",
-      "questionFa": "کاش در طول فیلم آرام‌تر بود!",
+      "question": "When we were children, we ___ visit our grandmother every summer.",
+      "questionFa": "وقتی بچه بودیم، هر تابستان به دیدن مادربزرگمان می‌رفتیم.",
       "options": [
-        "would be",
-        "were",
-        "is",
-        "will be"
+        "would",
+        "will",
+        "are",
+        "have"
       ],
-      "correctIndex": 1,
-      "explanationFa": "پس از if only برای آرزو، گذشتهٔ ساده می‌آید و were برای همهٔ فاعل‌ها به کار می‌رود.",
+      "correctIndex": 0,
+      "explanationFa": "would + فعل ساده برای عادت تکراری در گذشته: we would visit. would در این معنا وضعیت را بیان نمی‌کند.",
       "skill": "GRAMMAR"
     },
     {
@@ -1770,12 +1768,13 @@
       "type": "fill_blank",
       "order": 3,
       "difficulty": 2,
-      "sentence": "I wish I ___ more about classical music.",
+      "sentence": "While they ___ dinner, the phone rang.",
       "accepted": [
-        "knew"
+        "were having",
+        "were eating"
       ],
       "skill": "GRAMMAR",
-      "explanationFa": "wish + گذشتهٔ ساده برای آرزو در زمان حال: I wish I knew."
+      "explanationFa": "با while کار پس‌زمینه با گذشتهٔ استمراری می‌آید: were having / were eating."
     },
     {
       "id": "c1.culture.ex.04",
@@ -1783,13 +1782,12 @@
       "type": "fill_blank",
       "order": 4,
       "difficulty": 3,
-      "sentence": "She speaks as if she ___ the whole story.",
+      "sentence": "My grandfather ___ sit by the window for hours.",
       "accepted": [
-        "knew",
-        "knows"
+        "would"
       ],
       "skill": "GRAMMAR",
-      "explanationFa": "as if + گذشتهٔ ساده گویای امری خلاف واقع است."
+      "explanationFa": "would عادت تکراری گذشته را نشان می‌دهد: would sit."
     },
     {
       "id": "c1.culture.ex.05",
@@ -1797,13 +1795,13 @@
       "type": "translation",
       "order": 5,
       "difficulty": 2,
-      "prompt": "کاش زودتر شروع کرده بودم.",
+      "prompt": "وقتی فیلم را تماشا می‌کردیم، برق قطع شد.",
       "accepted": [
-        "if only i had started earlier",
-        "i wish i had started earlier",
-        "i wish i had begun earlier"
+        "we were watching the film when the power went off",
+        "while we were watching the film, the power went off",
+        "we were watching a film when the power went off"
       ],
-      "explanationFa": "if only + ماضی بعید برای حسرت گذشته: if only I had started earlier.",
+      "explanationFa": "کار پس‌زمینه با گذشتهٔ استمراری و رویداد اصلی با گذشتهٔ ساده: We were watching the film when the power went off.",
       "skill": "VOCABULARY"
     },
     {
@@ -6334,16 +6332,16 @@
       "difficulty": 2,
       "type": "multiple_choice",
       "question": "Choose the correct sentence:",
-      "questionFa": "جملهٔ درست را انتخاب کنید:",
+      "questionFa": "جملهٔ درست را انتخاب کن:",
       "options": [
-        "The woman which lives next door is a doctor.",
-        "The woman who lives next door is a doctor.",
-        "The woman whom lives next door is a doctor.",
-        "The woman lives who next door is a doctor."
+        "This tablet is more useful than my laptop.",
+        "This tablet is most useful than my laptop.",
+        "This tablet is the most useful than my laptop.",
+        "This tablet is more useful that my laptop."
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "skill": "GRAMMAR",
-      "explanationFa": "برای شخص از who استفاده می‌شود، نه which/whom."
+      "explanationFa": "مقایسهٔ دو چیز: more useful + than؛ most و the most با than نمی‌آیند و that به‌جای than نادرست است."
     },
     {
       "id": "b2.technology.ex.10",
@@ -6354,14 +6352,14 @@
       "question": "Which sentence is correct?",
       "questionFa": "کدام جمله درست است؟",
       "options": [
-        "The report must be finish by Friday.",
-        "The report must finished be by Friday.",
-        "The report must be finished by Friday.",
-        "The report must been finished by Friday."
+        "This battery can last for two days.",
+        "This battery cans last for two days.",
+        "This battery can to last for two days.",
+        "This battery can lasts for two days."
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "skill": "GRAMMAR",
-      "explanationFa": "پس از فعل وجهی (must) مجهول با be + قسمت سوم ساخته می‌شود: must be finished."
+      "explanationFa": "can با فعل ساده و بدون s می‌آید: can last. cans و can to و can lasts نادرست‌اند."
     },
     {
       "id": "c1.inference.ex.07",
@@ -8068,14 +8066,14 @@
       "question": "Choose the correct sentence:",
       "questionFa": "جملهٔ درست را انتخاب کن:",
       "options": [
-        "I wish I would have known earlier.",
-        "I wish I knew known earlier.",
-        "I wish I have known earlier.",
-        "I wish I had known earlier."
+        "In those days, we would go to the beach every weekend.",
+        "In those days, we would going to the beach every weekend.",
+        "In those days, we would went to the beach every weekend.",
+        "In those days, we would to go to the beach every weekend."
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "skill": "GRAMMAR",
-      "explanationFa": "برای پشیمانی از گذشته wish + گذشتهٔ کامل است: I wish I had known. ترکیب would have بعد از wish در انگلیسی معیار نادرست است."
+      "explanationFa": "would برای عادت گذشته با فعل ساده می‌آید: would go؛ would going و would went نادرست‌اند."
     },
     {
       "id": "c2.nuance.ex.08",
@@ -20938,7 +20936,7 @@
         "postpone",
         "delay"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "postpone و delay هر دو یعنی «عقب انداختن»؛ بعد از had to فعل ساده می‌آید."
     },
     {
@@ -20952,7 +20950,7 @@
         "plan",
         "hope"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "plan to و hope to هر دو با to + مصدر می‌آیند؛ فاعل جمع، فعل بدون s."
     },
     {
@@ -21581,7 +21579,7 @@
         "borrow",
         "use"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از May I فعل ساده می‌آید؛ borrow و use هر دو با این ساختار درست‌اند."
     },
     {
@@ -22223,7 +22221,7 @@
         "cancel",
         "stop"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "cancel و stop هر دو با had to و فعل ساده می‌آیند؛ cancel یعنی «لغو کردن»."
     },
     {
@@ -25351,7 +25349,7 @@
         "worked",
         "been"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "حال کامل با have + قسمت سوم فعل ساخته می‌شود: have worked و have been هر دو درست‌اند."
     },
     {
@@ -25633,7 +25631,7 @@
         "update",
         "check"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از ought to فعل ساده می‌آید: update یا check، بدون to."
     },
     {
@@ -27436,16 +27434,16 @@
       "order": 16,
       "difficulty": 3,
       "question": "If you feel lonely, you should ______ a friend rather than keep it to yourself.",
-      "questionFa": "should با کدام شکل فعل می‌آید؟",
+      "questionFa": "اگر احساس تنهایی می‌کنی، بهتر است با یک دوست صحبت کنی نه اینکه آن را در خودت نگه داری.",
       "options": [
-        "express",
-        "to express",
-        "expressing",
-        "expressed"
+        "talk to",
+        "to talk",
+        "talking",
+        "talked"
       ],
       "correctIndex": 0,
       "skill": "GRAMMAR",
-      "explanationFa": "پس از should فعل ساده می‌آید: should express. to express و expressing نادرست‌اند و expressed جمله را به گذشته می‌برد."
+      "explanationFa": "پس از should فعل ساده می‌آید و talk to a friend یعنی «با دوست صحبت کردن»: you should talk to a friend. to talk و talking نادرست‌اند و talked جمله را به گذشته می‌برد."
     },
     {
       "id": "b1.conflicts.ex.01",
@@ -31332,7 +31330,7 @@
         "save",
         "earn"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از if فعل حال ساده می‌آید، نه will؛ save و earn هر دو معنا می‌دهند."
     },
     {
@@ -31601,7 +31599,7 @@
         "built",
         "sold"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول گذشتهٔ ساده: were + قسمت سوم؛ build → built."
     },
     {
@@ -31851,7 +31849,7 @@
         "lowered",
         "reduced"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در شرطی نوع دوم فعل گذشته است؛ lower و reduce هر دو معنا می‌دهند."
     },
     {
@@ -32119,7 +32117,7 @@
         "sent",
         "given"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول حال کامل: has been + قسمت سوم؛ send → sent."
     },
     {
@@ -32906,7 +32904,7 @@
         "had",
         "had already"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "wish + had + قسمت سوم برای پشیمانی گذشته؛ already تأکید را بیشتر می‌کند."
     },
     {
@@ -33174,7 +33172,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "the number of … فعل مفرد می‌گیرد؛ had برای گذشتهٔ کامل قبل‌تر است."
     },
     {
@@ -33442,7 +33440,7 @@
         "must",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "must have و might have هر دو حدس دربارهٔ گذشته‌اند؛ must مطمئن‌تر است."
     },
     {
@@ -33710,7 +33708,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "has been hacked حال کامل مجهول است؛ had been برای رویداد پیش‌تر است."
     },
     {
@@ -33724,7 +33722,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "turn off در مجهول to off را می‌شکند: has been turned off."
     },
     {
@@ -33978,7 +33976,7 @@
         "invested",
         "spent"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "نیمهٔ شرط شرطی نوع دوم گذشتهٔ ساده است: invested / spent."
     },
     {
@@ -33992,7 +33990,7 @@
         "would",
         "will"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "unless می‌تواند با نتیجهٔ would یا will بیاید؛ would غیرواقعی و will واقعی است."
     },
     {
@@ -34778,7 +34776,7 @@
         "have",
         "'ve"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گذشته: might have been + قسمت سوم."
     },
     {
@@ -35328,7 +35326,7 @@
         "had",
         "had already"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "by the time با گذشتهٔ کامل می‌آید: had spread."
     },
     {
@@ -36153,7 +36151,7 @@
         "were",
         "was"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "even if با گذشتهٔ ساده/فرضی می‌آید؛ were رسمی‌تر است."
     },
     {
@@ -36167,7 +36165,7 @@
         "would",
         "will"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "would نتیجهٔ فرض غیرواقعی است؛ will نتیجهٔ واقعی."
     },
     {
@@ -37207,7 +37205,7 @@
         "whether",
         "if"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای نقل پرسش بله/خیر هم whether و هم if درست است."
     },
     {
@@ -37475,7 +37473,7 @@
         "had",
         "had already"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای پشیمانی گذشته: wish + had + قسمت سوم."
     },
     {
@@ -37489,7 +37487,7 @@
         "had",
         "could have"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "wish + گذشتهٔ ساده وضعیت حال را می‌رساند؛ could have هم ممکن است."
     },
     {
@@ -37757,7 +37755,7 @@
         "have",
         "'ve"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گذشته: might have been + قسمت سوم."
     },
     {
@@ -38279,7 +38277,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "پس از قید منفی فعل کمکی پیش از فاعل می‌آید؛ has حال و had گذشته است."
     },
     {
@@ -38547,7 +38545,7 @@
         "would",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "نتیجهٔ حالِ شرطی مختلط با would یا might می‌آید، نه will."
     },
     {
@@ -38561,7 +38559,7 @@
         "would",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "شرط حال و نتیجهٔ گذشته: would have + قسمت سوم."
     },
     {
@@ -38815,7 +38813,7 @@
         "should",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "should have نقد گذشته و could have «می‌شد» است؛ هر دو با قسمت سوم می‌آیند."
     },
     {
@@ -38829,7 +38827,7 @@
         "should",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گذشته should have / could have + قسمت سوم."
     },
     {
@@ -39065,7 +39063,7 @@
         "must",
         "may"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "must have حدس قوی و may have احتمال ضعیف‌تر است."
     },
     {
@@ -39079,7 +39077,7 @@
         "may",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "may have و might have هر دو احتمال دربارهٔ گذشته‌اند."
     },
     {
@@ -39333,7 +39331,7 @@
         "would",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "شرط گذشته و نتیجهٔ حال: would be / could be، نه will be."
     },
     {
@@ -39347,7 +39345,7 @@
         "might",
         "would"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "نتیجهٔ گذشته‌ای که رخ نداد: might have / would have + قسمت سوم."
     },
     {
@@ -39614,7 +39612,7 @@
         "should",
         "must"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول با وجهی: modal + be + قسمت سوم."
     },
     {
@@ -39882,7 +39880,7 @@
         "does",
         "did"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "پس از not only فعل کمکی پیش از فاعل می‌آید؛ does برای حال و did برای گذشته."
     },
     {
@@ -39896,7 +39894,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "با rarely هم وارونگی داریم: has/had پیش از فاعل."
     },
     {
@@ -40152,7 +40150,7 @@
         "must",
         "may"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "must have حدس قوی و may have احتمال است."
     },
     {
@@ -40166,7 +40164,7 @@
         "must",
         "may"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گذشته: modal + have + قسمت سوم."
     },
     {
@@ -40434,7 +40432,7 @@
         "was",
         "is"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "neither of با اسم جمع هم فعل مفرد می‌گیرد: neither was."
     },
     {
@@ -40670,7 +40668,7 @@
         "that",
         "which"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بند موصولی تعریف‌کننده: that یا which، بدون کاما."
     },
     {
@@ -40951,7 +40949,7 @@
         "has",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول حال کامل: has been closed؛ had برای گذشتهٔ کامل."
     },
     {
@@ -41232,7 +41230,7 @@
         "would",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "شرطی خیالی: نتیجه با would یا might می‌آید، نه will."
     },
     {
@@ -41246,7 +41244,7 @@
         "would",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "نتیجهٔ گذشته: would have / might have + قسمت سوم."
     },
     {
@@ -41501,7 +41499,7 @@
         "was",
         "is"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول گذشته was conducted؛ اگر گزارش زمان حال را روایت کند is هم می‌آید."
     },
     {
@@ -41769,7 +41767,7 @@
         "should",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "should have نقد روش و could have امکان گذشته است."
     },
     {
@@ -41783,7 +41781,7 @@
         "should",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "نمونه می‌توانست/باید بزرگ‌تر باشد: could have / should have been."
     },
     {
@@ -42331,7 +42329,7 @@
         "used",
         "would"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "used to و would هر دو عادت گذشته را می‌رسانند."
     },
     {
@@ -42345,7 +42343,7 @@
         "would",
         "used to"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "would share عادت تکراری گذشته است؛ used to هم درست است."
     },
     {
@@ -42581,7 +42579,7 @@
         "must",
         "should"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "must و should هر دو با be + قسمت سوم فعل، شکل مجهول قاعده‌ای می‌سازند."
     },
     {
@@ -42595,7 +42593,7 @@
         "anonymised",
         "anonymized"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "پس از should be قسمت سوم فعل می‌آید: anonymised (املای بریتانیایی) یا anonymized."
     },
     {
@@ -42850,7 +42848,7 @@
         "that",
         "which"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بند موصولی تعریفی با that یا which می‌آید."
     },
     {
@@ -43118,7 +43116,7 @@
         "would",
         "could"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در شرطی نوع دوم، جملهٔ نتیجه would/could + مصدر می‌گیرد."
     },
     {
@@ -43682,7 +43680,7 @@
         "does",
         "did"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "پس از Not only در آغاز جمله، فعل کمکی پیش از فاعل می‌آید: does the study fail."
     },
     {
@@ -43696,7 +43694,7 @@
         "is",
         "was"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "وارونگی با قید منفی: Rarely is a single study enough."
     },
     {
@@ -43984,7 +43982,7 @@
         "will",
         "can"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در شرطی نوع اول، جملهٔ نتیجه will/can + مصدر می‌گیرد."
     },
     {
@@ -44265,7 +44263,7 @@
         "would",
         "will"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در نقل غیرمستقیم فعل کمکی به گذشته برمی‌گردد: would start."
     },
     {
@@ -44546,7 +44544,7 @@
         "have",
         "had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "مجهول حال کامل با have/has been + قسمت سوم فعل ساخته می‌شود."
     },
     {
@@ -44560,7 +44558,7 @@
         "checked",
         "confirmed"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "پس از have been قسمت سوم فعل می‌آید: checked یا confirmed."
     },
     {
@@ -44796,7 +44794,7 @@
         "had read",
         "had reviewed"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای پشیمانی از گذشته: wish + گذشتهٔ کامل."
     },
     {
@@ -44810,7 +44808,7 @@
         "had",
         "had had"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "had برای آرزوی حال و had had برای پشیمانی از گذشته؛ هر دو با if only درست‌اند."
     },
     {
@@ -45065,7 +45063,7 @@
         "that",
         "which"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بند موصولی تعریفی برای «view» با that یا which می‌آید."
     },
     {
@@ -45079,7 +45077,7 @@
         "who",
         "that"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای شخص در بند تعریفی، who و that هر دو درست‌اند."
     },
     {
