@@ -12,7 +12,8 @@ orgJson = "20260814"   # real org.json for JVM unit tests (android.jar stubs are
 onnxRuntime = "1.32.0"
 coroutinesTest = "1.11.0"  # ViewModel tests: test Main dispatcher (checklist B-6)
 sqliteJdbc = "3.54.1.0"    # host-JVM SQLite, so the migration chain can be executed with real data
-robolectric = "4.17"       # Compose screen smoke tests on the host JVM (checklist v15 B-6)
+robolectric = "4.18.1"     # Compose screen smoke tests on the host JVM (checklist v15 B-6); 4.18.1 carries the
+                            # ShadowPausedLooper off-thread race fixes (#11780)
 # On-device speech recognition for conversation practice (docs/connectivity.md:
 # "an on-device recognizer needs no server"). Vosk ships its own native libs per ABI;
 # JNA is required by vosk-android and must be the @aar artifact.

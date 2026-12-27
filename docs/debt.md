@@ -615,11 +615,11 @@
   permission to regress). The eight, and what each one actually means:
   `CustomSplashScreen` is the real finding — a hand-drawn launch screen, deliberate, with its two open
   halves in the entry above. `AndroidGradlePluginVersion` ×2 (Gradle 9.8.2, AGP 9.5.1) and
-  `NewerVersionAvailable` ×4 (jna 5.19.1, the two Kotlin plugins at 2.4.21 vs 2.2.10, and robolectric
-  4.18.1 vs the pinned 4.17 — the detector only began reporting it once that release shipped) are
+  `NewerVersionAvailable` ×3 (jna 5.19.1 and the two Kotlin plugins at 2.4.21 vs 2.2.10) are
   freshness, not risk: AGP 9 ships built-in Kotlin, so Gradle, AGP and Kotlin move together in one
-  toolchain pass and never as a side effect of a feature commit; the robolectric bump is test-only
-  infrastructure and belongs to the same pass. `UseTomlInstead` is a **false positive and must not
+  toolchain pass and never as a side effect of a feature commit. **Robolectric moved to 4.18.1** in
+  the release-hardening pass (test-only infrastructure; 4.18.1 fixes `ShadowPausedLooper` off-thread
+  races, #11780), so its nag is gone from the list. `UseTomlInstead` is a **false positive and must not
   be "fixed"**: `app/build.gradle.kts` writes `net.java.dev.jna:jna:${libs.versions.jna.get()}@aar`,
   so the version *does* come from the catalog — the coordinate is spelled out only because a catalog
   entry cannot carry the `@aar` packaging, and the catalog form resolves to the jar and breaks the
@@ -650,6 +650,14 @@
   a red build. Their reasons above still record why the pins are where they are, and the deliberate
   toolchain pass still owns the bumps. Every rule this tree controls stays exact in both directions,
   which is what the budget can actually promise.
+- **One CI test failure is an upstream Robolectric reset race, not a product defect (2026-12-26).**
+  Commit `494e06c` failed the `verify` job once on `TtsVoiceFaultTest > the unavailable answer is
+  immediate once the voice has failed` with `NullPointerException` inside
+  `ShadowPausedLooper.resetLooperToInitialState` — Robolectric's after-test reset, not an assertion
+  in the test. Upstream fixed the race in robolectric/robolectric#11926 (initialize
+  `looperControlService` before registering the looper); that fix is expected in 4.19. Robolectric
+  is pinned to the latest stable 4.18.1, the same commit passed locally and on the next CI run, and
+  no test was disabled or weakened for it. If it recurs, the next step is the 4.19 upgrade.
 - **Motion is asserted as decisions, not frames (motion pass).** `AppMotionTest` runs the tab rule
   and the reveal's window arithmetic on the JVM, and `AppNavGraph`'s transitions cannot run outside an
   emulator — so nothing in CI measures a transition, a cold start or a dropped frame: there is no

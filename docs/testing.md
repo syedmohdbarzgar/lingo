@@ -1059,7 +1059,7 @@
   growing rather than mocking, and derive display-shuffled indices from the VM state — never assume an
   option index is wrong.
 - **Screen smoke tests (v15 B-6)** — `ScreenSmokeTest`, one Compose assertion per main screen
-  (Home, Lesson, Review, Paywall), running on the **host JVM through Robolectric 4.17** (no emulator
+  (Home, Lesson, Review, Paywall), running on the **host JVM through Robolectric 4.18.1** (no emulator
   exists in this environment). Each screen takes its ViewModel through the `vm` parameter seam added
   in v15 (production omits it and gets the container-wired one, exactly as before), built from the
   same `FakeRepositories.kt` layer, so the tests reach what the ViewModel tests cannot: the screen
