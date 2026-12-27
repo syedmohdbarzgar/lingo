@@ -195,7 +195,12 @@
   happens to carry every anchor is not the two sentences that were asked for. **One anchor is still
   one phrase**: separate anchors may sit in any sentence and in any order, but the words inside an
   anchor must be adjacent in that order, so `was collected` is the passive and «the survey was
-  useful … we collected the forms» is not. That is why an anchor is never a bare auxiliary: `have`
+  useful … we collected the forms» is not. Anchor words are compared after contraction, US/UK
+  spelling and a small number-agreement fold (`have`/`has`, `was`/`were`, `name`/`surname`), so
+  «My family has 26 members» satisfies a `have` anchor and «My surname is …» satisfies `my name is`.
+  A text that misses an anchor still passes when it reaches both floors and reuses at least half of
+  an exemplar's words (`WritingReport.exemplarMatched`), which is what lets «I am Sara and I am from
+  Iran» answer an introduction item. That is why an anchor is never a bare auxiliary: `have`
   was met by possession and `had` by a plain past, so the two perfect-tense items now anchor the
   phrase itself (`have travelled`, `had been`) — a single word that only *marks* a tense is not
   evidence of one. The validator holds the
@@ -400,7 +405,8 @@
   `AnswerChecker.isCorrect` passes an answer that matches an exemplar in `accepted` **or** that uses
   every `mustUse` anchor **in the authored order**, reaches the author's `minWords` floor, **and**
   reuses at least half of one authored exemplar's words (`PRODUCTION_MIN_EXEMPLAR_OVERLAP`, v9 B-10).
-  Anchors are matched whole-word and contraction-expanded (`didn't` is satisfied by `did not`), and
+  Anchors are matched whole-word, contraction-expanded (`didn't` is satisfied by `did not`) and folded
+  the same way as answers (US/UK spelling, `have`/`has`, `was`/`were`), and
   order is part of the contract — a sentence that merely contains both anchor words somewhere is a
   different structure and must not pass. The overlap gate closes the hole the anchor walk left: a
   filler string like `usually breakfast five words here` carries the anchors at the right length but

@@ -168,9 +168,10 @@
   screen-local read, not a scan of the graph with a hundred rows).
 - **A written text is graded on its shape, not on its prose (bundle v79).** `Exercise.Writing`
   checks three things a phone can check without a model: every authored anchor appears **somewhere in
-  the text and as written** (its words contiguous and in their authored order — `was … collected` is
-  not `was collected`), the answer reaches its `minWords`, and it contains at least `minSentences`
-  finished sentences. That
+  the text in order** (its words contiguous, with US/UK spelling, contraction and a small
+  number-agreement fold — `have`/`has`, `was`/`were`, `name`/`surname` — while `was … collected` is
+  still not `was collected`), or the text reuses at least half of an exemplar's words; plus its
+  `minWords` and at least `minSentences` finished sentences. That
   is what makes an offline grader honest rather than clever, and its limit is the whole of what a
   learner might expect more of: a text that uses `has not been` and `refund` in three sentences of
   nonsense passes, and so does a paragraph about the wrong subject. The same is true of

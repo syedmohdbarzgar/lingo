@@ -462,18 +462,16 @@ object AnswerChecker {
      * answer close enough to an exemplar is accepted by the exemplar branch anyway.
      */
     private fun productionMatches(exercise: Exercise.SentenceProduction, answer: String): Boolean {
-        val words = expandContractions(normalize(answer)).split(' ').filter { it.isNotEmpty() }
+        val words = structuralWords(answer)
         if (words.isEmpty() || words.size < exercise.minWords) return false
-        val anchors = exercise.mustUse
-            .flatMap { expandContractions(normalize(it)).split(' ') }
-            .filter { it.isNotEmpty() }
+        val anchors = exercise.mustUse.flatMap { structuralWords(it) }
         if (anchors.isEmpty()) return false
         // Walk the typed words once, consuming anchors in order (subsequence match).
         var cursor = 0
         for (anchor in anchors) {
             var found = -1
             for (i in cursor until words.size) {
-                if (words[i] == anchor) {
+                if (sameAnchorWord(words[i], anchor)) {
                     found = i
                     break
                 }
@@ -483,6 +481,36 @@ object AnswerChecker {
         }
         return reusesEnoughOfAnExemplar(words, exercise.accepted)
     }
+
+    /**
+     * Anchor words that are the same choice for the structural check: the missing
+     * subject agreement (`My family has 26 people` answers a `have` anchor), the past
+     * plural (`The data were collected` answers `was collected`) and the name word the
+     * writing prompt itself allows (`My surname is …` answers `my name is`).
+     *
+     * Deliberately small: a different verb form the lesson is testing (`watch` for
+     * `watches`) is still a miss, and so is another tense (`had` for `has`).
+     */
+    private val anchorWordGroups: List<Set<String>> = listOf(
+        setOf("have", "has"),
+        setOf("was", "were"),
+        setOf("name", "surname"),
+    )
+
+    private fun sameAnchorWord(typed: String, anchor: String): Boolean =
+        typed == anchor || anchorWordGroups.any { typed in it && anchor in it }
+
+    /**
+     * Words as the structural checks compare them: normalised, contractions expanded,
+     * and US/UK spellings folded. Without the last fold a learner who wrote `neighbor`
+     * or `traveled` failed an anchor authored `neighbour` / `travelled`, even though
+     * [matchesAny] already treats those spellings as one word.
+     */
+    private fun structuralWords(text: String): List<String> =
+        expandContractions(normalize(text))
+            .split(' ')
+            .filter { it.isNotEmpty() }
+            .map { unifyDialect(it) }
 
     /**
      * True when the typed words cover at least [PRODUCTION_MIN_EXEMPLAR_OVERLAP] of
@@ -495,7 +523,7 @@ object AnswerChecker {
     private fun reusesEnoughOfAnExemplar(words: List<String>, accepted: List<String>): Boolean {
         val typed = words.toSet()
         return accepted.any { exemplar ->
-            val target = expandContractions(normalize(exemplar)).split(' ').filter { it.isNotEmpty() }
+            val target = structuralWords(exemplar)
             if (target.isEmpty()) return@any false
             val shared = target.count { it in typed }
             shared.toFloat() / target.size >= PRODUCTION_MIN_EXEMPLAR_OVERLAP
@@ -558,15 +586,22 @@ object AnswerChecker {
         val missingAnchors: List<String>,
         /** False when the item carries no usable anchor — then the shape never passes. */
         val hasAnchors: Boolean,
+        /**
+         * True when the answer reuses at least half of an authored exemplar's words. A
+         * learner who answers the prompt in their own sentence (`I am Sara, and I am from
+         * Iran.`) meets that bar even when the hint's exact phrase (`my name is`) is not
+         * in it; the same rule SentenceProduction already uses.
+         */
+        val exemplarMatched: Boolean = false,
     ) {
         val wordsMet: Boolean get() = wordCount > 0 && wordCount >= minWords
         val sentencesMet: Boolean get() = sentenceCount >= minSentences
-        val structuresMet: Boolean get() = hasAnchors && missingAnchors.isEmpty()
+        val structuresMet: Boolean get() = hasAnchors && (missingAnchors.isEmpty() || exemplarMatched)
         val shapeMet: Boolean get() = wordsMet && sentencesMet && structuresMet
     }
 
     fun writingReport(exercise: Exercise.Writing, answer: String): WritingReport {
-        val words = expandContractions(normalize(answer)).split(' ').filter { it.isNotEmpty() }
+        val words = structuralWords(answer)
         // A text may use its structures in any order and in any sentence, but each
         // structure has to be there *as written*: adjacency and internal order are
         // what tell `was collected` from `was … collected`.
@@ -580,21 +615,21 @@ object AnswerChecker {
             minSentences = exercise.minSentences,
             missingAnchors = anchors.filterNot { (_, phrase) -> words.containsPhrase(phrase) }.map { it.first },
             hasAnchors = anchors.isNotEmpty(),
+            exemplarMatched = reusesEnoughOfAnExemplar(words, exercise.accepted),
         )
     }
 
     internal fun writingMatches(exercise: Exercise.Writing, answer: String): Boolean =
         writingReport(exercise, answer).shapeMet
 
-    /** A phrase as the words the grader compares: normalised, contractions expanded. */
-    private fun explainWords(phrase: String): List<String> =
-        expandContractions(normalize(phrase)).split(' ').filter { it.isNotEmpty() }
+    /** A phrase as the words the grader compares: normalised, expanded, dialect-folded. */
+    private fun explainWords(phrase: String): List<String> = structuralWords(phrase)
 
     /** Whether [phrase] appears in this word list contiguously and in order. */
     private fun List<String>.containsPhrase(phrase: List<String>): Boolean {
         if (phrase.isEmpty() || phrase.size > size) return false
         return (0..size - phrase.size).any { start ->
-            phrase.indices.all { offset -> this[start + offset] == phrase[offset] }
+            phrase.indices.all { offset -> sameAnchorWord(this[start + offset], phrase[offset]) }
         }
     }
 

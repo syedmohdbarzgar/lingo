@@ -148,6 +148,44 @@ class WritingExerciseTest {
     }
 
     @Test
+    fun `a family sentence with has and a number meets the have anchor`() {
+        // The prompt asks how many people are in the family; "My family has 26 members"
+        // is correct English and answers it, even though the hint's anchor is `have`.
+        val item = writing(
+            mustUse = listOf("have"),
+            minWords = 8,
+            minSentences = 2,
+            accepted = listOf("I have a small family. My father is a teacher and my sister is a student."),
+        )
+
+        assertTrue(AnswerChecker.isCorrect(item, "My family has 26 members. My mother works in a hospital."))
+    }
+
+    @Test
+    fun `a surname introduction meets the my name is anchor`() {
+        val item = writing(
+            mustUse = listOf("my name is"),
+            minWords = 8,
+            minSentences = 2,
+            accepted = listOf("My name is Sara, and I am from Iran. I live in a small city."),
+        )
+
+        assertTrue(AnswerChecker.isCorrect(item, "My surname is Rezaei. I am from Iran and I live in Tehran."))
+    }
+
+    @Test
+    fun `an own introduction passes on the exemplar's words without the hint phrase`() {
+        val item = writing(
+            mustUse = listOf("my name is"),
+            minWords = 8,
+            minSentences = 2,
+            accepted = listOf("My name is Sara, and I am from Iran. I live in a small city."),
+        )
+
+        assertTrue(AnswerChecker.isCorrect(item, "I am Sara and I am from Iran. I live in a small city."))
+    }
+
+    @Test
     fun `a missing final full stop still counts as a sentence`() {
         // Forgetting the last period is punctuation, not a missing sentence.
         val answer = "The order has not been delivered. I have written twice. I would like a refund"

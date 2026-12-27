@@ -229,6 +229,27 @@ class ProductionRecallTest {
     }
 
     @Test
+    fun `a dialect spelling meets the anchor and the exemplar`() {
+        // `matchesAny` already folded travelled/traveled; the anchor check has to agree.
+        val exercise = production(
+            mustUse = listOf("travelled"),
+            minWords = 3,
+            accepted = listOf("i have travelled abroad"),
+        )
+        assertTrue(AnswerChecker.isCorrect(exercise, "I have traveled abroad twice."))
+    }
+
+    @Test
+    fun `a plural subject with have meets a has anchor`() {
+        val exercise = production(
+            mustUse = listOf("has", "increased"),
+            minWords = 4,
+            accepted = listOf("air pollution has increased in large cities"),
+        )
+        assertTrue(AnswerChecker.isCorrect(exercise, "Pollution levels have increased in big cities."))
+    }
+
+    @Test
     fun `production never reports a spelling near-miss`() {
         // ALMOST means "check the spelling of the word"; a sentence is not a word,
         // and the near-miss rule is documented as single-word only.
