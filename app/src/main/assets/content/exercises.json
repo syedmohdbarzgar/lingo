@@ -1,5 +1,5 @@
 {
-  "contentVersion": 113,
+  "contentVersion": 114,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -9244,16 +9244,16 @@
       "difficulty": 2,
       "prompt": "پدربزرگ من کشاورزی است که ده گاو دارد.",
       "mustUse": [
-        "farmer",
-        "gets"
+        "grandfather",
+        "farmer"
       ],
-      "minWords": 5,
+      "minWords": 6,
       "accepted": [
-        "the farmer gets up early"
+        "my grandfather is a farmer who has ten cows"
       ],
       "hintFa": "برای توصیف شغل: is a + نام شغل.",
       "skill": "VOCABULARY",
-      "explanationFa": "الگوی جمله: The farmer gets up early. — work as a farmer و farmer را با هم در یک جمله بیاورید."
+      "explanationFa": "الگوی جمله: My grandfather is a farmer who has ten cows. — شغل را با is a farmer بگو و تعداد را با has ten cows اضافه کن."
     },
     {
       "id": "a1.belongings.ex.01",
@@ -11675,16 +11675,17 @@
       "difficulty": 2,
       "prompt": "چقدر بار می‌توانم ببرم؟",
       "mustUse": [
-        "flight",
-        "leaves"
+        "how",
+        "much",
+        "luggage"
       ],
-      "minWords": 8,
+      "minWords": 5,
       "accepted": [
-        "my flight leaves at seven in the morning"
+        "how much luggage can i take"
       ],
       "hintFa": "پرسش مقدار با How much و اسم غیرقابل‌شمارش.",
       "skill": "VOCABULARY",
-      "explanationFa": "الگوی جمله: My flight leaves at seven in the morning. — a direct flight را به کار ببر و flight و leaves را در جمله بیاور."
+      "explanationFa": "الگوی جمله: How much luggage can I take? — برای پرسش مقدار بار از How much luggage استفاده کن."
     },
     {
       "id": "a2.hotel-checkin.ex.01",
@@ -53089,17 +53090,17 @@
       "difficulty": 1,
       "prompt": "او معلم من است.",
       "mustUse": [
-        "she",
-        "my"
+        "my",
+        "teacher"
       ],
       "minWords": 4,
       "accepted": [
-        "she is my teacher",
-        "she is my teacher at school"
+        "he is my teacher",
+        "she is my teacher"
       ],
-      "hintFa": "برای زن از she و برای مالکیت از my استفاده کن.",
+      "hintFa": "برای مالکیت از my استفاده کن؛ «او» می‌تواند he یا she باشد.",
       "skill": "GRAMMAR",
-      "explanationFa": "she ضمیر فاعلی و my ضمیر ملکی پیش از اسم است."
+      "explanationFa": "he و she ضمیر فاعلی‌اند و my ضمیر ملکی پیش از اسم می‌آید: He is my teacher."
     },
     {
       "id": "a1.can.ex.10",
