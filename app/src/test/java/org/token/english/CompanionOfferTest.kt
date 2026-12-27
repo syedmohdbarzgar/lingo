@@ -57,9 +57,9 @@ class CompanionOfferTest {
     }
 
     @Test
-    fun `a paying subscriber is not upsold a free alternative`() {
+    fun `a premium device is not upsold a free alternative`() {
         assertFalse(
-            CompanionOffer.isOffered(CompanionStatus.ABSENT, AccessLevel.PREMIUM, AccessReason.SUBSCRIPTION),
+            CompanionOffer.isOffered(CompanionStatus.ABSENT, AccessLevel.PREMIUM, AccessReason.COMPANION_APP),
         )
     }
 

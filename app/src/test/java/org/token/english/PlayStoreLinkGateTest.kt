@@ -92,7 +92,6 @@ class PlayStoreLinkGateTest {
         // Bazaar through a screen (or openDownloadPage itself) that ignores it.
         val surfaces = listOf(
             "src/main/java/org/token/english/feature/home/HomeScreen.kt",
-            "src/main/java/org/token/english/feature/paywall/PaywallScreen.kt",
             "src/main/java/org/token/english/feature/settings/SettingsScreen.kt",
             "src/main/java/org/token/english/core/billing/CompanionApp.kt",
         )

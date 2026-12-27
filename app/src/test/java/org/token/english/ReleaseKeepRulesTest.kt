@@ -37,30 +37,4 @@ class ReleaseKeepRulesTest {
         )
     }
 
-    @Test
-    fun `every store call except checkout is bounded by the shared timeout`() {
-        val gateways = listOf(
-            "src/bazaar/java/org/token/english/billing/PlatformBillingGateway.kt",
-            "src/myket/java/org/token/english/billing/PlatformBillingGateway.kt",
-            "src/googlePlay/java/org/token/english/billing/PlatformBillingGateway.kt",
-        )
-        gateways.forEach { path ->
-            val source = file(path).readText()
-            val bounded = Regex("""withTimeoutOrNull\(STORE_CALL_TIMEOUT_MS\)""").findAll(source).count()
-            assertTrue(
-                "$path must bound initialize/fetchPlans/checkSubscription with STORE_CALL_TIMEOUT_MS (found $bounded)",
-                bounded >= 3,
-            )
-        }
-    }
-
-    @Test
-    fun `the Myket gateway never consumes a running receipt before checkout`() {
-        val source = file("src/myket/java/org/token/english/billing/PlatformBillingGateway.kt").readText()
-        assertFalse("no pre-checkout consume: a cancelled checkout must not delete the receipt", source.contains("consumeOwnedPurchases"))
-        assertTrue(
-            "an expired receipt is consumed only after a successful purchase",
-            source.contains("consumeExpiredPurchases(h)"),
-        )
-    }
 }

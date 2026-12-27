@@ -19,8 +19,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // Poolakey (Cafe Bazaar) and myket-billing-client are published via JitPack
-        maven("https://jitpack.io")
     }
 }
 

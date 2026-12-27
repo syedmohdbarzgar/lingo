@@ -170,34 +170,28 @@ reprints every number behind that report.
 The bundle is authored data only: extending it needs **no Kotlin change**, just JSON plus a bump of
 `contentVersion`, which is declared inside the files themselves.
 
-**Subscription**
+**Free tier and ads**
 
-All content is subscription-gated from the first launch — there is **no free trial**; plans are
-`sub_monthly` and `sub_yearly`. Access is decided by a pure, unit-tested `EntitlementPolicy`
-(SUBSCRIPTION → COMPANION_APP → LOCKED). Each release build targets one market and embeds only
-that market's billing SDK:
+All lessons and words are free. `EntitlementPolicy` is a pure, unit-tested rule: a
+fresh install is `LOCKED` (free tier, with ads) and a device with the trusted Zaribar
+companion app `org.token.zaribar` is `PREMIUM` (ads off). Ads come from Adivery — a
+banner above the bottom bar on every tab except «مرور», and an interstitial after the
+summary of a finished lesson. `AdPolicy.showAds` and `AdPolicy.interstitialDue` decide
+when they may appear. The three Adivery ids (`ADIVERY_APP_ID`, `ADIVERY_BANNER_ID`,
+`ADIVERY_INTERSTITIAL_ID`) live in the untracked `ads.properties` (template:
+`ads.properties.example`) or the environment; when they are empty no ad call runs, and a
+release build refuses to assemble.
 
-| Flavour | Store | SDK |
-|---|---|---|
-| `bazaar` | کافه‌بازار | Poolakey 2.2.0 (real subscriptions) |
-| `myket` | مایکت | myket-billing-client 1.19 (Myket has no subscriptions — plans are consumables with a local expiry) |
-| `googlePlay` | Google Play | Play Billing 9.1.0 |
-
-A subscription's validity is mirrored locally from the store's answer with a 32-day grace, so a
-short offline spell never locks a paying learner out; the store stays the source of truth.
-
-**Free with the Zaribar app:** while the companion app `org.token.zaribar` is installed, the
-subscription is free — the grant is re-checked on every foreground and ends when the companion is
-removed. The install is trusted only when its signing certificate matches
-`CompanionApp.EXPECTED_SIGNING_SHA256` (the package id alone would be spoofable). While the grant is
-active the app states the free access and **shows no download button** — the companion is already on
-the device. The Cafe Bazaar link (`bazaar://details?id=org.token.zaribar`) belongs to the
-not-installed state, where the paywall, the Settings subscription card and Home's free-route card all
-name the free route (in the `bazaar` build only — `myket` and `googlePlay` gate it out with
-`EXTERNAL_COMPANION_OFFER = false`); **one pure rule decides that** — `CompanionOffer.isOffered`,
-and its surfaces wait for `accessKnown`, so the offer can never come back on a device that already
-has the companion or flash for a paying subscriber. The check is a single local `PackageManager` lookup: no server, no permission,
-and it is declared in the manifest `<queries>` block for API 30+ visibility.
+**Free with the Zaribar app:** while the companion app `org.token.zaribar` is installed
+and its signing certificate matches `CompanionApp.EXPECTED_SIGNING_SHA256` (the package
+id alone would be spoofable), ads are off. The check is re-run on every foreground and
+ends when the companion is removed or updated under another key. The Cafe Bazaar link
+(`bazaar://details?id=org.token.zaribar`) belongs to the not-installed state, where
+Home's and Settings' cards name the ad-free route (in the `bazaar` build only — `myket`
+and `googlePlay` gate it out with `EXTERNAL_COMPANION_OFFER = false`); one pure rule
+decides that — `CompanionOffer.isOffered`, and its surfaces wait for `accessKnown`. The
+check is a single local `PackageManager` lookup: no server, no permission, and it is
+declared in the manifest `<queries>` block for API 30+ visibility.
 
 ---
 
@@ -239,7 +233,7 @@ and buys nothing — do it at release points or when putting a build on a device
 - **No local Gradle install** — always use the wrapper (`./gradlew`), which pins Gradle 9.6.0.
 - A device or emulator is only needed for instrumented tests or manual UI checks; the unit-test gate
   runs on the JVM alone.
-- Optional: `keystore.properties` for release signing and the marketplace billing keys.
+- Optional: `keystore.properties` for release signing, and `ads.properties` for the Adivery ids.
 
 ```bash
 # Fast gate: unit tests, and a typecheck of the main sources that comes for free.
@@ -315,7 +309,8 @@ app/src/main/java/org/token/english
 ├── navigation/                  Routes + NavHost + bottom bar
 ├── core/
 │   ├── designsystem/            Colour/type/shape/spacing tokens + shared components
-│   ├── billing/                 BillingGateway, EntitlementPolicy (pure), SubscriptionMath
+│   ├── ads/                     AdPolicy (pure), Adivery banner/configure seam
+│   ├── billing/                 EntitlementPolicy (pure) and CompanionApp (Zaribar grant)
 │   ├── audio/                   AudioPlayer interface + on-device TTS implementation
 │   └── common/                  TimeUtil (day keys, streaks), SafeCatching
 ├── domain/                      PURE KOTLIN — no Android, no Room, no Compose
@@ -329,8 +324,7 @@ app/src/main/java/org/token/english
 │   ├── content/                 ContentParser (org.json) + ContentSeeder (assets → Room)
 │   └── repository/              Repository implementations + SettingsRepositoryImpl (DataStore)
 ├── di/AppContainer.kt           Manual DI container
-└── feature/<screen>/            Screen + ViewModel per feature, incl. paywall/
-app/src/{bazaar,myket,googlePlay}/java/org/token/english/billing/PlatformBillingGateway.kt
+└── feature/<screen>/            Screen + ViewModel per feature
 ```
 
 ### Dependency rule
@@ -368,8 +362,8 @@ domain/repository (interfaces)
       ▼
 data/repository ──▶ Room (local) + DataStore (preferences)   ← the whole learning core
       │
-      └─▶ core/billing BillingGateway → the flavour's PlatformBillingGateway → store SDK
-                                                                            (the only network path)
+      └─▶ core/ads AdPolicy → AdHost → Adivery SDK (free tier)
+          core/audio Kitten → optional voice download (the two network paths)
 ```
 
 ---
@@ -413,17 +407,16 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1098 unit tests across 116 classes. The pure cores carry the most weight — review scheduling,
-mastery and answer checking, streak day keys, entitlement policy and subscription math, placement scoring
+1041 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
+mastery and answer checking, streak day keys, entitlement policy and ad policy, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,
 miss taxonomy) has its own tests. `LearningPathJourneyTest` runs the whole learner journey on the real bundle with
 in-memory repositories, so the pieces are proven to compose, not just to work alone. The first
 ViewModel tests (B-6) drive `Home`/`Lesson`/`Review` through in-memory fakes — companion gating, the
 requeue-once-on-a-miss rule, the TTS-unavailable fallback and the review lifecycle — with no
-Android, no Room and no device. `Paywall`, `Settings` and `Placement` are covered the same way: a
-billing double makes the unpayable paths (unpriced products, unreachable store, cancelled, failed
-and restored purchases) testable, and placement is proven to stop as soon as a band becomes
+Android, no Room and no device. `Settings` and `Placement` are covered the same way, `AdPolicyTest`
+pins when ads may show, and placement is proven to stop as soon as a band becomes
 unwinnable instead of asking a beginner all 36 questions. The adaptive layer runs on real screens too (B-1): Home shows the
 remediation engine's weak spot and its CTA opens a focused session that drills only the exercises
 which are evidence about that node, while every session orders its queue by the kind of knowing the
@@ -481,12 +474,13 @@ false signal. UI changes rely on manual verification on a device, or on
 ## Connectivity
 
 The app is **offline-first, not offline-only**. The learning core runs entirely from Room and
-DataStore and must keep working with no network at all. `INTERNET` has exactly two users, both
-started by the learner and neither on the learning path: in-app billing (the store SDK), and the
-optional **Kitten voice download** in Settings — a `WebView` on the owner's `my.files.ir` page plus
-the file transfer, whose bytes are accepted only when size and SHA-256 match the identity pinned in
-the build (`KittenCatalog`). With neither started, nothing leaves the device; the Android manifest
-states the same two surfaces.
+DataStore and must keep working with no network at all. `INTERNET` has exactly two users, neither on
+the learning path: **Adivery ads** (banners and the lesson-completion interstitial shown only on the
+free tier) and the optional **Kitten voice download** in Settings — a `WebView` on the owner's
+`my.files.ir` page plus the file transfer, whose bytes are accepted only when size and SHA-256 match
+the identity pinned in the build (`KittenCatalog`). When the companion app turns ads off, or the ad
+ids are empty, no ad request is made. With neither used, nothing leaves the device; the Android
+manifest states the same two surfaces.
 
 Suspended — needs backend/server infrastructure, not just connectivity:
 
@@ -509,9 +503,9 @@ offline, and must not block the learning core.
 
 ## Known limitations
 
-- **Myket has no real subscriptions.** Expiry is local and lost on reinstall; a user claiming a lost
-  subscription must re-prove the purchase through support.
-- `bazaarRsaKey` unset disables Poolakey verification — release builds refuse to ship in that state.
+- **Ads need a network.** The free tier shows Adivery banners and interstitials when online; with no
+  connection the ad slots stay empty and the learning path is unaffected. Release builds refuse to
+  assemble while any Adivery id is empty.
 - Persian UI strings live inline in composables; extracting them to `strings.xml` is open design
   debt until a second locale appears.
 - Room is at `version = 11` with exported schemas in `app/schemas`. Schema changes must ship a

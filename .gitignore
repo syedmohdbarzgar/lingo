@@ -73,3 +73,10 @@ app/src/main/assets/vosk/
 # downloads from the datacenter, and git is not a CDN.
 models/
 models*.zip
+
+# Advertising keys (Adivery) — local only; ads.properties.example is the empty template.
+ads.properties
+.env
+.env.*
+*.pem
+*.key

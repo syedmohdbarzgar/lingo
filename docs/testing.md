@@ -472,7 +472,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1098 tests / 116 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1041 tests / 114 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
@@ -865,15 +865,13 @@
   its size **and** digest match — a truncated file, a same-size substituted file and half a voice
   are all refused, every path stays inside `filesDir/voices/kitten`, and `clear()` leaves the
   learner's database alone) +
-  `EntitlementPolicyTest` (subscription/companion gating; a fresh install is locked — no trial) +
-  `LockGateTest` (what the shell does while locked: a Home visit redirects to the paywall, a closed
-  paywall rests on Home, onboarding / placement / Settings stay exempt and are reported as `exempt`
-  rather than as the paywall, and the words a device run reports agree with the redirect in every
-  case — both the rule and the exempt list used to be expressions the smoke could not see) +
+  `EntitlementPolicyTest` (companion/ads gating; a fresh install is free tier with ads = LOCKED) +
+  `AdPolicyTest` (ads show only on the free tier once the companion lookup has answered: hidden
+  for PREMIUM, hidden before the answer, and the five-minute interstitial gap) +
   `CompanionAppTest`
   (companion package id + Bazaar links + digest shape) + `CompanionOfferTest`
-  (one case per state of the free-route offer: hidden on a device that already holds the
-  grant, hidden for a paying subscriber, shown to a learner without the companion, and — N-3 —
+  (one case per state of the ads-off offer: hidden on a device that already holds the
+  grant, hidden for a premium device, shown to a learner without the companion, and — N-3 —
   still shown as an *update* for a device holding an untrusted build) +
   `CompanionSignatureTest`
   (certificate normalization/matching, and the release gate's own view of the constant:

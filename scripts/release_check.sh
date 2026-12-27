@@ -10,8 +10,8 @@
 # What it checks (AGENTS.md §4a):
 #   1. keystore.properties exists and carries the signing key
 #      (storeFile / storePassword / keyAlias / keyPassword).
-#   2. bazaarRsaKey is set — required for a Cafe Bazaar release (its own gate).
-#   3. myketPublicKey is set — optional, warned only (Myket verifies what it can).
+#   2. The three Adivery advertising ids (ADIVERY_APP_ID, ADIVERY_BANNER_ID,
+#      ADIVERY_INTERSTITIAL_ID) are set in ads.properties or the environment.
 #   4. CompanionApp.EXPECTED_SIGNING_SHA256 is not empty — the Zaribar digest.
 #      Empty means the free-access grant trusts the package id alone (N-1), and a
 #      release must not ship that.
@@ -58,12 +58,8 @@ storePassword=REPLACE_ME
 keyAlias=REPLACE_ME
 keyPassword=REPLACE_ME
 #
-# Cafe Bazaar purchase-verification key (developers.cafebazaar.ir → app → RSA key).
-# Required for a `bazaar` release; debug builds fall back to SecurityCheck.Disable.
-bazaarRsaKey=REPLACE_ME
-#
-# Myket public key (developer.myket.ir). Optional but recommended.
-myketPublicKey=REPLACE_ME
+# Advertising ids live in ads.properties (ADIVERY_APP_ID, ADIVERY_BANNER_ID,
+# ADIVERY_INTERSTITIAL_ID), not in this signing file.
 EOF
 }
 
@@ -101,32 +97,32 @@ else
   [ "$have_all" -eq 1 ] && ok "all four signing properties are present."
 fi
 
-# --- 2/3. marketplace keys ---------------------------------------------------
+# --- 2. advertising ids -------------------------------------------------------
 
 echo
-echo "Marketplace keys:"
-rsa=""
-myket_key=""
-if [ -f "$keystore_file" ]; then
-  rsa="$(sed -n 's/^bazaarRsaKey=//p' "$keystore_file" | head -n1 | tr -d '\r')"
-  myket_key="$(sed -n 's/^myketPublicKey=//p' "$keystore_file" | head -n1 | tr -d '\r')"
+echo "Advertising ids (Adivery):"
+ads_file="ads.properties"
+ads_app=""
+ads_banner=""
+ads_interstitial=""
+if [ -f "$ads_file" ]; then
+  ads_app="$(sed -n 's/^ADIVERY_APP_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
+  ads_banner="$(sed -n 's/^ADIVERY_BANNER_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
+  ads_interstitial="$(sed -n 's/^ADIVERY_INTERSTITIAL_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
 fi
-
-if [ -n "$rsa" ]; then
-  ok "bazaarRsaKey is set (Poolakey signature verification enabled)."
-else
-  if [ "$FLAVOR" = "bazaar" ]; then
-    fail "bazaarRsaKey is empty — a Cafe Bazaar release refuses to assemble without it."
-  else
-    warn "bazaarRsaKey is empty — required only for a Cafe Bazaar release."
+[ -z "$ads_app" ] && ads_app="${ADIVERY_APP_ID:-}"
+[ -z "$ads_banner" ] && ads_banner="${ADIVERY_BANNER_ID:-}"
+[ -z "$ads_interstitial" ] && ads_interstitial="${ADIVERY_INTERSTITIAL_ID:-}"
+missing_ads=""
+for pair in   "ADIVERY_APP_ID:$ads_app"   "ADIVERY_BANNER_ID:$ads_banner"   "ADIVERY_INTERSTITIAL_ID:$ads_interstitial"; do
+  key="${pair%%:*}"
+  value="${pair#*:}"
+  if [ -z "$value" ]; then
+    fail "$key is empty — a release refuses to assemble without all three Adivery ids."
+    missing_ads=1
   fi
-fi
-
-if [ -n "$myket_key" ]; then
-  ok "myketPublicKey is set."
-else
-  warn "myketPublicKey is empty — optional; Myket can still verify via its own flow."
-fi
+done
+[ -z "$missing_ads" ] && ok "all three Adivery ids are present (ads.properties or environment)."
 
 # --- 4. companion signing digest ---------------------------------------------
 

@@ -308,9 +308,9 @@ class AppContainer(
         org.token.english.feature.conversation.SpeechRecognitionService.stop(appContext)
 
     // Free-access companion app (org.token.zaribar): while it is installed *and
-    // signed by the expected key* the subscription is free — see CompanionApp.
-    // Re-checked on every foreground and whenever a paywall/home surface opens, so
-    // the grant can never outlive the install that justifies it.
+    // signed by the expected key* ads are off (PREMIUM) — see CompanionApp.
+    // Re-checked on every foreground, so the ad-free status can never outlive the
+    // install that justifies it.
     val companionDetector: org.token.english.core.billing.CompanionDetector by lazy {
         org.token.english.core.billing.PackageManagerCompanionDetector(appContext)
     }
@@ -339,11 +339,10 @@ class AppContainer(
     /**
      * True once [refreshCompanionInstalled] has answered at least once — successfully or not.
      *
-     * The lock gate waits for this before it can call an install locked (`LockGate.locked`): the
-     * companion answer needs a `PackageManager` lookup and arrives after the stored subscription, and
-     * its flow starts at `false`, which on the device opened the paywall over an install that already
-     * had the free grant. Set even on failure, so a lookup that throws locks the app as it did before
-     * rather than holding it open.
+     * The ad gate waits for this before it decides an install is locked: the companion answer
+     * needs a `PackageManager` lookup and its flow starts at `false`, which showed ads over an
+     * install that already had the grant. Set even on failure, so a lookup that throws keeps the
+     * free tier rather than holding the app open.
      */
     val companionResolved: StateFlow<Boolean> = _companionResolved.asStateFlow()
 
@@ -363,21 +362,6 @@ class AppContainer(
         _companionStatus.value = status
         _companionResolved.value = true
         status == org.token.english.core.billing.CompanionStatus.TRUSTED
-    }
-
-    // Store billing — implementation comes from the active product flavor
-    // (src/bazaar, src/myket or src/googlePlay). See AGENTS.md §4.
-    val billing: org.token.english.core.billing.BillingGateway by lazy {
-        org.token.english.billing.PlatformBillingGateway(appContext, settingsRepository)
-    }
-
-    /** Asks the store about the subscription (payment is the only online surface). */
-    suspend fun refreshEntitlements() {
-        org.token.english.core.common.runCatchingCancellable {
-            if (billing.initialize()) billing.checkSubscription()
-        }.onFailure { e ->
-            android.util.Log.w("AppContainer", "entitlement refresh failed", e)
-        }
     }
 
     /** Mirrors the sound setting; kept hot by [org.token.english.EnglishApp]. */

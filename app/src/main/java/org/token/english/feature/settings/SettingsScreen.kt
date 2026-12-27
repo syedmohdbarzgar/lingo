@@ -83,7 +83,6 @@ import org.token.english.domain.model.ThemeMode
 fun SettingsScreen(
     onBack: () -> Unit,
     onReTakePlacement: () -> Unit,
-    onOpenPaywall: () -> Unit,
     /** Opens the sound and speech page (design audit, item 7). */
     onOpenSound: () -> Unit = {},
     /**
@@ -181,9 +180,8 @@ fun SettingsScreen(
                 .padding(AppSpacing.md),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
-            SubscriptionCard(
+            AdsCard(
                 state = state,
-                onOpenPaywall = onOpenPaywall,
                 onDownloadCompanion = { CompanionApp.openDownloadPage(context) },
             )
 
@@ -475,62 +473,36 @@ private enum class InfoPage(val title: String) {
 }
 
 /**
- * States the learner's access in plain words (active subscription / companion
- * grant / locked) and is always a doorway to the paywall — a locked
- * learner lands here from the paywall, so it must offer the buy path back.
+ * States the ad level in plain words (ads off with the companion / free with ads)
+ * and offers the companion route while it can still be taken (N-2).
  */
 @Composable
-private fun SubscriptionCard(
+private fun AdsCard(
     state: SettingsUiState,
-    onOpenPaywall: () -> Unit,
     onDownloadCompanion: () -> Unit,
 ) {
     AppCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            SectionHeader("اشتراک")
-            val subDays =
-                (state.subscriptionUntil - System.currentTimeMillis()) / (24 * 60 * 60 * 1000)
+            SectionHeader("تبلیغات")
             Text(
-                text = when {
-                    // Free grant from the companion app — never announced as a
-                    // purchase, and it lasts only while zaribar stays installed.
-                    state.accessReason == org.token.english.core.billing.AccessReason.COMPANION_APP ->
-                        "اشتراک رایگان — برنامهٔ «زریبار» روی این دستگاه نصب است؛ تا وقتی نصب بماند نیازی به خرید نیست."
+                text = when (state.accessReason) {
+                    org.token.english.core.billing.AccessReason.COMPANION_APP ->
+                        "تبلیغات خاموش است — برنامهٔ «زریبار» روی این دستگاه نصب است؛ تا وقتی نصب بماند تبلیغی نمی‌بینی."
 
                     else -> when (state.access) {
                         org.token.english.core.billing.AccessLevel.PREMIUM ->
-                            if (subDays >= 1) "اشتراک فعال — ${persianMeasure(subDays.toInt(), "روز")} دیگر تمدید می‌شود."
-                            else "اشتراک شما فعال است."
+                            "تبلیغات خاموش است."
 
                         org.token.english.core.billing.AccessLevel.LOCKED ->
-                            "اشتراکی فعال نیست. برای ادامه یادگیری، اشتراک بخرید یا خرید قبلی را بازیابی کنید."
+                            "نسخهٔ رایگان است و تبلیغات نشان می‌دهد. با نصب «زریبار» تبلیغات خاموش می‌شود."
                     }
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // A free companion grant needs no action: nothing to buy and nothing to
-            // download — the companion is already on the device, so the store link
-            // stays hidden.
-            when {
-                state.accessReason == org.token.english.core.billing.AccessReason.COMPANION_APP -> Unit
 
-                state.access == org.token.english.core.billing.AccessLevel.PREMIUM -> SecondaryButton(
-                    text = "مدیریت اشتراک",
-                    onClick = onOpenPaywall,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                else -> PrimaryButton(
-                    text = "خرید اشتراک",
-                    onClick = onOpenPaywall,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            // The screen a learner opens to check their subscription is also where
-            // the free route belongs (checklist N-2) — but only while it can be
-            // taken: a device that already holds the grant gets no button back.
+            // The offer stands only while it can still be taken: a device that already
+            // holds the grant gets no button back.
             if (state.accessKnown && CompanionOffer.isOffered(
                     state.companionStatus,
                     state.access,
@@ -543,10 +515,9 @@ private fun SubscriptionCard(
                 Text(
                     text = if (untrusted) {
                         "«زریبار» روی این دستگاه نصب است اما نسخه‌اش تأییدنشده است؛ آن را " +
-                            "از کافه بازار به‌روزرسانی کنید تا رایگان فعال شود."
+                            "از کافه بازار به‌روزرسانی کنید تا تبلیغات خاموش شود."
                     } else {
-                        "راه رایگان: با نصب «زریبار» از کافه بازار، همهٔ درس‌ها روی این " +
-                            "دستگاه رایگان می‌شود."
+                        "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -662,7 +633,7 @@ private fun InfoPageBody(page: InfoPage, onOpenStorePage: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    text = "پرداخت اشتراک از طریق فروشگاه ${BuildConfig.STORE_NAME} انجام می‌شود؛ اطلاعات پرداخت هرگز در اختیار برنامه نیست.",
+                    text = "نسخهٔ رایگان برنامه تبلیغات ادیوری را نشان می‌دهد؛ ادیوری برای نمایش تبلیغ به اینترنت نیاز دارد و اطلاعات یادگیری شما در اختیار آن قرار نمی‌گیرد. اگر «زریبار» روی دستگاه نصب باشد تبلیغی نمایش داده نمی‌شود.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
@@ -677,7 +648,7 @@ private fun InfoPageBody(page: InfoPage, onOpenStorePage: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    text = "دسترسی به محتوا با اشتراک فعال می‌شود. خرید، تمدید و لغو اشتراک از طریق فروشگاه ${BuildConfig.STORE_NAME} انجام می‌شود و بازپرداخت تابع قوانین همان فروشگاه است.",
+                    text = "همهٔ درس‌ها و واژه‌ها در نسخهٔ رایگان در دسترس‌اند و برنامه تبلیغات نشان می‌دهد. نصب «زریبار» تبلیغات را خاموش می‌کند. برنامه فروش یا اشتراکی ندارد.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(

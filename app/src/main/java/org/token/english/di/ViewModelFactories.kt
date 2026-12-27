@@ -8,7 +8,6 @@ import org.token.english.feature.home.HomeViewModel
 import org.token.english.feature.lesson.LessonViewModel
 import org.token.english.feature.onboarding.OnboardingViewModel
 import org.token.english.feature.onboarding.PlacementViewModel
-import org.token.english.feature.paywall.PaywallViewModel
 import org.token.english.feature.progress.ProgressViewModel
 import org.token.english.feature.review.ReviewViewModel
 import org.token.english.feature.settings.SettingsViewModel
@@ -126,16 +125,6 @@ fun settingsViewModelFactory(): ViewModelProvider.Factory = appViewModelFactory 
         voiceNote = c.voiceNote,
         companionStatus = c.companionStatus,
         refreshCompanion = { c.refreshCompanionInstalled() },
-    )
-}
-
-fun paywallViewModelFactory(): ViewModelProvider.Factory = appViewModelFactory { c ->
-    PaywallViewModel(
-        billing = c.billing,
-        settingsRepository = c.settingsRepository,
-        companionStatus = c.companionStatus,
-        refreshCompanion = { c.refreshCompanionInstalled() },
-        refreshEntitlements = { c.refreshEntitlements() },
     )
 }
 

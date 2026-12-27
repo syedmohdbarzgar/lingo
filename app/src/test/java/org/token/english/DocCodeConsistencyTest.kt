@@ -264,21 +264,21 @@ class DocCodeConsistencyTest {
         ).readText()
         listOf("README.md" to readme, "AndroidManifest.xml" to manifest).forEach { (name, text) ->
             assertTrue(
-                "$name must name in-app billing as an online surface — it still has to list the " +
+                "$name must name Adivery ads as an online surface — it still has to list the " +
                     "surfaces `INTERNET` is declared for",
-                text.contains("billing"),
+                text.contains("Adivery"),
             )
             assertTrue(
                 "$name must name the Kitten voice download as an online surface: the `INTERNET` " +
-                    "permission is not billing-only any more, and a data-safety form filled from " +
+                    "permission is not Adivery-only any more, and a data-safety form filled from " +
                     "this text would be wrong",
                 text.contains("Kitten voice download"),
             )
         }
         assertFalse(
-            "README still claims the only network code paths are the billing SDKs, which stopped " +
+            "README still claims the only network code paths are the adsorption SDKs alone, which stopped " +
                 "being true when the WebView download shipped",
-            readme.contains("only network code paths are the billing SDKs"),
+            readme.contains("only network code paths are the Adivery SDKs"),
         )
     }
 

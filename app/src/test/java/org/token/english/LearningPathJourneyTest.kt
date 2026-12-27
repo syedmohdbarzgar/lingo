@@ -635,11 +635,10 @@ class LearningPathJourneyTest {
     fun `a locked entitlement does not touch local learning progress`() = runBlocking {
         val app = harness()
 
-        // No subscription: the paywall gates the UI, but nothing about the offline
-        // learning core changes.
+        // No companion app: ads show, but nothing about the offline learning core changes.
         assertEquals(
             AccessLevel.LOCKED,
-            EntitlementPolicy.level(now, subscriptionUntil = 0L),
+            EntitlementPolicy.level(companionAppInstalled = false),
         )
 
         app.completeLesson(firstLesson.id, now)

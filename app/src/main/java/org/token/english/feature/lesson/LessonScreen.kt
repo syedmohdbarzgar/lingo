@@ -112,6 +112,8 @@ import org.token.english.domain.model.Skill
 fun LessonScreen(
     lessonId: String,
     onExit: () -> Unit,
+    /** Called from the summary's done button; the shell may show an interstitial here. */
+    onCompletedExit: () -> Unit = onExit,
     /**
      * Focused practice (checklist B-1): the curriculum node the learner came here
      * to fix. The engine — not the screen — decides what that means.
@@ -235,7 +237,7 @@ fun LessonScreen(
                     consolidated = state.isConsolidated,
                     weakAnswers = state.weakAnswers,
                     weakestDimension = state.weakestDimension,
-                    onDone = onExit,
+                    onDone = onCompletedExit,
                     modifier = Modifier.align(Alignment.Center),
                 )
 

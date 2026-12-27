@@ -188,7 +188,6 @@ class LoadFailureTest {
             voiceNote = FakeVoiceNote(),
             companionStatus = MutableStateFlow(CompanionStatus.ABSENT),
             refreshCompanion = { false },
-            accessTickMillis = 0,
         )
 
         assertFalse("no infinite spinner", vm.state.value.isLoading)

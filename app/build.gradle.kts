@@ -19,6 +19,15 @@ val keystoreProps = Properties().apply {
 }
 fun keystoreProp(name: String): String = keystoreProps.getProperty(name, "")
 
+// Advertising ids (Adivery). Read from the untracked ads.properties, or the
+// environment when no file exists; empty means ads are disabled, never a crash.
+val adsProps = Properties().apply {
+    val f = rootProject.file("ads.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val adValues = listOf("ADIVERY_APP_ID", "ADIVERY_BANNER_ID", "ADIVERY_INTERSTITIAL_ID")
+    .associateWith { adsProps.getProperty(it) ?: System.getenv(it).orEmpty() }
+
 android {
     namespace = "org.token.english"
     compileSdk {
@@ -43,6 +52,8 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
+
+        adValues.forEach { (k, v) -> buildConfigField("String", k, "\"$v\"") }
     }
 
     // One build per marketplace; each embeds its own billing SDK (AGENTS.md §4).
@@ -62,8 +73,6 @@ android {
             buildConfigField("String", "STORE_PACKAGE", "\"com.farsitel.bazaar\"")
             // The free-route offer may open Cafe Bazaar from this build (N-4).
             buildConfigField("boolean", "EXTERNAL_COMPANION_OFFER", "true")
-            // Public RSA key from developers.cafebazaar.ir (required before release!)
-            buildConfigField("String", "BAZAAR_RSA_KEY", "\"${keystoreProp("bazaarRsaKey")}\"")
         }
         create("myket") {
             dimension = "store"
@@ -84,12 +93,6 @@ android {
             // store intent — a Myket learner pays through Myket or already holds the grant
             // from an install made anywhere (the grant follows the package, not the store).
             buildConfigField("boolean", "EXTERNAL_COMPANION_OFFER", "false")
-            // Public key from developer.myket.ir (optional but recommended)
-            buildConfigField("String", "MYKET_PUBLIC_KEY", "\"${keystoreProp("myketPublicKey")}\"")
-            // Required by myket-billing-client's bundled manifest (official sample values)
-            manifestPlaceholders["marketApplicationId"] = "ir.mservices.market"
-            manifestPlaceholders["marketBindAddress"] = "ir.mservices.market.InAppBillingService.BIND"
-            manifestPlaceholders["marketPermission"] = "ir.mservices.market.BILLING"
         }
         create("googlePlay") {
             dimension = "store"
@@ -185,21 +188,19 @@ android {
     }
 }
 
-// Cafe Bazaar releases must carry the RSA purchase-verification key; without it
-// Poolakey silently disables signature checks (checklist P3). Fail the release
-// build instead of shipping an unverifiable build. Debug builds still fall back.
-val bazaarRsaKeyMissing = keystoreProp("bazaarRsaKey").isBlank()
-tasks.matching { it.name == "assembleBazaarRelease" || it.name == "bundleBazaarRelease" }.configureEach {
-    // Copied into a *local* on purpose: a task action that reads a script member
-    // (a top-level `val` is a member of the generated script class) cannot be
-    // serialized by the configuration cache — the build would fail with
-    // "cannot serialize Gradle script object references".
-    val rsaKeyMissing = bazaarRsaKeyMissing
+// A release with no advertising ids would ship an app whose only income surface
+// never loads. Fail the release build when any of the three ids is empty.
+val missingAdIds = adValues.filterValues { it.isBlank() }.keys.sorted()
+tasks.matching {
+    (it.name.startsWith("assemble") || it.name.startsWith("bundle")) && it.name.contains("Release")
+}.configureEach {
+    // Local copy: a script-level val cannot be serialized by the configuration cache.
+    val missing = missingAdIds
     doFirst {
-        if (rsaKeyMissing) {
+        if (missing.isNotEmpty()) {
             throw GradleException(
-                "bazaarRsaKey is missing from keystore.properties — Cafe Bazaar release builds " +
-                    "require it (get it from developers.cafebazaar.ir).",
+                "Adivery ids are missing (${missing.joinToString()}): set them in ads.properties " +
+                    "or the environment before building a release.",
             )
         }
     }
@@ -384,10 +385,9 @@ dependencies {
     implementation(libs.onnxruntime.android)
     implementation("net.java.dev.jna:jna:${libs.versions.jna.get()}@aar")
 
-    // Per-store billing — only the selected marketplace's SDK is packaged
-    add("googlePlayImplementation", libs.androidx.billing)
-    add("bazaarImplementation", libs.poolakey)
-    add("myketImplementation", libs.myket.billing)
+    // Advertising (Adivery) — banners and interstitials for the free tier.
+    implementation(libs.adivery.sdk)
+    implementation(libs.play.services.ads.identifier)
 
     testImplementation(libs.junit)
     // Real org.json on the unit-test classpath (android.jar only has stubs).

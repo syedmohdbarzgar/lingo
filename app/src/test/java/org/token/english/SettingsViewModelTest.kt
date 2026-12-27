@@ -57,7 +57,6 @@ class SettingsViewModelTest {
             voiceNote = voiceNote,
             companionStatus = companionFlow,
             refreshCompanion = { companionFlow.value == CompanionStatus.TRUSTED },
-            accessTickMillis = 0,
         )
     }
 

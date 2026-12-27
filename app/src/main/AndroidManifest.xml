@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Two online surfaces, both started by the learner and neither on the learning path:
-           1) in-app billing for the subscription (store checkout / price lookup);
+    <!-- Two online surfaces, both optional and neither on the learning path:
+           1) Adivery ads (banners and the occasional interstitial) shown only to the
+              free tier without the Zaribar companion;
            2) the optional Kitten voice download in Settings — a WebView on the owner's
               my.files.ir page, then the file transfer itself. The bytes are accepted only
               when size and pinned SHA-256 match the build's identity (KittenCatalog).
@@ -32,18 +33,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
 
-    <!-- myket-billing-client drags in play-services-ads-identifier; we never read
-         the advertising id (the SDK guards its own call), so deny the permission. -->
-    <uses-permission
-        android:name="com.google.android.gms.permission.AD_ID"
-        tools:node="remove" />
-
     <!-- Package visibility (NOT a permission):
          * resolves the system "install TTS voice data" screen on API 30+ when no
            English voice is installed (checklist B-3);
          * lets the app see the free-access companion app `org.token.zaribar` —
            without this line PackageManager hides it on API 30+ and the free
-           subscription would never activate. -->
+           companion grant would never activate. -->
     <queries>
         <intent>
             <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />

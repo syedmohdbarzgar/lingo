@@ -17,7 +17,6 @@ import org.token.english.core.billing.AccessLevel
 import org.token.english.core.billing.AccessReason
 import org.token.english.core.billing.CompanionStatus
 import org.token.english.core.billing.EntitlementPolicy
-import org.token.english.core.billing.TrialAndSubscription
 import org.token.english.core.common.ContentFailure
 import org.token.english.core.common.ContentStatus
 import org.token.english.core.common.catchLoadFailure
@@ -73,14 +72,13 @@ data class HomeUiState(
     /** The next level above the current one that still has pending lessons. */
     val nextLevel: LearningLevel? = null,
     val access: AccessLevel = AccessLevel.LOCKED,
-    /** Why access is held — a free companion grant is not a paid subscription. */
+    /** Why the ad-free level is held — the trusted companion install. */
     val accessReason: AccessReason = AccessReason.NONE,
-    /** What the companion lookup found — only TRUSTED earns the free grant (N-3). */
+    /** What the companion lookup found — only TRUSTED turns ads off (N-3). */
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
     /**
-     * True once the stored subscription record and the companion lookup have been folded in.
-     * Before that, [access] (LOCKED) and [companionStatus] (ABSENT) are defaults, not facts —
-     * the free-route card must not flash for a subscriber or a granted install.
+     * True once the companion lookup has been folded in. Before that, [access] (LOCKED)
+     * and [companionStatus] (ABSENT) are defaults, not facts.
      */
     val accessKnown: Boolean = false,
     /**
@@ -152,8 +150,6 @@ class HomeViewModel(
      * reopen the app instead of leaving a button that can only fail.
      */
     private val restartApp: () -> Boolean,
-    /** Entitlement re-check tick (a subscription can lapse mid-session); tests pass 0. */
-    private val accessTickMillis: Long = ACCESS_TICK_MS,
     /** Re-check of the due count; tests pass 0 to read it once. */
     private val dueTickMillis: Long = DUE_TICK_MS,
 ) : ViewModel() {
@@ -175,7 +171,6 @@ class HomeViewModel(
     private var accessReason: AccessReason = AccessReason.NONE
     private var companion: CompanionStatus = CompanionStatus.ABSENT
     private var accessKnown = false
-    private var trialAndSubscription: TrialAndSubscription? = null
 
     private var content: ContentStatus = ContentStatus.READY
     private var failure: ContentFailure? = null
@@ -197,28 +192,12 @@ class HomeViewModel(
             }
         }
         viewModelScope.launch {
-            settingsRepository.observeTrialAndSubscription().catchLoadFailure(::onLoadFailure).collect { ts ->
-                trialAndSubscription = ts
-                recomputeAccess()
-            }
-        }
-        viewModelScope.launch {
-            // Free companion grant: re-read the install state (the user may have
-            // installed/removed zaribar since the process started) and follow it.
+            // Companion grants the ad-free level: re-read the install state and follow it.
             refreshCompanion()
             companionStatus.collect { status ->
                 companion = status
+                accessKnown = true
                 recomputeAccess()
-            }
-        }
-        if (accessTickMillis > 0) {
-            viewModelScope.launch {
-                // The stored flow only emits on data changes, so an expired
-                // subscription would otherwise keep the app unlocked until a write.
-                while (true) {
-                    delay(accessTickMillis)
-                    if (trialAndSubscription != null) recomputeAccess()
-                }
             }
         }
         startLoading()
@@ -365,15 +344,11 @@ class HomeViewModel(
     }.flatMapLatest { now -> reviewRepository.observeDueCount(now) }
 
     private fun recomputeAccess() {
-        val ts = trialAndSubscription ?: return
         val entitlement = EntitlementPolicy.entitlement(
-            now = System.currentTimeMillis(),
-            subscriptionUntil = ts.subscriptionUntil,
             companionAppInstalled = companion == CompanionStatus.TRUSTED,
         )
         access = entitlement.level
         accessReason = entitlement.reason
-        accessKnown = true
         rebuild()
     }
 
@@ -525,6 +500,5 @@ class HomeViewModel(
 
     private companion object {
         const val DUE_TICK_MS = 60_000L
-        const val ACCESS_TICK_MS = 60_000L
     }
 }

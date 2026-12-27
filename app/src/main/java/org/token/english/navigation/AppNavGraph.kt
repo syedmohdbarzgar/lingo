@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -26,10 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -44,13 +42,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import org.token.english.EnglishApp
+import org.token.english.core.ads.AdBanner
+import org.token.english.core.ads.AdHost
+import org.token.english.core.ads.AdPolicy
+import org.token.english.core.billing.CompanionStatus
+import org.token.english.core.billing.EntitlementPolicy
 import org.token.english.core.designsystem.AppMotion
 import org.token.english.feature.conversation.ConversationPracticeScreen
 import org.token.english.feature.home.HomeScreen
 import org.token.english.feature.lesson.LessonScreen
 import org.token.english.feature.onboarding.OnboardingScreen
 import org.token.english.feature.onboarding.PlacementScreen
-import org.token.english.feature.paywall.PaywallScreen
 import org.token.english.feature.progress.ProgressScreen
 import org.token.english.feature.review.ReviewScreen
 import org.token.english.feature.settings.KittenVoiceScreen
@@ -127,7 +129,6 @@ object Routes {
     const val SOUND = "sound"
     /** The Kitten voice's download screen (the model is served by the datacenter, not shipped). */
     const val KITTEN_VOICE = "kitten-voice"
-    const val PAYWALL = "paywall"
 
     fun lesson(lessonId: String) = "lesson/$lessonId"
 
@@ -164,73 +165,28 @@ fun AppNavGraph(startDestination: String) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    // Subscription gating: with no active subscription (and no companion grant)
-    // every learning screen redirects to the paywall; settings stay open so the
-    // learner can always manage the app.
+    // Free tier shows ads; the trusted Zaribar companion turns them off.
     val app = LocalContext.current.applicationContext as EnglishApp
-    val access by remember { app.container.settingsRepository.observeTrialAndSubscription() }
-        .collectAsStateWithLifecycle(initialValue = null)
-    // Free-access companion (org.token.zaribar): while it is installed the app is
-    // unlocked without a purchase, so gating must consider it too.
-    //
-    // The status is read here, not `container.companionInstalled`: that one is a
-    // `stateIn(WhileSubscribed)` wrapper whose value starts `false` and whose mapper only runs once a
-    // collector arrives, so on the first frame of a launch it says "no companion" even after the
-    // lookup has answered — which is the redirect the device kept showing (`paywall (redirected)` at
-    // 166 ms, then the paywall's own «اشتراک رایگان زریبار» block). The raw status has no such lag.
     val companionStatus by remember { app.container.companionStatus }
-        .collectAsStateWithLifecycle(initialValue = org.token.english.core.billing.CompanionStatus.ABSENT)
-    val companionInstalled = companionStatus == org.token.english.core.billing.CompanionStatus.TRUSTED
-    // Entitlement depends on wall-clock time, but the flow only emits when the
-    // stored values change — tick `now` so a subscription that lapses mid-session
-    // locks the app without waiting for a restart.
-    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            kotlinx.coroutines.delay(60_000L)
-            nowMillis = System.currentTimeMillis()
-        }
-    }
-    val accessLevel = access?.let {
-        org.token.english.core.billing.EntitlementPolicy.level(
-            now = nowMillis,
-            subscriptionUntil = it.subscriptionUntil,
-            companionAppInstalled = companionInstalled,
-        )
-    }
-    // Not before the companion lookup has answered: its flow starts at `false`, and treating that as
-    // "no companion" opened the paywall over a granted install on every launch (`LockGate.locked`).
+        .collectAsStateWithLifecycle(initialValue = CompanionStatus.ABSENT)
     val companionKnown by remember { app.container.companionResolved }
         .collectAsStateWithLifecycle(initialValue = false)
-    val locked = LockGate.locked(accessLevel, companionKnown)
-    val paywallOpen = currentRoute == Routes.PAYWALL
-    val lockExempt = LockGate.exempts(currentRoute)
-    // A locked learner who deliberately closed the paywall rests on Home instead
-    // of being bounced straight back into it. The app-start redirect still fires
-    // (the flag starts false and dies with the process), and only Home is quieted
-    // by it — every learning route still redirects, so the gate stays honest.
-    // Before this, "خروج" rooted Settings on the stack (popUpTo(0)) and the next
-    // back gesture closed the app instead of reaching Home.
-    var paywallDismissed by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(locked, currentRoute, paywallDismissed) {
-        val restsOnHome = paywallDismissed && currentRoute == Routes.HOME
-        // The redirect and the line `verify_device.sh` reports are one decision (`LockGate`), so a
-        // device run cannot say "MainActivity reached" while the learner is on the paywall.
-        android.util.Log.i(
-            LockGate.TAG,
-            LockGate.describe(locked, paywallOpen, lockExempt, restsOnHome),
-        )
-        if (LockGate.redirects(locked, paywallOpen, lockExempt, restsOnHome)) {
-            // The locked screen leaves the stack: a paywall sitting on top of it was a
-            // loop, because Back closed the paywall onto the screen the gate then
-            // redirected again.
-            AppNavigation.redirectToPaywall(navController, currentRoute)
+    val accessLevel = EntitlementPolicy.level(
+        companionAppInstalled = companionStatus == CompanionStatus.TRUSTED,
+    )
+    val showAds = AdPolicy.showAds(accessLevel, companionKnown)
+    LaunchedEffect(showAds) {
+        if (showAds) {
+            AdHost.configure(app)
+            AdHost.prepareInterstitial(app)
         }
     }
-
-    // The shell's moves with the lock check built in: a locked tap goes straight to the
-    // paywall, before the screen it asked for loads and fades in.
-    val shell = ShellNavigation(navController, locked)
+    LaunchedEffect(currentRoute) {
+        val exempt = currentRoute == Routes.ONBOARDING || currentRoute == Routes.PLACEMENT ||
+            currentRoute == Routes.SETTINGS || currentRoute == Routes.SOUND ||
+            currentRoute == Routes.KITTEN_VOICE || currentRoute == null
+        android.util.Log.i("LingoGate", if (exempt) "exempt" else "content")
+    }
 
     Scaffold(
         // The shell only reserves space for the bottom bar; each screen's own
@@ -241,20 +197,24 @@ fun AppNavGraph(startDestination: String) {
         bottomBar = {
             val showBottomBar = tabs.any { it.route == currentRoute }
             if (showBottomBar) {
-                NavigationBar {
-                    tabs.forEach { tab ->
-                        val selected = tab.route == currentRoute
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { shell.openTab(tab.route) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                    contentDescription = tab.label,
-                                )
-                            },
-                            label = { Text(tab.label) },
-                        )
+                Column {
+                    // The banner sits above the bar, never on the Review tab.
+                    if (showAds && currentRoute != Routes.REVIEW) AdBanner()
+                    NavigationBar {
+                        tabs.forEach { tab ->
+                            val selected = tab.route == currentRoute
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { AppNavigation.openTab(navController, tab.route) },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                        contentDescription = tab.label,
+                                    )
+                                },
+                                label = { Text(tab.label) },
+                            )
+                        }
                     }
                 }
             }
@@ -298,47 +258,14 @@ fun AppNavGraph(startDestination: String) {
         ) {
             onboarding(navController)
             placement(navController)
-            // The dismissal flag lives in AppNavGraph's scope (the gate reads it);
-            // the route extension only receives the setter it needs.
-            paywall(navController) { paywallDismissed = true }
-            home(navController, shell)
-            lesson(navController)
-            review(navController, shell)
+            home(navController)
+            lesson(navController, showAds)
+            review(navController)
             vocabulary(navController)
             conversation(navController)
-            progress(navController, shell)
+            progress(navController)
             settings(navController)
         }
-    }
-}
-
-/** Routes reachable even when the subscription is locked: [`LockGate.exemptRoutes`]. */
-
-private fun NavGraphBuilder.paywall(
-    navController: NavHostController,
-    onDismissLocked: () -> Unit,
-) {
-    composable(Routes.PAYWALL) {
-        PaywallScreen(
-            // If nothing is beneath the paywall (it was the only entry), close to Home
-            // instead of popping the last screen and leaving a blank window.
-            onClose = {
-                if (!navController.popBackStack()) AppNavigation.toHomeRoot(navController)
-            },
-            onLockedExit = {
-                // Closing the paywall while locked lands on Home — never on
-                // Settings as the root, whose back gesture then killed the app.
-                onDismissLocked()
-                AppNavigation.toHomeRoot(navController)
-            },
-            onLockedSettings = {
-                // A deliberate trip to settings (restore purchases, account);
-                // back from there returns to Home, not out of the app.
-                onDismissLocked()
-                AppNavigation.toSettingsFromPaywall(navController)
-            },
-            onPurchased = { AppNavigation.toHomeRoot(navController) },
-        )
     }
 }
 
@@ -368,25 +295,23 @@ private fun NavGraphBuilder.placement(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.home(navController: NavHostController, shell: ShellNavigation) {
+private fun NavGraphBuilder.home(navController: NavHostController) {
     composable(Routes.HOME) {
         HomeScreen(
-            onOpenLesson = { shell.push(Routes.lesson(it)) },
-            // Settings is exempt from the gate, so it is reachable while locked.
+            onOpenLesson = { AppNavigation.push(navController, Routes.lesson(it)) },
             onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
-            onOpenReview = { shell.openTab(Routes.REVIEW) },
-            onOpenPaywall = { AppNavigation.push(navController, Routes.PAYWALL) },
+            onOpenReview = { AppNavigation.openTab(navController, Routes.REVIEW) },
             onOpenConversation = { lessonId ->
-                shell.push(Routes.conversation(lessonId))
+                AppNavigation.push(navController, Routes.conversation(lessonId))
             },
             onOpenFocus = { lessonId, itemId ->
-                shell.push(Routes.focusLesson(lessonId, itemId))
+                AppNavigation.push(navController, Routes.focusLesson(lessonId, itemId))
             },
         )
     }
 }
 
-private fun NavGraphBuilder.lesson(navController: NavHostController) {
+private fun NavGraphBuilder.lesson(navController: NavHostController, showAds: Boolean) {
     composable(
         route = Routes.LESSON,
         arguments = listOf(
@@ -402,21 +327,25 @@ private fun NavGraphBuilder.lesson(navController: NavHostController) {
         LessonScreen(
             lessonId = lessonId,
             onExit = { navController.popBackStack() },
+            onCompletedExit = {
+                navController.popBackStack()
+                if (showAds) AdHost.showInterstitial()
+            },
             focusItemId = entry.arguments?.getString("focusItemId"),
         )
     }
 }
 
-private fun NavGraphBuilder.review(navController: NavHostController, shell: ShellNavigation) {
+private fun NavGraphBuilder.review(navController: NavHostController) {
     composable(Routes.REVIEW) {
         ReviewScreen(
-            onBrowseVocabulary = { shell.openTab(Routes.VOCABULARY) },
+            onBrowseVocabulary = { AppNavigation.openTab(navController, Routes.VOCABULARY) },
             onGoHome = { AppNavigation.backToHome(navController) },
             onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
             // A due node opens the focused drill of its own exercises — the same
             // destination Home's weak-spot card uses.
             onOpenFocus = { lessonId, itemId ->
-                shell.push(Routes.focusLesson(lessonId, itemId))
+                AppNavigation.push(navController, Routes.focusLesson(lessonId, itemId))
             },
         )
     }
@@ -459,12 +388,12 @@ private fun NavGraphBuilder.conversation(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.progress(navController: NavHostController, shell: ShellNavigation) {
+private fun NavGraphBuilder.progress(navController: NavHostController) {
     composable(Routes.PROGRESS) {
         // A recent miss opens the lesson it came from: the row already says what was
         // wrong, and the drill on Progress' own card is where it gets fixed.
         ProgressScreen(
-            onOpenLesson = { lessonId -> shell.push(Routes.lesson(lessonId)) },
+            onOpenLesson = { lessonId -> AppNavigation.push(navController, Routes.lesson(lessonId)) },
             onOpenSettings = { AppNavigation.push(navController, Routes.SETTINGS) },
         )
     }
@@ -478,7 +407,6 @@ private fun NavGraphBuilder.settings(navController: NavHostController) {
         SettingsScreen(
             onBack = { navController.popBackStack() },
             onReTakePlacement = { navController.navigate(Routes.PLACEMENT) },
-            onOpenPaywall = { AppNavigation.push(navController, Routes.PAYWALL) },
             onOpenSound = { navController.navigate(Routes.SOUND) },
         )
     }

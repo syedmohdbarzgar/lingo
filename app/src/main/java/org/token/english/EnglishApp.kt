@@ -132,10 +132,9 @@ class EnglishApp : Application() {
                     else DailyReminder.cancel(this@EnglishApp)
                 }
         }
-        // Store subscription check (payment is the only online surface).
+        // Companion check: while the trusted Zaribar app is installed, ads are off.
         appScope.launch {
             container.refreshCompanionInstalled()
-            container.refreshEntitlements()
         }
     }
 }

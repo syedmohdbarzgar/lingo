@@ -91,7 +91,6 @@ fun HomeScreen(
     onOpenLesson: (String) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenReview: () -> Unit,
-    onOpenPaywall: () -> Unit,
     /** Speaking practice: say the lesson's target sentences back, graded on-device. */
     /** Opens a lesson's dialogue; null asks the screen to pick the current one. */
     onOpenConversation: (String?) -> Unit,
@@ -234,6 +233,10 @@ fun HomeScreen(
 
             StaggeredReveal(reveal, slot++) { LevelHeroCard(state.level) }
 
+            state.stats?.let { stats ->
+                StaggeredReveal(reveal, slot++) { StreakRow(stats) }
+            }
+
             StaggeredReveal(reveal, slot++) { DailyGoalCard(state) }
 
             val nextLevel = state.nextLevel
@@ -257,7 +260,7 @@ fun HomeScreen(
                 )
             ) {
                 StaggeredReveal(reveal, slot++) {
-                    CompanionOfferBanner(state, onOpenPaywall = onOpenPaywall)
+                    CompanionOfferBanner(state)
                 }
             }
 
@@ -321,28 +324,41 @@ fun HomeScreen(
                 }
             }
 
-            state.stats?.let { stats ->
-                if (stats.streakDays > 0) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-                    ) {
-                        Icon(
-                            Icons.Default.LocalFireDepartment,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(
-                            text = "${persianMeasure(stats.streakDays, "روز")} پیاپی یادگیری",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-
         }
+    }
+}
+
+/**
+ * The streak row sits above the daily goal: a streak is built by today's practice,
+ * so when less than a minute is done today the line says what keeps it alive.
+ */
+@Composable
+private fun StreakRow(stats: org.token.english.domain.model.StudyStats) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+    ) {
+        Icon(
+            Icons.Default.LocalFireDepartment,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(18.dp),
+        )
+        val base = if (stats.streakDays > 0) {
+            "${persianMeasure(stats.streakDays, "روز")} پیاپی یادگیری"
+        } else {
+            "زنجیرهٔ یادگیری"
+        }
+        val text = if (stats.todayStudySeconds < 60) {
+            "$base — تمرین امروز زنجیره را نگه می‌دارد"
+        } else {
+            base
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -412,7 +428,7 @@ private fun CompanionFreeStatus() {
             modifier = Modifier.size(16.dp),
         )
         Text(
-            text = "اشتراک رایگان فعال است — «زریبار» روی این دستگاه نصب است.",
+            text = "تبلیغات خاموش است — «زریبار» روی این دستگاه نصب است.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -420,14 +436,13 @@ private fun CompanionFreeStatus() {
 }
 
 /**
- * The free route, on Home (checklist N-2): with no trial there is exactly one
- * zero-cost way in — the companion app — so that is the only "free" Home talks
- * about. It renders only while the offer can be taken ([CompanionOffer.isOffered]):
- * a paying learner is never upsold a free alternative, and a device that already
- * holds the grant gets no download prompt back.
+ * The ad-free route, on Home: the companion app turns ads off, so it is the only
+ * "free" route Home talks about. It renders only while the offer can be taken
+ * ([CompanionOffer.isOffered]): a device that already holds the grant gets no
+ * download prompt back.
  */
 @Composable
-private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) {
+private fun CompanionOfferBanner(state: HomeUiState) {
     // Not before the stored record lands: the defaults (LOCKED / ABSENT) would show the
     // offer to a subscriber or a granted install for a frame.
     if (!state.accessKnown) return
@@ -443,9 +458,8 @@ private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) 
     val untrusted = state.companionStatus == org.token.english.core.billing.CompanionStatus.UNTRUSTED
     val context = LocalContext.current
 
-    // The card's own action is the free route it describes: one tap opens the companion's
-    // store page. The subscription stays a second, honest choice for a learner who would
-    // rather pay than install another app.
+    // The card's own action is the route it describes: one tap opens the companion's
+    // store page, and installing it turns the ads off.
     AppCard {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             Text(
@@ -455,9 +469,9 @@ private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) 
             Text(
                 text = if (untrusted) {
                     "«زریبار» روی این دستگاه هست اما نسخه‌اش تأیید نمی‌شود؛ آن را از کافه " +
-                        "بازار به‌روزرسانی کنید تا همهٔ درس‌ها رایگان شود."
+                        "بازار به‌روزرسانی کنید تا تبلیغات خاموش شود."
                 } else {
-                    "با نصب «زریبار» از کافه بازار، همهٔ درس‌ها روی این دستگاه رایگان می‌شود."
+                    "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود."
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -465,11 +479,6 @@ private fun CompanionOfferBanner(state: HomeUiState, onOpenPaywall: () -> Unit) 
             PrimaryButton(
                 text = if (untrusted) "به‌روزرسانی از کافه بازار" else "دریافت از کافه بازار",
                 onClick = { CompanionApp.openDownloadPage(context) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            SecondaryButton(
-                text = "مشاهدهٔ اشتراک",
-                onClick = onOpenPaywall,
                 modifier = Modifier.fillMaxWidth(),
             )
         }

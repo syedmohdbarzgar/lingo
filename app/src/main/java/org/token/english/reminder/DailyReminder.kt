@@ -76,7 +76,11 @@ object DailyReminder {
      * could not be read. Persian, local-only, and never a promise the data does not
      * back up.
      */
-    fun copyFor(dueCount: Int?): ReminderCopy = when {
+    fun copyFor(
+        dueCount: Int?,
+        streakDays: Int = 0,
+        studiedToday: Boolean = false,
+    ): ReminderCopy = when {
         dueCount == null -> ReminderCopy(
             title = "یادآوری مطالعهٔ امروز",
             body = "چند دقیقه‌ای برای انگلیسی وقت بگذار — همه‌چیز روی همین گوشی است.",
@@ -84,7 +88,12 @@ object DailyReminder {
         dueCount > 0 -> ReminderCopy(
             title = "مرور امروز آماده است",
             body = "${persianMeasure(dueCount, "کارت")} برای مرور آماده است؛ چند دقیقه‌ای " +
-                "سرشان بنشین تا یادگیری‌ات تازه بماند.",
+                "سرشان بنشین تا یادگیری‌ات تازه بماند." +
+                if (studiedToday && streakDays > 0) {
+                    " زنجیرهٔ ${persianMeasure(streakDays, "روز")}‌ات با همین مرور ادامه دارد."
+                } else {
+                    ""
+                },
         )
         // Nothing due: say that, and suggest the next door instead of promising one.
         else -> ReminderCopy(
@@ -134,8 +143,20 @@ class DailyReminderReceiver : BroadcastReceiver() {
                     // hour, not the default one, if they enabled it.
                     reminderHour(appContext)?.let { DailyReminder.schedule(appContext, it) }
                 } else {
-                    // What is due decides what the notification may claim.
-                    showNotification(appContext, copy = DailyReminder.copyFor(dueCount(appContext)))
+                    // What is due decides what the notification may claim. A learner who
+                    // already studied today and has nothing due gets no notification.
+                    val due = dueCount(appContext)
+                    val stats = studyStats(appContext)
+                    val studiedToday = stats?.todayStudySeconds?.let { it > 0L } ?: false
+                    if (studiedToday && due == 0) return@launch
+                    showNotification(
+                        appContext,
+                        copy = DailyReminder.copyFor(
+                            dueCount = due,
+                            streakDays = stats?.streakDays ?: 0,
+                            studiedToday = studiedToday,
+                        ),
+                    )
                 }
             } finally {
                 pendingResult.finish()
@@ -150,6 +171,13 @@ class DailyReminderReceiver : BroadcastReceiver() {
     private suspend fun dueCount(context: Context): Int? = try {
         val app = context.applicationContext as? EnglishApp ?: return null
         app.container.reviewRepository.countDue(System.currentTimeMillis())
+    } catch (t: Throwable) {
+        null
+    }
+
+    /** Today's study stats, or null when they cannot be read. */
+    private fun studyStats(context: Context): org.token.english.domain.model.StudyStats? = try {
+        (context.applicationContext as? EnglishApp)?.container?.studyStats?.value
     } catch (t: Throwable) {
         null
     }

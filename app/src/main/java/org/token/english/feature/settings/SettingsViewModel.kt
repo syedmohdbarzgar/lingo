@@ -3,7 +3,6 @@ package org.token.english.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +13,6 @@ import org.token.english.core.billing.AccessLevel
 import org.token.english.core.billing.AccessReason
 import org.token.english.core.billing.CompanionStatus
 import org.token.english.core.billing.EntitlementPolicy
-import org.token.english.core.billing.TrialAndSubscription
 import org.token.english.core.common.catchLoadFailure
 import org.token.english.core.common.runCatchingCancellable
 import org.token.english.domain.model.AppSettings
@@ -29,14 +27,13 @@ import org.token.english.domain.repository.SettingsRepository
 data class SettingsUiState(
     val isLoading: Boolean = true,
     val settings: AppSettings? = null,
-    /** Current entitlement so the subscription card can state it plainly. */
+    /** Current ad level so the ads card can state it plainly. */
     val access: AccessLevel = AccessLevel.LOCKED,
-    val subscriptionUntil: Long = 0L,
-    /** Why access is held — a free companion grant is not a purchase. */
+    /** Why the ad-free level is held — the trusted companion install. */
     val accessReason: AccessReason = AccessReason.NONE,
     /** What the companion lookup found — only TRUSTED earns the free grant (N-3). */
     val companionStatus: CompanionStatus = CompanionStatus.ABSENT,
-    /** True once the stored subscription record and the companion lookup have been folded in. */
+    /** True once the companion lookup has been folded in. */
     val accessKnown: Boolean = false,
     /** A read threw — the screen says so instead of showing default switches. */
     val loadFailed: Boolean = false,
@@ -70,14 +67,11 @@ class SettingsViewModel(
     private val voiceNote: VoiceNote,
     private val companionStatus: StateFlow<CompanionStatus>,
     private val refreshCompanion: suspend () -> Boolean,
-    /** Entitlement re-check tick (a subscription can lapse mid-session); tests pass 0. */
-    private val accessTickMillis: Long = 60_000L,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
 
-    private var trialAndSubscription: TrialAndSubscription? = null
     private var companion: CompanionStatus = CompanionStatus.ABSENT
 
     /** Declared before `init` — Kotlin initialises properties in source order. */
@@ -85,16 +79,6 @@ class SettingsViewModel(
 
     init {
         startLoading()
-        if (accessTickMillis > 0) {
-            viewModelScope.launch {
-                // The flow only emits on writes, so an expired subscription would
-                // otherwise keep the status line saying "active" until a restart.
-                while (true) {
-                    delay(accessTickMillis)
-                    if (trialAndSubscription != null) recomputeAccess()
-                }
-            }
-        }
     }
 
     /**
@@ -106,7 +90,7 @@ class SettingsViewModel(
         loadJobs.forEach { it.cancel() }
         loadJobs = listOf(
             viewModelScope.launch {
-                // Free companion grant: re-read the install state, then follow changes.
+                // Companion turns ads off: re-read the install state, then follow changes.
                 refreshCompanion()
                 companionStatus.catchLoadFailure(::onLoadFailure).collect { status ->
                     companion = status
@@ -115,14 +99,8 @@ class SettingsViewModel(
             },
             viewModelScope.launch {
                 settingsRepository.settings.catchLoadFailure(::onLoadFailure).collect {
-                    // Keep the entitlement fields — this collector must not wipe them.
+                    // Keep the access fields — this collector must not wipe them.
                     _state.update { s -> s.copy(isLoading = false, loadFailed = false, settings = it) }
-                }
-            },
-            viewModelScope.launch {
-                settingsRepository.observeTrialAndSubscription().catchLoadFailure(::onLoadFailure).collect { ts ->
-                    trialAndSubscription = ts
-                    recomputeAccess()
                 }
             },
         )
@@ -140,10 +118,7 @@ class SettingsViewModel(
     }
 
     private fun recomputeAccess() {
-        val ts = trialAndSubscription ?: return
         val entitlement = EntitlementPolicy.entitlement(
-            now = System.currentTimeMillis(),
-            subscriptionUntil = ts.subscriptionUntil,
             companionAppInstalled = companion == CompanionStatus.TRUSTED,
         )
         _state.update {
@@ -151,7 +126,6 @@ class SettingsViewModel(
                 access = entitlement.level,
                 accessReason = entitlement.reason,
                 companionStatus = companion,
-                subscriptionUntil = ts.subscriptionUntil,
                 accessKnown = true,
             )
         }

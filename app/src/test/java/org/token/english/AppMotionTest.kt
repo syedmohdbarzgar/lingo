@@ -38,7 +38,7 @@ class AppMotionTest {
     fun `leaving a tab for anything deeper is not a sibling swap`() {
         assertFalse(isSiblingMove(Routes.HOME, Routes.LESSON))
         assertFalse(isSiblingMove(Routes.HOME, Routes.SETTINGS))
-        assertFalse(isSiblingMove(Routes.REVIEW, Routes.PAYWALL))
+        assertFalse(isSiblingMove(Routes.REVIEW, Routes.SOUND))
         assertFalse(isSiblingMove(Routes.VOCABULARY, Routes.VOCABULARY_DETAIL))
     }
 

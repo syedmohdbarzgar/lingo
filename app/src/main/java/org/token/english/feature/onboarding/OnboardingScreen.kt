@@ -69,17 +69,16 @@ private val pages = listOf(
     ),
     OnboardingPage(
         icon = Icons.Outlined.WorkspacePremium,
-        title = "دسترسی کامل، با اشتراک.",
-        // There is no free trial to announce any more. The companion route is named
-        // only on builds allowed to link out to it (N-4), the same build flag the
-        // paywall and settings use.
+        title = "رایگان، با تبلیغات.",
+        // There is no trial and no purchase any more. The companion route is named
+        // only on builds allowed to link out to it (N-4).
         subtitle = buildString {
             append(
-                "کل محتوا با اشتراک ماهانه یا سالانه از فروشگاه باز می‌شود و هر زمان " +
-                    "می‌توانی لغو کنی.",
+                "همهٔ درس‌ها و واژه‌ها در نسخهٔ رایگان در دسترس‌اند و برنامه چند تبلیغ نشان " +
+                    "می‌دهد تا هزینهٔ ساختش جبران شود.",
             )
             if (org.token.english.BuildConfig.EXTERNAL_COMPANION_OFFER) {
-                append(" اگر برنامهٔ «زریبار» را نصب داری، همه‌چیز بدون پرداخت باز است.")
+                append(" اگر برنامهٔ «زریبار» را نصب داری، تبلیغات خاموش می‌شود.")
             }
         },
     ),
