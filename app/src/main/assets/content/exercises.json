@@ -1,5 +1,5 @@
 {
-  "contentVersion": 114,
+  "contentVersion": 115,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -4065,7 +4065,7 @@
         "rebut",
         "rebutted"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "rebut یعنی با استدلال رد کردن: the new data rebut the earlier explanation (دادهٔ جمع با فعل بدون s)."
     },
     {
@@ -4231,7 +4231,7 @@
         "linking verb"
       ],
       "correctIndex": 0,
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "معنای اصلی از اسم می‌آید (shower) و فعل رنگ می‌بازد؛ take/have در take a break هم همین‌گونه‌اند."
     },
     {
@@ -6692,7 +6692,7 @@
       "explanationFa": "پرسش ثابت How do you spell …? است؛ بعد از do فعل لخت می‌آید.",
       "order": 12,
       "difficulty": 2,
-      "skill": "VOCABULARY"
+      "skill": "GRAMMAR"
     },
     {
       "id": "a1.spelling.ex.05",
@@ -6863,7 +6863,7 @@
       "explanationFa": "برای شمارش هم has و هم there are درست است؛ عدد پیش از اسم جمع می‌آید: twenty students.",
       "order": 22,
       "difficulty": 2,
-      "skill": "VOCABULARY"
+      "skill": "GRAMMAR"
     },
     {
       "id": "a1.numbers.ex.07",
@@ -8882,7 +8882,7 @@
         "green",
         "white"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "هر رنگی این جا درست است؛ صفت رنگ پیش از اسم می‌آید: a red coat."
     },
     {
@@ -9252,7 +9252,7 @@
         "my grandfather is a farmer who has ten cows"
       ],
       "hintFa": "برای توصیف شغل: is a + نام شغل.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "الگوی جمله: My grandfather is a farmer who has ten cows. — شغل را با is a farmer بگو و تعداد را با has ten cows اضافه کن."
     },
     {
@@ -9363,7 +9363,7 @@
         "my key is in my bag",
         "my keys are in my bag"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای مالکیت my و برای مکان in می‌آید: in my bag."
     },
     {
@@ -9464,7 +9464,7 @@
         "rooms",
         "bedrooms"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "هم rooms و هم bedrooms با two و به‌صورت جمع می‌آیند."
     },
     {
@@ -9680,7 +9680,7 @@
         "please open the window"
       ],
       "hintFa": "برای درخواست مؤدبانه: Please + فعل ساده.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "الگوی جمله: Please open the window. — a big window و window را با هم در یک جمله بیاورید."
     },
     {
@@ -9823,8 +9823,8 @@
         "i eat an egg for breakfast"
       ],
       "hintFa": "پیش از صدای صدادار a به an تبدیل می‌شود: an egg.",
-      "skill": "VOCABULARY",
-      "explanationFa": "الگوی جمله: I eat an egg for breakfast. — two eggs و egg را با هم در یک جمله بیاورید."
+      "skill": "GRAMMAR",
+      "explanationFa": "الگوی جمله: I eat an egg for breakfast. — پیش از egg چون با صدای صدادار شروع می‌شود an می‌آید."
     },
     {
       "id": "a1.fruits-vegetables.ex.01",
@@ -9891,7 +9891,7 @@
         "apple",
         "orange"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "هر دو واژه با صدای صدادار شروع می‌شوند و پس از an می‌آیند."
     },
     {
@@ -10111,7 +10111,7 @@
         "these trousers are too long"
       ],
       "hintFa": "برای اشاره به جمع از these + are استفاده کنید.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "الگوی جمله: These trousers are too long. — black trousers و trousers را با هم در یک جمله بیاورید."
     },
     {
@@ -10254,7 +10254,7 @@
         "wash your hands before dinner"
       ],
       "hintFa": "جملهٔ امری با فعل ساده می‌آید و فاعل نمی‌خواهد.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "الگوی جمله: Wash your hands before dinner. — raise your hand و hand را با هم در یک جمله بیاورید."
     },
     {
@@ -10363,7 +10363,7 @@
         "the cat is on the chair",
         "a cat is on the chair"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گفتن «روی» از on استفاده می‌کنیم و فاعل مفرد با is می‌آید."
     },
     {
@@ -10505,7 +10505,7 @@
         "i listen to music every day",
         "i listen to music everyday"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "با music حرف تعریف نمی‌آید و listen به to نیاز دارد: listen to music."
     },
     {
@@ -10681,7 +10681,7 @@
         "the doctor works in a hospital"
       ],
       "hintFa": "برای گفتن محل کار: works in + a + مکان.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "الگوی جمله: The doctor works in a hospital. — go to the hospital و hospital را با هم در یک جمله بیاورید."
     },
     {
@@ -10790,7 +10790,7 @@
         "the bank is on the left",
         "the bank is on the left side"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای گفتن سمت از on the left استفاده می‌کنیم."
     },
     {
@@ -10933,7 +10933,7 @@
         "i go to work by bus",
         "i take the bus to work"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای وسیلهٔ سفر هم by + وسیله و هم take + the + وسیله درست است."
     },
     {
@@ -11077,7 +11077,7 @@
         "can i see the menu please",
         "may i see the menu please"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای درخواست مؤدبانه از Can I ...? با please استفاده می‌کنیم."
     },
     {
@@ -11219,7 +11219,7 @@
         "my sister is very tall",
         "my sister is tall"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "صفت پس از is می‌آید و very شدت آن را بیشتر می‌کند."
     },
     {
@@ -11362,7 +11362,7 @@
         "i live in a big city",
         "i live in a large city"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای محل زندگی live in می‌آید و صفت پیش از اسم قرار می‌گیرد."
     },
     {
@@ -11896,7 +11896,7 @@
         "leaves",
         "departs"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "leaves و departs هر دو برای برنامهٔ حرکت به کار می‌روند و فعل سوم‌شخص مفرد s می‌گیرد."
     },
     {
@@ -12195,7 +12195,7 @@
         "buy",
         "get"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "buy و get هر دو با will و پیش از a souvenir می‌آیند."
     },
     {
@@ -20509,7 +20509,7 @@
         "includes",
         "covers"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "include و cover هر دو یعنی «شامل بودن»؛ بعد از The rent فعل سوم‌شخص s می‌گیرد."
     },
     {
@@ -20764,7 +20764,7 @@
         "the light switch does not work",
         "the light switch doesn't work"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای چیزی که کار نمی‌کند از does not work استفاده می‌کنیم؛ light switch کلید برق است."
     },
     {
@@ -21152,7 +21152,7 @@
         "cheaper",
         "lighter"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "بعد از صفت برتر than می‌آید؛ cheaper و lighter هر دو شکل مقایسه‌ای‌اند."
     },
     {
@@ -21808,7 +21808,7 @@
         "running",
         "swimming"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "برای فعالیت‌های ing‌دار از go استفاده می‌کنیم: go running، go swimming."
     },
     {
@@ -27585,7 +27585,7 @@
         "i should apologise to him"
       ],
       "hintFa": "با I should apologise to… شروع کن.",
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "should + فعل ساده نصیحت می‌دهد و apologise to شخص می‌گیرد."
     },
     {
@@ -32386,7 +32386,7 @@
         "must",
         "might"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "must be قطعیت و might be احتمال را می‌رساند؛ هر دو با شواهد می‌آیند."
     },
     {
@@ -34245,7 +34245,7 @@
         "that",
         "which"
       ],
-      "skill": "VOCABULARY",
+      "skill": "GRAMMAR",
       "explanationFa": "در بند تعریف‌کننده هم that و هم which درست است."
     },
     {
