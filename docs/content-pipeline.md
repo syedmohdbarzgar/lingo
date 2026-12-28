@@ -29,6 +29,13 @@
   decode — not the insert — is the stage that grows with it. Measured on the JVM: 87 ms → 41 ms for
   the parse stage at v28. The seeder logs `seeded v<version> in <n> ms` on every seed so growth stays
   visible: a fresh install of v28 seeds in ~1.4 s on a POCO X3.
+- **Every lesson names its practice goal (`practiceGoal`) and carries at least three exercises for it (v116).**
+  The lesson's `practiceGoal` is the rule it teaches, written as the first sentence of its `## قاعده`
+  grammar tip. Exercises that practise that rule carry `"practicesGoal": true`; the gate counts them per
+  lesson and refuses a lesson whose `practiceGoal` is blank or whose marked exercises number fewer than
+  three. Every `GRAMMAR`-tagged item is marked, and a lesson short of three takes its open production
+  (`sentence_production`), `translation`, form/context choice and context `fill_blank` items until three
+  are reached. A vocabulary item unrelated to the rule does not count just because it sits in the lesson.
 - **`./gradlew validateContent`** (wired into `preBuild`; rules in `buildSrc/…/content/ContentValidator.kt`,
   task shell `ValidateContentTask`) is the content gate. It checks unique ids,
   dangling `lessonId` references, valid CEFR levels and exercise types (placement allows choice

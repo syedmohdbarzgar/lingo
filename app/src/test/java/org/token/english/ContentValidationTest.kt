@@ -90,7 +90,7 @@ class ContentValidationTest {
             """
             {"contentVersion": 1, "lessons": [
               {"id": "l1", "level": "A1", "title": "T", "titleFa": "ت", "topic": "greetings",
-               "order": 1, "difficulty": 2, "estimatedMinutes": 5}
+               "order": 1, "difficulty": 2, "estimatedMinutes": 5, "practiceGoal": "قول سلام"}
             ]}
             """.trimIndent(),
         )
@@ -115,15 +115,15 @@ class ContentValidationTest {
               {"id": "l1.dlg.01", "lessonId": "l1", "type": "speaking", "order": 2, "difficulty": 2,
                "sceneFa": "کلاس", "partnerFa": "معلم", "prompt": "جواب بده",
                "question": "How are you?", "questionFa": "حالت چطور است؟",
-               "accepted": ["I'm fine, thank you."], "skill": "SPEAKING", "explanationFa": "توضیح"},
+               "accepted": ["I'm fine, thank you."], "skill": "SPEAKING", "explanationFa": "توضیح", "practicesGoal": true},
               {"id": "l1.dlg.02", "lessonId": "l1", "type": "speaking", "order": 3, "difficulty": 2,
                "sceneFa": "کلاس", "partnerFa": "معلم", "prompt": "جواب بده",
                "question": "Where are you from?", "questionFa": "اهل کجایی؟",
-               "accepted": ["I'm from Tehran."], "skill": "SPEAKING", "explanationFa": "توضیح"},
+               "accepted": ["I'm from Tehran."], "skill": "SPEAKING", "explanationFa": "توضیح", "practicesGoal": true},
               {"id": "l1.dlg.03", "lessonId": "l1", "type": "speaking", "order": 4, "difficulty": 2,
                "sceneFa": "کلاس", "partnerFa": "معلم", "prompt": "جواب بده",
                "question": "Do you study here?", "questionFa": "اینجا درس می‌خوانی؟",
-               "accepted": ["Yes, I do."], "skill": "SPEAKING", "explanationFa": "توضیح"},
+               "accepted": ["Yes, I do."], "skill": "SPEAKING", "explanationFa": "توضیح", "practicesGoal": true},
               {"id": "l1.dlg.04", "lessonId": "l1", "type": "speaking", "order": 5, "difficulty": 2,
                "sceneFa": "کلاس", "partnerFa": "معلم", "prompt": "جواب بده",
                "question": "See you tomorrow?", "questionFa": "فردا می‌بینمت؟",
@@ -179,7 +179,7 @@ class ContentValidationTest {
             """
             {"contentVersion": 1, "lessons": [
               {"id": "l1", "level": "A2", "title": "T", "titleFa": "ت", "topic": "greetings",
-               "order": 1, "difficulty": 2, "estimatedMinutes": 5}
+               "order": 1, "difficulty": 2, "estimatedMinutes": 5, "practiceGoal": "قول سلام"}
             ]}
             """.trimIndent(),
         )
@@ -493,9 +493,9 @@ class ContentValidationTest {
             """
             {"contentVersion": 1, "lessons": [
               {"id": "l1", "level": "A1", "title": "T", "titleFa": "ت", "topic": "greetings",
-               "order": 1, "difficulty": 2, "estimatedMinutes": 5},
+               "order": 1, "difficulty": 2, "estimatedMinutes": 5, "practiceGoal": "قول سلام"},
               {"id": "l2", "level": "A1", "title": "T2", "titleFa": "ت۲", "topic": "numbers",
-               "order": 2, "difficulty": 2, "estimatedMinutes": 5}
+               "order": 2, "difficulty": 2, "estimatedMinutes": 5, "practiceGoal": "عددها"}
             ]}
             """.trimIndent(),
         )

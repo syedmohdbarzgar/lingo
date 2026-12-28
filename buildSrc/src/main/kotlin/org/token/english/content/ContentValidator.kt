@@ -45,6 +45,9 @@ object ContentValidator {
     private const val A1_DIALOGUE_TURNS = 4
     private val HIGHER_DIALOGUE_TURNS = 5..6
 
+    /** Every lesson needs at least this many exercises marked `practicesGoal` for its own rule. */
+    private const val MIN_GOAL_PRACTICE = 3
+
     /** Mirrors ContentParser.supportedTypes. */
     private val EXERCISE_TYPES = setOf(
         "multiple_choice", "fill_blank", "word_recall", "translation",
@@ -414,6 +417,11 @@ object ContentValidator {
             }
             if ((number(lesson, "order") ?: 0) <= 0) report(id, "order must be a positive integer")
             if ((number(lesson, "estimatedMinutes") ?: 0) <= 0) report(id, "estimatedMinutes must be positive")
+            // The practice goal names the grammar rule the lesson wants practised, so
+            // its exercises can be counted against it (see the coverage check below).
+            if (text(lesson, "practiceGoal").isEmpty()) {
+                report(id, "blank practiceGoal — name the grammar rule this lesson practises")
+            }
         }
         lessons.mapNotNull { number(it, "order") }.groupingBy { it }.eachCount()
             .filterValues { it > 1 }.keys.sorted()
@@ -648,6 +656,13 @@ object ContentValidator {
         val dialogueTurns = exercises
             .filter { text(it, "type") == "speaking" }
             .groupBy { text(it, "lessonId") }
+        // An exercise counts for its lesson's practice goal only when it is marked
+        // `practicesGoal` — a vocabulary item that does not test the rule cannot
+        // make a lesson look aligned just because it sits in the same lesson.
+        val goalPracticeCounts = exercises
+            .filter { it.optBoolean("practicesGoal", false) }
+            .groupingBy { text(it, "lessonId") }
+            .eachCount()
         lessonIds.sorted().forEach { lessonId ->
             if (lessonId !in exerciseLessonIds) report(lessonId, "lesson has no exercises")
             val turns = dialogueTurns[lessonId].orEmpty().size
@@ -663,6 +678,14 @@ object ContentValidator {
             }
             if (lessonId !in vocabularyLessonIds) report(lessonId, "lesson has no vocabulary")
             if (lessonId !in taughtLessonIds) report(lessonId, "no knowledge item teaches this lesson")
+            val goalPractice = goalPracticeCounts[lessonId] ?: 0
+            if (goalPractice < MIN_GOAL_PRACTICE) {
+                report(
+                    lessonId,
+                    "lesson has $goalPractice exercise(s) marked practicesGoal — " +
+                        "needs at least $MIN_GOAL_PRACTICE for its practice goal",
+                )
+            }
         }
 
         // --- non-blocking nudge (checklist A-1): an exercise without
