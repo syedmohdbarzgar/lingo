@@ -1,5 +1,5 @@
 {
-  "contentVersion": 116,
+  "contentVersion": 117,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -1239,12 +1239,12 @@
       "question": "Of all the tools in the lab, this one is ___ useful.",
       "questionFa": "در میان همهٔ ابزارهای آزمایشگاه، این یکی بیشترین کاربرد را دارد.",
       "options": [
-        "the most",
         "more",
+        "the most",
         "most",
         "the more"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanationFa": "برای برترین میان سه چیز یا بیشتر، the most + صفت بلند می‌آید: the most useful.",
       "skill": "GRAMMAR",
       "practicesGoal": true
@@ -1795,12 +1795,12 @@
       "question": "I ___ TV when the power went off.",
       "questionFa": "وقتی برق قطع شد، داشتم تلویزیون تماشا می‌کردم.",
       "options": [
-        "watched",
         "was watching",
+        "watched",
         "were watching",
         "watch"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanationFa": "گذشتهٔ استمراری برای کار پس‌زمینه‌ای که رویداد دیگری آن را قطع کرد: I was watching TV when the power went off.",
       "skill": "GRAMMAR",
       "practicesGoal": true
@@ -1814,12 +1814,12 @@
       "question": "When we were children, we ___ visit our grandmother every summer.",
       "questionFa": "وقتی بچه بودیم، هر تابستان به دیدن مادربزرگمان می‌رفتیم.",
       "options": [
-        "would",
         "will",
+        "would",
         "are",
         "have"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanationFa": "would + فعل ساده برای عادت تکراری در گذشته: we would visit. would در این معنا وضعیت را بیان نمی‌کند.",
       "skill": "GRAMMAR",
       "practicesGoal": true
@@ -6543,12 +6543,12 @@
       "question": "Choose the correct sentence:",
       "questionFa": "جملهٔ درست را انتخاب کن:",
       "options": [
-        "This tablet is more useful than my laptop.",
         "This tablet is most useful than my laptop.",
+        "This tablet is more useful than my laptop.",
         "This tablet is the most useful than my laptop.",
         "This tablet is more useful that my laptop."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "skill": "GRAMMAR",
       "explanationFa": "مقایسهٔ دو چیز: more useful + than؛ most و the most با than نمی‌آیند و that به‌جای than نادرست است.",
       "practicesGoal": true
@@ -6562,12 +6562,12 @@
       "question": "Which sentence is correct?",
       "questionFa": "کدام جمله درست است؟",
       "options": [
-        "This battery can last for two days.",
-        "This battery cans last for two days.",
         "This battery can to last for two days.",
+        "This battery cans last for two days.",
+        "This battery can last for two days.",
         "This battery can lasts for two days."
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "skill": "GRAMMAR",
       "explanationFa": "can با فعل ساده و بدون s می‌آید: can last. cans و can to و can lasts نادرست‌اند.",
       "practicesGoal": true
@@ -8315,12 +8315,12 @@
       "question": "Choose the correct sentence:",
       "questionFa": "جملهٔ درست را انتخاب کن:",
       "options": [
-        "In those days, we would go to the beach every weekend.",
+        "In those days, we would to go to the beach every weekend.",
         "In those days, we would going to the beach every weekend.",
         "In those days, we would went to the beach every weekend.",
-        "In those days, we would to go to the beach every weekend."
+        "In those days, we would go to the beach every weekend."
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "skill": "GRAMMAR",
       "explanationFa": "would برای عادت گذشته با فعل ساده می‌آید: would go؛ would going و would went نادرست‌اند.",
       "practicesGoal": true
@@ -53964,6 +53964,4998 @@
       ],
       "skill": "WRITING",
       "explanationFa": "برآورد مقاوم با تغییرهای کوچک نمی‌جنبد، ولی یک فرض بزرگ آن را جابه‌جا می‌کند."
+    },
+    {
+      "id": "a1.alphabet.ex.11",
+      "lessonId": "a1.alphabet.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "هر کلمه دست‌کم یک حرف دارد.",
+      "accepted": [
+        "Each word has at least one letter."
+      ],
+      "explanationFa": "letter یعنی «حرف». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.alphabet.ex.12",
+      "lessonId": "a1.alphabet.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "انگلیسی از الفبای لاتین استفاده می‌کند.",
+      "accepted": [
+        "English uses the Latin alphabet."
+      ],
+      "explanationFa": "alphabet یعنی «الفبا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.spelling.ex.10",
+      "lessonId": "a1.spelling.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 1,
+      "prompt": "رمز عبور باید یک حرف کوچک داشته باشد.",
+      "accepted": [
+        "The password must contain one small letter."
+      ],
+      "explanationFa": "small letter یعنی «حرف کوچک». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.spelling.ex.11",
+      "lessonId": "a1.spelling.lesson-01",
+      "type": "translation",
+      "order": 23,
+      "difficulty": 1,
+      "prompt": "نام کوچکت را با حرف بزرگ بنویس.",
+      "accepted": [
+        "Write your first name with a capital letter."
+      ],
+      "explanationFa": "capital letter یعنی «حرف بزرگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.numbers.ex.11",
+      "lessonId": "a1.numbers.lesson-01",
+      "type": "translation",
+      "order": 31,
+      "difficulty": 1,
+      "prompt": "لطفاً نام خانوادگی خود را در فرم بنویسید.",
+      "accepted": [
+        "Please write your surname on the form."
+      ],
+      "explanationFa": "surname یعنی «نام خانوادگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.numbers.ex.12",
+      "lessonId": "a1.numbers.lesson-01",
+      "type": "translation",
+      "order": 32,
+      "difficulty": 1,
+      "prompt": "نشانی ایمیل با حرف کوچک شروع می‌شود.",
+      "accepted": [
+        "The email address starts with a small letter."
+      ],
+      "explanationFa": "small letter یعنی «حرف کوچک». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.greetings.ex.10",
+      "lessonId": "a1.greetings.lesson-01",
+      "type": "translation",
+      "order": 14,
+      "difficulty": 1,
+      "prompt": "امروز دما صفر درجه است.",
+      "accepted": [
+        "The temperature is zero degrees today."
+      ],
+      "explanationFa": "zero یعنی «صفر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.greetings.ex.11",
+      "lessonId": "a1.greetings.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "هر هجا به یک صدای صدادار نیاز دارد.",
+      "accepted": [
+        "Every syllable needs a vowel sound."
+      ],
+      "explanationFa": "vowel یعنی «حرف صدادار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.daily-routine.ex.21",
+      "lessonId": "a1.daily-routine.lesson-01",
+      "type": "translation",
+      "order": 25,
+      "difficulty": 1,
+      "prompt": "نتیجه صفر به صفر بود.",
+      "accepted": [
+        "The score was zero to zero."
+      ],
+      "explanationFa": "zero یعنی «صفر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.daily-routine.ex.22",
+      "lessonId": "a1.daily-routine.lesson-01",
+      "type": "translation",
+      "order": 26,
+      "difficulty": 1,
+      "prompt": "او دست تکان داد و خداحافظی کرد و به طرف ایستگاه اتوبوس راه افتاد.",
+      "accepted": [
+        "He waved goodbye and walked to the bus stop."
+      ],
+      "explanationFa": "goodbye یعنی «خداحافظ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.family.ex.13",
+      "lessonId": "a1.family.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "برادرم دوست دارد بعد از شام دوش بگیرد.",
+      "accepted": [
+        "My brother likes to take a shower after dinner."
+      ],
+      "explanationFa": "take a shower یعنی «دوش گرفتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.family.ex.14",
+      "lessonId": "a1.family.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "نتیجه در پایان سه به صفر بود.",
+      "accepted": [
+        "The score at the end was three to zero."
+      ],
+      "explanationFa": "zero یعنی «صفر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.shopping.ex.13",
+      "lessonId": "a1.shopping.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "دخترم برای مهمانی یک پیراهن نو می‌خواهد.",
+      "accepted": [
+        "My daughter wants a new dress for the party."
+      ],
+      "explanationFa": "daughter یعنی «دختر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.shopping.ex.14",
+      "lessonId": "a1.shopping.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "پسرشان در یک مغازهٔ کوچک کار می‌کند.",
+      "accepted": [
+        "Their son works in a small shop."
+      ],
+      "explanationFa": "son یعنی «پسر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.introductions.ex.15",
+      "lessonId": "a1.introductions.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "این مغازه به دانش‌آموزان تخفیف می‌دهد.",
+      "accepted": [
+        "This shop gives a discount to students."
+      ],
+      "explanationFa": "discount یعنی «تخفیف». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.introductions.ex.16",
+      "lessonId": "a1.introductions.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "دخترش در دانشگاه انگلیسی می‌خواند.",
+      "accepted": [
+        "His daughter studies English at university."
+      ],
+      "explanationFa": "daughter یعنی «دختر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.weather.ex.13",
+      "lessonId": "a1.weather.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "روی آن پالتو تخفیف زیادی هست.",
+      "accepted": [
+        "There is a big discount on the coat."
+      ],
+      "explanationFa": "discount یعنی «تخفیف». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.weather.ex.14",
+      "lessonId": "a1.weather.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "بعد از پیاده‌روی طولانی، می‌خواستیم دوش بگیریم.",
+      "accepted": [
+        "After the long walk, we wanted to take a shower."
+      ],
+      "explanationFa": "take a shower یعنی «دوش گرفتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.articles.ex.11",
+      "lessonId": "a1.articles.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "یک ابر تیره بالای کوه است.",
+      "accepted": [
+        "A dark cloud is above the mountain."
+      ],
+      "explanationFa": "cloud یعنی «ابر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.articles.ex.12",
+      "lessonId": "a1.articles.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "هوا آفتابی است، پس کلاهت را بردار.",
+      "accepted": [
+        "It is sunny, so take your hat."
+      ],
+      "explanationFa": "sunny یعنی «آفتابی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.plurals.ex.11",
+      "lessonId": "a1.plurals.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "ابرها پیش از باران خاکستری‌اند.",
+      "accepted": [
+        "The clouds are grey before the rain."
+      ],
+      "explanationFa": "cloud یعنی «ابر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.plurals.ex.12",
+      "lessonId": "a1.plurals.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "دو پرتقال از بازار خریدم.",
+      "accepted": [
+        "I bought two oranges at the market."
+      ],
+      "explanationFa": "orange یعنی «پرتقال». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.pronouns.ex.13",
+      "lessonId": "a1.pronouns.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "یک برگ زرد روی کتابم افتاد.",
+      "accepted": [
+        "A yellow leaf fell on my book."
+      ],
+      "explanationFa": "leaf یعنی «برگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.pronouns.ex.14",
+      "lessonId": "a1.pronouns.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "زنی کنار مغازه دیدم.",
+      "accepted": [
+        "I saw a woman near the shop."
+      ],
+      "explanationFa": "woman یعنی «زن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.can.ex.11",
+      "lessonId": "a1.can.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "آیا می‌توانی برگ سبز روی درخت را ببینی؟",
+      "accepted": [
+        "Can you see the green leaf on the tree?"
+      ],
+      "explanationFa": "leaf یعنی «برگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.can.ex.12",
+      "lessonId": "a1.can.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "سوپ گرم است، پس می‌توانی حالا آن را بخوری.",
+      "accepted": [
+        "The soup is warm, so you can eat it now."
+      ],
+      "explanationFa": "warm یعنی «گرم». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.imperatives.ex.10",
+      "lessonId": "a1.imperatives.lesson-01",
+      "type": "translation",
+      "order": 14,
+      "difficulty": 1,
+      "prompt": "وقتی هوا آفتابی است پنجره را باز کن.",
+      "accepted": [
+        "Open the window when it is sunny."
+      ],
+      "explanationFa": "sunny یعنی «آفتابی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.imperatives.ex.11",
+      "lessonId": "a1.imperatives.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "با دست‌های کثیف آن برگ را لمس نکن.",
+      "accepted": [
+        "Do not touch that leaf with dirty hands."
+      ],
+      "explanationFa": "leaf یعنی «برگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.question-words.ex.10",
+      "lessonId": "a1.question-words.lesson-01",
+      "type": "translation",
+      "order": 14,
+      "difficulty": 1,
+      "prompt": "آن ابرهای تیره از کجا می‌آیند؟",
+      "accepted": [
+        "Where do those dark clouds come from?"
+      ],
+      "explanationFa": "cloud یعنی «ابر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.question-words.ex.11",
+      "lessonId": "a1.question-words.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "دخترت حالا چند ساله است؟",
+      "accepted": [
+        "How old is your daughter now?"
+      ],
+      "explanationFa": "daughter یعنی «دختر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.countries.ex.11",
+      "lessonId": "a1.countries.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "اینجا زیاد باران می‌آید، پس چتر همراه داشته باش.",
+      "accepted": [
+        "It rains a lot here, so carry an umbrella."
+      ],
+      "explanationFa": "umbrella یعنی «چتر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.countries.ex.12",
+      "lessonId": "a1.countries.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "برای شام یک کیلو برنج لازم دارم.",
+      "accepted": [
+        "I need one kilo of rice for dinner."
+      ],
+      "explanationFa": "kilo یعنی «کیلوگرم». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.age-birthday.ex.11",
+      "lessonId": "a1.age-birthday.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "لطفاً ملیت خود را در این فرم بنویس.",
+      "accepted": [
+        "Please write your nationality on this form."
+      ],
+      "explanationFa": "nationality یعنی «ملیت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.age-birthday.ex.12",
+      "lessonId": "a1.age-birthday.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "زن کنار من معلم است.",
+      "accepted": [
+        "The woman next to me is a teacher."
+      ],
+      "explanationFa": "woman یعنی «زن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.days-months.ex.10",
+      "lessonId": "a1.days-months.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "مادرم در آوریل به دنیا آمد.",
+      "accepted": [
+        "My mother was born in April."
+      ],
+      "explanationFa": "born یعنی «متولد شدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.days-months.ex.11",
+      "lessonId": "a1.days-months.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "او همان ملیت پدرم را دارد.",
+      "accepted": [
+        "She has the same nationality as my father."
+      ],
+      "explanationFa": "nationality یعنی «ملیت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.time.ex.11",
+      "lessonId": "a1.time.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "معمولاً بعدازظهر یک پرتقال می‌خورم.",
+      "accepted": [
+        "I usually eat an orange in the afternoon."
+      ],
+      "explanationFa": "orange یعنی «پرتقال». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.time.ex.12",
+      "lessonId": "a1.time.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "اتاق بعدازظهر گرم است.",
+      "accepted": [
+        "The room is warm in the afternoon."
+      ],
+      "explanationFa": "warm یعنی «گرم». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.colors.ex.11",
+      "lessonId": "a1.colors.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "ساعت دیواری روی دیوار سیاه است.",
+      "accepted": [
+        "The clock on the wall is black."
+      ],
+      "explanationFa": "clock یعنی «ساعت دیواری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.colors.ex.12",
+      "lessonId": "a1.colors.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "پسرش دوست دارد ماشین بکشد.",
+      "accepted": [
+        "Her son likes to draw cars."
+      ],
+      "explanationFa": "son یعنی «پسر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.classroom.ex.11",
+      "lessonId": "a1.classroom.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "کلاس یک ساعت دیواری کوچک بالای تخته دارد.",
+      "accepted": [
+        "The classroom has a small clock above the board."
+      ],
+      "explanationFa": "clock یعنی «ساعت دیواری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.classroom.ex.12",
+      "lessonId": "a1.classroom.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "لطفاً کتاب سبزت را باز کن.",
+      "accepted": [
+        "Please open your green book."
+      ],
+      "explanationFa": "green یعنی «سبز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.jobs.ex.12",
+      "lessonId": "a1.jobs.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "بعد از کلاس با معلمم خداحافظی کردم.",
+      "accepted": [
+        "I said goodbye to my teacher after class."
+      ],
+      "explanationFa": "goodbye یعنی «خداحافظ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.jobs.ex.13",
+      "lessonId": "a1.jobs.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "یک پرستار نام خانوادگی خود را در فرم نوشت.",
+      "accepted": [
+        "A nurse wrote her surname on the form."
+      ],
+      "explanationFa": "surname یعنی «نام خانوادگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.belongings.ex.11",
+      "lessonId": "a1.belongings.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "کشاورز یک کامیون قدیمی می‌راند.",
+      "accepted": [
+        "The farmer drives an old truck."
+      ],
+      "explanationFa": "farmer یعنی «کشاورز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.belongings.ex.12",
+      "lessonId": "a1.belongings.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "روی کیفم نامم با حروف بزرگ نوشته شده است.",
+      "accepted": [
+        "My bag has my name in capital letters."
+      ],
+      "explanationFa": "capital letter یعنی «حرف بزرگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.home-rooms.ex.11",
+      "lessonId": "a1.home-rooms.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "کیف پولم را روی میز آشپزخانه جا گذاشتم.",
+      "accepted": [
+        "I left my wallet on the kitchen table."
+      ],
+      "explanationFa": "wallet یعنی «کیف پول». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.home-rooms.ex.12",
+      "lessonId": "a1.home-rooms.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "کشاورز هر صبح شیر تازه می‌فروشد.",
+      "accepted": [
+        "The farmer sells fresh milk every morning."
+      ],
+      "explanationFa": "farmer یعنی «کشاورز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.house-objects.ex.11",
+      "lessonId": "a1.house-objects.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "در حمام کنار اتاق خواب است.",
+      "accepted": [
+        "The bathroom door is next to the bedroom."
+      ],
+      "explanationFa": "bathroom یعنی «حمام». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.house-objects.ex.12",
+      "lessonId": "a1.house-objects.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "ساعت دیواری اتاق نشیمن خیلی قدیمی است.",
+      "accepted": [
+        "The clock in the living room is very old."
+      ],
+      "explanationFa": "clock یعنی «ساعت دیواری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.food-drinks.ex.10",
+      "lessonId": "a1.food-drinks.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "لطفاً چراغ بالای میز را روشن کن.",
+      "accepted": [
+        "Please turn on the lamp above the table."
+      ],
+      "explanationFa": "lamp یعنی «چراغ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.food-drinks.ex.11",
+      "lessonId": "a1.food-drinks.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "در حمام صابون نیست.",
+      "accepted": [
+        "There is no soap in the bathroom."
+      ],
+      "explanationFa": "bathroom یعنی «حمام». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.fruits-vegetables.ex.11",
+      "lessonId": "a1.fruits-vegetables.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "چراغ آشپزخانه را خیلی روشن می‌کند.",
+      "accepted": [
+        "The lamp makes the kitchen very bright."
+      ],
+      "explanationFa": "lamp یعنی «چراغ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.fruits-vegetables.ex.12",
+      "lessonId": "a1.fruits-vegetables.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "قبل از خواب یک لیوان شیر می‌نوشم.",
+      "accepted": [
+        "I drink a glass of milk before bed."
+      ],
+      "explanationFa": "milk یعنی «شیر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.clothes.ex.11",
+      "lessonId": "a1.clothes.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "پیاز را به تکه‌های کوچک خرد کن.",
+      "accepted": [
+        "Cut the onion into small pieces."
+      ],
+      "explanationFa": "onion یعنی «پیاز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.clothes.ex.12",
+      "lessonId": "a1.clothes.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "او یک سیب‌زمینی داغ در بشقابش گذاشت.",
+      "accepted": [
+        "She put a hot potato on her plate."
+      ],
+      "explanationFa": "potato یعنی «سیب‌زمینی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.body.ex.11",
+      "lessonId": "a1.body.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "او به عروسی یک پیراهن آبی پوشید.",
+      "accepted": [
+        "She wore a blue dress to the wedding."
+      ],
+      "explanationFa": "dress یعنی «پیراهن زنانه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.body.ex.12",
+      "lessonId": "a1.body.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "این شلوار برای من خیلی بلند است.",
+      "accepted": [
+        "These trousers are too long for me."
+      ],
+      "explanationFa": "trousers یعنی «شلوار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.animals.ex.11",
+      "lessonId": "a1.animals.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "نوزاد فقط یک دندان دارد.",
+      "accepted": [
+        "The baby has only one tooth."
+      ],
+      "explanationFa": "tooth یعنی «دندان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.animals.ex.12",
+      "lessonId": "a1.animals.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "یک گوجه‌فرنگی قرمز در سالاد بگذار.",
+      "accepted": [
+        "Put a red tomato in the salad."
+      ],
+      "explanationFa": "tomato یعنی «گوجه‌فرنگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.hobbies.ex.11",
+      "lessonId": "a1.hobbies.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "پرندهٔ کوچکی روی پنجره نشسته است.",
+      "accepted": [
+        "A small bird sits on the window."
+      ],
+      "explanationFa": "bird یعنی «پرنده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.hobbies.ex.12",
+      "lessonId": "a1.hobbies.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "او هر یکشنبه سوار اسبش می‌شود.",
+      "accepted": [
+        "She rides her horse every Sunday."
+      ],
+      "explanationFa": "horse یعنی «اسب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.places-town.ex.11",
+      "lessonId": "a1.places-town.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "پرنده روی پشت‌بام بانک است.",
+      "accepted": [
+        "The bird is on the roof of the bank."
+      ],
+      "explanationFa": "bird یعنی «پرنده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.places-town.ex.12",
+      "lessonId": "a1.places-town.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "خواندن سرگرمی محبوب من است.",
+      "accepted": [
+        "Reading is my favourite hobby."
+      ],
+      "explanationFa": "hobby یعنی «سرگرمی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.directions.ex.11",
+      "lessonId": "a1.directions.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "مستقیم برو و بیمارستان سمت چپ توست.",
+      "accepted": [
+        "Go straight and the hospital is on your left."
+      ],
+      "explanationFa": "hospital یعنی «بیمارستان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.directions.ex.12",
+      "lessonId": "a1.directions.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "گاو نزدیک حصار ایستاده است.",
+      "accepted": [
+        "The cow is standing near the fence."
+      ],
+      "explanationFa": "cow یعنی «گاو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.transport.ex.11",
+      "lessonId": "a1.transport.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "بازار ماهی نزدیک ایستگاه اتوبوس است.",
+      "accepted": [
+        "The fish market is near the bus station."
+      ],
+      "explanationFa": "fish یعنی «ماهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.transport.ex.12",
+      "lessonId": "a1.transport.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "اسب از قطار کندتر است.",
+      "accepted": [
+        "The horse is slower than the train."
+      ],
+      "explanationFa": "horse یعنی «اسب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.cafe-restaurant.ex.11",
+      "lessonId": "a1.cafe-restaurant.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "وقتی چای سرد می‌نوشم دندانم درد می‌کند.",
+      "accepted": [
+        "My tooth hurts when I drink cold tea."
+      ],
+      "explanationFa": "tooth یعنی «دندان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.cafe-restaurant.ex.12",
+      "lessonId": "a1.cafe-restaurant.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "پیشخدمت کافه یک پیراهن سیاه پوشیده است.",
+      "accepted": [
+        "The waitress in the café wears a black dress."
+      ],
+      "explanationFa": "dress یعنی «پیراهن زنانه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.describing-people.ex.11",
+      "lessonId": "a1.describing-people.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "او دارد یک ساندویچ پنیر می‌خورد.",
+      "accepted": [
+        "He is eating a cheese sandwich."
+      ],
+      "explanationFa": "sandwich یعنی «ساندویچ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.describing-people.ex.12",
+      "lessonId": "a1.describing-people.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "پیشخدمت موهای کوتاه قهوه‌ای دارد.",
+      "accepted": [
+        "The waiter has short brown hair."
+      ],
+      "explanationFa": "waiter یعنی «پیشخدمت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.where-i-live.ex.10",
+      "lessonId": "a1.where-i-live.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "هر روز برای ناهار یک ساندویچ درست می‌کنم.",
+      "accepted": [
+        "I make a sandwich for lunch every day."
+      ],
+      "explanationFa": "sandwich یعنی «ساندویچ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.where-i-live.ex.11",
+      "lessonId": "a1.where-i-live.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "پرنده‌ای بیرون پنجرهٔ اتاق خوابم آواز می‌خواند.",
+      "accepted": [
+        "A bird sings outside my bedroom window."
+      ],
+      "explanationFa": "bird یعنی «پرنده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.airport.ex.09",
+      "lessonId": "a2.airport.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 1,
+      "prompt": "کارکنان فرودگاه با ما خیلی خوش‌برخورد بودند.",
+      "accepted": [
+        "The airport staff were very friendly to us."
+      ],
+      "explanationFa": "friendly یعنی «خوش‌برخورد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.airport.ex.10",
+      "lessonId": "a2.airport.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "از فرودگاه با تاکسی به هتل رفتیم.",
+      "accepted": [
+        "We took a taxi from the airport to the hotel."
+      ],
+      "explanationFa": "taxi یعنی «تاکسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.restaurant.ex.18",
+      "lessonId": "a2.restaurant.lesson-01",
+      "type": "translation",
+      "order": 23,
+      "difficulty": 1,
+      "prompt": "کارت پروازم را در جیب کتم گذاشتم.",
+      "accepted": [
+        "I put my boarding pass in my jacket pocket."
+      ],
+      "explanationFa": "boarding pass یعنی «کارت پرواز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.restaurant.ex.19",
+      "lessonId": "a2.restaurant.lesson-01",
+      "type": "translation",
+      "order": 24,
+      "difficulty": 1,
+      "prompt": "بچه‌ها وقتی منتظر بودند یک بازی کردند.",
+      "accepted": [
+        "The children played a game while they waited."
+      ],
+      "explanationFa": "game یعنی «بازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.directions.ex.12",
+      "lessonId": "a2.directions.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "لطفاً کارت پروازت را دم گیت نشان بده.",
+      "accepted": [
+        "Please show your boarding pass at the gate."
+      ],
+      "explanationFa": "boarding pass یعنی «کارت پرواز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.directions.ex.13",
+      "lessonId": "a2.directions.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 1,
+      "prompt": "در راه خانه به موسیقی گوش دادیم.",
+      "accepted": [
+        "We listened to music on the way home."
+      ],
+      "explanationFa": "music یعنی «موسیقی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.health.ex.16",
+      "lessonId": "a2.health.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 1,
+      "prompt": "در تقاطع بعدی به چپ بپیچ.",
+      "accepted": [
+        "Turn left at the next intersection."
+      ],
+      "explanationFa": "intersection یعنی «تقاطع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.health.ex.17",
+      "lessonId": "a2.health.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 1,
+      "prompt": "منتظر بمان تا چراغ راهنمایی سبز شود.",
+      "accepted": [
+        "Wait for the traffic light to turn green."
+      ],
+      "explanationFa": "traffic light یعنی «چراغ راهنمایی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hobbies.ex.11",
+      "lessonId": "a2.hobbies.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "او یک هفته وقت لازم دارد تا از آنفولانزا بهبود یابد.",
+      "accepted": [
+        "She needs a week to recover from the flu."
+      ],
+      "explanationFa": "recover یعنی «بهبود یافتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hobbies.ex.12",
+      "lessonId": "a2.hobbies.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "در آن تقاطع یک کافهٔ کوچک هست.",
+      "accepted": [
+        "There is a small café at that intersection."
+      ],
+      "explanationFa": "intersection یعنی «تقاطع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.city-life.ex.11",
+      "lessonId": "a2.city-life.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "هر عضو باشگاه هزینهٔ کمی پرداخت کرد.",
+      "accepted": [
+        "Every member of the club paid a small fee."
+      ],
+      "explanationFa": "member یعنی «عضو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.city-life.ex.12",
+      "lessonId": "a2.city-life.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "خواهرم عکاسی را خیلی دوست دارد.",
+      "accepted": [
+        "My sister loves photography."
+      ],
+      "explanationFa": "photography یعنی «عکاسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.past-simple.ex.14",
+      "lessonId": "a2.past-simple.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "خط اتوبوس تازه برای کارگران خیلی راحت و در دسترس است.",
+      "accepted": [
+        "The new bus line is very convenient for workers."
+      ],
+      "explanationFa": "convenient یعنی «راحت و در دسترس». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.past-simple.ex.15",
+      "lessonId": "a2.past-simple.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "دیروز در مترو با یک دوست قدیمی روبه‌رو شدم.",
+      "accepted": [
+        "I met an old friend on the subway yesterday."
+      ],
+      "explanationFa": "subway یعنی «مترو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hotel-booking.ex.11",
+      "lessonId": "a2.hotel-booking.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "هتل در تعطیلات تابستان شلوغ بود.",
+      "accepted": [
+        "The hotel was crowded during the summer holidays."
+      ],
+      "explanationFa": "crowded یعنی «شلوغ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hotel-booking.ex.12",
+      "lessonId": "a2.hotel-booking.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "هتل راحت و در دسترس است چون نزدیک ایستگاه است.",
+      "accepted": [
+        "The hotel is convenient because it is near the station."
+      ],
+      "explanationFa": "convenient یعنی «راحت و در دسترس». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.plane-ticket.ex.11",
+      "lessonId": "a2.plane-ticket.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "می‌خواهم برای فردا صبح دو صندلی رزرو کنم.",
+      "accepted": [
+        "I want to reserve two seats for tomorrow morning."
+      ],
+      "explanationFa": "reserve یعنی «رزرو کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.plane-ticket.ex.12",
+      "lessonId": "a2.plane-ticket.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "مترو سریع‌ترین راه به مرکز شهر است.",
+      "accepted": [
+        "The subway is the fastest way to the city centre."
+      ],
+      "explanationFa": "subway یعنی «مترو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hotel-checkin.ex.12",
+      "lessonId": "a2.hotel-checkin.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "کرایهٔ اتوبوس تا فرودگاه پنج یورو است.",
+      "accepted": [
+        "The bus fare to the airport is five euros."
+      ],
+      "explanationFa": "fare یعنی «کرایه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.hotel-checkin.ex.13",
+      "lessonId": "a2.hotel-checkin.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "او به‌عنوان عضو صبحانهٔ رایگان می‌گیرد.",
+      "accepted": [
+        "As a member, she gets a free breakfast."
+      ],
+      "explanationFa": "member یعنی «عضو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.train-bus.ex.11",
+      "lessonId": "a2.train-bus.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "زمان تخلیهٔ اتاق یازده صبح است.",
+      "accepted": [
+        "Checkout time is eleven in the morning."
+      ],
+      "explanationFa": "checkout یعنی «تخلیهٔ اتاق». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.train-bus.ex.12",
+      "lessonId": "a2.train-bus.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "لطفاً کارت کلیدت را دم پیشخوان بگذار.",
+      "accepted": [
+        "Please leave your key card at the desk."
+      ],
+      "explanationFa": "key card یعنی «کارت کلید». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.travel-info.ex.11",
+      "lessonId": "a2.travel-info.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "می‌توانم لطفاً جدول زمانی قطار را ببینم؟",
+      "accepted": [
+        "Can I see the train timetable, please?"
+      ],
+      "explanationFa": "timetable یعنی «جدول زمانی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.travel-info.ex.12",
+      "lessonId": "a2.travel-info.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "اتوبوس بین‌شهری ساعت هشت از ایستگاه اصلی حرکت می‌کند.",
+      "accepted": [
+        "The coach leaves from the main station at eight."
+      ],
+      "explanationFa": "coach یعنی «اتوبوس بین‌شهری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.holiday-plans.ex.12",
+      "lessonId": "a2.holiday-plans.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "هر گردشگری می‌خواهد قلعهٔ قدیمی را ببیند.",
+      "accepted": [
+        "Every tourist wants to see the old castle."
+      ],
+      "explanationFa": "tourist یعنی «گردشگر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.holiday-plans.ex.13",
+      "lessonId": "a2.holiday-plans.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "با دوچرخه به روستای نزدیکی رفتیم.",
+      "accepted": [
+        "We visited a nearby village by bike."
+      ],
+      "explanationFa": "nearby یعنی «نزدیک». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.buying-clothes.ex.11",
+      "lessonId": "a2.buying-clothes.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "تمام صبح در شهر قدیمی به گردش رفتیم.",
+      "accepted": [
+        "We went sightseeing around the old town all morning."
+      ],
+      "explanationFa": "sightseeing یعنی «گردش». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.buying-clothes.ex.12",
+      "lessonId": "a2.buying-clothes.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "گردشگر نشانی موزه را از من پرسید.",
+      "accepted": [
+        "The tourist asked me for directions to the museum."
+      ],
+      "explanationFa": "tourist یعنی «گردشگر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.returns.ex.13",
+      "lessonId": "a2.returns.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "پیراهن دور شانه‌هایم خیلی گشاد است.",
+      "accepted": [
+        "The shirt is too loose around my shoulders."
+      ],
+      "explanationFa": "loose یعنی «گشاد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.returns.ex.14",
+      "lessonId": "a2.returns.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "برای مادرم یک سوغات کوچک خریدم.",
+      "accepted": [
+        "I bought a small souvenir for my mother."
+      ],
+      "explanationFa": "souvenir یعنی «سوغات». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.payments.ex.12",
+      "lessonId": "a2.payments.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "این خرید بیشتر از پنجاه یورو هزینه دارد.",
+      "accepted": [
+        "This purchase costs more than fifty euros."
+      ],
+      "explanationFa": "purchase یعنی «خرید». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.payments.ex.13",
+      "lessonId": "a2.payments.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "این مسیر اتوبوس به ساحل می‌رود.",
+      "accepted": [
+        "This bus route goes to the beach."
+      ],
+      "explanationFa": "route یعنی «مسیر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.symptoms.ex.12",
+      "lessonId": "a2.symptoms.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "لطفاً تمام مبلغ را دم پیشخوان بپرداز.",
+      "accepted": [
+        "Please pay the full amount at the desk."
+      ],
+      "explanationFa": "amount یعنی «مبلغ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.symptoms.ex.13",
+      "lessonId": "a2.symptoms.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "رسید هر خرید را نگه دار.",
+      "accepted": [
+        "Keep the receipt for every purchase."
+      ],
+      "explanationFa": "purchase یعنی «خرید». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.pharmacy.ex.11",
+      "lessonId": "a2.pharmacy.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "کلید را از میز پذیرش بخواه.",
+      "accepted": [
+        "Ask for the key at reception."
+      ],
+      "explanationFa": "reception یعنی «میز پذیرش». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.pharmacy.ex.12",
+      "lessonId": "a2.pharmacy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "شرکت هواپیمایی یک بلیت تازه برایم فرستاد.",
+      "accepted": [
+        "The airline sent me a new ticket."
+      ],
+      "explanationFa": "airline یعنی «شرکت هواپیمایی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.childhood.ex.11",
+      "lessonId": "a2.childhood.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "بعد از ناهار یک دوز از این شربت بخور.",
+      "accepted": [
+        "Take one dose of this syrup after lunch."
+      ],
+      "explanationFa": "dose یعنی «دوز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.childhood.ex.12",
+      "lessonId": "a2.childhood.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "دکتر برای درد به او چند قرص داد.",
+      "accepted": [
+        "The doctor gave her some pills for the pain."
+      ],
+      "explanationFa": "pills یعنی «قرص‌ها». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.celebrations.ex.11",
+      "lessonId": "a2.celebrations.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "بچه‌ها خیلی سریع بزرگ می‌شوند.",
+      "accepted": [
+        "The children grow up very fast."
+      ],
+      "explanationFa": "grow up یعنی «بزرگ شدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.celebrations.ex.12",
+      "lessonId": "a2.celebrations.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "بچه‌ها در زمین بازی فوتبال بازی کردند.",
+      "accepted": [
+        "The children played football in the playground."
+      ],
+      "explanationFa": "playground یعنی «زمین بازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.invitations.ex.11",
+      "lessonId": "a2.invitations.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "لطفاً روی کیک تولد یک شمع روشن کن.",
+      "accepted": [
+        "Please light a candle on the birthday cake."
+      ],
+      "explanationFa": "candle یعنی «شمع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.invitations.ex.12",
+      "lessonId": "a2.invitations.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "مادرم برای مهمان‌ها یک شربت لیموی شیرین درست کرد.",
+      "accepted": [
+        "My mother made a sweet lemon syrup for the guests."
+      ],
+      "explanationFa": "syrup یعنی «شربت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.phone.ex.11",
+      "lessonId": "a2.phone.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "من در خانه‌ای نزدیک پارک بزرگ شدم.",
+      "accepted": [
+        "I grew up in a house near the park."
+      ],
+      "explanationFa": "grow up یعنی «بزرگ شدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.phone.ex.12",
+      "lessonId": "a2.phone.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "آن‌ها دهمین سالگرد ازدواجشان را جشن می‌گیرند.",
+      "accepted": [
+        "They are celebrating their tenth wedding anniversary."
+      ],
+      "explanationFa": "anniversary یعنی «سالگرد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.emails.ex.11",
+      "lessonId": "a2.emails.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "یک پیام صوتی کوتاه روی تلفنت گذاشتم.",
+      "accepted": [
+        "I left a short voicemail on your phone."
+      ],
+      "explanationFa": "voicemail یعنی «پیام صوتی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.emails.ex.12",
+      "lessonId": "a2.emails.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 1,
+      "prompt": "او هدیه را با لبخندی بزرگ باز کرد.",
+      "accepted": [
+        "She opened the gift with a big smile."
+      ],
+      "explanationFa": "gift یعنی «هدیه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.renting.ex.11",
+      "lessonId": "a2.renting.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "عروسی در یک باغ کوچک برگزار می‌شود.",
+      "accepted": [
+        "The wedding will be in a small garden."
+      ],
+      "explanationFa": "wedding یعنی «عروسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.renting.ex.12",
+      "lessonId": "a2.renting.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "خواهر کوچکم امسال دبستان را شروع می‌کند.",
+      "accepted": [
+        "My little sister starts primary school this year."
+      ],
+      "explanationFa": "primary school یعنی «دبستان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.house-problems.ex.11",
+      "lessonId": "a2.house-problems.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "اجاره زیاد است و هزینهٔ آب و برق جداست.",
+      "accepted": [
+        "The rent is high and the utility bills are extra."
+      ],
+      "explanationFa": "utility یعنی «هزینهٔ آب و برق». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.house-problems.ex.12",
+      "lessonId": "a2.house-problems.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "قبل از خوردن این دارو از داروساز بپرس.",
+      "accepted": [
+        "Ask the pharmacist before you take this medicine."
+      ],
+      "explanationFa": "pharmacist یعنی «داروساز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.future-plans.ex.11",
+      "lessonId": "a2.future-plans.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "هزینهٔ آب و برق را پایان ماه پرداخت خواهیم کرد.",
+      "accepted": [
+        "We will pay the utility bill at the end of the month."
+      ],
+      "explanationFa": "utility یعنی «هزینهٔ آب و برق». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.future-plans.ex.12",
+      "lessonId": "a2.future-plans.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "شمع را نزدیک پرده رها نکن.",
+      "accepted": [
+        "Do not leave a candle near the curtain."
+      ],
+      "explanationFa": "candle یعنی «شمع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.comparing.ex.11",
+      "lessonId": "a2.comparing.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "زمین بازی تازه از قبلی بزرگ‌تر است.",
+      "accepted": [
+        "The new playground is bigger than the old one."
+      ],
+      "explanationFa": "playground یعنی «زمین بازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.comparing.ex.12",
+      "lessonId": "a2.comparing.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "دوز کمتر برای بچه‌های کوچک امن‌تر است.",
+      "accepted": [
+        "A smaller dose is safer for young children."
+      ],
+      "explanationFa": "dose یعنی «دوز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.opinions.ex.11",
+      "lessonId": "a2.opinions.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 1,
+      "prompt": "به نظر من این قرص‌ها خیلی گران‌اند.",
+      "accepted": [
+        "I think these pills are too expensive."
+      ],
+      "explanationFa": "pills یعنی «قرص‌ها». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.opinions.ex.12",
+      "lessonId": "a2.opinions.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "به نظر من طعم شربت زیادی شیرین است.",
+      "accepted": [
+        "In my opinion, the syrup tastes too sweet."
+      ],
+      "explanationFa": "syrup یعنی «شربت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.asking-help.ex.11",
+      "lessonId": "a2.asking-help.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "بچه‌ها وقتی دوستان خوبی دارند سریع‌تر بزرگ می‌شوند.",
+      "accepted": [
+        "Children grow up faster when they have good friends."
+      ],
+      "explanationFa": "grow up یعنی «بزرگ شدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.asking-help.ex.12",
+      "lessonId": "a2.asking-help.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "فوتبال در بسیاری از کشورها ورزشی محبوب است.",
+      "accepted": [
+        "Football is a popular sport in many countries."
+      ],
+      "explanationFa": "popular یعنی «محبوب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.sports.ex.11",
+      "lessonId": "a2.sports.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "برای استفاده از باشگاه ورزشی مدرسه به اجازه نیاز داری.",
+      "accepted": [
+        "You need permission to use the school gym."
+      ],
+      "explanationFa": "permission یعنی «اجازه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.sports.ex.12",
+      "lessonId": "a2.sports.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "می‌توانی راکت تنیست را به من قرض بدهی؟",
+      "accepted": [
+        "Could you lend me your tennis racket?"
+      ],
+      "explanationFa": "lend یعنی «قرض دادن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.work.ex.11",
+      "lessonId": "a2.work.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 1,
+      "prompt": "او هر صبح قبل از کار به باشگاه ورزشی می‌رود.",
+      "accepted": [
+        "He goes to the gym before work every morning."
+      ],
+      "explanationFa": "gym یعنی «باشگاه ورزشی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.work.ex.12",
+      "lessonId": "a2.work.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "صاحبخانهٔ ما دیروز شیر آشپزخانه را تعمیر کرد.",
+      "accepted": [
+        "Our landlord fixed the kitchen tap yesterday."
+      ],
+      "explanationFa": "landlord یعنی «صاحبخانه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.everyday-problems.ex.10",
+      "lessonId": "a2.everyday-problems.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 1,
+      "prompt": "پیش از امضا، قرارداد اجاره را با دقت بخوان.",
+      "accepted": [
+        "Read the lease carefully before you sign it."
+      ],
+      "explanationFa": "lease یعنی «قرارداد اجاره». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "a2.everyday-problems.ex.11",
+      "lessonId": "a2.everyday-problems.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 1,
+      "prompt": "لطفاً یک دقیقه منتظر بمان؛ باید بررسی کنم.",
+      "accepted": [
+        "Please hold on for a minute; I need to check."
+      ],
+      "explanationFa": "hold on یعنی «منتظر ماندن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.work.ex.18",
+      "lessonId": "b1.work.lesson-01",
+      "type": "translation",
+      "order": 24,
+      "difficulty": 2,
+      "prompt": "مدیر عذرخواهی او را برای گزارش دیرهنگام پذیرفت.",
+      "accepted": [
+        "The manager accepted his apology for the late report."
+      ],
+      "explanationFa": "apology یعنی «عذرخواهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.work.ex.19",
+      "lessonId": "b1.work.lesson-01",
+      "type": "translation",
+      "order": 25,
+      "difficulty": 2,
+      "prompt": "یک بلیت یک‌طرفه به لندن خریدم.",
+      "accepted": [
+        "I bought a one-way ticket to London."
+      ],
+      "explanationFa": "one-way یعنی «یک‌طرفه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.news.ex.14",
+      "lessonId": "b1.news.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "شغل تازهٔ او حقوق بهتری پیشنهاد می‌دهد.",
+      "accepted": [
+        "Her new job offers a better salary."
+      ],
+      "explanationFa": "salary یعنی «حقوق». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.news.ex.15",
+      "lessonId": "b1.news.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "او در وقت آزادش ماشین‌های قدیمی تعمیر می‌کند.",
+      "accepted": [
+        "He fixes old cars in his spare time."
+      ],
+      "explanationFa": "spare time یعنی «وقت آزاد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.plans.ex.18",
+      "lessonId": "b1.plans.lesson-01",
+      "type": "translation",
+      "order": 24,
+      "difficulty": 2,
+      "prompt": "ایستگاه شنبه بازی نهایی را پخش خواهد کرد.",
+      "accepted": [
+        "The station will broadcast the final match on Saturday."
+      ],
+      "explanationFa": "broadcast یعنی «پخش کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.plans.ex.19",
+      "lessonId": "b1.plans.lesson-01",
+      "type": "translation",
+      "order": 25,
+      "difficulty": 2,
+      "prompt": "روزنامه‌نگار سه پرسش از شهردار کرد.",
+      "accepted": [
+        "The journalist asked the mayor three questions."
+      ],
+      "explanationFa": "journalist یعنی «روزنامه‌نگار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.experiences.ex.16",
+      "lessonId": "b1.experiences.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "شرکت فردا مدیر تازه را اعلام خواهد کرد.",
+      "accepted": [
+        "The company will announce the new manager tomorrow."
+      ],
+      "explanationFa": "announce یعنی «اعلام کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.experiences.ex.17",
+      "lessonId": "b1.experiences.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "آن‌ها مصاحبه را زنده از تلویزیون پخش کردند.",
+      "accepted": [
+        "They broadcast the interview live on television."
+      ],
+      "explanationFa": "broadcast یعنی «پخش کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.money.ex.09",
+      "lessonId": "b1.money.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 2,
+      "prompt": "سفر ما به کوه‌ها یک ماجرای واقعی بود.",
+      "accepted": [
+        "Our trip to the mountains was a real adventure."
+      ],
+      "explanationFa": "adventure یعنی «ماجرا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.money.ex.10",
+      "lessonId": "b1.money.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 2,
+      "prompt": "می‌خواهیم خیابان‌های قدیمی شهر را کاوش کنیم.",
+      "accepted": [
+        "We want to explore the old streets of the city."
+      ],
+      "explanationFa": "explore یعنی «کاوش کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.health-lifestyle.ex.13",
+      "lessonId": "b1.health-lifestyle.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او دو کار انجام می‌دهد تا بدهی‌اش را بپردازد.",
+      "accepted": [
+        "He is working two jobs to pay off his debt."
+      ],
+      "explanationFa": "debt یعنی «بدهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.health-lifestyle.ex.14",
+      "lessonId": "b1.health-lifestyle.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "اولین کنسرت او شبی به‌یادماندنی بود.",
+      "accepted": [
+        "Her first concert was a memorable evening."
+      ],
+      "explanationFa": "memorable یعنی «به‌یادماندنی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.personal-background.ex.11",
+      "lessonId": "b1.personal-background.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "رژیم غذایی متعادل هر روز میوه و سبزیجات دارد.",
+      "accepted": [
+        "A balanced diet includes fruit and vegetables every day."
+      ],
+      "explanationFa": "balanced diet یعنی «رژیم غذایی متعادل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.personal-background.ex.12",
+      "lessonId": "b1.personal-background.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "استرس زیاد می‌تواند به خواب تو آسیب بزند.",
+      "accepted": [
+        "Too much stress can harm your sleep."
+      ],
+      "explanationFa": "stress یعنی «استرس». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.job-hunting.ex.10",
+      "lessonId": "b1.job-hunting.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "دکتر به او توصیه کرد رژیم غذایی متعادل داشته باشد.",
+      "accepted": [
+        "The doctor advised him to keep a balanced diet."
+      ],
+      "explanationFa": "balanced diet یعنی «رژیم غذایی متعادل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.job-hunting.ex.11",
+      "lessonId": "b1.job-hunting.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "خانواده سرانجام بدهی خود را به بانک پرداخت کرد.",
+      "accepted": [
+        "The family finally paid its debt to the bank."
+      ],
+      "explanationFa": "debt یعنی «بدهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.university.ex.12",
+      "lessonId": "b1.university.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "کارفرمای من اجازه می‌دهد نیمه‌وقت درس بخوانم.",
+      "accepted": [
+        "My employer allows me to study part-time."
+      ],
+      "explanationFa": "employer یعنی «کارفرما». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.university.ex.13",
+      "lessonId": "b1.university.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "هتل یک جای خالی شغلی برای مدیر شب دارد.",
+      "accepted": [
+        "The hotel has a vacancy for a night manager."
+      ],
+      "explanationFa": "vacancy یعنی «جای خالی شغلی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.new-skills.ex.11",
+      "lessonId": "b1.new-skills.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "کتابخانهٔ تازه در وسط محوطهٔ دانشگاه است.",
+      "accepted": [
+        "The new library is in the middle of the campus."
+      ],
+      "explanationFa": "campus یعنی «محوطهٔ دانشگاه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.new-skills.ex.12",
+      "lessonId": "b1.new-skills.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "استاد راهنمایم برنامهٔ پروژهٔ پایانی‌ام را بررسی کرد.",
+      "accepted": [
+        "My tutor checked the plan for my final project."
+      ],
+      "explanationFa": "tutor یعنی «استاد راهنما». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.travel-problems.ex.12",
+      "lessonId": "b1.travel-problems.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او سال گذشته مدرک دانشگاهی‌اش را در اقتصاد گرفت.",
+      "accepted": [
+        "She finished her degree in economics last year."
+      ],
+      "explanationFa": "degree یعنی «مدرک دانشگاهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.travel-problems.ex.13",
+      "lessonId": "b1.travel-problems.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "سخنرانی درسی دربارهٔ تغییر اقلیم خیلی جالب بود.",
+      "accepted": [
+        "The lecture on climate change was very interesting."
+      ],
+      "explanationFa": "lecture یعنی «سخنرانی درسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.cultural-differences.ex.12",
+      "lessonId": "b1.cultural-differences.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "ما در استانبول پرواز اتصالی را از دست دادیم و چهار ساعت منتظر ماندیم.",
+      "accepted": [
+        "We missed our connection in Istanbul and waited four hours."
+      ],
+      "explanationFa": "connection یعنی «پرواز یا قطار اتصالی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.cultural-differences.ex.13",
+      "lessonId": "b1.cultural-differences.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "دانشجویان اغلب در کافهٔ محوطهٔ دانشگاه همدیگر را می‌بینند.",
+      "accepted": [
+        "Students often meet in the café on campus."
+      ],
+      "explanationFa": "campus یعنی «محوطهٔ دانشگاه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.friendship.ex.11",
+      "lessonId": "b1.friendship.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "نمی‌خواستم با پرسشم او را برنجانم.",
+      "accepted": [
+        "I did not want to offend her with my question."
+      ],
+      "explanationFa": "offend یعنی «رنجاندن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.friendship.ex.12",
+      "lessonId": "b1.friendship.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "استاد راهنما فصل دشوار را دوباره توضیح داد.",
+      "accepted": [
+        "The tutor explained the difficult chapter again."
+      ],
+      "explanationFa": "tutor یعنی «استاد راهنما». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.emotions.ex.11",
+      "lessonId": "b1.emotions.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "او می‌ترسید برادر بزرگ‌ترش را برنجاند.",
+      "accepted": [
+        "He was afraid to offend his older brother."
+      ],
+      "explanationFa": "offend یعنی «رنجاندن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.emotions.ex.12",
+      "lessonId": "b1.emotions.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "کارفرمای ما به همه یک روز مرخصی اضافه داد.",
+      "accepted": [
+        "Our employer gave everyone an extra day off."
+      ],
+      "explanationFa": "employer یعنی «کارفرما». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.conflicts.ex.10",
+      "lessonId": "b1.conflicts.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او هفتهٔ اول خارج از کشور احساس تنهایی کرد.",
+      "accepted": [
+        "She felt lonely during her first week abroad."
+      ],
+      "explanationFa": "lonely یعنی «تنها». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.conflicts.ex.11",
+      "lessonId": "b1.conflicts.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "قایق‌رانی تنهایی در دریا یک ماجرای خطرناک بود.",
+      "accepted": [
+        "Sailing across the sea alone was a dangerous adventure."
+      ],
+      "explanationFa": "adventure یعنی «ماجرا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.agreeing.ex.12",
+      "lessonId": "b1.agreeing.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "روزنامه‌نگار دربارهٔ مذاکرات صلح نوشت.",
+      "accepted": [
+        "The journalist wrote about the peace talks."
+      ],
+      "explanationFa": "journalist یعنی «روزنامه‌نگار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.agreeing.ex.13",
+      "lessonId": "b1.agreeing.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "ما در کلاس انگلیسی پیشرفت خوبی کرده‌ایم.",
+      "accepted": [
+        "We have made good progress in our English class."
+      ],
+      "explanationFa": "progress یعنی «پیشرفت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.storytelling.ex.11",
+      "lessonId": "b1.storytelling.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "معلم به ما یک تکلیف درسی کوتاه نوشتنی داد.",
+      "accepted": [
+        "The teacher gave us a short writing assignment."
+      ],
+      "explanationFa": "assignment یعنی «تکلیف درسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.storytelling.ex.12",
+      "lessonId": "b1.storytelling.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "سفر برای بیشتر دانشجویان هزینهٔ زیادی است.",
+      "accepted": [
+        "Travel is a big expense for most students."
+      ],
+      "explanationFa": "expense یعنی «هزینه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.technology.ex.12",
+      "lessonId": "b1.technology.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "دنبال کردن خط داستان فیلم آسان بود.",
+      "accepted": [
+        "The plot of the film was easy to follow."
+      ],
+      "explanationFa": "plot یعنی «خط داستان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.technology.ex.13",
+      "lessonId": "b1.technology.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "همه ساکت بودند و بعد چراغ‌ها ناگهان خاموش شدند.",
+      "accepted": [
+        "Everyone was quiet, and then the lights suddenly went out."
+      ],
+      "explanationFa": "suddenly یعنی «ناگهان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.social-media.ex.11",
+      "lessonId": "b1.social-media.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "قصد دارم به‌زودی عکس‌های قدیمی‌ام را پاک کنم.",
+      "accepted": [
+        "I intend to delete my old photos soon."
+      ],
+      "explanationFa": "intend یعنی «قصد داشتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.social-media.ex.12",
+      "lessonId": "b1.social-media.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "برخی افراد مسن پس از ترک کار احساس تنهایی می‌کنند.",
+      "accepted": [
+        "Some older people feel lonely after they stop working."
+      ],
+      "explanationFa": "lonely یعنی «تنها». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.environment.ex.11",
+      "lessonId": "b1.environment.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "صفحهٔ ما امروز یک دنبال‌کنندهٔ تازه گرفت.",
+      "accepted": [
+        "Our page gained a new follower today."
+      ],
+      "explanationFa": "follower یعنی «دنبال‌کننده؛ فالوور». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.environment.ex.12",
+      "lessonId": "b1.environment.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "آن ویدیوی خنده‌دار در دو روز وایرال شد.",
+      "accepted": [
+        "The funny video went viral in two days."
+      ],
+      "explanationFa": "viral یعنی «وایرال؛ بسیار پر بازدید». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.eating-habits.ex.10",
+      "lessonId": "b1.eating-habits.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "کارخانه کربن زیادی در هوا آزاد کرد.",
+      "accepted": [
+        "The factory released a lot of carbon into the air."
+      ],
+      "explanationFa": "carbon یعنی «کربن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.eating-habits.ex.11",
+      "lessonId": "b1.eating-habits.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "هر دنبال‌کننده می‌تواند زیر عکس نظری بگذارد.",
+      "accepted": [
+        "Every follower can leave a comment on the photo."
+      ],
+      "explanationFa": "follower یعنی «دنبال‌کننده؛ فالوور». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.time-management.ex.11",
+      "lessonId": "b1.time-management.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "رستوران سبزیجات ارگانیک از مزرعه‌های محلی سرو می‌کند.",
+      "accepted": [
+        "The restaurant serves organic vegetables from local farms."
+      ],
+      "explanationFa": "organic یعنی «ارگانیک؛ طبیعی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.time-management.ex.12",
+      "lessonId": "b1.time-management.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "یک پرس کوچک برنج برای من کافی است.",
+      "accepted": [
+        "A small portion of rice is enough for me."
+      ],
+      "explanationFa": "portion یعنی «پرس؛ مقدار غذا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.banking.ex.11",
+      "lessonId": "b1.banking.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "پرداخت اجاره این ماه اولویت اول من است.",
+      "accepted": [
+        "Paying the rent is my first priority this month."
+      ],
+      "explanationFa": "priority یعنی «اولویت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.banking.ex.12",
+      "lessonId": "b1.banking.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "غذای ارگانیک از غذای معمولی گران‌تر است.",
+      "accepted": [
+        "Organic food costs more than ordinary food."
+      ],
+      "explanationFa": "organic یعنی «ارگانیک؛ طبیعی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.complaints.ex.11",
+      "lessonId": "b1.complaints.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "شرکت هر سال مصرف کربنش را اندازه‌گیری می‌کند.",
+      "accepted": [
+        "The company measures its carbon use every year."
+      ],
+      "explanationFa": "carbon یعنی «کربن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.complaints.ex.12",
+      "lessonId": "b1.complaints.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "تلفن هنگام درس خواندن یک حواس‌پرتی بزرگ است.",
+      "accepted": [
+        "The phone is a big distraction during study time."
+      ],
+      "explanationFa": "distraction یعنی «حواس‌پرتی؛ عامل پرت‌کننده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.formal-emails.ex.14",
+      "lessonId": "b1.formal-emails.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "پیش از ارسال پرداخت، کالاها را بررسی خواهیم کرد.",
+      "accepted": [
+        "We will inspect the goods before we send the payment."
+      ],
+      "explanationFa": "inspect یعنی «بررسی کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.formal-emails.ex.15",
+      "lessonId": "b1.formal-emails.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "این سطح از خدمات کاملاً پذیرفتنی نیست.",
+      "accepted": [
+        "This level of service is completely unacceptable."
+      ],
+      "explanationFa": "unacceptable یعنی «پذیرفتنی نیست». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.presentation.ex.12",
+      "lessonId": "b1.presentation.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "دربارهٔ قیمت بلیت‌ها یک پرس‌وجو فرستادم.",
+      "accepted": [
+        "I sent an enquiry about the price of the tickets."
+      ],
+      "explanationFa": "enquiry یعنی «پرس‌وجو؛ درخواست اطلاعات». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.presentation.ex.13",
+      "lessonId": "b1.presentation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "مهندس آمد ساختمان تازه را بررسی کند.",
+      "accepted": [
+        "The engineer came to inspect the new building."
+      ],
+      "explanationFa": "inspect یعنی «بررسی کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.meetings.ex.13",
+      "lessonId": "b1.meetings.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "برای هر نفر در جلسه یک برگهٔ چاپی چاپ کردم.",
+      "accepted": [
+        "I printed a handout for each person in the meeting."
+      ],
+      "explanationFa": "handout یعنی «برگهٔ چاپی برای حاضران». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.meetings.ex.14",
+      "lessonId": "b1.meetings.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "عنصر بصری این اسلاید داده‌ها را روشن توضیح می‌دهد.",
+      "accepted": [
+        "The visual on this slide explains the data clearly."
+      ],
+      "explanationFa": "visual یعنی «تصویری؛ عنصر بصری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.charts.ex.12",
+      "lessonId": "b1.charts.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "چند عامل به بالارفتن قیمت‌ها کمک می‌کنند.",
+      "accepted": [
+        "Several factors contribute to the rise in prices."
+      ],
+      "explanationFa": "contribute یعنی «مشارکت کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.charts.ex.13",
+      "lessonId": "b1.charts.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "لطفاً گزارش را در سه جمله خلاصه کن.",
+      "accepted": [
+        "Please summarize the report in three sentences."
+      ],
+      "explanationFa": "summarize یعنی «خلاصه کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.goals.ex.11",
+      "lessonId": "b1.goals.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "درصد خوانندگان جوان امسال بیشتر شده است.",
+      "accepted": [
+        "The percentage of young readers has grown this year."
+      ],
+      "explanationFa": "percentage یعنی «درصد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.goals.ex.12",
+      "lessonId": "b1.goals.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "فروش در ماه‌های زمستان کاهش خواهد یافت.",
+      "accepted": [
+        "Sales will decrease in the winter months."
+      ],
+      "explanationFa": "decrease یعنی «کاهش یافتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.social-issues.ex.10",
+      "lessonId": "b1.social-issues.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او تصمیم گرفت حرفهٔ پزشکی را دنبال کند.",
+      "accepted": [
+        "She decided to pursue a career in medicine."
+      ],
+      "explanationFa": "pursue یعنی «دنبال کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b1.social-issues.ex.11",
+      "lessonId": "b1.social-issues.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "آرزوی اصلی او باز کردن یک مدرسهٔ کوچک است.",
+      "accepted": [
+        "His main ambition is to open a small school."
+      ],
+      "explanationFa": "ambition یعنی «آرزو؛ جاه‌طلبی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.technology.ex.14",
+      "lessonId": "b2.technology.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "کتابخانهٔ تازه تمام جامعهٔ محلی را کنار هم می‌آورد.",
+      "accepted": [
+        "The new library brings the whole community together."
+      ],
+      "explanationFa": "community یعنی «جامعهٔ محلی؛ محله». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.technology.ex.15",
+      "lessonId": "b2.technology.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "آموزش می‌تواند نابرابری میان خانواده‌های ثروتمند و فقیر را کم کند.",
+      "accepted": [
+        "Education can reduce inequality between rich and poor families."
+      ],
+      "explanationFa": "inequality یعنی «نابرابری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.environment.ex.21",
+      "lessonId": "b2.environment.lesson-01",
+      "type": "translation",
+      "order": 26,
+      "difficulty": 2,
+      "prompt": "الگوریتم جست‌وجو تعیین می‌کند کدام صفحه‌ها را اول ببینی.",
+      "accepted": [
+        "The search algorithm decides which pages you see first."
+      ],
+      "explanationFa": "algorithm یعنی «الگوریتم». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.environment.ex.22",
+      "lessonId": "b2.environment.lesson-01",
+      "type": "translation",
+      "order": 27,
+      "difficulty": 2,
+      "prompt": "نور مصنوعی در شب بسیاری از پرنده‌ها را گیج می‌کند.",
+      "accepted": [
+        "Artificial light at night confuses many birds."
+      ],
+      "explanationFa": "artificial یعنی «مصنوعی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.interview.ex.17",
+      "lessonId": "b2.interview.lesson-01",
+      "type": "translation",
+      "order": 25,
+      "difficulty": 2,
+      "prompt": "در تابستان خشک باید در مصرف آب صرفه‌جویی کنیم.",
+      "accepted": [
+        "We must conserve water during the dry summer."
+      ],
+      "explanationFa": "conserve یعنی «حفاظت کردن، صرفه‌جویی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.interview.ex.18",
+      "lessonId": "b2.interview.lesson-01",
+      "type": "translation",
+      "order": 26,
+      "difficulty": 2,
+      "prompt": "کف خیس در آشپزخانه یک خطر جدی است.",
+      "accepted": [
+        "Wet floors are a serious hazard in the kitchen."
+      ],
+      "explanationFa": "hazard یعنی «خطر، عامل زیان‌آور». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.media.ex.15",
+      "lessonId": "b2.media.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "بردن جایزه بزرگ‌ترین دستاورد او بود.",
+      "accepted": [
+        "Winning the prize was her greatest achievement."
+      ],
+      "explanationFa": "achievement یعنی «دستاورد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.media.ex.16",
+      "lessonId": "b2.media.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "فقط اعضایی که کارت دارند واجد شرایط تخفیف‌اند.",
+      "accepted": [
+        "Only members with a card are eligible for the discount."
+      ],
+      "explanationFa": "eligible یعنی «واجد شرایط». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.problems.ex.16",
+      "lessonId": "b2.problems.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "انتخابات پوشش خبری گسترده‌ای در مطبوعات داشت.",
+      "accepted": [
+        "The election received wide coverage in the press."
+      ],
+      "explanationFa": "coverage یعنی «پوشش خبری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.problems.ex.17",
+      "lessonId": "b2.problems.lesson-01",
+      "type": "translation",
+      "order": 23,
+      "difficulty": 2,
+      "prompt": "آگهی‌ها بر آنچه بچه‌ها می‌خواهند بخرند تأثیر می‌گذارند.",
+      "accepted": [
+        "Advertisements influence what children want to buy."
+      ],
+      "explanationFa": "influence یعنی «تأثیر گذاشتن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.research.ex.11",
+      "lessonId": "b2.research.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 2,
+      "prompt": "شرکت پذیرفت خسارت کارگران را جبران کند.",
+      "accepted": [
+        "The company agreed to compensate the workers for their loss."
+      ],
+      "explanationFa": "compensate یعنی «جبران کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.research.ex.12",
+      "lessonId": "b2.research.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "لپ‌تاپ دو سال ضمانت دارد.",
+      "accepted": [
+        "The laptop has a two-year warranty."
+      ],
+      "explanationFa": "warranty یعنی «ضمانت، گارانتی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.negotiation.ex.11",
+      "lessonId": "b2.negotiation.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "مدیر مسئول تمام تیم است.",
+      "accepted": [
+        "The manager is responsible for the whole team."
+      ],
+      "explanationFa": "responsible یعنی «مسئول». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.negotiation.ex.12",
+      "lessonId": "b2.negotiation.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "شهر به یک برنامهٔ پایدار برای حمل‌ونقل عمومی نیاز دارد.",
+      "accepted": [
+        "The city needs a sustainable plan for public transport."
+      ],
+      "explanationFa": "sustainable یعنی «پایدار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.projects.ex.11",
+      "lessonId": "b2.projects.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "نوآوری مداوم شرکت را جلوتر از رقبا نگه می‌دارد.",
+      "accepted": [
+        "Constant innovation keeps the company ahead of its rivals."
+      ],
+      "explanationFa": "innovation یعنی «نوآوری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.projects.ex.12",
+      "lessonId": "b2.projects.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "بسیاری از برنامه‌های قدیمی رایانه حالا منسوخ‌اند.",
+      "accepted": [
+        "Many old computer programs are now obsolete."
+      ],
+      "explanationFa": "obsolete یعنی «منسوخ، قدیمی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.leadership.ex.11",
+      "lessonId": "b2.leadership.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "هر تیم باید تا جمعه یک محصول تحویلی روشن ارائه دهد.",
+      "accepted": [
+        "Each team must present one clear deliverable by Friday."
+      ],
+      "explanationFa": "deliverable یعنی «محصول تحویلی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.leadership.ex.12",
+      "lessonId": "b2.leadership.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "وابستگی زیادی میان این دو کار وجود دارد.",
+      "accepted": [
+        "There is a strong dependency between these two tasks."
+      ],
+      "explanationFa": "dependency یعنی «وابستگی؛ پیش‌نیاز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.entrepreneurship.ex.11",
+      "lessonId": "b2.entrepreneurship.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "یک مربی خوب به بنیان‌گذاران جوان کمک می‌کند از اشتباه‌های ساده دوری کنند.",
+      "accepted": [
+        "A good mentor helps young founders avoid simple mistakes."
+      ],
+      "explanationFa": "mentor یعنی «مربی؛ راهنما». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.entrepreneurship.ex.12",
+      "lessonId": "b2.entrepreneurship.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "قواعد روشن پاسخ‌گویی را در هر تیمی بهتر می‌کند.",
+      "accepted": [
+        "Clear rules improve accountability in every team."
+      ],
+      "explanationFa": "accountability یعنی «پاسخ‌گویی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.finance.ex.11",
+      "lessonId": "b2.finance.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "بانک از وام دادن به آن کسب‌وکار پرخطر خودداری کرد.",
+      "accepted": [
+        "The bank refused to lend money to the risky venture."
+      ],
+      "explanationFa": "venture یعنی «کسب‌وکار تازه؛ سرمایه‌گذاری پرخطر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.finance.ex.12",
+      "lessonId": "b2.finance.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "بنیان‌گذار شرکت هنوز در همان دفتر کوچک کار می‌کند.",
+      "accepted": [
+        "The founder of the company still works in the small office."
+      ],
+      "explanationFa": "founder یعنی «بنیان‌گذار». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.economy.ex.11",
+      "lessonId": "b2.economy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "آن وام برای شرکت کوچک به بدهی سنگینی تبدیل شد.",
+      "accepted": [
+        "The loan became a heavy liability for the small firm."
+      ],
+      "explanationFa": "liability یعنی «بدهی؛ تعهد مالی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.economy.ex.12",
+      "lessonId": "b2.economy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "پاداش‌ها به کارکنان انگیزه می‌دهند به هدف‌هایشان برسند.",
+      "accepted": [
+        "Bonuses motivate employees to reach their targets."
+      ],
+      "explanationFa": "motivate یعنی «انگیزه دادن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.ai.ex.11",
+      "lessonId": "b2.ai.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "رشد اقتصادی سریع شغل‌های تازه به منطقه آورد.",
+      "accepted": [
+        "Fast economic growth brought new jobs to the region."
+      ],
+      "explanationFa": "growth یعنی «رشد اقتصادی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.ai.ex.12",
+      "lessonId": "b2.ai.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "اتحادیه از اعتصاب به‌عنوان ابزار فشار در مذاکرات استفاده کرد.",
+      "accepted": [
+        "The union used the strike as leverage in the talks."
+      ],
+      "explanationFa": "leverage یعنی «ابزار فشار؛ برگ برنده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.privacy.ex.11",
+      "lessonId": "b2.privacy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "خودکارسازی جای بسیاری از کارهای سادهٔ اداری را گرفته است.",
+      "accepted": [
+        "Automation has replaced many simple office tasks."
+      ],
+      "explanationFa": "automation یعنی «خودکارسازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.privacy.ex.12",
+      "lessonId": "b2.privacy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "استفاده از داده‌های مشتری بدون رضایت اخلاقی نیست.",
+      "accepted": [
+        "Using customer data without consent is not ethical."
+      ],
+      "explanationFa": "ethical یعنی «اخلاقی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.renewables.ex.11",
+      "lessonId": "b2.renewables.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "ایمیل واقعی به نظر می‌رسید، ولی یک حملهٔ فیشینگ بود.",
+      "accepted": [
+        "The email looked real, but it was a phishing attack."
+      ],
+      "explanationFa": "phishing یعنی «فیشینگ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.renewables.ex.12",
+      "lessonId": "b2.renewables.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "لطفاً پیش از ادامه نشانی ایمیلت را راستی‌آزمایی کن.",
+      "accepted": [
+        "Please verify your email address before you continue."
+      ],
+      "explanationFa": "verify یعنی «راستی‌آزمایی کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.education.ex.12",
+      "lessonId": "b2.education.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "جدول زمانی تازه بازدهی مدرسه را بیشتر کرد.",
+      "accepted": [
+        "The new timetable increased efficiency in the school."
+      ],
+      "explanationFa": "efficiency یعنی «بازدهی؛ کارایی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.education.ex.13",
+      "lessonId": "b2.education.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "سوزاندن سوخت‌های فسیلی گازهای زیان‌آور آزاد می‌کند.",
+      "accepted": [
+        "Burning fossil fuels releases harmful gases."
+      ],
+      "explanationFa": "fossil یعنی «فسیلی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.mental-health.ex.11",
+      "lessonId": "b2.mental-health.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "مدرسه موضوع‌های سلامت روان را به برنامهٔ درسی‌اش اضافه کرد.",
+      "accepted": [
+        "The school added mental health topics to its curriculum."
+      ],
+      "explanationFa": "curriculum یعنی «برنامهٔ درسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.mental-health.ex.12",
+      "lessonId": "b2.mental-health.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او تصمیم گرفت امسال پاییز در کلاس یوگا ثبت‌نام کند.",
+      "accepted": [
+        "She decided to enrol in a yoga class this autumn."
+      ],
+      "explanationFa": "enrol یعنی «ثبت‌نام کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.media-literacy.ex.12",
+      "lessonId": "b2.media-literacy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "خبرهای بد مداوم می‌توانند اضطراب خوانندگان را بیشتر کنند.",
+      "accepted": [
+        "Constant bad news can increase anxiety in readers."
+      ],
+      "explanationFa": "anxiety یعنی «اضطراب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.media-literacy.ex.13",
+      "lessonId": "b2.media-literacy.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "ورزش منظم هم خواب و هم سلامت روانی و رفاه را بهتر می‌کند.",
+      "accepted": [
+        "Regular exercise improves both sleep and wellbeing."
+      ],
+      "explanationFa": "wellbeing یعنی «سلامت روانی و رفاه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.persuasion.ex.12",
+      "lessonId": "b2.persuasion.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "آن عنوان کلیک‌بیت محض است و داستان واقعی ندارد.",
+      "accepted": [
+        "That title is pure clickbait with no real story."
+      ],
+      "explanationFa": "clickbait یعنی «کلیک‌بیت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.persuasion.ex.13",
+      "lessonId": "b2.persuasion.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "تبلیغات سیاسی زمان جنگ اغلب حقیقت را از شهروندان پنهان می‌کند.",
+      "accepted": [
+        "Wartime propaganda often hides the truth from citizens."
+      ],
+      "explanationFa": "propaganda یعنی «تبلیغات سیاسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.crisis.ex.11",
+      "lessonId": "b2.crisis.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "چند بازیکن مشهور این برند لباس ورزشی را تبلیغ می‌کنند.",
+      "accepted": [
+        "Several famous players endorse this sportswear brand."
+      ],
+      "explanationFa": "endorse یعنی «تأیید کردن؛ تبلیغ کردن برای». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.crisis.ex.12",
+      "lessonId": "b2.crisis.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "شرکت پس از رسوایی برندش را عوض کرد.",
+      "accepted": [
+        "The company changed its brand after the scandal."
+      ],
+      "explanationFa": "brand یعنی «برند؛ نشان تجاری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.reports.ex.12",
+      "lessonId": "b2.reports.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "صدای ناگهانی در سالن شلوغ وحشت‌زدگی ایجاد کرد.",
+      "accepted": [
+        "The sudden noise caused panic in the crowded hall."
+      ],
+      "explanationFa": "panic یعنی «وحشت‌زدگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.reports.ex.13",
+      "lessonId": "b2.reports.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "دکتر سعی کرد والدین نگران را دلگرم کند.",
+      "accepted": [
+        "The doctor tried to reassure the worried parents."
+      ],
+      "explanationFa": "reassure یعنی «دلگرم کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.presentations.ex.11",
+      "lessonId": "b2.presentations.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "نمایشنامه از طنز برای نقد سیاست امروز استفاده می‌کند.",
+      "accepted": [
+        "The play uses satire to criticise modern politics."
+      ],
+      "explanationFa": "satire یعنی «طنز؛ هجو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.presentations.ex.12",
+      "lessonId": "b2.presentations.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "یک توربین بادی می‌تواند صدها خانه را برق برساند.",
+      "accepted": [
+        "A single wind turbine can power hundreds of homes."
+      ],
+      "explanationFa": "turbine یعنی «توربین». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.debate.ex.10",
+      "lessonId": "b2.debate.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او دستش را با حرکتی روشن بالا برد.",
+      "accepted": [
+        "She raised her hand in a clear gesture."
+      ],
+      "explanationFa": "gesture یعنی «اشاره؛ حرکت دست». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.debate.ex.11",
+      "lessonId": "b2.debate.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "هر شرکت‌کننده دم در یک کارت نام گرفت.",
+      "accepted": [
+        "Each attendee received a name badge at the door."
+      ],
+      "explanationFa": "attendee یعنی «شرکت‌کننده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.review.ex.11",
+      "lessonId": "b2.review.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "چند نفر از حاضران شروع کردند بازیگر را هو کنند.",
+      "accepted": [
+        "Some people in the audience began to heckle the actor."
+      ],
+      "explanationFa": "heckle یعنی «پارازیت کردن؛ هو کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.review.ex.12",
+      "lessonId": "b2.review.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "مجری مناظره بحث را آرام و منصفانه نگه داشت.",
+      "accepted": [
+        "The moderator kept the discussion calm and fair."
+      ],
+      "explanationFa": "moderator یعنی «مجری مناظره». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.idioms.ex.11",
+      "lessonId": "b2.idioms.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "فیلم از بیشتر منتقدان امتیاز بالایی گرفت.",
+      "accepted": [
+        "The film received a high rating from most critics."
+      ],
+      "explanationFa": "rating یعنی «امتیاز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.idioms.ex.12",
+      "lessonId": "b2.idioms.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "بازیگران سریال تازه شامل سه بازیگر جوان است.",
+      "accepted": [
+        "The cast of the new series includes three young actors."
+      ],
+      "explanationFa": "cast یعنی «بازیگران (گروه)». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.phrasal-verbs.ex.11",
+      "lessonId": "b2.phrasal-verbs.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "یک شوخی ساده کمک کرد یخ جلسه بشکند.",
+      "accepted": [
+        "A simple joke helped break the ice at the meeting."
+      ],
+      "explanationFa": "break the ice یعنی «یخ را شکستن؛ شروع کردن گفتگو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.phrasal-verbs.ex.12",
+      "lessonId": "b2.phrasal-verbs.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "پیش از شروع بررسی کنیم که هم‌نظر هستیم.",
+      "accepted": [
+        "Let us check that we are on the same page before we start."
+      ],
+      "explanationFa": "on the same page یعنی «هم‌نظر بودن؛ یک حرف زدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.intercultural.ex.11",
+      "lessonId": "b2.intercultural.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "تیم در سه روستا یک نظرسنجی انجام خواهد داد.",
+      "accepted": [
+        "The team will carry out a survey in three villages."
+      ],
+      "explanationFa": "carry out یعنی «انجام دادن؛ اجرا کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.intercultural.ex.12",
+      "lessonId": "b2.intercultural.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "اول باید موضوع تاریخ‌های سفر را حل کنیم.",
+      "accepted": [
+        "We need to sort out the travel dates first."
+      ],
+      "explanationFa": "sort out یعنی «مرتب کردن؛ حل کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.workplace-conflict.ex.11",
+      "lessonId": "b2.workplace-conflict.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "پول هنوز موضوعی تابو در بسیاری از دفترهاست.",
+      "accepted": [
+        "Money is still a taboo subject in many offices."
+      ],
+      "explanationFa": "taboo یعنی «تابو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.workplace-conflict.ex.12",
+      "lessonId": "b2.workplace-conflict.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "آداب معاشرت خوب در ایمیل پیام‌های کاری را روشن‌تر می‌کند.",
+      "accepted": [
+        "Good email etiquette makes workplace messages clearer."
+      ],
+      "explanationFa": "etiquette یعنی «آداب معاشرت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.strategy.ex.11",
+      "lessonId": "b2.strategy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "بدون شواهد روشن همکاری را متهم نکن.",
+      "accepted": [
+        "Do not accuse a colleague without clear evidence."
+      ],
+      "explanationFa": "accuse یعنی «متهم کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.strategy.ex.12",
+      "lessonId": "b2.strategy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "کارگر شکایت رسمی علیه مدیر ثبت کرد.",
+      "accepted": [
+        "The worker filed a formal grievance against the manager."
+      ],
+      "explanationFa": "grievance یعنی «شکایت رسمی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.ethics.ex.11",
+      "lessonId": "b2.ethics.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "رضایت مشتری شاخص کلیدی خدمات ماست.",
+      "accepted": [
+        "Customer satisfaction is a key metric for our service."
+      ],
+      "explanationFa": "metric یعنی «شاخص اندازه‌گیری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.ethics.ex.12",
+      "lessonId": "b2.ethics.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "این نمرهٔ آزمون معیار سنجش مفیدی برای دانشجویان تازه است.",
+      "accepted": [
+        "This test score is a useful benchmark for new students."
+      ],
+      "explanationFa": "benchmark یعنی «معیار سنجش». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.career-decisions.ex.11",
+      "lessonId": "b2.career-decisions.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "مقام به‌خاطر گرفتن رشوه بازداشت شد.",
+      "accepted": [
+        "The official was arrested for taking a bribe."
+      ],
+      "explanationFa": "bribe یعنی «رشوه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.career-decisions.ex.12",
+      "lessonId": "b2.career-decisions.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "رأی‌دهندگان شفافیت بیشتری در هزینه‌های عمومی می‌خواهند.",
+      "accepted": [
+        "Voters demand more transparency in public spending."
+      ],
+      "explanationFa": "transparency یعنی «شفافیت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.viewpoints.ex.10",
+      "lessonId": "b2.viewpoints.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او به‌عنوان طراح مستقل برای شرکت‌های کوچک کار می‌کند.",
+      "accepted": [
+        "She works as a freelance designer for small companies."
+      ],
+      "explanationFa": "freelance یعنی «مستقل (پیمانکاری)». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "b2.viewpoints.ex.11",
+      "lessonId": "b2.viewpoints.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "شرکت چرخش تندی به‌سوی فروش آنلاین انجام داد.",
+      "accepted": [
+        "The company made a sharp pivot towards online sales."
+      ],
+      "explanationFa": "pivot یعنی «چرخش مسیر شغلی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.academic.ex.19",
+      "lessonId": "c1.academic.lesson-01",
+      "type": "translation",
+      "order": 25,
+      "difficulty": 2,
+      "prompt": "نویسنده نقطه‌مقابل محکمی برای استدلال اصلی ارائه می‌دهد.",
+      "accepted": [
+        "The author offers a strong counterpoint to the main argument."
+      ],
+      "explanationFa": "counterpoint یعنی «نقطهٔ مقابل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.academic.ex.20",
+      "lessonId": "c1.academic.lesson-01",
+      "type": "translation",
+      "order": 26,
+      "difficulty": 2,
+      "prompt": "داوری بی‌طرف و منصف هر دو سوی شواهد را بررسی می‌کند.",
+      "accepted": [
+        "A fair-minded reviewer examines both sides of the evidence."
+      ],
+      "explanationFa": "fair-minded یعنی «بی‌طرف و منصف». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.persuasion.ex.15",
+      "lessonId": "c1.persuasion.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "سخنرانان باید برای پشتیبانی از ادعاهایشان به منابع معتبر ارجاع دهند.",
+      "accepted": [
+        "Speakers should cite reliable sources to support their claims."
+      ],
+      "explanationFa": "cite یعنی «ارجاع دادن، نقل قول کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.persuasion.ex.16",
+      "lessonId": "c1.persuasion.lesson-01",
+      "type": "translation",
+      "order": 23,
+      "difficulty": 2,
+      "prompt": "مقاله روش‌شناسی خود را در بخش دوم توضیح می‌دهد.",
+      "accepted": [
+        "The paper explains its methodology in the second section."
+      ],
+      "explanationFa": "methodology یعنی «روش‌شناسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.culture.ex.12",
+      "lessonId": "c1.culture.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "ادعای اصلی او این است که سینما حافظهٔ عمومی را شکل می‌دهد.",
+      "accepted": [
+        "Her central contention is that cinema shapes public memory."
+      ],
+      "explanationFa": "contention یعنی «منازعه، ادعای اصلی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.culture.ex.13",
+      "lessonId": "c1.culture.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "پژوهش تفاوت قابل توجهی میان دو مخاطب یافت.",
+      "accepted": [
+        "The study found a substantial difference between the two audiences."
+      ],
+      "explanationFa": "substantial یعنی «قابل توجه، چشمگیر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.phrasal-idioms.ex.14",
+      "lessonId": "c1.phrasal-idioms.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "کارگردان از تکنیک‌های سینمایی برای نشان دادن ترس شخصیت استفاده می‌کند.",
+      "accepted": [
+        "The director uses cinematic techniques to show the character's fear."
+      ],
+      "explanationFa": "cinematic یعنی «سینمایی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.phrasal-idioms.ex.15",
+      "lessonId": "c1.phrasal-idioms.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "رمان تصویری ملایم از زندگی روستایی ارائه می‌دهد.",
+      "accepted": [
+        "The novel offers a gentle portrayal of village life."
+      ],
+      "explanationFa": "portrayal یعنی «به تصویر کشیدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.inference.ex.16",
+      "lessonId": "c1.inference.lesson-01",
+      "type": "translation",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "او تصمیم گرفت موضوع حساس را در جلسه پیش بکشد.",
+      "accepted": [
+        "She decided to bring up the sensitive issue during the meeting."
+      ],
+      "explanationFa": "bring up یعنی «پیش کشیدن (موضوع)». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.inference.ex.17",
+      "lessonId": "c1.inference.lesson-01",
+      "type": "translation",
+      "order": 23,
+      "difficulty": 2,
+      "prompt": "پژوهشگران گاهی در داده‌های قدیمی به الگوهای غیرمنتظره برمی‌خورند.",
+      "accepted": [
+        "Researchers sometimes come across unexpected patterns in old data."
+      ],
+      "explanationFa": "come across یعنی «به طور اتفاقی پیدا کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.register.ex.11",
+      "lessonId": "c1.register.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 2,
+      "prompt": "پاسخ کوتاه او به نظر می‌رسید به‌طور غیرمستقیم نشان دهد که مخالف است.",
+      "accepted": [
+        "His short reply seemed to imply that he disagreed."
+      ],
+      "explanationFa": "imply یعنی «به‌طور غیرمستقیم رساندن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.register.ex.12",
+      "lessonId": "c1.register.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "قاعده‌ای ناگفته بود که هیچ‌کس پیش از شش نمی‌رفت.",
+      "accepted": [
+        "There was an unspoken rule that nobody left before six."
+      ],
+      "explanationFa": "unspoken یعنی «ناگفته». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.cohesion.ex.09",
+      "lessonId": "c1.cohesion.lesson-01",
+      "type": "translation",
+      "order": 15,
+      "difficulty": 2,
+      "prompt": "مقاله در بخش‌های رسمی از عبارات محاوره‌ای دوری می‌کند.",
+      "accepted": [
+        "The essay avoids colloquial expressions in formal sections."
+      ],
+      "explanationFa": "colloquial یعنی «محاوره‌ای». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.cohesion.ex.10",
+      "lessonId": "c1.cohesion.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 2,
+      "prompt": "او از سر ادب و نزاکت از هر مهمانی تشکر کرد.",
+      "accepted": [
+        "He thanked every guest as a matter of courtesy."
+      ],
+      "explanationFa": "courtesy یعنی «ادب، نزاکت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.executive.ex.11",
+      "lessonId": "c1.executive.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "ضمیر در آن بند مرجع پیشین روشنی ندارد.",
+      "accepted": [
+        "The pronoun has no clear antecedent in that paragraph."
+      ],
+      "explanationFa": "antecedent یعنی «مرجع پیشین». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.executive.ex.12",
+      "lessonId": "c1.executive.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "نویسنده برای نشان دادن نکتهٔ تازه از یک نشانگر گفتمانی استفاده می‌کند.",
+      "accepted": [
+        "The writer uses a discourse marker to signal a new point."
+      ],
+      "explanationFa": "discourse marker یعنی «نشانگر گفتمانی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.negotiation.ex.12",
+      "lessonId": "c1.negotiation.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او می‌تواند موضع خود را در مذاکرات دشوار روشن بیان کند.",
+      "accepted": [
+        "She can articulate her position clearly in difficult talks."
+      ],
+      "explanationFa": "articulate یعنی «روشن بیان کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.negotiation.ex.13",
+      "lessonId": "c1.negotiation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "هیئت مدیره دستورالعملی برای کاهش هزینه‌های سفر صادر کرد.",
+      "accepted": [
+        "The board issued a directive to cut travel costs."
+      ],
+      "explanationFa": "directive یعنی «دستورالعمل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.policy.ex.10",
+      "lessonId": "c1.policy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "ماه‌ها ریسک تا مرز بحران با یک توافق شکننده پایان یافت.",
+      "accepted": [
+        "Months of brinkmanship ended with a fragile agreement."
+      ],
+      "explanationFa": "brinkmanship یعنی «ریسک تا مرز بحران». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.policy.ex.11",
+      "lessonId": "c1.policy.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "مذاکرات پس از شش ساعت به وضعیت بی‌برنده رسید.",
+      "accepted": [
+        "The talks reached a stalemate after six hours."
+      ],
+      "explanationFa": "stalemate یعنی «وضعیت بی‌برنده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.international.ex.11",
+      "lessonId": "c1.international.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "نمایندهٔ مجلس از هر شهری در حوزهٔ انتخابیه‌اش بازدید کرد.",
+      "accepted": [
+        "The MP visited every town in her constituency."
+      ],
+      "explanationFa": "constituency یعنی «حوزهٔ انتخابیه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.international.ex.12",
+      "lessonId": "c1.international.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "قانون تازه پس از مشورت گستردهٔ عمومی نوشته شد.",
+      "accepted": [
+        "The new law was written after wide public consultation."
+      ],
+      "explanationFa": "consultation یعنی «مشورت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.economy.ex.12",
+      "lessonId": "c1.economy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "جریمه‌های بالاتر می‌توانند بازدارندگی در برابر تقلب ایجاد کنند.",
+      "accepted": [
+        "Higher fines can act as a deterrence against cheating."
+      ],
+      "explanationFa": "deterrence یعنی «بازدارندگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.economy.ex.13",
+      "lessonId": "c1.economy.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "تغییر اقلیم به پاسخی چندجانبه از سوی کشورهای بسیاری نیاز دارد.",
+      "accepted": [
+        "Climate change needs a multilateral response from many states."
+      ],
+      "explanationFa": "multilateral یعنی «چندجانبه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.tech-ethics.ex.11",
+      "lessonId": "c1.tech-ethics.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "گزارش ارزش اجتماعی را از سود پولی جدا می‌کند.",
+      "accepted": [
+        "The report separates social value from monetary gain."
+      ],
+      "explanationFa": "monetary یعنی «پولی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.tech-ethics.ex.12",
+      "lessonId": "c1.tech-ethics.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "مزرعه امسال مازاد غله تولید کرد.",
+      "accepted": [
+        "The farm produced a surplus of grain this year."
+      ],
+      "explanationFa": "surplus یعنی «مازاد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.philosophy.ex.11",
+      "lessonId": "c1.philosophy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "نظارت مستقل نهادهای عمومی را صادق نگه می‌دارد.",
+      "accepted": [
+        "Independent oversight keeps public bodies honest."
+      ],
+      "explanationFa": "oversight یعنی «نظارت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.philosophy.ex.12",
+      "lessonId": "c1.philosophy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "تاریخ‌نگاران دربارهٔ منشأ هر سند می‌پرسند.",
+      "accepted": [
+        "Historians ask about the provenance of every document."
+      ],
+      "explanationFa": "provenance یعنی «منشأ». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.cognitive-bias.ex.11",
+      "lessonId": "c1.cognitive-bias.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "این طرح مستلزم تغییرهای اساسی در نظام مالیاتی خواهد بود.",
+      "accepted": [
+        "The plan would entail major changes to the tax system."
+      ],
+      "explanationFa": "entail یعنی «مستلزم بودن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.cognitive-bias.ex.12",
+      "lessonId": "c1.cognitive-bias.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "این گزاره با گروه کوچکی از دانشجویان آزموده شد.",
+      "accepted": [
+        "The proposition was tested with a small group of students."
+      ],
+      "explanationFa": "proposition یعنی «گزاره». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.statistics.ex.12",
+      "lessonId": "c1.statistics.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "لنگراندازی باعث شد قیمت اول منطقی‌تر به نظر برسد.",
+      "accepted": [
+        "Anchoring made the first price seem more reasonable."
+      ],
+      "explanationFa": "anchoring یعنی «لنگراندازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.statistics.ex.13",
+      "lessonId": "c1.statistics.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "اعتمادبه‌نفس بیش از حد می‌تواند تحلیلگران را به نادیده گرفتن هشدارهای روشن بکشاند.",
+      "accepted": [
+        "Overconfidence can lead analysts to ignore clear warnings."
+      ],
+      "explanationFa": "overconfidence یعنی «اعتمادبه‌نفس بیش از حد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.media-analysis.ex.12",
+      "lessonId": "c1.media-analysis.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "نمودار توزیع بینندگان بر پایهٔ سن را نشان می‌دهد.",
+      "accepted": [
+        "The chart shows the distribution of viewers by age."
+      ],
+      "explanationFa": "distribution یعنی «توزیع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.media-analysis.ex.13",
+      "lessonId": "c1.media-analysis.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "پژوهشگران معناداری نتیجه را آزمودند.",
+      "accepted": [
+        "The researchers tested the significance of the result."
+      ],
+      "explanationFa": "significance یعنی «معناداری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.org-change.ex.12",
+      "lessonId": "c1.org-change.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "سخنرانی وزیر به یک جملهٔ کوتاه و شعارگونه خلاصه شد.",
+      "accepted": [
+        "The minister's speech was reduced to one short soundbite."
+      ],
+      "explanationFa": "soundbite یعنی «جملهٔ کوتاه و شعارگونه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.org-change.ex.13",
+      "lessonId": "c1.org-change.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "پراکندگی زیاد نمره‌ها نتیجه‌های متفاوت را نشان می‌دهد.",
+      "accepted": [
+        "The high variance in the scores suggests mixed results."
+      ],
+      "explanationFa": "variance یعنی «پراکندگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.risk.ex.11",
+      "lessonId": "c1.risk.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "ادغام بزرگ‌ترین بانک کشور را ساخت.",
+      "accepted": [
+        "The merger created the largest bank in the country."
+      ],
+      "explanationFa": "merger یعنی «ادغام». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.risk.ex.12",
+      "lessonId": "c1.risk.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "بازساختاردهی دو دفتر را بست و سه تیم را تغییر داد.",
+      "accepted": [
+        "The restructuring closed two offices and changed three teams."
+      ],
+      "explanationFa": "restructuring یعنی «بازساختاردهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-reports.ex.11",
+      "lessonId": "c1.research-reports.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "سرمایه‌گذاران تمایل زیادی به انرژی سبز نشان دادند.",
+      "accepted": [
+        "Investors showed a strong appetite for green energy."
+      ],
+      "explanationFa": "appetite یعنی «اشتها». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-reports.ex.12",
+      "lessonId": "c1.research-reports.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "تنوع‌بخشی صندوق را از یک بازار بد محافظت می‌کند.",
+      "accepted": [
+        "Diversification protects the fund from one bad market."
+      ],
+      "explanationFa": "diversification یعنی «تنوع‌بخشی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-method.ex.12",
+      "lessonId": "c1.research-method.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "مقاله پیش از انتشار داوری همتا را گذراند.",
+      "accepted": [
+        "The article passed peer review before publication."
+      ],
+      "explanationFa": "peer review یعنی «داوری همتا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-method.ex.13",
+      "lessonId": "c1.research-method.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "تحریم تجاری تازه بر سه صنعت اثر گذاشت.",
+      "accepted": [
+        "The new trade sanction affected three industries."
+      ],
+      "explanationFa": "sanction یعنی «تحریم». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.data-interpretation.ex.12",
+      "lessonId": "c1.data-interpretation.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "کم‌خوابی در آزمایش حافظه یک عامل مخدوش‌کننده بود.",
+      "accepted": [
+        "Sleep loss was a confound in the memory experiment."
+      ],
+      "explanationFa": "confound یعنی «عامل مخدوش‌کننده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.data-interpretation.ex.13",
+      "lessonId": "c1.data-interpretation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "شرکت‌کنندگان به دو گروه تصادفی‌سازی‌شده تقسیم شدند.",
+      "accepted": [
+        "The participants were assigned to two randomised groups."
+      ],
+      "explanationFa": "randomised یعنی «تصادفی‌سازی‌شده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.org-culture.ex.11",
+      "lessonId": "c1.org-culture.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "مدیر هر دوشنبه داشبورد فروش را بررسی می‌کند.",
+      "accepted": [
+        "The manager checks the sales dashboard every Monday."
+      ],
+      "explanationFa": "dashboard یعنی «داشبورد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.org-culture.ex.12",
+      "lessonId": "c1.org-culture.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "بخش‌بندی مشتریان به شرکت کمک کرد پیشنهادهای بهتری بنویسد.",
+      "accepted": [
+        "Customer segmentation helped the company write better offers."
+      ],
+      "explanationFa": "segmentation یعنی «بخش‌بندی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-ethics.ex.11",
+      "lessonId": "c1.research-ethics.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "جلسهٔ صبحگاهی به آیینی روزانه در دفتر تبدیل شد.",
+      "accepted": [
+        "The morning meeting became a daily ritual in the office."
+      ],
+      "explanationFa": "ritual یعنی «آیین سازمانی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.research-ethics.ex.12",
+      "lessonId": "c1.research-ethics.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "اجرای سخت‌گیرانهٔ قوانین خطاهای داده را کم کرد.",
+      "accepted": [
+        "Strict enforcement of the rules reduced data errors."
+      ],
+      "explanationFa": "enforcement یعنی «اجرا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.diversity-inclusion.ex.11",
+      "lessonId": "c1.diversity-inclusion.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "مجله مقاله را به‌خاطر جعل داده رد کرد.",
+      "accepted": [
+        "The journal rejected the paper for data fabrication."
+      ],
+      "explanationFa": "fabrication یعنی «جعل داده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.diversity-inclusion.ex.12",
+      "lessonId": "c1.diversity-inclusion.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "هر شرکت‌کننده فرم رضایت آگاهانه را امضا کرد.",
+      "accepted": [
+        "Every participant signed an informed consent form."
+      ],
+      "explanationFa": "informed consent یعنی «رضایت آگاهانه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.business-sustainability.ex.12",
+      "lessonId": "c1.business-sustainability.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "همراهی فعال می‌تواند محیط کار را برای همه امن‌تر کند.",
+      "accepted": [
+        "Active allyship can make a workplace safer for everyone."
+      ],
+      "explanationFa": "allyship یعنی «همراهی (حمایت از گروه کم‌بهره)». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.business-sustainability.ex.13",
+      "lessonId": "c1.business-sustainability.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "یک توهین خُرد کوچک هم می‌تواند همکاری را بیازارد.",
+      "accepted": [
+        "A small microaggression can still hurt a colleague."
+      ],
+      "explanationFa": "microaggression یعنی «توهین خُرد». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.semantic-nuance.ex.12",
+      "lessonId": "c1.semantic-nuance.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "مغازه کیسه‌های تجزیه‌پذیر و بشقاب‌های کاغذی می‌فروشد.",
+      "accepted": [
+        "The shop sells biodegradable bags and paper plates."
+      ],
+      "explanationFa": "biodegradable یعنی «تجزیه‌پذیر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.semantic-nuance.ex.13",
+      "lessonId": "c1.semantic-nuance.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "تیم خرید و تأمین پیش از خرید سه تأمین‌کننده را مقایسه می‌کند.",
+      "accepted": [
+        "The procurement team compares three suppliers before buying."
+      ],
+      "explanationFa": "procurement یعنی «خرید و تأمین». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.argumentation.ex.13",
+      "lessonId": "c1.argumentation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "معنی صریح کلمه خنثی است، ولی کاربردش نه.",
+      "accepted": [
+        "The denotation of the word is neutral, but its use is not."
+      ],
+      "explanationFa": "denotation یعنی «معنی صریح». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.argumentation.ex.14",
+      "lessonId": "c1.argumentation.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "آن برچسب تحقیرآمیز علت‌های واقعی فقر را نادیده می‌گیرد.",
+      "accepted": [
+        "That pejorative label ignores the real causes of poverty."
+      ],
+      "explanationFa": "pejorative یعنی «تحقیرآمیز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.proposals.ex.12",
+      "lessonId": "c1.proposals.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "پاسخ متقابل او انتقاد اصلی را در دو نکته پاسخ داد.",
+      "accepted": [
+        "His rejoinder answered the main criticism in two points."
+      ],
+      "explanationFa": "rejoinder یعنی «پاسخ متقابل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.proposals.ex.13",
+      "lessonId": "c1.proposals.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "مناظره‌گر خوب می‌تواند پیش از رد کردن دیدگاه حریف، آن را تقویت کند.",
+      "accepted": [
+        "A good debater can steelman the opponent's view before rejecting it."
+      ],
+      "explanationFa": "steelman یعنی «تقویت استدلال حریف». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.stakeholders.ex.12",
+      "lessonId": "c1.stakeholders.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "بودجهٔ کامل در پیوست پایان گزارش است.",
+      "accepted": [
+        "The full budget is in the annex at the end of the report."
+      ],
+      "explanationFa": "annex یعنی «پیوست». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.stakeholders.ex.13",
+      "lessonId": "c1.stakeholders.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "شرکت برای پروژهٔ راه یک پیشنهاد قیمت پایین فرستاد.",
+      "accepted": [
+        "The company submitted a low bid for the road project."
+      ],
+      "explanationFa": "bid یعنی «پیشنهاد قیمت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.specialist-presentations.ex.11",
+      "lessonId": "c1.specialist-presentations.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "حامی ارشد درون‌سازمانی شرکت از ابزار تازه پشتیبانی کرد.",
+      "accepted": [
+        "A senior champion inside the firm supported the new tool."
+      ],
+      "explanationFa": "champion یعنی «حامی درون‌سازمانی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c1.specialist-presentations.ex.12",
+      "lessonId": "c1.specialist-presentations.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "کارگاه مشارکت‌جویی میان کارکنان فنی را بیشتر کرد.",
+      "accepted": [
+        "The workshop increased engagement among the technical staff."
+      ],
+      "explanationFa": "engagement یعنی «مشارکت‌جویی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.nuance.ex.11",
+      "lessonId": "c2.nuance.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "نشانه‌گذاری روشن مسیر ارائه به شنوندگان کمک می‌کند ارائهٔ طولانی را دنبال کنند.",
+      "accepted": [
+        "Clear signposting helps listeners follow a long presentation."
+      ],
+      "explanationFa": "signposting یعنی «نشانه‌گذاری مسیر ارائه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.nuance.ex.12",
+      "lessonId": "c2.nuance.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "مربی مرور گام‌به‌گام کوتاهی از سامانهٔ تازه ارائه داد.",
+      "accepted": [
+        "The trainer gave a short walkthrough of the new system."
+      ],
+      "explanationFa": "walkthrough یعنی «مرور گام‌به‌گام». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.rhetoric.ex.13",
+      "lessonId": "c2.rhetoric.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "این صفت در بیشتر آگهی‌ها بار معنایی منفی دارد.",
+      "accepted": [
+        "The adjective carries a negative connotation in most advertisements."
+      ],
+      "explanationFa": "connotation یعنی «بار معنایی، تلویح». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.rhetoric.ex.14",
+      "lessonId": "c2.rhetoric.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "میان دو بند تغییر لحنی ظریف وجود دارد.",
+      "accepted": [
+        "There is a subtle shift in tone between the two paragraphs."
+      ],
+      "explanationFa": "subtle یعنی «ظریف، پنهان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.science.ex.14",
+      "lessonId": "c2.science.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "غرور علمی می‌تواند پژوهشگر را به خطاهای روشن کور کند.",
+      "accepted": [
+        "Scientific arrogance can blind a researcher to clear errors."
+      ],
+      "explanationFa": "arrogance یعنی «غرور و تکبر». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.science.ex.15",
+      "lessonId": "c2.science.lesson-01",
+      "type": "translation",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "ویراستار ایجاز گزارش نهایی را ستود.",
+      "accepted": [
+        "The editor praised the concision of the final report."
+      ],
+      "explanationFa": "concision یعنی «ایجاز». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.literature.ex.12",
+      "lessonId": "c2.literature.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "این نظریه به پشتیبانی تجربی از پژوهش‌های میدانی نیاز دارد.",
+      "accepted": [
+        "The theory needs empirical support from field studies."
+      ],
+      "explanationFa": "empirical یعنی «تجربی، مبتنی بر مشاهده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.literature.ex.13",
+      "lessonId": "c2.literature.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "مهاجرت پدیده‌ای جهانی با علت‌های بسیار است.",
+      "accepted": [
+        "Migration is a global phenomenon with many causes."
+      ],
+      "explanationFa": "phenomenon یعنی «پدیده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.argumentation.ex.10",
+      "lessonId": "c2.argumentation.lesson-01",
+      "type": "translation",
+      "order": 16,
+      "difficulty": 2,
+      "prompt": "رمان به‌عنوان تمثیلی اخلاقی از زندگی سیاسی امروز عمل می‌کند.",
+      "accepted": [
+        "The novel works as an allegory of modern political life."
+      ],
+      "explanationFa": "allegory یعنی «تمثیل اخلاقی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.argumentation.ex.11",
+      "lessonId": "c2.argumentation.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "طوفان فصل دوم پیش‌درآمد آشکاری برای پایان داستان است.",
+      "accepted": [
+        "The storm in chapter two is obvious foreshadowing of the ending."
+      ],
+      "explanationFa": "foreshadowing یعنی «پیش‌درآمد، نشانه آینده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.collocation.ex.13",
+      "lessonId": "c2.collocation.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "شعر از تصویرسازی زمستانی برای بیان تنهایی استفاده می‌کند.",
+      "accepted": [
+        "The poem uses winter imagery to express loneliness."
+      ],
+      "explanationFa": "imagery یعنی «تصویرسازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.collocation.ex.14",
+      "lessonId": "c2.collocation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "قهرمان اصلی بیشتر داستان نام واقعی‌اش را پنهان می‌کند.",
+      "accepted": [
+        "The protagonist hides her real name for most of the story."
+      ],
+      "explanationFa": "protagonist یعنی «قهرمان اصلی داستان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.irony.ex.11",
+      "lessonId": "c2.irony.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "برخی صفت‌های آب‌وهوایی با اسم‌های مشخصی هم‌نشین می‌شوند.",
+      "accepted": [
+        "Certain weather adjectives collocate with specific nouns."
+      ],
+      "explanationFa": "collocate یعنی «هم‌نشین شدن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.irony.ex.12",
+      "lessonId": "c2.irony.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "فعل سبک به‌تنهایی معنای کمی دارد.",
+      "accepted": [
+        "A delexical verb carries little meaning on its own."
+      ],
+      "explanationFa": "delexical verb یعنی «فعل سبک». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.sociolinguistics.ex.11",
+      "lessonId": "c2.sociolinguistics.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "او تمام داستان را با حالتی بی‌احساس تعریف کرد.",
+      "accepted": [
+        "She told the whole story in a deadpan voice."
+      ],
+      "explanationFa": "deadpan یعنی «با چهرهٔ بی‌احساس». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.sociolinguistics.ex.12",
+      "lessonId": "c2.sociolinguistics.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "حرف شوخ‌طبعانه و نامناسب او جلسهٔ جدی را به هم زد.",
+      "accepted": [
+        "His facetious remark upset the serious meeting."
+      ],
+      "explanationFa": "facetious یعنی «شوخ‌طبع و نامناسب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.discourse.ex.11",
+      "lessonId": "c2.discourse.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "تصحیح افراطی می‌تواند باعث شود سخنران طبیعی کمتر به نظر برسد.",
+      "accepted": [
+        "Hypercorrection can make a speaker sound less natural."
+      ],
+      "explanationFa": "hypercorrection یعنی «تصحیح افراطی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.discourse.ex.12",
+      "lessonId": "c2.discourse.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "او سخنرانی‌اش را با یک شوخی خودکوچک‌کننده آغاز کرد.",
+      "accepted": [
+        "He opened his talk with a self-deprecating joke."
+      ],
+      "explanationFa": "self-deprecating یعنی «خودکوچک‌کننده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.philosophy.ex.11",
+      "lessonId": "c2.philosophy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "بافت‌مندی متنی شعر را به متن‌های دینی کهن‌تر پیوند می‌دهد.",
+      "accepted": [
+        "Intertextuality links the poem to older religious texts."
+      ],
+      "explanationFa": "intertextuality یعنی «بافت‌مندی متنی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.philosophy.ex.12",
+      "lessonId": "c2.philosophy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "برجسته‌سازی موضوع مفعول را به ابتدای جمله می‌آورد.",
+      "accepted": [
+        "Topicalisation moves the object to the front of the sentence."
+      ],
+      "explanationFa": "topicalisation یعنی «برجسته‌سازی موضوع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.speeches.ex.12",
+      "lessonId": "c2.speeches.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "واژه‌های مؤدبانه معنای پنهان روشنی از هشدار داشتند.",
+      "accepted": [
+        "The polite words carried a clear subtext of warning."
+      ],
+      "explanationFa": "subtext یعنی «معنای پنهان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.speeches.ex.13",
+      "lessonId": "c2.speeches.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "سخنرانی او پر از عبارت‌های اصطلاحی بود که طبیعی به نظر می‌رسید.",
+      "accepted": [
+        "Her speech was full of idiomatic phrases that felt natural."
+      ],
+      "explanationFa": "idiomatic یعنی «اصطلاحی، طبیعی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.advanced-persuasion.ex.11",
+      "lessonId": "c2.advanced-persuasion.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "او بدون هیچ یادداشتی پاسخی بی‌آماده‌سازی و تأثیرگذار داد.",
+      "accepted": [
+        "He gave an impressive extempore reply without any notes."
+      ],
+      "explanationFa": "extempore یعنی «بی‌آماده‌سازی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.advanced-persuasion.ex.12",
+      "lessonId": "c2.advanced-persuasion.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "انتخاب‌های واژگانی نویسنده استدلال را سرد به نظر می‌رساند.",
+      "accepted": [
+        "The writer's lexical choices make the argument sound cold."
+      ],
+      "explanationFa": "lexical یعنی «واژگانی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.academic-writing.ex.12",
+      "lessonId": "c2.academic-writing.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "یک حکایت شخصی کوتاه می‌تواند مقالهٔ دانشگاهی را آغاز کند.",
+      "accepted": [
+        "A short personal anecdote can open an academic essay."
+      ],
+      "explanationFa": "anecdote یعنی «حکایت شخصی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.academic-writing.ex.13",
+      "lessonId": "c2.academic-writing.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "واکسینه‌سازی مخاطب پیش از آمدن استدلال ضعیف، خوانندگان را از آن آگاه می‌کند.",
+      "accepted": [
+        "Inoculation warns readers about a weak argument before it appears."
+      ],
+      "explanationFa": "inoculation یعنی «واکسینه‌سازی مخاطب». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.editing.ex.11",
+      "lessonId": "c2.editing.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "پایان‌نامهٔ او تفسیر دقیقی از متن اصلی را در بر دارد.",
+      "accepted": [
+        "His thesis includes a careful exegesis of the original text."
+      ],
+      "explanationFa": "exegesis یعنی «تفسیر متن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.editing.ex.12",
+      "lessonId": "c2.editing.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "پیشنهاد قوی استدلال منطقی را با جذبهٔ عاطفی متعادل می‌کند.",
+      "accepted": [
+        "A strong proposal balances logos with emotional appeal."
+      ],
+      "explanationFa": "logos یعنی «استدلال منطقی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.synthesis.ex.13",
+      "lessonId": "c2.synthesis.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "ناشر فهرست اصلاحات را در صفحه‌ای جداگانه آورد.",
+      "accepted": [
+        "The publisher listed the errata on a separate page."
+      ],
+      "explanationFa": "errata یعنی «فهرست اصلاحات». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.synthesis.ex.14",
+      "lessonId": "c2.synthesis.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "بعد از داوری مجبور شدیم نتیجه‌گیری را بازنویسی کنیم.",
+      "accepted": [
+        "We had to redraft the conclusion after the review."
+      ],
+      "explanationFa": "redraft یعنی «بازنویسی کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.argument-analysis.ex.10",
+      "lessonId": "c2.argument-analysis.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "ویراستار از نویسنده خواست اصطلاح اصلی را رفع ابهام کند.",
+      "accepted": [
+        "The editor asked the author to disambiguate the central term."
+      ],
+      "explanationFa": "disambiguate یعنی «رفع ابهام کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.argument-analysis.ex.11",
+      "lessonId": "c2.argument-analysis.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "این ادعا بر حدس و گمان استوار است، نه بر شواهد.",
+      "accepted": [
+        "The claim rests on speculation rather than evidence."
+      ],
+      "explanationFa": "speculation یعنی «حدس و گمان». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.dialects.ex.11",
+      "lessonId": "c2.dialects.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "اصل خوش‌بینانه‌ترین خوانش از منطقی‌ترین تفسیر حمایت می‌کند.",
+      "accepted": [
+        "The principle of charity favours the most reasonable reading."
+      ],
+      "explanationFa": "charity یعنی «خوش‌بینانه‌ترین خوانش». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.dialects.ex.12",
+      "lessonId": "c2.dialects.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "این استدلال به‌خاطر دور آشکار رد می‌شود.",
+      "accepted": [
+        "The argument fails because of clear circularity."
+      ],
+      "explanationFa": "circularity یعنی «دور استدلال». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.pragmatics.ex.11",
+      "lessonId": "c2.pragmatics.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "طنین تودماغی جنوبی خواننده به ترانه ویژگی داد.",
+      "accepted": [
+        "The singer's southern twang gave the song character."
+      ],
+      "explanationFa": "twang یعنی «طنین تودماغی لهجه». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.pragmatics.ex.12",
+      "lessonId": "c2.pragmatics.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "فصاحت او حتی شکاک‌ترین شنوندگان را هم تحت تأثیر قرار داد.",
+      "accepted": [
+        "Her eloquence moved even the most sceptical listeners."
+      ],
+      "explanationFa": "eloquence یعنی «بلاغت، فصاحت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.culture-expressions.ex.11",
+      "lessonId": "c2.culture-expressions.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "غیرمستقیم‌گویی در فرهنگ‌هایی که به هماهنگی اهمیت می‌دهند رایج است.",
+      "accepted": [
+        "Indirectness is common in cultures that value harmony."
+      ],
+      "explanationFa": "indirectness یعنی «غیرمستقیم‌گویی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.culture-expressions.ex.12",
+      "lessonId": "c2.culture-expressions.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "سخنران یکی از اصول پایهٔ گفتگوی مؤدبانه را نقض کرد.",
+      "accepted": [
+        "The speaker broke a basic maxim of polite conversation."
+      ],
+      "explanationFa": "maxim یعنی «اصل گفتگو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.allusions.ex.11",
+      "lessonId": "c2.allusions.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "زندگی در خارج در ابتدا شوک فرهنگی شدیدی آورد.",
+      "accepted": [
+        "Living abroad brought a strong culture shock at first."
+      ],
+      "explanationFa": "culture shock یعنی «شوک فرهنگی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.allusions.ex.12",
+      "lessonId": "c2.allusions.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "توضیح او واکنش کمی میان دانشجویان تازه یافت.",
+      "accepted": [
+        "Her explanation found little uptake among the new students."
+      ],
+      "explanationFa": "uptake یعنی «واکنش شنونده». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.paraphrasing.ex.12",
+      "lessonId": "c2.paraphrasing.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "فیلم امروزی ادای احترامی هنری به کمدی‌های خاموش کلاسیک است.",
+      "accepted": [
+        "The modern film is an homage to classic silent comedies."
+      ],
+      "explanationFa": "homage یعنی «ادای احترام هنری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.paraphrasing.ex.13",
+      "lessonId": "c2.paraphrasing.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "این نمایشنامه بازآفرینی جسورانه‌ای از یک اسطورهٔ کهن است.",
+      "accepted": [
+        "The play is a bold reworking of an ancient myth."
+      ],
+      "explanationFa": "reworking یعنی «بازآفرینی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.translation.ex.11",
+      "lessonId": "c2.translation.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "دورگویی بیش از حد می‌تواند معنای ساده را پنهان کند.",
+      "accepted": [
+        "Too much circumlocution can hide a simple meaning."
+      ],
+      "explanationFa": "circumlocution یعنی «دورگویی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.translation.ex.12",
+      "lessonId": "c2.translation.lesson-01",
+      "type": "translation",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "ویرایش بی‌احتیاط به تحریف ادعای اصلی انجامید.",
+      "accepted": [
+        "Careless editing led to distortion of the original claim."
+      ],
+      "explanationFa": "distortion یعنی «تحریف معنا». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.diplomacy.ex.12",
+      "lessonId": "c2.diplomacy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "این فیلم اقتباسی آزاد از یک داستان واقعی است.",
+      "accepted": [
+        "The film is a loose adaptation of a true story."
+      ],
+      "explanationFa": "adaptation یعنی «اقتباس». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.diplomacy.ex.13",
+      "lessonId": "c2.diplomacy.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "مترجم شفاهی ماهر می‌تواند لحن گفتگویی دشوار را حفظ کند.",
+      "accepted": [
+        "A skilled interpreter can keep the tone of a difficult talk."
+      ],
+      "explanationFa": "interpreter یعنی «مترجم شفاهی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.specialist-audiences.ex.11",
+      "lessonId": "c2.specialist-audiences.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "دو تیم از کانال غیررسمی آرامی برای به اشتراک گذاشتن تازه‌ها استفاده کردند.",
+      "accepted": [
+        "The two teams used a quiet backchannel to share updates."
+      ],
+      "explanationFa": "backchannel یعنی «کانال غیررسمی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.specialist-audiences.ex.12",
+      "lessonId": "c2.specialist-audiences.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "میانجی پیش از جلسهٔ رسمی با هر دو طرف دیدار کرد.",
+      "accepted": [
+        "The mediator met both sides before the formal meeting."
+      ],
+      "explanationFa": "mediator یعنی «میانجی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.narrative.ex.12",
+      "lessonId": "c2.narrative.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "انتزاع بیش از حد روایت را دور به نظر می‌رساند.",
+      "accepted": [
+        "Too much abstraction makes the narrative feel distant."
+      ],
+      "explanationFa": "abstraction یعنی «انتزاع». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.narrative.ex.13",
+      "lessonId": "c2.narrative.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "او متخصصی در عمل با بیست سال تجربهٔ کلاس درس است.",
+      "accepted": [
+        "She is a practitioner with twenty years of classroom experience."
+      ],
+      "explanationFa": "practitioner یعنی «متخصصِ در عمل». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.uncertainty.ex.12",
+      "lessonId": "c2.uncertainty.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "جهانِ روایت رمان شامل نامه‌ها، دفترهای خاطرات و ترانه‌هاست.",
+      "accepted": [
+        "The novel's diegesis includes letters, diaries and songs."
+      ],
+      "explanationFa": "diegesis یعنی «جهانِ روایت». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.uncertainty.ex.13",
+      "lessonId": "c2.uncertainty.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "نقشه از آوانویسی ساده‌ای از نام مکان‌های محلی استفاده می‌کند.",
+      "accepted": [
+        "The map uses a simple transliteration of local place names."
+      ],
+      "explanationFa": "transliteration یعنی «آوانویسی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.sensitive.ex.11",
+      "lessonId": "c2.sensitive.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "ارزش انتظاری این ریسک اندکی مثبت است.",
+      "accepted": [
+        "The expected value of the gamble is slightly positive."
+      ],
+      "explanationFa": "expected value یعنی «ارزش انتظاری». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.sensitive.ex.12",
+      "lessonId": "c2.sensitive.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "شواهد تازه باور پسین تیم را تغییر داد.",
+      "accepted": [
+        "New evidence changed the posterior belief of the team."
+      ],
+      "explanationFa": "posterior یعنی «باور پسین». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.policy.ex.11",
+      "lessonId": "c2.policy.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "هر دو رهبر تلاش کردند تنش اختلاف مرزی را کم کنند.",
+      "accepted": [
+        "Both leaders tried to de-escalate the border dispute."
+      ],
+      "explanationFa": "de-escalate یعنی «از تنش کاستن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.policy.ex.12",
+      "lessonId": "c2.policy.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "آن‌ها برای بیانیهٔ نهایی عبارتی انتخاب کردند که آبروی دو طرف را حفظ کند.",
+      "accepted": [
+        "They chose a face-saving phrase for the final statement."
+      ],
+      "explanationFa": "face-saving یعنی «حفظ آبرو». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.legal.ex.11",
+      "lessonId": "c2.legal.lesson-01",
+      "type": "translation",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "این بند اثر ناخواسته‌ای بر شرکت‌های کوچک داشت.",
+      "accepted": [
+        "The clause had an unintended effect on small firms."
+      ],
+      "explanationFa": "unintended یعنی «ناخواسته». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.legal.ex.12",
+      "lessonId": "c2.legal.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "ترجمه اغلب نمی‌تواند هم‌معنایی کامل میان اصطلاح‌ها ایجاد کند.",
+      "accepted": [
+        "Translation often cannot achieve full equivalence between terms."
+      ],
+      "explanationFa": "equivalence یعنی «هم‌معنایی». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.audience.ex.10",
+      "lessonId": "c2.audience.lesson-01",
+      "type": "translation",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "او از یک مثال ساده استفاده کرد تا شورای محلی را قانع کند.",
+      "accepted": [
+        "She used a simple example to persuade the local council."
+      ],
+      "explanationFa": "persuade یعنی «قانع کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
+    },
+    {
+      "id": "c2.audience.ex.11",
+      "lessonId": "c2.audience.lesson-01",
+      "type": "translation",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "گزارش با داده این باور رایج را رد می‌کند.",
+      "accepted": [
+        "The report uses data to refute the common myth."
+      ],
+      "explanationFa": "refute یعنی «رد کردن، ابطال کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
+      "skill": "VOCABULARY"
     }
   ]
 }

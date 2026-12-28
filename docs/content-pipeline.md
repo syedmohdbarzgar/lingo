@@ -36,6 +36,14 @@
   three. Every `GRAMMAR`-tagged item is marked, and a lesson short of three takes its open production
   (`sentence_production`), `translation`, form/context choice and context `fill_blank` items until three
   are reached. A vocabulary item unrelated to the rule does not count just because it sits in the lesson.
+- **Earlier vocabulary returns in fresh sentences (v117).** Every lesson ships two `translation`
+  exercises that put a word from an earlier lesson into a new English sentence. The words come from
+  lessons earlier in the path in the same or the previous CEFR band, preferring the words the bundle
+  asks least (the first A1 lesson has no earlier lesson, so its two items recycle its own words).
+  The cue is Persian, the explanation names the recycled word and its meaning, and each item carries
+  `skill: VOCABULARY` and the easy end of its level band (1 at A1/A2, 2 at B1–C2). No item reuses a
+  vocabulary example sentence or an existing exercise sentence. 384 items bring the bundle to 3555
+  exercises.
 - **`./gradlew validateContent`** (wired into `preBuild`; rules in `buildSrc/…/content/ContentValidator.kt`,
   task shell `ValidateContentTask`) is the content gate. It checks unique ids,
   dangling `lessonId` references, valid CEFR levels and exercise types (placement allows choice
@@ -92,7 +100,7 @@
   about difficulty. v75 finished the level the way v70 finished C1: the 21 lessons whose hardest item
   sat in a blank or a production got one authored hard choice item each, written in the level's own
   hard-end shape (four grammatical options where the context decides, and the mixed conditional, the
-  inverted negative adverbial and the agreement trap among them), so 3171 exercises today. Neither C
+  inverted negative adverbial and the agreement trap among them), so 3555 exercises today. Neither C
   level now leaves recognition unable to rise.
   A1 and A2 were judged last (v72), and their band of 1..2 makes the question the simplest one the
   scale allows: *first encounter, or one step past it*. The 2 goes to a blank that tests a structure,
@@ -168,8 +176,8 @@
   dialects, pragmatics and culture-expressions lessons, v58's allusions, paraphrasing,
   translation and diplomacy lessons, v59's specialist-audiences, narrative, uncertainty and
   sensitive-communication lessons and v60's policy, legal-text and audience-design lessons)),
-  3171 exercises
-  (8–19/lesson + **reading evidence in 43 lessons: 95 READING items, of which 84 sit on a shared
+  3555 exercises
+  (10–21/lesson + **reading evidence in 43 lessons: 95 READING items, of which 84 sit on a shared
   3–5 sentence passage in 36 lessons (six per level) — two comprehension questions in the 30 v63
   lessons, four in the six original ones
   and 11 are single-sentence "what does this mean?" items** + meaning items
@@ -309,7 +317,7 @@
   crept back in is reported as one instead of hiding among the questions. The v64 audit itself is in [`review-v64.md`](review-v64.md).
 - **Explain a miss (A-1):** every grammar and fill-in-the-blank exercise carries a one/two-sentence
   `explanationFa` saying *why* the answer is right (and, for the common wrong option, why it is not).
-  Coverage is **every one of the 3171 exercises** (grammar/fill-blank core plus vocabulary meaning,
+  Coverage is **every one of the 3555 exercises** (grammar/fill-blank core plus vocabulary meaning,
   translation and listening items). `ExplanationCoverageTest` enforces 100% on the core set and on
   the whole bundle (checklist A-1's floor of 90% was passed, so the bar is now the invariant);
   `validateContent` prints any exercise without one as a non-blocking warning. A new exercise of any

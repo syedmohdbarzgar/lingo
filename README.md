@@ -138,12 +138,12 @@ therefore reopens on the first question of that step it has **no** answer for �
 how far, the log says what was actually done — and a lesson from before the log keeps its saved
 cursor instead of pretending it starts over.
 
-**Content bundle (JSON `contentVersion` 116)**
+**Content bundle (JSON `contentVersion` 117)**
 
 | | Count |
 |---|---|
 | Lessons | 192 — A1: 37, A2: 32, B1: 30, B2: 32, C1: 31, C2: 30 |
-| Exercises | 3171 — including a dialogue in every lesson (five or six turns at A2 and above) and a real reading passage with two or more comprehension questions in **36** lessons (six per level) |
+| Exercises | 3555 — including a dialogue in every lesson (five or six turns at A2 and above) and a real reading passage with two or more comprehension questions in **36** lessons (six per level) |
 | Vocabulary entries | 1154 |
 | Knowledge items | 268 |
 | Placement questions | 36 |
