@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.domain.engine.ConversationScorer
+import org.token.english.domain.engine.ConversationStages
 import org.token.english.domain.engine.SpeakingVerdict
 
 /**
@@ -452,6 +453,55 @@ class ConversationScorerTest {
         )
 
         assertEquals("It is on the left.", ConversationScorer.bestTarget("it is on the left", targets))
+    }
+
+    // ---- the staged turn's required words and choices -------------------------
+
+    @Test
+    fun `required words are content words of the turn and the floor is three words`() {
+        val required = ConversationStages.requiredWords("The bank is on the left next to the pharmacy.")
+        assertEquals(listOf("bank", "pharmacy"), required)
+        assertEquals(3, ConversationStages.minWords(required))
+
+        val short = ConversationStages.requiredWords("I'm fine, thank you.")
+        assertEquals(listOf("fine"), short)
+        assertEquals(3, ConversationStages.minWords(short))
+    }
+
+    @Test
+    fun `the free-sentence check needs every required word and the word floor`() {
+        val required = listOf("bank", "pharmacy")
+
+        assertTrue(ConversationStages.checkFreeSentence("The bank is next to the pharmacy.", required).met)
+
+        val missing = ConversationStages.checkFreeSentence("The bank is here.", required)
+        assertEquals(listOf("pharmacy"), missing.missingWords)
+        assertEquals(false, missing.met)
+
+        val tooShort = ConversationStages.checkFreeSentence("Bank pharmacy", required)
+        assertEquals(true, tooShort.missingWords.isEmpty())
+        assertEquals(false, tooShort.wordsMet)
+        assertEquals(false, tooShort.met)
+    }
+
+    @Test
+    fun `choice options hold the answer once, three distractors, and no accepted alternative`() {
+        val accepted = listOf("I'm fine, thank you.", "Fine thanks.")
+        val options = ConversationStages.choiceOptions(
+            correct = accepted.first(),
+            accepted = accepted,
+            pool = listOf("Fine thanks.", "See you later.", "Yes, a little.", "Here you are."),
+            seed = "a1.one.s1",
+        )
+        assertEquals(4, options.size)
+        assertEquals(1, options.count { it == accepted.first() })
+        assertTrue("an accepted alternative is never a wrong option", "Fine thanks." !in options)
+        assertEquals("four distinct replies", 4, options.map { it.lowercase() }.distinct().size)
+        assertEquals(
+            "the same turn always gets the same option order",
+            options,
+            ConversationStages.choiceOptions(accepted.first(), accepted, listOf("See you later.", "Yes, a little.", "Here you are."), "a1.one.s1"),
+        )
     }
 
     @Test

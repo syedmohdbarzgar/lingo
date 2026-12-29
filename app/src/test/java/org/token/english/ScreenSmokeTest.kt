@@ -51,6 +51,11 @@ import org.token.english.domain.usecase.GetSkillProfilesUseCase
 import org.token.english.domain.usecase.GetMissProfileUseCase
 import org.token.english.domain.usecase.GetTodayPlanUseCase
 import org.token.english.domain.usecase.SubmitReviewUseCase
+import org.token.english.core.audio.SpeechState
+import org.token.english.domain.usecase.RecordConversationTurnUseCase
+import org.token.english.feature.conversation.ConversationEvent
+import org.token.english.feature.conversation.ConversationPracticeScreen
+import org.token.english.feature.conversation.ConversationPracticeViewModel
 import org.token.english.feature.home.HomeScreen
 import org.token.english.feature.home.HomeViewModel
 import org.token.english.feature.lesson.LessonEvent
@@ -787,5 +792,73 @@ class ScreenSmokeTest {
             .performClick()
         compose.waitForIdle()
         compose.onNodeWithText("شروع گفتگو").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `the conversation screen shows the three rungs and the typed free-sentence field`() {
+        val lessons = FakeLessonRepository(
+            lessons = listOf(
+                Lesson(
+                    id = "a1.one",
+                    level = LearningLevel.A1,
+                    title = "One",
+                    titleFa = "درس یک",
+                    topic = "greetings",
+                    estimatedMinutes = 5,
+                    order = 1,
+                ),
+            ),
+        ).apply {
+            exercises["a1.one"] = listOf(
+                Exercise.Speaking(
+                    id = "s1",
+                    lessonId = "a1.one",
+                    prompt = "پاسخ بده",
+                    referenceAnswers = listOf("The bank is on the left next to the pharmacy."),
+                    question = "Where is the bank?",
+                    questionFa = "بانک کجاست؟",
+                    sceneFa = "خیابان",
+                    partnerFa = "رهگذر",
+                    skill = Skill.SPEAKING,
+                ),
+            )
+        }
+        val vm = ConversationPracticeViewModel(
+            lessonRepository = lessons,
+            lessonId = "a1.one",
+            conversationRepository = FakeConversationRepository(),
+            recordTurn = RecordConversationTurnUseCase(
+                FakeProgressRepository(),
+                FakeKnowledgeRepository(),
+                FakeConversationRepository(),
+            ),
+            speaker = RecordingSpeaker(),
+            voiceNote = FakeVoiceNote(),
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            seedContent = { true },
+            speechState = MutableStateFlow(SpeechState()),
+            startRecognition = {},
+            stopRecognition = {},
+        )
+
+        compose.setContent {
+            AppTheme {
+                ConversationPracticeScreen(vm = vm, onBack = {})
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("مرحلهٔ ۱ از ۳ · تکرار").assertExists()
+
+        vm.onEvent(ConversationEvent.Next)
+        compose.waitForIdle()
+        compose.onNodeWithText("کدام پاسخ درست است؟").assertExists()
+
+        val turn = vm.state.value.current
+        vm.onEvent(ConversationEvent.ChooseOption(turn!!.choiceOptions.indexOf(turn.answer)))
+        vm.onEvent(ConversationEvent.Next)
+        compose.waitForIdle()
+        compose.onNodeWithText("مرحلهٔ ۳ از ۳ · جملهٔ آزاد").assertExists()
+        compose.onNodeWithText("جملهٔ خودت را بنویس").assertExists()
+        compose.onNodeWithText("کلمه‌های الزامی", substring = true).assertExists()
     }
 }

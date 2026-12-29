@@ -62,12 +62,15 @@ import org.token.english.core.common.persianMeasure
 import org.token.english.core.common.persianPercent
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.LocalAppExtendedColors
+import org.token.english.core.designsystem.component.AnswerField
 import org.token.english.core.designsystem.component.AppCard
 import org.token.english.core.designsystem.component.AppEmptyState
 import org.token.english.core.designsystem.component.AppLinearProgress
 import org.token.english.core.designsystem.component.CorrectBanner
 import org.token.english.core.designsystem.component.EnglishText
+import org.token.english.core.designsystem.component.ExerciseOption
 import org.token.english.core.designsystem.component.IncorrectBanner
+import org.token.english.core.designsystem.component.OptionVisual
 import org.token.english.core.designsystem.component.InfoBanner
 import org.token.english.core.designsystem.component.OutlinedActionButton
 import org.token.english.core.designsystem.component.PrimaryButton
@@ -76,6 +79,7 @@ import org.token.english.core.designsystem.component.SectionHeader
 import org.token.english.core.designsystem.component.StaggeredReveal
 import org.token.english.core.designsystem.component.rememberPageReveal
 import org.token.english.di.conversationPracticeViewModelFactory
+import org.token.english.domain.engine.ConversationStage
 import org.token.english.domain.engine.SpeakingVerdict
 
 /**
@@ -208,57 +212,75 @@ fun ConversationPracticeScreen(
                             partnerFa = state.partnerFa,
                             progressLabel = state.progressLabel,
                             progress = state.progress,
+                            stageLabel = state.stageLabel,
                         )
 
                         if (state.history.isNotEmpty()) {
                             TranscriptCard(history = state.history)
                         }
 
-                        // A new exchange fades in instead of replacing the previous
-                        // one in the same frame: the turn changing is the one moment
+                        // A new exchange or rung fades in instead of replacing the
+                        // previous one in the same frame: the change is the one moment
                         // this screen moves, and it should be readable as a change.
-                        key(state.index) {
+                        key(state.index, state.stage) {
                             StaggeredReveal(reveal = rememberPageReveal(), index = 0) {
-                                PartnerTurn(
-                                    turn = turn,
-                                    replayEnabled = !state.isListening && !state.isPartnerSpeaking,
-                                    onReplay = { vm.onEvent(ConversationEvent.SpeakPartner) },
-                                )
+                                when (state.stage) {
+                                    ConversationStage.REPEAT -> PartnerTurn(
+                                        turn = turn,
+                                        replayEnabled = !state.isListening && !state.isPartnerSpeaking,
+                                        onReplay = { vm.onEvent(ConversationEvent.SpeakPartner) },
+                                    )
+                                    ConversationStage.CHOOSE -> ChoiceStage(
+                                        state = state,
+                                        turn = turn,
+                                        onChoose = { vm.onEvent(ConversationEvent.ChooseOption(it)) },
+                                        onNext = { vm.onEvent(ConversationEvent.Next) },
+                                    )
+                                    ConversationStage.PRODUCE -> FreeSentenceStage(
+                                        state = state,
+                                        turn = turn,
+                                        onTextChanged = { vm.onEvent(ConversationEvent.FreeTextChanged(it)) },
+                                        onSubmit = { vm.onEvent(ConversationEvent.SubmitFreeSentence(it)) },
+                                        onNext = { vm.onEvent(ConversationEvent.Next) },
+                                    )
+                                }
                             }
                         }
 
-                        if (state.hasTake || state.isListening) {
-                            LearnerTake(
+                        if (state.stage == ConversationStage.REPEAT) {
+                            if (state.hasTake || state.isListening) {
+                                LearnerTake(
+                                    state = state,
+                                    onPlayTake = { vm.onEvent(ConversationEvent.PlayTake) },
+                                    onStopTakePlayback = { vm.onEvent(ConversationEvent.StopTakePlayback) },
+                                )
+                            }
+
+                            Outcome(state = state, turn = turn, permissionRefused = permissionRefused)
+
+                            AnswerControls(
                                 state = state,
-                                onPlayTake = { vm.onEvent(ConversationEvent.PlayTake) },
-                                onStopTakePlayback = { vm.onEvent(ConversationEvent.StopTakePlayback) },
+                                permissionRefused = permissionRefused,
+                                onStart = {
+                                    val granted = ContextCompat.checkSelfPermission(
+                                        context,
+                                        Manifest.permission.RECORD_AUDIO,
+                                    ) == PackageManager.PERMISSION_GRANTED
+                                    if (granted) {
+                                        permissionRefused = false
+                                        vm.onEvent(ConversationEvent.StartTake)
+                                    } else {
+                                        micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                                    }
+                                },
+                                onEvent = vm::onEvent,
+                            )
+
+                            TypedAnswer(
+                                turnKey = state.index,
+                                onSend = { vm.onEvent(ConversationEvent.SubmitTyped(it)) },
                             )
                         }
-
-                        Outcome(state = state, turn = turn, permissionRefused = permissionRefused)
-
-                        AnswerControls(
-                            state = state,
-                            permissionRefused = permissionRefused,
-                            onStart = {
-                                val granted = ContextCompat.checkSelfPermission(
-                                    context,
-                                    Manifest.permission.RECORD_AUDIO,
-                                ) == PackageManager.PERMISSION_GRANTED
-                                if (granted) {
-                                    permissionRefused = false
-                                    vm.onEvent(ConversationEvent.StartTake)
-                                } else {
-                                    micPermission.launch(Manifest.permission.RECORD_AUDIO)
-                                }
-                            },
-                            onEvent = vm::onEvent,
-                        )
-
-                        TypedAnswer(
-                            turnKey = state.index,
-                            onSend = { vm.onEvent(ConversationEvent.SubmitTyped(it)) },
-                        )
                     }
                 }
             }
@@ -278,6 +300,7 @@ private fun TurnHeader(
     partnerFa: String?,
     progressLabel: String,
     progress: Float,
+    stageLabel: String,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
         Row(
@@ -296,6 +319,11 @@ private fun TurnHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        Text(
+            text = stageLabel,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
         // Who is speaking and where: the same set of English sentences is a
         // different exercise at an airport counter than in a classroom, and the
         // learner should never have to infer the situation.
@@ -409,6 +437,208 @@ private fun PartnerTurn(
                 modifier = Modifier.padding(top = AppSpacing.xs),
             )
         }
+    }
+}
+
+/** Rung 2: pick the reply that answers the partner, from four options. */
+@Composable
+private fun ChoiceStage(
+    state: ConversationUiState,
+    turn: DialogueTurn,
+    onChoose: (Int) -> Unit,
+    onNext: () -> Unit,
+) {
+    AppCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Text(
+            text = if (turn.partnerLine != null) "پارتنر می‌پرسد" else "پاسخ این نوبت را انتخاب کن",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        EnglishText(
+            text = turn.partnerLine ?: turn.answer,
+            style = MaterialTheme.typography.titleLarge,
+        )
+        turn.partnerLineFa?.let { gloss ->
+            Text(
+                text = gloss,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = AppSpacing.xs),
+            )
+        }
+        Text(
+            text = turn.taskFa,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = AppSpacing.sm),
+        )
+    }
+
+    SectionHeader("کدام پاسخ درست است؟")
+    val locked = state.choiceCorrect == true
+    turn.choiceOptions.forEachIndexed { index, option ->
+        val visual = when {
+            state.selectedOption == index && state.choiceCorrect == true -> OptionVisual.CORRECT
+            state.selectedOption == index && state.choiceCorrect == false -> OptionVisual.INCORRECT
+            else -> OptionVisual.DEFAULT
+        }
+        ExerciseOption(
+            text = option,
+            visual = visual,
+            enabled = !locked,
+            onClick = { onChoose(index) },
+        )
+    }
+
+    when (state.choiceCorrect) {
+        true -> {
+            CorrectBanner(message = "پاسخ درست را پیدا کردی! حالا جملهٔ خودت را می‌نویسی.")
+            PrimaryButton(
+                text = "ادامه",
+                onClick = onNext,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        false -> IncorrectBanner(
+            message = "این پاسخ به این پرسش نمی‌خورد. یکی از گزینه‌های دیگر را انتخاب کن.",
+        )
+        null -> Unit
+    }
+}
+
+/**
+ * Rung 3: the learner writes their own sentence using the turn's required words.
+ *
+ * Typed on purpose: it runs on every phone with no speech model or microphone, and
+ * the rule is visible before the learner types (required words + word floor) and
+ * named after a miss (which required words are missing).
+ */
+@Composable
+private fun FreeSentenceStage(
+    state: ConversationUiState,
+    turn: DialogueTurn,
+    onTextChanged: (String) -> Unit,
+    onSubmit: (String) -> Unit,
+    onNext: () -> Unit,
+) {
+    val check = state.freeCheck
+    val submittedOk = state.verdict == SpeakingVerdict.CORRECT
+
+    AppCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Text(
+            text = "پارتنر می‌پرسد",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        EnglishText(
+            text = turn.partnerLine ?: turn.answer,
+            style = MaterialTheme.typography.titleLarge,
+        )
+        turn.partnerLineFa?.let { gloss ->
+            Text(
+                text = gloss,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = AppSpacing.xs),
+            )
+        }
+        Text(
+            text = turn.taskFa,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = AppSpacing.sm),
+        )
+    }
+
+    AppCard(
+        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    ) {
+        Text(
+            text = "کلمه‌های الزامی جمله‌ات:",
+            style = MaterialTheme.typography.labelMedium,
+        )
+        EnglishText(
+            text = turn.requiredWords.joinToString(" · ")
+                .ifBlank { turn.answer },
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = AppSpacing.xs),
+        )
+        Text(
+            text = "جمله باید حداقل ${persianMeasure(turn.freeMinWords, "کلمه")} داشته باشد.",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = AppSpacing.xs),
+        )
+    }
+
+    AnswerField(
+        value = state.freeText,
+        onValueChange = onTextChanged,
+        enabled = !submittedOk,
+        label = "جملهٔ خودت را بنویس",
+        singleLine = false,
+        minLines = 2,
+    )
+
+    if (!state.freeText.isBlank() && check != null) {
+        if (check.missingWords.isNotEmpty()) {
+            Text(
+                text = "این کلمه‌ها هنوز در جمله نیستند:",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            EnglishText(
+                text = check.missingWords.joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        if (!check.wordsMet) {
+            Text(
+                text = "جمله هنوز به حداقل ${persianMeasure(check.minWords, "کلمه")} نرسیده " +
+                    "(الان ${persianMeasure(check.wordCount, "کلمه")}).",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+
+    if (submittedOk) {
+        CorrectBanner(message = "آفرین! جملهٔ تو همهٔ کلمه‌های الزامی را دارد.")
+        PrimaryButton(
+            text = if (state.isLastTurn) "پایان گفتگو" else "ادامهٔ گفتگو",
+            onClick = onNext,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    } else {
+        if (state.verdict == SpeakingVerdict.RETRY) {
+            IncorrectBanner(
+                message = "جمله هنوز کامل نیست. کلمه‌های جاافتاده را اضافه کن و دوباره بررسی کن.",
+            )
+            AppCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Text(
+                    text = "جملهٔ نمونه:",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                EnglishText(
+                    text = turn.answer,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(top = AppSpacing.xs),
+                )
+                turn.tipFa?.let { tip ->
+                    Text(
+                        text = tip,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = AppSpacing.sm),
+                    )
+                }
+            }
+        }
+        PrimaryButton(
+            text = "بررسی جمله",
+            onClick = { onSubmit(state.freeText) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = state.freeText.isNotBlank(),
+        )
     }
 }
 

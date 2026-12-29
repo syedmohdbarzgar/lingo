@@ -180,10 +180,17 @@
   `ConversationPracticeViewModel` once every turn has been **answered** (a graded answer, not a skip)
   into `ConversationRepository`, one lesson id at a time; a lesson that ships no dialogue can never
   gate the path. An answer may be **spoken or typed**: the recogniser needs a downloaded model and a
-  working microphone, and a learner without either used to be locked out of the conversation — and so
-  out of the path — so the keyboard is always available next to the mic, and both routes are graded by
+  working microphone, and a learner without either used to be locked out of the conversation — and   so out of the path — so the keyboard is always available next to the mic, and both routes are graded by
   the same `ConversationScorer` verdict. Typing is a second door to the same requirement, not a lower
-  one.
+  one. Each turn is now **staged in three rungs (v119)**: first **repeat** the authored reply (spoken
+  or typed, graded by `ConversationScorer`), then **choose** the right reply from four options (the
+  authored answer plus three distractors drawn from the lesson's own turns, via
+  `ConversationStages.choiceOptions`), then **write a free sentence** that uses one or two required
+  words from the turn and reaches a small word floor (`ConversationStages.requiredWords` /
+  `checkFreeSentence`). The last rung is typed on purpose: it runs on any phone with no microphone or
+  speech model, shows the required words before typing and names any missing word after a miss. A
+  turn counts as answered if any rung was answered, and the dialogue still closes the lesson only when
+  every turn was answered somewhere.
 - **A lesson is eight steps, not one page (v60).** `LearningStage` (pure, `domain/model`) fixes the
   authored order — context → grammar → vocabulary → practice → listening → writing → speaking →
   review — and `LessonStagePlan.of` derives the steps a lesson actually ships from the content that

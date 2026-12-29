@@ -15,6 +15,7 @@ import org.junit.Before
 import org.junit.Test
 import org.token.english.core.common.ContentStatus
 import org.token.english.core.common.persianCountPair
+import org.token.english.domain.engine.ConversationStage
 import org.token.english.domain.engine.SpeakingVerdict
 import org.token.english.domain.model.Exercise
 import org.token.english.domain.model.LearningLevel
@@ -128,6 +129,15 @@ class ConversationPracticeViewModelTest {
             stopRecognition = { stops++ },
         )
 
+    /** Walks one turn up all three rungs and moves on to the next turn. */
+    private fun finishTurn(vm: ConversationPracticeViewModel) {
+        vm.onEvent(ConversationEvent.Next) // repeat -> choose
+        val turn = vm.state.value.current ?: return
+        vm.onEvent(ConversationEvent.ChooseOption(turn.choiceOptions.indexOf(turn.answer).coerceAtLeast(0)))
+        vm.onEvent(ConversationEvent.Next) // choose -> produce
+        vm.onEvent(ConversationEvent.Next) // produce -> next turn / finish
+    }
+
     // ---- turns ----------------------------------------------------------------
 
     @Test
@@ -216,7 +226,7 @@ class ConversationPracticeViewModelTest {
         listOf("i'm fine thank you", "yes a little").forEach { said ->
             speech.value = SpeechState(isListening = true)
             speech.value = SpeechState(isListening = false, finalText = said)
-            vm.onEvent(ConversationEvent.Next)
+            finishTurn(vm)
         }
 
         assertTrue(vm.state.value.isFinished)
@@ -235,8 +245,7 @@ class ConversationPracticeViewModelTest {
         val vm = viewModel(lessons, conversations = conversations)
 
         // Walked past without a take: nothing was said, so nothing was practised.
-        vm.onEvent(ConversationEvent.Next)
-        vm.onEvent(ConversationEvent.Next)
+        repeat(2) { repeat(3) { vm.onEvent(ConversationEvent.Next) } }
 
         assertTrue(vm.state.value.isFinished)
         assertTrue(conversations.doneFlow.value.isEmpty())
@@ -635,7 +644,7 @@ class ConversationPracticeViewModelTest {
         speech.value = SpeechState(isListening = false, finalText = "i'm fine thank you")
         speaker.spoken.clear()
 
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
 
         val state = vm.state.value
         assertEquals(1, state.index)
@@ -661,7 +670,7 @@ class ConversationPracticeViewModelTest {
         speech.value = SpeechState(isListening = false, finalText = "go straight and turn left at the traffic")
         assertEquals(SpeakingVerdict.NEAR, vm.state.value.verdict)
 
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
 
         assertEquals(1, vm.state.value.index)
         assertEquals(SpeakingVerdict.NEAR, vm.state.value.history.single().verdict)
@@ -690,8 +699,10 @@ class ConversationPracticeViewModelTest {
     fun `a hit and a typed answer both leave nothing to fix`() {
         val vm = viewModel(
             repository(
-                lesson("a1.one", order = 1) to
-                    listOf(dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you.")),
+                lesson("a1.one", order = 1) to listOf(
+                    dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you."),
+                    dialogue("a1.one", "s2", "Do you speak English?", "Yes, a little."),
+                ),
             ),
         )
 
@@ -700,7 +711,7 @@ class ConversationPracticeViewModelTest {
         assertEquals(SpeakingVerdict.CORRECT, vm.state.value.verdict)
         assertTrue("a hit has no gap", vm.state.value.missedWords.isEmpty())
 
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
         // A typed answer's gaps are spelling, and its own verdict already said so.
         vm.onEvent(ConversationEvent.SubmitTyped("i would like a coffee"))
         assertTrue("a typed answer has nothing the device misheard", vm.state.value.missedWords.isEmpty())
@@ -715,7 +726,7 @@ class ConversationPracticeViewModelTest {
             ),
         )
 
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
 
         assertTrue(vm.state.value.isFinished)
     }
@@ -826,11 +837,11 @@ class ConversationPracticeViewModelTest {
         speech.value = SpeechState(isListening = true, finalText = "i'm fine thank you")
         speech.value = SpeechState(isListening = false, finalText = "i'm fine thank you")
         assertEquals(SpeakingVerdict.CORRECT, vm.state.value.verdict)
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
 
         // The second exchange is skipped without speaking: a turn the learner moved
         // past is not a miss, so it must not drag the accuracy down.
-        vm.onEvent(ConversationEvent.Next)
+        repeat(3) { vm.onEvent(ConversationEvent.Next) }
 
         val state = vm.state.value
         assertTrue(state.isFinished)
@@ -850,8 +861,8 @@ class ConversationPracticeViewModelTest {
                 ),
             ),
         )
-        vm.onEvent(ConversationEvent.Next)
-        vm.onEvent(ConversationEvent.Next)
+        finishTurn(vm)
+        finishTurn(vm)
         assertTrue(vm.state.value.isFinished)
         speaker.spoken.clear()
 
@@ -1064,7 +1075,7 @@ class ConversationPracticeViewModelTest {
         // start at all, and the conversation gate must still open.
         listOf("I'm fine, thank you.", "Yes, a little.").forEach { typed ->
             vm.onEvent(ConversationEvent.SubmitTyped(typed))
-            vm.onEvent(ConversationEvent.Next)
+            finishTurn(vm)
         }
 
         assertTrue(vm.state.value.isFinished)
@@ -1073,6 +1084,111 @@ class ConversationPracticeViewModelTest {
             "the next exchange is a fresh answer, not the previous typed one",
             vm.state.value.answeredByTyping,
         )
+    }
+
+    // ---- the three rungs ------------------------------------------------------
+
+    @Test
+    fun `a turn walks repeat, choice, then free sentence`() {
+        val vm = viewModel(
+            repository(
+                lesson("a1.one", order = 1) to
+                    listOf(dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you.")),
+            ),
+        )
+        assertEquals(ConversationStage.REPEAT, vm.state.value.stage)
+        assertEquals("مرحلهٔ ۱ از ۳ · تکرار", vm.state.value.stageLabel)
+
+        vm.onEvent(ConversationEvent.Next)
+        assertEquals(ConversationStage.CHOOSE, vm.state.value.stage)
+        val turn = vm.state.value.current!!
+        assertEquals("the choice rung offers four replies", 4, turn.choiceOptions.size)
+        assertEquals("exactly one option is the authored answer", 1, turn.choiceOptions.count { it == turn.answer })
+
+        vm.onEvent(ConversationEvent.ChooseOption(turn.choiceOptions.indexOf(turn.answer)))
+        assertEquals(true, vm.state.value.choiceCorrect)
+        vm.onEvent(ConversationEvent.Next)
+        assertEquals(ConversationStage.PRODUCE, vm.state.value.stage)
+
+        vm.onEvent(ConversationEvent.Next)
+        assertEquals(1, vm.state.value.index)
+        assertTrue(vm.state.value.isFinished)
+    }
+
+    @Test
+    fun `a wrong option is named as wrong and the correct one can still be chosen`() {
+        val vm = viewModel(
+            repository(
+                lesson("a1.one", order = 1) to listOf(
+                    dialogue("a1.one", "s1", "How are you?", "I'm fine, thank you."),
+                    dialogue("a1.one", "s2", "Do you speak English?", "Yes, a little."),
+                ),
+            ),
+        )
+        vm.onEvent(ConversationEvent.Next)
+        val turn = vm.state.value.current!!
+        val wrong = turn.choiceOptions.indexOfFirst { it != turn.answer }
+
+        vm.onEvent(ConversationEvent.ChooseOption(wrong))
+        assertEquals(false, vm.state.value.choiceCorrect)
+        assertEquals(wrong, vm.state.value.selectedOption)
+
+        val right = turn.choiceOptions.indexOf(turn.answer)
+        vm.onEvent(ConversationEvent.ChooseOption(right))
+        assertEquals(true, vm.state.value.choiceCorrect)
+        assertEquals(right, vm.state.value.selectedOption)
+    }
+
+    @Test
+    fun `the free sentence rung accepts a typed sentence with the required words`() {
+        val vm = viewModel(
+            repository(
+                lesson("a1.one", order = 1) to listOf(
+                    dialogue("a1.one", "s1", "Where is the bank?", "The bank is on the left next to the pharmacy."),
+                ),
+            ),
+        )
+        vm.onEvent(ConversationEvent.Next)
+        val turn = vm.state.value.current!!
+        vm.onEvent(ConversationEvent.ChooseOption(turn.choiceOptions.indexOf(turn.answer)))
+        vm.onEvent(ConversationEvent.Next)
+        assertEquals(ConversationStage.PRODUCE, vm.state.value.stage)
+        assertTrue("the turn has required words", turn.requiredWords.isNotEmpty())
+
+        val good = "The bank is next to the pharmacy."
+        vm.onEvent(ConversationEvent.FreeTextChanged(good))
+        assertEquals(true, vm.state.value.freeCheck?.met)
+        vm.onEvent(ConversationEvent.SubmitFreeSentence(good))
+        assertEquals(SpeakingVerdict.CORRECT, vm.state.value.verdict)
+
+        vm.onEvent(ConversationEvent.Next)
+        assertTrue(vm.state.value.isFinished)
+    }
+
+    @Test
+    fun `a free sentence that misses a required word names it and fails`() {
+        val vm = viewModel(
+            repository(
+                lesson("a1.one", order = 1) to listOf(
+                    dialogue("a1.one", "s1", "Where is the bank?", "The bank is on the left next to the pharmacy."),
+                ),
+            ),
+        )
+        vm.onEvent(ConversationEvent.Next)
+        val turn = vm.state.value.current!!
+        vm.onEvent(ConversationEvent.ChooseOption(turn.choiceOptions.indexOf(turn.answer)))
+        vm.onEvent(ConversationEvent.Next)
+
+        vm.onEvent(ConversationEvent.FreeTextChanged("The bank is here."))
+        assertEquals(false, vm.state.value.freeCheck?.met)
+        assertTrue(
+            "the missing required word is named",
+            vm.state.value.freeCheck?.missingWords?.contains("pharmacy") == true,
+        )
+
+        vm.onEvent(ConversationEvent.SubmitFreeSentence("The bank is here."))
+        assertEquals(SpeakingVerdict.RETRY, vm.state.value.verdict)
+        assertEquals(listOf("pharmacy"), vm.state.value.missedWords)
     }
 
     @Test

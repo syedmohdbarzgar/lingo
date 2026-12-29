@@ -19,9 +19,13 @@ import org.token.english.core.common.persianCountPair
 import org.token.english.core.common.runCatchingCancellable
 import org.token.english.core.audio.Speaker
 import org.token.english.domain.engine.ConversationScorer
+import org.token.english.domain.engine.ConversationStage
+import org.token.english.domain.engine.ConversationStages
+import org.token.english.domain.engine.FreeSentenceCheck
 import org.token.english.domain.engine.SpeakingVerdict
 import org.token.english.domain.engine.SpokenWordFeedback
 import org.token.english.domain.engine.owedConversation
+import org.token.english.domain.model.AnswerChecker
 import org.token.english.domain.model.Exercise
 import org.token.english.domain.model.LearningLevel
 import org.token.english.domain.model.Lesson
@@ -62,9 +66,23 @@ data class DialogueTurn(
     val answers: List<String>,
     /** Persian note on the structure (the exercise's own explanation), shown after a miss. */
     val tipFa: String?,
+    /**
+     * Four options for the choice rung: the authored reply plus three wrong replies.
+     * Empty until the turn list has been assembled (the distractor pool is the
+     * lesson's other turns), so a single turn still keeps this field optional.
+     */
+    val choiceOptions: List<String> = emptyList(),
+    /**
+     * One or two content words of [answer] the free sentence must use. Derived from
+     * the turn's own reply, so no extra content field is needed.
+     */
+    val requiredWords: List<String> = ConversationStages.requiredWords(answers.firstOrNull().orEmpty()),
 ) {
     /** The authored reply, shown to the learner as the sentence to say. */
     val answer: String get() = answers.first()
+
+    /** Minimum words for the free sentence: at least three and more than its cues. */
+    val freeMinWords: Int get() = ConversationStages.minWords(requiredWords)
 }
 
 /** A finished exchange, kept on screen as the conversation's transcript. */
@@ -92,6 +110,16 @@ data class ConversationUiState(
     /** Who the learner is talking to ("مأمور فرودگاه"). */
     val partnerFa: String? = null,
     val index: Int = 0,
+    /** The rung of the current turn: repeat → choose → free sentence (v119). */
+    val stage: ConversationStage = ConversationStage.REPEAT,
+    /** The option tapped on the choice rung, by index into [DialogueTurn.choiceOptions]. */
+    val selectedOption: Int? = null,
+    /** True when [selectedOption] is the turn's authored reply; null before a choice. */
+    val choiceCorrect: Boolean? = null,
+    /** The free sentence typed on the last rung. */
+    val freeText: String = "",
+    /** Live check of [freeText] against the turn's required words and word floor. */
+    val freeCheck: FreeSentenceCheck? = null,
     /** Exchanges already answered, oldest first — the conversation so far. */
     val history: List<AnsweredTurn> = emptyList(),
     val isListening: Boolean = false,
@@ -137,6 +165,17 @@ data class ConversationUiState(
     val answeredByTyping: Boolean = false,
 ) {
     val current: DialogueTurn? get() = turns.getOrNull(index)
+
+    /** True on the last turn, so the final button can say «پایان گفتگو». */
+    val isLastTurn: Boolean get() = turns.isNotEmpty() && index == turns.lastIndex
+
+    /** Persian label of the current rung, shown above the turn. */
+    val stageLabel: String
+        get() = when (stage) {
+            ConversationStage.REPEAT -> "مرحلهٔ ۱ از ۳ · تکرار"
+            ConversationStage.CHOOSE -> "مرحلهٔ ۲ از ۳ · انتخاب پاسخ"
+            ConversationStage.PRODUCE -> "مرحلهٔ ۳ از ۳ · جملهٔ آزاد"
+        }
 
     /** No speaking item exists in the bundle — an empty state, not an error. */
     val isEmpty: Boolean get() = !isLoading && !contentFailed && !loadFailed && turns.isEmpty()
@@ -232,6 +271,12 @@ class ConversationPracticeViewModel(
     /** Last value of the recogniser's listening flag, to detect the end of a take. */
     private var wasListening = false
 
+    /** The repeat rung's outcome per turn index, kept across the later rungs. */
+    private val repeatOutcomes = mutableMapOf<Int, Pair<String, SpeakingVerdict>>()
+
+    /** Whether the choice rung was answered correctly, per turn index. */
+    private val choiceResults = mutableMapOf<Int, Boolean>()
+
     /**
      * True while this turn's answer came from the keyboard. The mic is stopped when
      * that happens, but a late emission from the service must neither overwrite the
@@ -315,7 +360,9 @@ class ConversationPracticeViewModel(
 
     /** Grades the take that just ended. Never grades a failed or empty one. */
     private fun finishTake(s: SpeechState) {
-        val turn = _state.value.current ?: return
+        val st = _state.value
+        if (st.stage != ConversationStage.REPEAT) return
+        val turn = st.current ?: return
         // A take that broke off (recorder died, permission revoked, model missing)
         // is an app failure: it must not be scored as a language mistake.
         if (s.error != SpeechError.NONE) return
@@ -335,6 +382,7 @@ class ConversationPracticeViewModel(
         } else {
             SpokenWordFeedback.of(said, target).missed
         }
+        repeatOutcomes[st.index] = said to verdict
         _state.update { it.copy(verdict = verdict, unheard = false, missedWords = missed) }
         recordEvidence(turn.exerciseId, verdict, spoken = true)
     }
@@ -351,9 +399,6 @@ class ConversationPracticeViewModel(
         // of whose turns had already been credited). A skipped turn is not the last
         // one: the transcript keeps it, and the mark waits for the real end.
         val st = _state.value
-        val completesDialogue = st.turns.isNotEmpty() &&
-            st.index == st.turns.lastIndex &&
-            st.history.size == st.turns.lastIndex
         viewModelScope.launch {
             runCatchingCancellable {
                 recordTurn(
@@ -362,7 +407,7 @@ class ConversationPracticeViewModel(
                     verdict = verdict,
                     spoken = spoken,
                     now = System.currentTimeMillis(),
-                    completesDialogue = completesDialogue,
+                    completesDialogue = false,
                 )
             }.onFailure { error ->
                 android.util.Log.w("ConversationPracticeViewModel", "turn evidence not recorded", error)
@@ -425,7 +470,7 @@ class ConversationPracticeViewModel(
                     .sortedBy { it.id }
             }.orEmpty()
 
-            val turns = target?.let { lesson ->
+            val rawTurns = target?.let { lesson ->
                 speaking.mapNotNull { ex ->
                         val answers = ex.referenceAnswers
                             .map { it.trim() }
@@ -445,12 +490,28 @@ class ConversationPracticeViewModel(
                         )
                     }
             }.orEmpty()
+            // The choice rung's distractors come from the lesson's own other turns,
+            // with a small fallback pool when the lesson has only one turn.
+            val answerPool = rawTurns.flatMap { it.answers }
+            val turns = rawTurns.map { turn ->
+                turn.copy(
+                    choiceOptions = ConversationStages.choiceOptions(
+                        correct = turn.answer,
+                        accepted = turn.answers,
+                        pool = answerPool,
+                        seed = turn.exerciseId,
+                    ),
+                    requiredWords = ConversationStages.requiredWords(turn.answer),
+                )
+            }
 
             // The scene and the partner's role are authored on the turns; showing
             // them once above the exchange is what makes it a situation rather
             // than a list of prompts.
             val firstSpeaking = speaking.firstOrNull()
 
+            repeatOutcomes.clear()
+            choiceResults.clear()
             _state.update {
                 it.copy(
                     isLoading = false,
@@ -459,6 +520,13 @@ class ConversationPracticeViewModel(
                     lessonTitleFa = target?.titleFa.orEmpty(),
                     sceneFa = firstSpeaking?.sceneFa,
                     partnerFa = firstSpeaking?.partnerFa,
+                    stage = ConversationStage.REPEAT,
+                    index = 0,
+                    history = emptyList(),
+                    selectedOption = null,
+                    choiceCorrect = null,
+                    freeText = "",
+                    freeCheck = null,
                 )
             }
             // The partner opens the conversation: a dialogue that starts silent
@@ -517,7 +585,9 @@ class ConversationPracticeViewModel(
      * sentence arrived, and [advance] records it exactly like a spoken turn.
      */
     private fun submitTyped(text: String) {
-        val turn = _state.value.current ?: return
+        val st = _state.value
+        if (st.stage != ConversationStage.REPEAT) return
+        val turn = st.current ?: return
         val said = text.trim()
         if (said.isEmpty()) return
 
@@ -546,14 +616,69 @@ class ConversationPracticeViewModel(
                 isPreparing = false,
             )
         }
+        repeatOutcomes[st.index] = said to verdict
         // A typed turn is writing evidence, not speaking: the same sentence, produced
         // a different way, must not be able to raise a speaking bar.
         recordEvidence(turn.exerciseId, verdict, spoken = false)
     }
 
+    /** Rung 2: the learner picked one of the four replies. */
+    private fun chooseOption(index: Int) {
+        val st = _state.value
+        if (st.stage != ConversationStage.CHOOSE) return
+        val turn = st.current ?: return
+        val option = turn.choiceOptions.getOrNull(index) ?: return
+        val correct = AnswerChecker.matchesAny(listOf(turn.answer), option)
+        choiceResults[st.index] = correct
+        _state.update { it.copy(selectedOption = index, choiceCorrect = correct) }
+    }
+
+    /** Rung 3: live update of the typed free sentence. */
+    private fun updateFreeText(text: String) {
+        val st = _state.value
+        if (st.stage != ConversationStage.PRODUCE) return
+        val turn = st.current ?: return
+        val check = ConversationStages.checkFreeSentence(text, turn.requiredWords, turn.freeMinWords)
+        _state.update {
+            it.copy(
+                freeText = text,
+                freeCheck = check,
+                verdict = null,
+                missedWords = if (text.isBlank()) emptyList() else check.missingWords,
+            )
+        }
+    }
+
+    /** Rung 3: grade the typed free sentence against the required words and floor. */
+    private fun submitFreeSentence(text: String) {
+        val st = _state.value
+        if (st.stage != ConversationStage.PRODUCE) return
+        val turn = st.current ?: return
+        val said = text.trim()
+        if (said.isEmpty()) return
+        val check = ConversationStages.checkFreeSentence(said, turn.requiredWords, turn.freeMinWords)
+        val verdict = if (check.met) SpeakingVerdict.CORRECT else SpeakingVerdict.RETRY
+        _state.update {
+            it.copy(
+                freeText = said,
+                freeCheck = check,
+                finalText = said,
+                missedWords = check.missingWords,
+                answeredByTyping = true,
+                verdict = verdict,
+            )
+        }
+        // Only a sentence that meets the rule is evidence; a miss is a spelling or
+        // wording gap, not a claim about mastery.
+        if (check.met) recordEvidence(turn.exerciseId, SpeakingVerdict.CORRECT, spoken = false)
+    }
+
     fun onEvent(event: ConversationEvent) {
         when (event) {
             is ConversationEvent.SubmitTyped -> submitTyped(event.text)
+            is ConversationEvent.ChooseOption -> chooseOption(event.index)
+            is ConversationEvent.FreeTextChanged -> updateFreeText(event.text)
+            is ConversationEvent.SubmitFreeSentence -> submitFreeSentence(event.text)
             ConversationEvent.StartTake -> startTake()
             ConversationEvent.StopTake -> stopRecognition()
             // Retry is a NEW take, not a stop followed by a start: the stop/start
@@ -576,12 +701,25 @@ class ConversationPracticeViewModel(
      */
     private fun restart() {
         clearTake()
-        _state.update { it.copy(index = 0, history = emptyList()) }
+        repeatOutcomes.clear()
+        choiceResults.clear()
+        _state.update {
+            it.copy(
+                index = 0,
+                stage = ConversationStage.REPEAT,
+                history = emptyList(),
+                selectedOption = null,
+                choiceCorrect = null,
+                freeText = "",
+                freeCheck = null,
+            )
+        }
         speakPartner()
     }
 
     private fun startTake() {
         if (_state.value.current == null) return
+        if (_state.value.stage != ConversationStage.REPEAT) return
         // Recording over the partner's own line would capture the device, not the
         // learner — the take would be graded against the question it just heard.
         if (_state.value.isPartnerSpeaking) return
@@ -616,20 +754,94 @@ class ConversationPracticeViewModel(
         _state.update { it.copy(isPreparing = true) }
     }
 
-    /** Closes the current exchange and moves to the next one. */
+    /**
+     * Moves one rung up: repeat → choose → free sentence → next turn. A skipped rung
+     * stays skipped; a turn with no answered rung is not added to the transcript, so
+     * walking past it leaves the dialogue unfinished exactly as before.
+     */
     private fun advance() {
         val st = _state.value
         val turn = st.current ?: return
-        val verdict = st.verdict
-        val answered = if (verdict == null) {
-            emptyList()
-        } else {
-            listOf(AnsweredTurn(turn, st.finalText.trim(), verdict))
-        }
+        when (st.stage) {
+            ConversationStage.REPEAT -> {
+                clearTake()
+                _state.update {
+                    it.copy(
+                        stage = ConversationStage.CHOOSE,
+                        selectedOption = null,
+                        choiceCorrect = null,
+                        freeText = "",
+                        freeCheck = null,
+                    )
+                }
+            }
 
-        clearTake()
-        _state.update { it.copy(index = it.index + 1, history = it.history + answered) }
-        speakPartner()
+            ConversationStage.CHOOSE -> {
+                _state.update {
+                    it.copy(
+                        stage = ConversationStage.PRODUCE,
+                        selectedOption = null,
+                        choiceCorrect = null,
+                        freeText = "",
+                        freeCheck = null,
+                        verdict = null,
+                        missedWords = emptyList(),
+                        answeredByTyping = false,
+                    )
+                }
+            }
+
+            ConversationStage.PRODUCE -> {
+                val repeat = repeatOutcomes[st.index]
+                val freeOk = st.freeText.trim().takeIf { st.freeCheck?.met == true }
+                val answered = when {
+                    repeat != null -> AnsweredTurn(turn, repeat.first, repeat.second)
+                    freeOk != null -> AnsweredTurn(turn, freeOk, SpeakingVerdict.CORRECT)
+                    choiceResults[st.index] == true -> AnsweredTurn(turn, turn.answer, SpeakingVerdict.CORRECT)
+                    else -> null
+                }
+                val history = if (answered == null) st.history else st.history + answered
+                val nextIndex = st.index + 1
+                clearTake()
+                _state.update {
+                    it.copy(
+                        index = nextIndex,
+                        stage = ConversationStage.REPEAT,
+                        history = history,
+                        selectedOption = null,
+                        choiceCorrect = null,
+                        freeText = "",
+                        freeCheck = null,
+                    )
+                }
+                if (nextIndex >= st.turns.size) {
+                    // The dialogue closes only when every turn was answered somewhere:
+                    // a walked-past conversation still does not open the next lesson.
+                    if (history.size == st.turns.size) completeDialogue(turn.exerciseId)
+                } else {
+                    speakPartner()
+                }
+            }
+        }
+    }
+
+    /** Marks the lesson's dialogue done in the same transaction shape as a turn. */
+    private fun completeDialogue(exerciseId: String) {
+        val st = _state.value
+        viewModelScope.launch {
+            runCatchingCancellable {
+                recordTurn(
+                    lessonId = st.lessonId,
+                    exerciseId = exerciseId,
+                    verdict = SpeakingVerdict.CORRECT,
+                    spoken = false,
+                    now = System.currentTimeMillis(),
+                    completesDialogue = true,
+                )
+            }.onFailure { error ->
+                android.util.Log.w("ConversationPracticeViewModel", "dialogue completion not recorded", error)
+            }
+        }
     }
 
     /**
@@ -710,4 +922,13 @@ sealed interface ConversationEvent {
 
     /** The keyboard path: an answer typed instead of spoken. */
     data class SubmitTyped(val text: String) : ConversationEvent
+
+    /** Rung 2: pick an option of the choice stage. */
+    data class ChooseOption(val index: Int) : ConversationEvent
+
+    /** Rung 3: the free sentence is being typed. */
+    data class FreeTextChanged(val text: String) : ConversationEvent
+
+    /** Rung 3: grade the typed free sentence. */
+    data class SubmitFreeSentence(val text: String) : ConversationEvent
 }
