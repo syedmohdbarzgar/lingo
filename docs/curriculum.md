@@ -306,7 +306,7 @@ under another id — B1's job interview as `b1.work`, personal finance as `b1.mo
 2. **Six words** per lesson, each with a Persian meaning, an English definition, IPA, a usage note
    (`explanationFa`), two collocations and **two bilingual examples** — and every example must
    contain its own word.
-3. **A sectioned teaching page** (`## قاعده`, `## جدول`, `## مثال‌ها`, `## خطاهای رایج`, plus
+3. **A sectioned teaching page** (`## قاعده`, `## پرسش کوتاه`, `## جدول`, `## مثال‌ها`, `## خطاهای رایج`, plus
    `## تلفظ` at A1 — the pronunciation card and the listening drill are what the phonology node
    moves on).
 4. **Nine exercises** per lesson: meaning choice ×3, `fill_blank` ×2 (two accepted answers, or a

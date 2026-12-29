@@ -431,6 +431,44 @@ object ContentValidator {
             if (text(lesson, "practiceGoal").isEmpty()) {
                 report(id, "blank practiceGoal — name the grammar rule this lesson practises")
             }
+            // v119: every lesson with a grammar rule carries one short check right
+            // after it, and every wrong option has its own explanationFa line.
+            val tip = text(lesson, "grammarTipFa")
+            if ("## قاعده" in tip) {
+                val section = tip.split("\n## ")
+                    .firstOrNull { it.startsWith("پرسش کوتاه") }
+                    ?.substringAfter("\n")
+                    ?.trim()
+                    .orEmpty()
+                if (section.isEmpty()) {
+                    report(id, "grammar rule needs a short check question (## پرسش کوتاه)")
+                } else {
+                    val lines = section.lines().map { it.trim() }.filter { it.isNotEmpty() }
+                    val question = lines.firstOrNull { it.startsWith("questionFa:") }?.substringAfter("questionFa:")?.trim().orEmpty()
+                    val options = lines.filter { it.startsWith("option:") }.map { it.substringAfter("option:").trim() }
+                    val answer = lines.firstOrNull { it.startsWith("answer:") }?.substringAfter("answer:")?.trim()?.toIntOrNull()
+                    val explained = lines.filter { it.startsWith("explanationFa ") }.mapNotNull { line ->
+                        val rest = line.removePrefix("explanationFa ")
+                        val colon = rest.indexOf(':')
+                        if (colon <= 0 || rest.substring(colon + 1).isBlank()) null
+                        else rest.substring(0, colon).trim().toIntOrNull()?.minus(1)
+                    }.toSet()
+                    if (question.isEmpty()) report(id, "quick check has no questionFa")
+                    if (options.size != 4) report(id, "quick check needs 4 options (has ${options.size})")
+                    if (options.any { it.isEmpty() } || options.distinct().size != options.size) {
+                        report(id, "quick check options must be non-blank and distinct")
+                    }
+                    if (answer == null || answer !in 1..options.size) {
+                        report(id, "quick check answer must be a 1-based option number")
+                    } else {
+                        val missing = options.indices.filter { it != answer - 1 && it !in explained }
+                        if (missing.isNotEmpty()) {
+                            val nums = missing.joinToString(", ") { (it + 1).toString() }
+                            report(id, "quick check wrong option(s) $nums have no explanationFa")
+                        }
+                    }
+                }
+            }
         }
         lessons.mapNotNull { number(it, "order") }.groupingBy { it }.eachCount()
             .filterValues { it > 1 }.keys.sorted()

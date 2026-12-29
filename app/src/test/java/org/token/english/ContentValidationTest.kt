@@ -34,6 +34,43 @@ class ContentValidationTest {
     // --- the real bundle -------------------------------------------------
 
     @Test
+    fun `a grammar rule without its short check question fails the gate`() {
+        val dir = writeValidBundle()
+        val file = dir.resolve("lessons.json")
+        val root = org.json.JSONObject(file.readText())
+        val lesson = root.getJSONArray("lessons").getJSONObject(0)
+        lesson.put("grammarTipFa", "## قاعده\nقانون کوتاه.\n## جدول\nI am")
+        file.writeText(root.toString())
+
+        val report = ContentValidator.validate(dir)
+        assertTrue(
+            report.errors.joinToString("\n"),
+            report.errors.any { "پرسش کوتاه" in it },
+        )
+    }
+
+    @Test
+    fun `a quick check whose wrong option has no explanationFa fails the gate`() {
+        val dir = writeValidBundle()
+        val file = dir.resolve("lessons.json")
+        val root = org.json.JSONObject(file.readText())
+        val lesson = root.getJSONArray("lessons").getJSONObject(0)
+        lesson.put(
+            "grammarTipFa",
+            "## قاعده\nقانون کوتاه.\n## پرسش کوتاه\nquestionFa: کدام جمله درست است؟\n" +
+                "option: I am.\noption: I is.\noption: I are.\noption: I be.\nanswer: 1\n" +
+                "explanationFa 2: is برای سوم‌شخص است.\nexplanationFa 3: are برای جمع است.",
+        )
+        file.writeText(root.toString())
+
+        val report = ContentValidator.validate(dir)
+        assertTrue(
+            report.errors.joinToString("\n"),
+            report.errors.any { "option(s) 4" in it && "explanationFa" in it },
+        )
+    }
+
+    @Test
     fun `the bundled content passes the gate`() {
         val report = ContentValidator.validate(contentDir())
         assertTrue(report.errors.joinToString("\n"), report.errors.isEmpty())

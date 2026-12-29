@@ -271,7 +271,7 @@ check(
 );
 
 // ------------------------------------------------------------- grammar tips
-const TIP_SECTIONS = ['## قاعده', '## جدول', '## مثال‌ها', '## خطاهای رایج'];
+const TIP_SECTIONS = ['## قاعده', '## پرسش کوتاه', '## جدول', '## مثال‌ها', '## خطاهای رایج'];
 const tipsIncomplete = lessons.filter(
   (l) => !l.grammarTipFa || !TIP_SECTIONS.every((s) => (l.grammarTipFa || '').includes(s)),
 );

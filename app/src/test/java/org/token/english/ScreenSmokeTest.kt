@@ -795,6 +795,71 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun `the grammar stage shows the short check after the rule and explains a wrong option`() {
+        val lessonId = "a1.test.grammar-01"
+        val tip = """
+            ## قاعده
+            فعل be با I به am می‌آید.
+            ## پرسش کوتاه
+            questionFa: کدام جمله درست است؟
+            option: I am a student.
+            option: I is a student.
+            option: I are a student.
+            option: I be a student.
+            answer: 1
+            explanationFa 1: با I فعل am می‌آید.
+            explanationFa 2: «I is» با فاعل I نمی‌خواند؛ is برای he/she/it است.
+            explanationFa 3: «I are» درست نیست؛ are برای you/we/they است.
+            explanationFa 4: «I be» بدون فعل کمکی درست نیست.
+        """.trimIndent()
+        val lessonRepo = FakeLessonRepository(
+            lessons = listOf(
+                Lesson(lessonId, LearningLevel.A1, "t", "ت", "topic", 5, 1, grammarTipFa = tip),
+            ),
+        ).apply {
+            exercises[lessonId] = listOf(choice("$lessonId.ex.01", lessonId))
+        }
+        val knowledge = FakeKnowledgeRepository()
+        val vm = LessonViewModel(
+            lessonId = lessonId,
+            contentStatus = MutableStateFlow(ContentStatus.READY),
+            seedContent = { true },
+            lessonRepository = lessonRepo,
+            progressRepository = FakeProgressRepository(),
+            submitExercise = SubmitExerciseUseCase(FakeProgressRepository(), knowledge),
+            completeLesson = CompleteLessonUseCase(lessonRepo, FakeProgressRepository()),
+            audioPlayer = FakeAudioPlayer(),
+            speaker = RecordingSpeaker(),
+            voiceNote = FakeVoiceNote(),
+            speechState = FakeSpeech().state,
+            startRecognition = {},
+            stopRecognition = {},
+            isAppInForeground = { true },
+            getFocusPlan = GetFocusPlanUseCase(knowledge, lessonRepo),
+            profileEngine = DefaultMasteryProfileEngine(),
+            selector = AdaptiveExerciseSelector(),
+            focusItemId = null,
+        )
+
+        compose.setContent {
+            AppTheme {
+                LessonScreen(lessonId = lessonId, onExit = {}, vm = vm)
+            }
+        }
+        var guard = 0
+        while (vm.state.value.stageState?.active != LearningStage.GRAMMAR && guard++ < 8) {
+            vm.onEvent(LessonEvent.Next())
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("پرسش کوتاه").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("I is a student.").performScrollTo().performClick()
+        compose.onNodeWithText("بررسی پاسخ").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("پاسخ درست:", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("نمی‌خواند", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun `the conversation screen shows the three rungs and the typed free-sentence field`() {
         val lessons = FakeLessonRepository(
             lessons = listOf(

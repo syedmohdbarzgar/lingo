@@ -42,6 +42,10 @@ data class Lesson(
     val grammarSections: List<GrammarSection>
         get() = parseGrammarTip(grammarTipFa)
 
+    /** The short check question after the rule, when the lesson ships one (v119). */
+    val grammarCheck: GrammarCheck?
+        get() = parseGrammarCheck(grammarTipFa)
+
     /** First section as plain text — the short hint shown after a grammar miss. */
     val grammarSummary: String?
         get() = grammarSections.firstOrNull()?.asText()?.takeIf { it.isNotBlank() }

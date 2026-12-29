@@ -100,6 +100,7 @@ import org.token.english.domain.engine.SpeakingVerdict
 import org.token.english.domain.engine.StudyTimePolicy
 import org.token.english.domain.model.AnswerChecker
 import org.token.english.domain.model.Exercise
+import org.token.english.domain.model.GrammarCheck
 import org.token.english.domain.model.GrammarSection
 import org.token.english.domain.model.GrammarSectionKind
 import org.token.english.domain.model.LearningStage
@@ -1199,24 +1200,102 @@ private fun GrammarTeachingCards(lesson: Lesson) {
     val extended = LocalAppExtendedColors.current
     lesson.grammarSections.forEach { section ->
         when (section.kind) {
+            // The quick check renders as its own interactive card below, right
+            // after the rule — its raw lines are not a prose section.
+            GrammarSectionKind.QUICK_CHECK -> Unit
             GrammarSectionKind.EXAMPLES -> GrammarExamplesCard(section)
             GrammarSectionKind.TABLE -> GrammarTableCard(section)
             GrammarSectionKind.MISTAKES -> GrammarMistakesCard(section)
-            else -> AppCard(
-                containerColor = extended.brandTint,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                    SectionHeader(section.title)
+            else -> {
+                AppCard(
+                    containerColor = extended.brandTint,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                        SectionHeader(section.title)
+                        Text(
+                            // Persian prose with embedded English: isolate every
+                            // Latin run so periods and quotes can't reorder against
+                            // the Persian, and pin RTL so a leading Latin run can't
+                            // flip the paragraph (first-strong).
+                            text = isolateEmbeddedLtr(section.lines.joinToString("\n")),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
+                            ),
+                        )
+                    }
+                }
+                // v119: after the rule comes one short check question, with a
+                // separate authored explanation for each wrong option.
+                if (section.kind == GrammarSectionKind.RULE) {
+                    lesson.grammarCheck?.let { GrammarCheckCard(check = it) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GrammarCheckCard(check: GrammarCheck) {
+    var selected by remember(check) { mutableStateOf<Int?>(null) }
+    var checked by remember(check) { mutableStateOf(false) }
+    AppCard {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+            SectionHeader("پرسش کوتاه")
+            Text(
+                text = isolateEmbeddedLtr(check.questionFa),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
+                ),
+            )
+            check.options.forEachIndexed { index, option ->
+                val visual = when {
+                    checked && index == check.correctIndex -> OptionVisual.CORRECT
+                    checked && index == selected -> OptionVisual.INCORRECT
+                    index == selected -> OptionVisual.SELECTED
+                    else -> OptionVisual.DEFAULT
+                }
+                ExerciseOption(
+                    text = option,
+                    visual = visual,
+                    enabled = !checked,
+                    onClick = { selected = index },
+                )
+            }
+            if (!checked) {
+                PrimaryButton(
+                    text = "بررسی پاسخ",
+                    onClick = { checked = true },
+                    enabled = selected != null,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                val picked = selected
+                if (picked == check.correctIndex) {
+                    CorrectBanner(Modifier.fillMaxWidth())
+                } else {
+                    IncorrectBanner(
+                        modifier = Modifier.fillMaxWidth(),
+                        message = "پاسخ درست: ${check.options[check.correctIndex]}",
+                    )
+                }
+                picked?.let { check.explanationFor(it) }?.let { note ->
                     Text(
-                        // Persian prose with embedded English: isolate every
-                        // Latin run so periods and quotes can't reorder against
-                        // the Persian, and pin RTL so a leading Latin run can't
-                        // flip the paragraph (first-strong).
-                        text = isolateEmbeddedLtr(section.lines.joinToString("\n")),
-                        style = MaterialTheme.typography.bodyMedium.copy(
+                        text = isolateEmbeddedLtr("نکته: $note"),
+                        style = MaterialTheme.typography.bodySmall.copy(
                             textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
                         ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (picked != check.correctIndex) {
+                    OutlinedActionButton(
+                        text = "تلاش دوباره",
+                        onClick = {
+                            checked = false
+                            selected = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }

@@ -26,7 +26,80 @@ package org.token.english.domain.model
  * before. The parser is total: unknown headers become [GrammarSectionKind.CUSTOM],
  * empty sections are dropped, and nothing here can throw on authored content.
  */
-enum class GrammarSectionKind { TIP, RULE, TABLE, EXAMPLES, MISTAKES, CUSTOM }
+enum class GrammarSectionKind { TIP, RULE, QUICK_CHECK, TABLE, EXAMPLES, MISTAKES, CUSTOM }
+
+/**
+ * The short check question right after a lesson's rule (content v119), stored
+ * inside the existing `grammarTipFa` string under `## پرسش کوتاه`:
+ *
+ * ```
+ * ## پرسش کوتاه
+ * questionFa: کدام جمله درست است؟
+ * option: I am a student.
+ * option: I a student am.
+ * ...
+ * answer: 1
+ * explanationFa 2: «I a student am.» ترتیب جمله را رعایت نمی‌کند؛ ...
+ * ```
+ *
+ * `answer` and the `explanationFa` keys are 1-based option numbers in the
+ * authored text; [correctIndex] and the map keys are 0-based like the rest of
+ * the code. Every wrong option must carry its own `explanationFa` line — a
+ * question without one for any wrong option parses to null rather than showing
+ * a check that cannot explain a miss.
+ */
+data class GrammarCheck(
+    val questionFa: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val explanationsFa: Map<Int, String>,
+) {
+    /** Persian explanation for the option at [index], authored per option. */
+    fun explanationFor(index: Int): String? = explanationsFa[index]
+}
+
+/** Total parser for the `## پرسش کوتاه` section; null when absent or incomplete. */
+fun parseGrammarCheck(raw: String?): GrammarCheck? {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    val lines = text.split('\n').map { it.trim() }
+    val start = lines.indexOfFirst { it.startsWith(HEADER_PREFIX) && "پرسش" in it }
+    if (start < 0) return null
+    var question = ""
+    val options = mutableListOf<String>()
+    val explanations = mutableMapOf<Int, String>()
+    var answer = 0
+    var i = start + 1
+    while (i < lines.size && !lines[i].startsWith(HEADER_PREFIX)) {
+        val line = lines[i]
+        when {
+            line.startsWith("questionFa:") -> question = line.removePrefix("questionFa:").trim()
+            line.startsWith("option:") -> options += line.removePrefix("option:").trim()
+            line.startsWith("answer:") -> answer = line.removePrefix("answer:").trim().toIntOrNull() ?: 0
+            line.startsWith("explanationFa ") -> {
+                val rest = line.removePrefix("explanationFa ")
+                val colon = rest.indexOf(':')
+                if (colon > 0) {
+                    val number = rest.substring(0, colon).trim().toIntOrNull()
+                    val body = rest.substring(colon + 1).trim()
+                    if (number != null && body.isNotEmpty()) explanations[number - 1] = body
+                }
+            }
+        }
+        i += 1
+    }
+    if (question.isEmpty() || options.size < 2 || options.any { it.isEmpty() }) return null
+    val correct = answer - 1
+    if (correct !in options.indices) return null
+    val wrong = options.indices.filter { it != correct }
+    if (wrong.any { explanations[it].isNullOrBlank() }) return null
+    return GrammarCheck(
+        questionFa = question,
+        options = options,
+        correctIndex = correct,
+        explanationsFa = explanations.filterKeys { it in options.indices },
+    )
+}
 
 data class GrammarSection(
     val kind: GrammarSectionKind,
@@ -77,6 +150,7 @@ private const val TIP_TITLE = "نکتهٔ گرامری"
 
 /** Maps an authored header to a kind by its Persian keywords; unknown → CUSTOM. */
 private fun kindFor(header: String): GrammarSectionKind = when {
+    "پرسش" in header -> GrammarSectionKind.QUICK_CHECK
     "قاعده" in header -> GrammarSectionKind.RULE
     "جدول" in header -> GrammarSectionKind.TABLE
     "مثال" in header -> GrammarSectionKind.EXAMPLES

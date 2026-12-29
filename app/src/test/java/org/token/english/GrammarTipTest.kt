@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.domain.model.GrammarSectionKind
+import org.token.english.domain.model.parseGrammarCheck
 import org.token.english.domain.model.parseGrammarTip
 
 /**
@@ -95,5 +96,55 @@ class GrammarTipTest {
 
         val legacy = parseGrammarTip("نکتهٔ قدیمی.")
         assertEquals("نکتهٔ قدیمی.", legacy.first().asText())
+    }
+
+    @Test
+    fun `quick check parses options and one explanation per wrong option`() {
+        val raw = """
+            ## قاعده
+            فعل be با I به am می‌آید.
+            ## پرسش کوتاه
+            questionFa: کدام جمله درست است؟
+            option: I am a student.
+            option: I is a student.
+            option: I are a student.
+            option: I be a student.
+            answer: 1
+            explanationFa 1: با I فعل am می‌آید.
+            explanationFa 2: «I is» با فاعل I نمی‌خواند؛ is برای he/she/it است.
+            explanationFa 3: «I are» درست نیست؛ are برای you/we/they است.
+            explanationFa 4: «I be» بدون فعل کمکی درست نیست.
+            ## جدول
+            I am / you are
+        """.trimIndent()
+
+        assertEquals(GrammarSectionKind.QUICK_CHECK, parseGrammarTip(raw)[1].kind)
+        val check = parseGrammarCheck(raw)!!
+        assertEquals("کدام جمله درست است؟", check.questionFa)
+        assertEquals(4, check.options.size)
+        assertEquals(0, check.correctIndex)
+        assertEquals("«I is» با فاعل I نمی‌خواند؛ is برای he/she/it است.", check.explanationFor(1))
+        assertEquals("«I are» درست نیست؛ are برای you/we/they است.", check.explanationFor(2))
+        assertEquals("«I be» بدون فعل کمکی درست نیست.", check.explanationFor(3))
+    }
+
+    @Test
+    fun `quick check missing a wrong-option explanation parses to null`() {
+        val raw = """
+            ## قاعده
+            قانون.
+            ## پرسش کوتاه
+            questionFa: کدام جمله درست است؟
+            option: I am a student.
+            option: I is a student.
+            option: I are a student.
+            option: I be a student.
+            answer: 1
+            explanationFa 2: is برای he/she/it است.
+            explanationFa 3: are برای you/we/they است.
+        """.trimIndent()
+
+        assertEquals(null, parseGrammarCheck(raw))
+        assertEquals(null, parseGrammarCheck("## قاعده\nقانون کوتاه."))
     }
 }

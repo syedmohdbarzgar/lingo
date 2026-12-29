@@ -336,6 +336,7 @@
   session shows it after a miss, exactly as the lesson screen does. It is a vocabulary column
   (`VocabularyEntity.explanationFa`, present since Room v5 and unchanged at v8) and a new word without one fails
   `ExplanationCoverageTest`.
+- **A short grammar check per rule (v119):** every lesson's `grammarTipFa` carries a `## پرسش کوتاه` section right after `## قاعده`: a four-option question with a 1-based `answer` and an `explanationFa <n>:` line for each option, so every wrong option has its own Persian explanation. The grammar stage renders it as an interactive card after the rule and shows the note of the option the learner picked. `validateContent` refuses a rule without a complete check or a wrong option without `explanationFa`; `GrammarTipTest` pins the parser.
 - **A conversation per lesson (v33, lengthened in v35):** every lesson ships a `speaking` dialogue
   that makes one exchange in the situation the lesson teaches — **four turns at A1, five or six at
   A2–C2** (v35 added 90 turns, because four lines prove a reply but do not feel like a conversation;
