@@ -9,6 +9,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.token.english.core.ads.AdHost
 import org.token.english.core.audio.SpeechBus
 import org.token.english.core.audio.VoskLifecycle
 import org.token.english.di.AppContainer
@@ -50,6 +51,9 @@ class EnglishApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Adivery docs: configure once in Application.onCreate. The call is a
+        // no-op when the key is missing or cannot be decrypted.
+        AdHost.configure(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
                 startedActivities++

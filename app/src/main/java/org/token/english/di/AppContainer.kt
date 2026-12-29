@@ -560,7 +560,10 @@ class AppContainer(
     val contentSeeder: ContentSeeder by lazy {
         ContentSeeder(
             dao = database.contentDao(),
-            readAsset = { path -> appContext.assets.open(path).bufferedReader().use { it.readText() } },
+            readAsset = { path ->
+                org.token.english.core.secure.SecureAssets.open(appContext, path)
+                    .bufferedReader().use { it.readText() }
+            },
             settingsRepository = settingsRepository,
         )
     }

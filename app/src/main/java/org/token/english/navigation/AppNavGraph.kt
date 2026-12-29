@@ -25,13 +25,18 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -43,6 +48,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import org.token.english.EnglishApp
 import org.token.english.core.ads.AdBanner
+import org.token.english.core.ads.AdConnectivity
 import org.token.english.core.ads.AdHost
 import org.token.english.core.ads.AdPolicy
 import org.token.english.core.billing.CompanionStatus
@@ -60,6 +66,8 @@ import org.token.english.feature.settings.SettingsScreen
 import org.token.english.feature.settings.SoundScreen
 import org.token.english.feature.vocabulary.VocabularyDetailScreen
 import org.token.english.feature.vocabulary.VocabularyScreen
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 
 /**
  * The moves this app makes, and what each one looks like.
@@ -174,13 +182,44 @@ fun AppNavGraph(startDestination: String) {
     val accessLevel = EntitlementPolicy.level(
         companionAppInstalled = companionStatus == CompanionStatus.TRUSTED,
     )
+    // Free tier needs real internet + a reachable Iran-domestic host before an ad
+    // request runs (a connected Wi-Fi without internet or without domestic access
+    // stays ad-free instead of failing inside the SDK). Re-checked on resume and
+    // every 30 seconds while the screen is resumed.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var resumed by remember { mutableStateOf(false) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> resumed = true
+                Lifecycle.Event.ON_PAUSE -> resumed = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        resumed = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    var adNetworkReady by remember { mutableStateOf(false) }
     val showAds = AdPolicy.showAds(accessLevel, companionKnown)
-    LaunchedEffect(showAds) {
-        if (showAds) {
-            AdHost.configure(app)
-            AdHost.prepareInterstitial(app)
+    LaunchedEffect(showAds, resumed) {
+        if (!showAds || !resumed) {
+            adNetworkReady = false
+            return@LaunchedEffect
+        }
+        while (isActive) {
+            val hasInternet = AdConnectivity.hasInternetNetwork(app)
+            val domestic = if (hasInternet) AdConnectivity.ready(app) else false
+            val allowed = AdPolicy.canRequestAds(accessLevel, companionKnown, hasInternet, domestic)
+            adNetworkReady = allowed
+            if (allowed) {
+                AdHost.configure(app)
+                if (!AdHost.interstitialLoaded(app)) AdHost.prepareInterstitial(app)
+            }
+            delay(30_000)
         }
     }
+    val adsAllowed = adNetworkReady
     LaunchedEffect(currentRoute) {
         val exempt = currentRoute == Routes.ONBOARDING || currentRoute == Routes.PLACEMENT ||
             currentRoute == Routes.SETTINGS || currentRoute == Routes.SOUND ||
@@ -199,7 +238,7 @@ fun AppNavGraph(startDestination: String) {
             if (showBottomBar) {
                 Column {
                     // The banner sits above the bar, never on the Review tab.
-                    if (showAds && currentRoute != Routes.REVIEW) AdBanner()
+                    if (adsAllowed && currentRoute != Routes.REVIEW) AdBanner()
                     NavigationBar {
                         tabs.forEach { tab ->
                             val selected = tab.route == currentRoute
@@ -259,7 +298,7 @@ fun AppNavGraph(startDestination: String) {
             onboarding(navController)
             placement(navController)
             home(navController)
-            lesson(navController, showAds)
+            lesson(navController, adsAllowed, app)
             review(navController)
             vocabulary(navController)
             conversation(navController)
@@ -311,7 +350,11 @@ private fun NavGraphBuilder.home(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.lesson(navController: NavHostController, showAds: Boolean) {
+private fun NavGraphBuilder.lesson(
+    navController: NavHostController,
+    showAds: Boolean,
+    context: android.content.Context,
+) {
     composable(
         route = Routes.LESSON,
         arguments = listOf(
@@ -329,7 +372,7 @@ private fun NavGraphBuilder.lesson(navController: NavHostController, showAds: Bo
             onExit = { navController.popBackStack() },
             onCompletedExit = {
                 navController.popBackStack()
-                if (showAds) AdHost.showInterstitial()
+                if (showAds) AdHost.showInterstitial(context)
             },
             focusItemId = entry.arguments?.getString("focusItemId"),
         )

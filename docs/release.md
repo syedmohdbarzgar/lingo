@@ -23,7 +23,11 @@ forgotten bump only fails at upload time. Current: `versionCode 2`, `versionName
 
 Release `assemble*`/`bundle*` tasks **fail closed**, in three ways:
 
-1. they refuse to build until `keystore.properties` holds `bazaarRsaKey`;
+1. they refuse to build until `keystore.properties` holds the release signing key (the certificate
+   encrypts every packaged asset and the five Adivery ids at build time; `ReleaseCipher` derives
+   the key from the signing certificate, so a release signed with another key cannot decrypt its
+   own assets/ids); the certificate must match the key that signs the installed APK (no
+   separate Play upload key, or assets stay unreadable on device);
 2. they refuse to build until `CompanionApp.EXPECTED_SIGNING_SHA256` is filled in — otherwise any
    APK declaring `org.token.zaribar` would unlock the paid tier (see [`docs/billing.md`](billing.md));
 3. they refuse to build until the offline Vosk model is unpacked into
@@ -92,7 +96,7 @@ assertion of intent:
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content | `./gradlew validateContent --rerun` | pass |
-| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1056 tests / 114 classes, 0 failures** |
+| Unit + typecheck | `./gradlew :app:testBazaarDebugUnitTest` | **1061 tests / 115 classes, 0 failures** |
 | Lint | `./gradlew :app:lintBazaarDebug` then `node scripts/lint_budget.mjs` | **0 errors**, 8 warnings, all accepted by the budget (7 version nags + 1 `CustomSplashScreen`, one of them a documented false positive); `UnusedResources`, `ObsoleteSdkInt`, `UseKtx` and `EmptySuperCall` are all zero |
 | Flavors | `assembleBazaarDebug`, `assembleMyketDebug`, `assembleGooglePlayDebug` | 3/3 build; the only permission difference is the marketplace billing one |
 | DB upgrade | `DatabaseUpgradeTest`, `RoomMigrationTest` (in the unit suite) | v1→v11 chain executed on real SQLite with learner rows; every value survives, the tables each step introduces arrive empty |

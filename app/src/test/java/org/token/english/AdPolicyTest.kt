@@ -29,6 +29,19 @@ class AdPolicyTest {
     }
 
     @Test
+    fun `ads need real internet and reachable Iran-domestic network`() {
+        assertTrue(AdPolicy.canRequestAds(AccessLevel.LOCKED, companionKnown = true, hasInternet = true, domesticReachable = true))
+        assertFalse(AdPolicy.canRequestAds(AccessLevel.LOCKED, companionKnown = true, hasInternet = false, domesticReachable = true))
+        assertFalse(AdPolicy.canRequestAds(AccessLevel.LOCKED, companionKnown = true, hasInternet = true, domesticReachable = false))
+        assertFalse(AdPolicy.canRequestAds(AccessLevel.LOCKED, companionKnown = false, hasInternet = true, domesticReachable = true))
+    }
+
+    @Test
+    fun `the Zaribar companion keeps ads off even when the network is ready`() {
+        assertFalse(AdPolicy.canRequestAds(AccessLevel.PREMIUM, companionKnown = true, hasInternet = true, domesticReachable = true))
+    }
+
+    @Test
     fun `a first interstitial is due and a recent one is not`() {
         val now = 1_000_000L
         assertTrue(AdPolicy.interstitialDue(now, last = null))

@@ -10,8 +10,9 @@
 # What it checks (AGENTS.md §4a):
 #   1. keystore.properties exists and carries the signing key
 #      (storeFile / storePassword / keyAlias / keyPassword).
-#   2. The three Adivery advertising ids (ADIVERY_APP_ID, ADIVERY_BANNER_ID,
-#      ADIVERY_INTERSTITIAL_ID) are set in ads.properties or the environment.
+#   2. The five Adivery ids (ADIVERY_KEY, BANNER_PLACEMENT_ID,
+#      INTERSTITIAL_PLACEMENT_ID, NATIVE_PLACEMENT_ID, REWARDED_PLACEMENT_ID)
+#      are set in ads.properties or the environment.
 #   4. CompanionApp.EXPECTED_SIGNING_SHA256 is not empty — the Zaribar digest.
 #      Empty means the free-access grant trusts the package id alone (N-1), and a
 #      release must not ship that.
@@ -58,8 +59,10 @@ storePassword=REPLACE_ME
 keyAlias=REPLACE_ME
 keyPassword=REPLACE_ME
 #
-# Advertising ids live in ads.properties (ADIVERY_APP_ID, ADIVERY_BANNER_ID,
-# ADIVERY_INTERSTITIAL_ID), not in this signing file.
+# Advertising ids live in ads.properties (ADIVERY_KEY, BANNER_PLACEMENT_ID,
+# INTERSTITIAL_PLACEMENT_ID, NATIVE_PLACEMENT_ID, REWARDED_PLACEMENT_ID), not
+# in this signing file. Release builds encrypt assets and ad ids with the
+# signing key; keystore.properties is therefore required for release.
 EOF
 }
 
@@ -102,27 +105,19 @@ fi
 echo
 echo "Advertising ids (Adivery):"
 ads_file="ads.properties"
-ads_app=""
-ads_banner=""
-ads_interstitial=""
-if [ -f "$ads_file" ]; then
-  ads_app="$(sed -n 's/^ADIVERY_APP_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
-  ads_banner="$(sed -n 's/^ADIVERY_BANNER_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
-  ads_interstitial="$(sed -n 's/^ADIVERY_INTERSTITIAL_ID=//p' "$ads_file" | head -n1 | tr -d '\r')"
-fi
-[ -z "$ads_app" ] && ads_app="${ADIVERY_APP_ID:-}"
-[ -z "$ads_banner" ] && ads_banner="${ADIVERY_BANNER_ID:-}"
-[ -z "$ads_interstitial" ] && ads_interstitial="${ADIVERY_INTERSTITIAL_ID:-}"
 missing_ads=""
-for pair in   "ADIVERY_APP_ID:$ads_app"   "ADIVERY_BANNER_ID:$ads_banner"   "ADIVERY_INTERSTITIAL_ID:$ads_interstitial"; do
-  key="${pair%%:*}"
-  value="${pair#*:}"
+for key in ADIVERY_KEY BANNER_PLACEMENT_ID INTERSTITIAL_PLACEMENT_ID NATIVE_PLACEMENT_ID REWARDED_PLACEMENT_ID; do
+  value=""
+  if [ -f "$ads_file" ]; then
+    value="$(sed -n "s/^$key=//p" "$ads_file" | head -n1 | tr -d '\r')"
+  fi
+  [ -z "$value" ] && value="$(printenv "$key" 2>/dev/null || true)"
   if [ -z "$value" ]; then
-    fail "$key is empty — a release refuses to assemble without all three Adivery ids."
+    fail "$key is empty — a release refuses to assemble without all five Adivery ids."
     missing_ads=1
   fi
 done
-[ -z "$missing_ads" ] && ok "all three Adivery ids are present (ads.properties or environment)."
+[ -z "$missing_ads" ] && ok "all five Adivery ids are present (ads.properties or environment)."
 
 # --- 4. companion signing digest ---------------------------------------------
 

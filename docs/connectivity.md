@@ -8,9 +8,13 @@ runs entirely from local data (Room + DataStore) and must keep working with no n
 that is a hard requirement, not a preference. Online capabilities are otherwise allowed again;
 the only things held back are features that require a **backend/server** to be built and operated.
 
-`INTERNET` has two users, both verified in the merged manifest and both started by the learner:
-in-app billing (price lookup, store checkout, subscription verification) and the optional Kitten
-voice download described below. With neither started, nothing leaves the device. Any *new* online feature must state which service
+`INTERNET` has three users, all optional and none on the learning path: **Adivery ads** (banner and
+lesson-completion interstitial on the free tier; requested only when the trusted Zaribar companion is
+absent, the device has a real internet-capable network, and an HTTP HEAD probe to an Iran-domestic
+host — `aparat.com` or `digikala.com` — succeeds, so an enabled Wi-Fi toggle or a foreign-only route
+stays ad-free), store billing/donation code kept for the marketplace flavors, and the optional
+Kitten voice download described below. `ACCESS_NETWORK_STATE` is declared for the ad reachability
+check. When ads are off or the ids are empty, no ad request runs. Any *new* online feature must state which service
 it calls and why, must degrade gracefully when offline, and must not block the learning core.
 `allowBackup` stays on because data is non-sensitive learning progress.
 
@@ -18,9 +22,9 @@ Merged-manifest permissions per flavor (verified Oct 2026 — re-check after SDK
 
 | Flavor | App permissions | Notes |
 |---|---|---|
-| `bazaar` | `INTERNET`, `…PAY_THROUGH_BAZAAR` | Poolakey's market permission |
-| `myket` | `INTERNET`, `ir.mservices.market.BILLING` | `AD_ID` is **removed** via `tools:node="remove"` (play-services-ads-identifier comes in transitively; the SDK guards its own ad-id call) |
-| `googlePlay` | `INTERNET`, `com.android.vending.BILLING`, `ACCESS_NETWORK_STATE` | last two are declared by Play Billing itself — required, keep |
+| `bazaar` | `INTERNET`, `ACCESS_NETWORK_STATE`, `…PAY_THROUGH_BAZAAR` | Poolakey's market permission |
+| `myket` | `INTERNET`, `ACCESS_NETWORK_STATE`, `ir.mservices.market.BILLING` | `ACCESS_NETWORK_STATE` comes from the main manifest for the ad gate; the Adivery SDK also declares its own manifest entries |
+| `googlePlay` | `INTERNET`, `ACCESS_NETWORK_STATE`, `com.android.vending.BILLING` | `com.android.vending.BILLING` is declared by Play Billing itself — required, keep |
 
 All flavors also carry `POST_NOTIFICATIONS` (declared in the main manifest — the daily reminder
 posts a local notification on API 33+; without the declaration the Settings request is a no-op and

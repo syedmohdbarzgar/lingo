@@ -124,7 +124,7 @@ class VoskManager(private val context: Context) {
             if (children != null && children.isNotEmpty()) {
                 copyAssetDir(from, to) // model sub-directories (am/, graph/, …)
             } else {
-                context.assets.open(from).use { input ->
+                org.token.english.core.secure.SecureAssets.open(context, from).use { input ->
                     to.outputStream().use { output -> input.copyTo(output) }
                 }
             }
@@ -143,7 +143,7 @@ class VoskManager(private val context: Context) {
             if (children != null && children.isNotEmpty()) {
                 copyAssetDir(src, dst)
             } else {
-                context.assets.open(src).use { input ->
+                org.token.english.core.secure.SecureAssets.open(context, src).use { input ->
                     dst.outputStream().use { output -> input.copyTo(output) }
                 }
             }

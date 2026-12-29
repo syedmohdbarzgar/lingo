@@ -177,10 +177,17 @@ fresh install is `LOCKED` (free tier, with ads) and a device with the trusted Za
 companion app `org.token.zaribar` is `PREMIUM` (ads off). Ads come from Adivery — a
 banner above the bottom bar on every tab except «مرور», and an interstitial after the
 summary of a finished lesson. `AdPolicy.showAds` and `AdPolicy.interstitialDue` decide
-when they may appear. The three Adivery ids (`ADIVERY_APP_ID`, `ADIVERY_BANNER_ID`,
-`ADIVERY_INTERSTITIAL_ID`) live in the untracked `ads.properties` (template:
+when they may appear. Ads request only when the companion is absent, the free tier is
+known, the device holds a real internet-capable network, and an HTTP probe to an
+Iran-domestic host succeeds — an enabled Wi-Fi toggle alone is not enough, and a
+route without Iran-domestic access stays ad-free. The five Adivery ids (`ADIVERY_KEY`,
+`BANNER_PLACEMENT_ID`, `INTERSTITIAL_PLACEMENT_ID`, `NATIVE_PLACEMENT_ID`,
+`REWARDED_PLACEMENT_ID`) live in the untracked `ads.properties` (template:
 `ads.properties.example`) or the environment; when they are empty no ad call runs, and a
-release build refuses to assemble.
+release build refuses to assemble. Release builds encrypt those ids and every packaged
+asset with a key derived from the release signing certificate (`ReleaseCipher`); debug
+builds keep plain assets and readable debug ids for local testing, and a release APK
+under a different signing key cannot decrypt either.
 
 **Free with the Zaribar app:** while the companion app `org.token.zaribar` is installed
 and its signing certificate matches `CompanionApp.EXPECTED_SIGNING_SHA256` (the package
@@ -407,7 +414,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1056 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
+1061 unit tests across 115 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and ad policy, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,
@@ -503,9 +510,12 @@ offline, and must not block the learning core.
 
 ## Known limitations
 
-- **Ads need a network.** The free tier shows Adivery banners and interstitials when online; with no
-  connection the ad slots stay empty and the learning path is unaffected. Release builds refuse to
-  assemble while any Adivery id is empty.
+- **Ads need real access to the internet and Iran's domestic network.** The free tier shows Adivery
+  banners and interstitials only while the companion is absent, a real internet-capable network is
+  active, and an Iran-domestic host answers; otherwise the ad slots stay empty and the learning path
+  is unaffected. Release builds refuse to assemble while any Adivery id or the release signing key
+  is missing (release assets and ad ids are encrypted with that key; this is obfuscation bound to
+  the signature, not a server-held secret).
 - Persian UI strings live inline in composables; extracting them to `strings.xml` is open design
   debt until a second locale appears.
 - Room is at `version = 11` with exported schemas in `app/schemas`. Schema changes must ship a

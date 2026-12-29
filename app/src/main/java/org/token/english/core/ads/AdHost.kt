@@ -2,52 +2,104 @@ package org.token.english.core.ads
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.adivery.sdk.Adivery
 import com.adivery.sdk.AdiveryBannerAdView
 import com.adivery.sdk.BannerSize
 import org.token.english.BuildConfig
+import org.token.english.core.secure.AdSecrets
 
 /**
- * Thin wrapper around the Adivery SDK. Every call is a no-op while its id is
- * empty, so a clone without ads.properties builds and runs without ads.
+ * Thin wrapper around the Adivery SDK. Keys come from the untracked ads.properties
+ * as BuildConfig fields (encrypted in release builds, decrypted here with the
+ * release certificate). Empty/undecryptable ids keep every call a no-op.
  */
 object AdHost {
     private var configured = false
+    private var appKey: String = ""
+    private var bannerPlacement: String = ""
+    private var interstitialPlacement: String = ""
 
-    val hasAppAndInterstitial: Boolean
-        get() = BuildConfig.ADIVERY_APP_ID.isNotBlank() &&
-            BuildConfig.ADIVERY_INTERSTITIAL_ID.isNotBlank()
+    private fun loadIds(context: Context) {
+        val ctx = context.applicationContext
+        appKey = AdSecrets.value(ctx, BuildConfig.ADIVERY_KEY)
+        bannerPlacement = AdSecrets.value(ctx, BuildConfig.BANNER_PLACEMENT_ID)
+        interstitialPlacement = AdSecrets.value(ctx, BuildConfig.INTERSTITIAL_PLACEMENT_ID)
+    }
 
-    /** Configures the SDK once, only when ads are actually needed. */
+    /** Configures the SDK once, preferably from Application.onCreate. */
     fun configure(context: Context) {
-        if (configured || BuildConfig.ADIVERY_APP_ID.isBlank()) return
+        if (configured) return
         val app = context.applicationContext as? Application ?: return
+        loadIds(app)
+        if (appKey.isBlank()) return
         configured = true
-        Adivery.configure(app, BuildConfig.ADIVERY_APP_ID)
+        try {
+            Adivery.configure(app, appKey)
+            Adivery.setLoggingEnabled(BuildConfig.DEBUG)
+        } catch (t: Throwable) {
+            configured = false
+            Log.w("LingoAds", "Adivery configure failed", t)
+        }
+    }
+
+    fun bannerId(context: Context): String {
+        if (bannerPlacement.isBlank()) {
+            bannerPlacement = AdSecrets.value(context.applicationContext, BuildConfig.BANNER_PLACEMENT_ID)
+        }
+        return bannerPlacement
+    }
+
+    private fun interstitialId(context: Context): String {
+        if (interstitialPlacement.isBlank()) {
+            interstitialPlacement = AdSecrets.value(context.applicationContext, BuildConfig.INTERSTITIAL_PLACEMENT_ID)
+        }
+        return interstitialPlacement
     }
 
     fun prepareInterstitial(context: Context) {
-        if (!hasAppAndInterstitial) return
-        configure(context)
-        Adivery.prepareInterstitialAd(context, BuildConfig.ADIVERY_INTERSTITIAL_ID)
+        val ctx = context.applicationContext
+        configure(ctx)
+        val placement = interstitialId(ctx)
+        if (!configured || placement.isBlank()) return
+        try {
+            Adivery.prepareInterstitialAd(ctx, placement)
+        } catch (t: Throwable) {
+            Log.w("LingoAds", "Adivery interstitial prepare failed", t)
+        }
     }
 
-    fun interstitialLoaded(): Boolean =
-        hasAppAndInterstitial && Adivery.isLoaded(BuildConfig.ADIVERY_INTERSTITIAL_ID)
+    fun interstitialLoaded(context: Context): Boolean {
+        val placement = interstitialId(context.applicationContext)
+        if (!configured || placement.isBlank()) return false
+        return try {
+            Adivery.isLoaded(placement)
+        } catch (_: Throwable) {
+            false
+        }
+    }
 
-    fun showInterstitial() {
-        if (!interstitialLoaded()) return
-        Adivery.showAd(BuildConfig.ADIVERY_INTERSTITIAL_ID)
+    fun showInterstitial(context: Context) {
+        val placement = interstitialId(context.applicationContext)
+        if (!interstitialLoaded(context)) return
+        try {
+            Adivery.showAd(placement)
+        } catch (t: Throwable) {
+            Log.w("LingoAds", "Adivery interstitial show failed", t)
+        }
     }
 }
 
 /** The banner shown above the bottom bar; renders nothing when no banner id is set. */
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
-    val placementId = BuildConfig.ADIVERY_BANNER_ID
+    val context = LocalContext.current
+    val placementId = remember(context) { AdHost.bannerId(context) }
     if (placementId.isBlank()) return
     AndroidView(
         modifier = modifier,
@@ -56,6 +108,7 @@ fun AdBanner(modifier: Modifier = Modifier) {
             AdiveryBannerAdView(ctx).apply {
                 setPlacementId(placementId)
                 setBannerSize(BannerSize.BANNER)
+                setRetryOnError(true)
                 loadAd()
             }
         },

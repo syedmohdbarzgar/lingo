@@ -11,6 +11,11 @@
          Everything else — lessons, review, speech recognition — stays offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Read the active network's capabilities before an ad request; the Adivery
+         SDK also declares this permission, kept explicit because AdConnectivity
+         gates every ad on real internet + Iran-domestic reachability. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Normal permission (auto-granted): lets the daily review reminder
          re-schedule itself after a reboot, when alarms are wiped. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
