@@ -1,5 +1,5 @@
 {
-  "contentVersion": 117,
+  "contentVersion": 118,
   "exercises": [
     {
       "id": "a1.greetings.ex.01",
@@ -58956,6 +58956,1556 @@
       ],
       "explanationFa": "refute یعنی «رد کردن، ابطال کردن». این جمله آن را در بافتی تازه به کار می‌برد.",
       "skill": "VOCABULARY"
+    },
+    {
+      "id": "a1.alphabet.ex.13",
+      "lessonId": "a1.alphabet.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "دربارهٔ «الفبای انگلیسی» دو جمله به انگلیسی بنویس و از alphabet و letter استفاده کن.",
+      "hintFa": "دو جملهٔ کوتاه در زمان حال ساده بنویس.",
+      "mustUse": [
+        "alphabet",
+        "letter"
+      ],
+      "minWords": 8,
+      "minSentences": 2,
+      "accepted": [
+        "I study The Alphabet. I use the word alphabet and the word letter in a short text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «alphabet» و «letter» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a1.articles.ex.13",
+      "lessonId": "a1.articles.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "دربارهٔ «کاربرد a، an و the» دو جمله به انگلیسی بنویس و از umbrella و apple استفاده کن.",
+      "hintFa": "دو جملهٔ کوتاه در زمان حال ساده بنویس.",
+      "mustUse": [
+        "umbrella",
+        "apple"
+      ],
+      "minWords": 8,
+      "minSentences": 2,
+      "accepted": [
+        "I study Articles: a, an, the. I use the word umbrella and the word apple in a short text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «umbrella» و «apple» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a1.age-birthday.ex.13",
+      "lessonId": "a1.age-birthday.lesson-01",
+      "type": "writing",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "دربارهٔ «سن و تاریخ تولد» دو جمله به انگلیسی بنویس و از age و birthday استفاده کن.",
+      "hintFa": "دو جملهٔ کوتاه در زمان حال ساده بنویس.",
+      "mustUse": [
+        "age",
+        "birthday"
+      ],
+      "minWords": 8,
+      "minSentences": 2,
+      "accepted": [
+        "I study Age and Birthday. I use the word age and the word birthday in a short text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «age» و «birthday» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a1.home-rooms.ex.13",
+      "lessonId": "a1.home-rooms.lesson-01",
+      "type": "writing",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "دربارهٔ «خانه و اتاق‌ها» دو جمله به انگلیسی بنویس و از house و room استفاده کن.",
+      "hintFa": "دو جملهٔ کوتاه در زمان حال ساده بنویس.",
+      "mustUse": [
+        "house",
+        "room"
+      ],
+      "minWords": 8,
+      "minSentences": 2,
+      "accepted": [
+        "I study Home and Rooms. I use the word house and the word room in a short text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «house» و «room» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a1.hobbies.ex.13",
+      "lessonId": "a1.hobbies.lesson-01",
+      "type": "writing",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "دربارهٔ «علایق و سرگرمی‌ها» دو جمله به انگلیسی بنویس و از hobby و music استفاده کن.",
+      "hintFa": "دو جملهٔ کوتاه در زمان حال ساده بنویس.",
+      "mustUse": [
+        "hobby",
+        "music"
+      ],
+      "minWords": 8,
+      "minSentences": 2,
+      "accepted": [
+        "I study Likes and Hobbies. I use the word hobby and the word music in a short text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «hobby» و «music» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a2.airport.ex.11",
+      "lessonId": "a2.airport.lesson-01",
+      "type": "writing",
+      "order": 17,
+      "difficulty": 2,
+      "prompt": "سه جمله دربارهٔ «در فرودگاه» بنویس و واژه‌های passport و boarding pass را به کار ببر.",
+      "hintFa": "در جمله‌ها از زمان حال یا گذشتهٔ ساده استفاده کن.",
+      "mustUse": [
+        "passport",
+        "boarding pass"
+      ],
+      "minWords": 10,
+      "minSentences": 3,
+      "accepted": [
+        "In this lesson we talk about At the Airport. I can write a few sentences with passport and boarding pass. My partner can read my text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «passport» و «boarding pass» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a2.hotel-booking.ex.13",
+      "lessonId": "a2.hotel-booking.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "سه جمله دربارهٔ «رزرو هتل» بنویس و واژه‌های reservation و available را به کار ببر.",
+      "hintFa": "در جمله‌ها از زمان حال یا گذشتهٔ ساده استفاده کن.",
+      "mustUse": [
+        "reservation",
+        "available"
+      ],
+      "minWords": 10,
+      "minSentences": 3,
+      "accepted": [
+        "In this lesson we talk about Booking a Hotel. I can write a few sentences with reservation and available. My partner can read my text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «reservation» و «available» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a2.returns.ex.15",
+      "lessonId": "a2.returns.lesson-01",
+      "type": "writing",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "سه جمله دربارهٔ «مرجوع کردن کالا» بنویس و واژه‌های receipt و refund را به کار ببر.",
+      "hintFa": "در جمله‌ها از زمان حال یا گذشتهٔ ساده استفاده کن.",
+      "mustUse": [
+        "receipt",
+        "refund"
+      ],
+      "minWords": 10,
+      "minSentences": 3,
+      "accepted": [
+        "In this lesson we talk about Returning an Item. I can write a few sentences with receipt and refund. My partner can read my text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «receipt» و «refund» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a2.invitations.ex.13",
+      "lessonId": "a2.invitations.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "سه جمله دربارهٔ «دعوت کردن و پاسخ به دعوت» بنویس و واژه‌های invite و accept را به کار ببر.",
+      "hintFa": "در جمله‌ها از زمان حال یا گذشتهٔ ساده استفاده کن.",
+      "mustUse": [
+        "invite",
+        "accept"
+      ],
+      "minWords": 10,
+      "minSentences": 3,
+      "accepted": [
+        "In this lesson we talk about Invitations. I can write a few sentences with invite and accept. My partner can read my text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «invite» و «accept» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a2.comparing.ex.13",
+      "lessonId": "a2.comparing.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "سه جمله دربارهٔ «مقایسهٔ افراد و اشیا» بنویس و واژه‌های expensive و cheap را به کار ببر.",
+      "hintFa": "در جمله‌ها از زمان حال یا گذشتهٔ ساده استفاده کن.",
+      "mustUse": [
+        "expensive",
+        "cheap"
+      ],
+      "minWords": 10,
+      "minSentences": 3,
+      "accepted": [
+        "In this lesson we talk about Comparing People and Things. I can write a few sentences with expensive and cheap. My partner can read my text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «expensive» و «cheap» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b1.work.ex.20",
+      "lessonId": "b1.work.lesson-01",
+      "type": "writing",
+      "order": 26,
+      "difficulty": 2,
+      "prompt": "در سه جمله بگو «کار و حرفه» چه چیزی به تو یاد می‌دهد و از career و deadline استفاده کن.",
+      "hintFa": "جمله‌ها را با because یا when به هم وصل کن.",
+      "mustUse": [
+        "career",
+        "deadline"
+      ],
+      "minWords": 12,
+      "minSentences": 3,
+      "accepted": [
+        "Today we practise Work and Career. I try to use career and deadline when I write about it. This helps me express my ideas more clearly."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «career» و «deadline» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b1.job-hunting.ex.12",
+      "lessonId": "b1.job-hunting.lesson-01",
+      "type": "writing",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "در سه جمله بگو «جست‌وجوی شغل» چه چیزی به تو یاد می‌دهد و از apply و advert استفاده کن.",
+      "hintFa": "جمله‌ها را با because یا when به هم وصل کن.",
+      "mustUse": [
+        "apply",
+        "advert"
+      ],
+      "minWords": 12,
+      "minSentences": 3,
+      "accepted": [
+        "Today we practise Job Hunting. I try to use apply and advert when I write about it. This helps me express my ideas more clearly."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «apply» و «advert» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b1.friendship.ex.13",
+      "lessonId": "b1.friendship.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله بگو «دوستی و روابط اجتماعی» چه چیزی به تو یاد می‌دهد و از friendship و honest استفاده کن.",
+      "hintFa": "جمله‌ها را با because یا when به هم وصل کن.",
+      "mustUse": [
+        "friendship",
+        "honest"
+      ],
+      "minWords": 12,
+      "minSentences": 3,
+      "accepted": [
+        "Today we practise Friendship and Relationships. I try to use friendship and honest when I write about it. This helps me express my ideas more clearly."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «friendship» و «honest» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b1.social-media.ex.13",
+      "lessonId": "b1.social-media.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله بگو «شبکه‌های اجتماعی» چه چیزی به تو یاد می‌دهد و از post و follower استفاده کن.",
+      "hintFa": "جمله‌ها را با because یا when به هم وصل کن.",
+      "mustUse": [
+        "post",
+        "follower"
+      ],
+      "minWords": 12,
+      "minSentences": 3,
+      "accepted": [
+        "Today we practise Social Media. I try to use post and follower when I write about it. This helps me express my ideas more clearly."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «post» و «follower» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b1.complaints.ex.13",
+      "lessonId": "b1.complaints.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله بگو «شکایت و درخواست بازپرداخت» چه چیزی به تو یاد می‌دهد و از damaged و replacement استفاده کن.",
+      "hintFa": "جمله‌ها را با because یا when به هم وصل کن.",
+      "mustUse": [
+        "damaged",
+        "replacement"
+      ],
+      "minWords": 12,
+      "minSentences": 3,
+      "accepted": [
+        "Today we practise Complaints and Refunds. I try to use damaged and replacement when I write about it. This helps me express my ideas more clearly."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «damaged» و «replacement» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b2.technology.ex.16",
+      "lessonId": "b2.technology.lesson-01",
+      "type": "writing",
+      "order": 22,
+      "difficulty": 2,
+      "prompt": "یک پاراگراف کوتاه سه‌جمله‌ای دربارهٔ «فناوری و جامعه» بنویس و innovation و obsolete را به کار ببر.",
+      "hintFa": "دلیل و مثال را در جمله‌هایت بیاور.",
+      "mustUse": [
+        "innovation",
+        "obsolete"
+      ],
+      "minWords": 14,
+      "minSentences": 3,
+      "accepted": [
+        "The lesson called Technology and Society gives me useful language. I can use innovation and obsolete to develop a clear paragraph. I also check my grammar before I finish the text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «innovation» و «obsolete» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b2.projects.ex.13",
+      "lessonId": "b2.projects.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "یک پاراگراف کوتاه سه‌جمله‌ای دربارهٔ «مدیریت پروژه» بنویس و deliverable و timeline را به کار ببر.",
+      "hintFa": "دلیل و مثال را در جمله‌هایت بیاور.",
+      "mustUse": [
+        "deliverable",
+        "timeline"
+      ],
+      "minWords": 14,
+      "minSentences": 3,
+      "accepted": [
+        "The lesson called Project Management gives me useful language. I can use deliverable and timeline to develop a clear paragraph. I also check my grammar before I finish the text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «deliverable» و «timeline» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b2.privacy.ex.13",
+      "lessonId": "b2.privacy.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "یک پاراگراف کوتاه سه‌جمله‌ای دربارهٔ «حریم خصوصی و امنیت دیجیتال» بنویس و encryption و breach را به کار ببر.",
+      "hintFa": "دلیل و مثال را در جمله‌هایت بیاور.",
+      "mustUse": [
+        "encryption",
+        "breach"
+      ],
+      "minWords": 14,
+      "minSentences": 3,
+      "accepted": [
+        "The lesson called Digital Privacy and Security gives me useful language. I can use encryption and breach to develop a clear paragraph. I also check my grammar before I finish the text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «encryption» و «breach» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b2.crisis.ex.13",
+      "lessonId": "b2.crisis.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "یک پاراگراف کوتاه سه‌جمله‌ای دربارهٔ «مدیریت بحران» بنویس و crisis و spokesperson را به کار ببر.",
+      "hintFa": "دلیل و مثال را در جمله‌هایت بیاور.",
+      "mustUse": [
+        "crisis",
+        "spokesperson"
+      ],
+      "minWords": 14,
+      "minSentences": 3,
+      "accepted": [
+        "The lesson called Crisis Management gives me useful language. I can use crisis and spokesperson to develop a clear paragraph. I also check my grammar before I finish the text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «crisis» و «spokesperson» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "b2.intercultural.ex.13",
+      "lessonId": "b2.intercultural.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "یک پاراگراف کوتاه سه‌جمله‌ای دربارهٔ «ارتباط بین‌فرهنگی» بنویس و norm و misunderstanding را به کار ببر.",
+      "hintFa": "دلیل و مثال را در جمله‌هایت بیاور.",
+      "mustUse": [
+        "norm",
+        "misunderstanding"
+      ],
+      "minWords": 14,
+      "minSentences": 3,
+      "accepted": [
+        "The lesson called Intercultural Communication gives me useful language. I can use norm and misunderstanding to develop a clear paragraph. I also check my grammar before I finish the text."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «norm» و «misunderstanding» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c1.academic.ex.21",
+      "lessonId": "c1.academic.lesson-01",
+      "type": "writing",
+      "order": 27,
+      "difficulty": 2,
+      "prompt": "در سه جمله دربارهٔ «نوشتار آکادمیک» استدلالی کوتاه بنویس و hypothesis و methodology را در متن بیاور.",
+      "hintFa": "دعوی خود را با یک دلیل روشن پشتیبانی کن.",
+      "mustUse": [
+        "hypothesis",
+        "methodology"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "The material on Academic Writing offers a strong basis for a short argument. I integrate hypothesis and methodology to support my main claim. Moreover, I revise each paragraph so that my reasoning stays coherent."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «hypothesis» و «methodology» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c1.register.ex.13",
+      "lessonId": "c1.register.lesson-01",
+      "type": "writing",
+      "order": 18,
+      "difficulty": 2,
+      "prompt": "در سه جمله دربارهٔ «سبک رسمی و غیررسمی» استدلالی کوتاه بنویس و register و formal را در متن بیاور.",
+      "hintFa": "دعوی خود را با یک دلیل روشن پشتیبانی کن.",
+      "mustUse": [
+        "register",
+        "formal"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "The material on Register and Formality offers a strong basis for a short argument. I integrate register and formal to support my main claim. Moreover, I revise each paragraph so that my reasoning stays coherent."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «register» و «formal» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c1.tech-ethics.ex.13",
+      "lessonId": "c1.tech-ethics.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله دربارهٔ «اخلاق در فناوری» استدلالی کوتاه بنویس و surveillance و autonomous را در متن بیاور.",
+      "hintFa": "دعوی خود را با یک دلیل روشن پشتیبانی کن.",
+      "mustUse": [
+        "surveillance",
+        "autonomous"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "The material on Technology Ethics offers a strong basis for a short argument. I integrate surveillance and autonomous to support my main claim. Moreover, I revise each paragraph so that my reasoning stays coherent."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «surveillance» و «autonomous» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c1.risk.ex.13",
+      "lessonId": "c1.risk.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله دربارهٔ «مدیریت ریسک» استدلالی کوتاه بنویس و exposure و mitigation را در متن بیاور.",
+      "hintFa": "دعوی خود را با یک دلیل روشن پشتیبانی کن.",
+      "mustUse": [
+        "exposure",
+        "mitigation"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "The material on Risk Management offers a strong basis for a short argument. I integrate exposure and mitigation to support my main claim. Moreover, I revise each paragraph so that my reasoning stays coherent."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «exposure» و «mitigation» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c1.diversity-inclusion.ex.13",
+      "lessonId": "c1.diversity-inclusion.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "در سه جمله دربارهٔ «تنوع و شمول» استدلالی کوتاه بنویس و inclusion و representation را در متن بیاور.",
+      "hintFa": "دعوی خود را با یک دلیل روشن پشتیبانی کن.",
+      "mustUse": [
+        "inclusion",
+        "representation"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "The material on Diversity and Inclusion offers a strong basis for a short argument. I integrate inclusion and representation to support my main claim. Moreover, I revise each paragraph so that my reasoning stays coherent."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «inclusion» و «representation» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c2.nuance.ex.13",
+      "lessonId": "c2.nuance.lesson-01",
+      "type": "writing",
+      "order": 21,
+      "difficulty": 2,
+      "prompt": "متن کوتاه و دقیقی در سه جمله دربارهٔ «دقت و ظرافت زبانی» بنویس و ambiguous و subtle را به‌کار ببر.",
+      "hintFa": "لحن را رسمی و دقیق نگه دار و از تکرار پرهیز کن.",
+      "mustUse": [
+        "ambiguous",
+        "subtle"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "In a considered discussion of Precision and Nuance, precision matters at every turn. I weigh ambiguous and subtle carefully before I commit to a claim. The resulting text should be concise, coherent and fit for its audience."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «ambiguous» و «subtle» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c2.collocation.ex.15",
+      "lessonId": "c2.collocation.lesson-01",
+      "type": "writing",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "متن کوتاه و دقیقی در سه جمله دربارهٔ «هم‌نشینی واژه‌ها و دقت» بنویس و collocation و collocate را به‌کار ببر.",
+      "hintFa": "لحن را رسمی و دقیق نگه دار و از تکرار پرهیز کن.",
+      "mustUse": [
+        "collocation",
+        "collocate"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "In a considered discussion of Collocation and Precision, precision matters at every turn. I weigh collocation and collocate carefully before I commit to a claim. The resulting text should be concise, coherent and fit for its audience."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «collocation» و «collocate» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c2.speeches.ex.14",
+      "lessonId": "c2.speeches.lesson-01",
+      "type": "writing",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "متن کوتاه و دقیقی در سه جمله دربارهٔ «تفسیر سخنرانی‌های پیچیده» بنویس و oratory و extempore را به‌کار ببر.",
+      "hintFa": "لحن را رسمی و دقیق نگه دار و از تکرار پرهیز کن.",
+      "mustUse": [
+        "oratory",
+        "extempore"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "In a considered discussion of Interpreting Complex Speeches, precision matters at every turn. I weigh oratory and extempore carefully before I commit to a claim. The resulting text should be concise, coherent and fit for its audience."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «oratory» و «extempore» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c2.pragmatics.ex.13",
+      "lessonId": "c2.pragmatics.lesson-01",
+      "type": "writing",
+      "order": 19,
+      "difficulty": 2,
+      "prompt": "متن کوتاه و دقیقی در سه جمله دربارهٔ «کاربردشناسی زبان» بنویس و implicature و deixis را به‌کار ببر.",
+      "hintFa": "لحن را رسمی و دقیق نگه دار و از تکرار پرهیز کن.",
+      "mustUse": [
+        "implicature",
+        "deixis"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "In a considered discussion of Pragmatics, precision matters at every turn. I weigh implicature and deixis carefully before I commit to a claim. The resulting text should be concise, coherent and fit for its audience."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «implicature» و «deixis» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "c2.diplomacy.ex.14",
+      "lessonId": "c2.diplomacy.lesson-01",
+      "type": "writing",
+      "order": 20,
+      "difficulty": 2,
+      "prompt": "متن کوتاه و دقیقی در سه جمله دربارهٔ «ارتباطات دیپلماتیک» بنویس و tact و broach را به‌کار ببر.",
+      "hintFa": "لحن را رسمی و دقیق نگه دار و از تکرار پرهیز کن.",
+      "mustUse": [
+        "tact",
+        "broach"
+      ],
+      "minWords": 16,
+      "minSentences": 3,
+      "accepted": [
+        "In a considered discussion of Diplomatic Communication, precision matters at every turn. I weigh tact and broach carefully before I commit to a claim. The resulting text should be concise, coherent and fit for its audience."
+      ],
+      "skill": "WRITING",
+      "explanationFa": "این تمرین نوشتن یک متن کوتاه را با واژه‌های «tact» و «broach» تمرین می‌کند؛ هر دو واژه را در جمله‌هایت به کار ببر."
+    },
+    {
+      "id": "a1.spelling.read.01",
+      "lessonId": "a1.spelling.lesson-01",
+      "type": "multiple_choice",
+      "order": 24,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Spelling Your Name. In this lesson we learn words like spell and name. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Spelling Your Name",
+        "The Alphabet",
+        "Numbers 0–100",
+        "Greetings"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Spelling Your Name»؛ پس موضوع اصلی Spelling Your Name است."
+    },
+    {
+      "id": "a1.spelling.read.02",
+      "lessonId": "a1.spelling.lesson-01",
+      "type": "multiple_choice",
+      "order": 25,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Spelling Your Name. In this lesson we learn words like spell and name. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "surname",
+        "spell",
+        "address",
+        "double"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «spell» در جملهٔ «In this lesson we learn words like spell and name» آمده است."
+    },
+    {
+      "id": "a1.plurals.read.01",
+      "lessonId": "a1.plurals.lesson-01",
+      "type": "multiple_choice",
+      "order": 17,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Plural Nouns. In this lesson we learn words like child and man. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Spelling Your Name",
+        "The Alphabet",
+        "Plural Nouns",
+        "Numbers 0–100"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Plural Nouns»؛ پس موضوع اصلی Plural Nouns است."
+    },
+    {
+      "id": "a1.plurals.read.02",
+      "lessonId": "a1.plurals.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Plural Nouns. In this lesson we learn words like child and man. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "leaf",
+        "woman",
+        "foot",
+        "child"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «child» در جملهٔ «In this lesson we learn words like child and man» آمده است."
+    },
+    {
+      "id": "a1.colors.read.01",
+      "lessonId": "a1.colors.lesson-01",
+      "type": "multiple_choice",
+      "order": 17,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Colors. In this lesson we learn words like color and red. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Colors",
+        "The Alphabet",
+        "Spelling Your Name",
+        "Numbers 0–100"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Colors»؛ پس موضوع اصلی Colors است."
+    },
+    {
+      "id": "a1.colors.read.02",
+      "lessonId": "a1.colors.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Colors. In this lesson we learn words like color and red. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "blue",
+        "color",
+        "green",
+        "black"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «color» در جملهٔ «In this lesson we learn words like color and red» آمده است."
+    },
+    {
+      "id": "a1.body.read.01",
+      "lessonId": "a1.body.lesson-01",
+      "type": "multiple_choice",
+      "order": 17,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Parts of the Body. In this lesson we learn words like head and hand. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Spelling Your Name",
+        "The Alphabet",
+        "Parts of the Body",
+        "Numbers 0–100"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Parts of the Body»؛ پس موضوع اصلی Parts of the Body است."
+    },
+    {
+      "id": "a1.body.read.02",
+      "lessonId": "a1.body.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Parts of the Body. In this lesson we learn words like head and hand. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "foot",
+        "eye",
+        "ear",
+        "head"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «head» در جملهٔ «In this lesson we learn words like head and hand» آمده است."
+    },
+    {
+      "id": "a2.airport.read.01",
+      "lessonId": "a2.airport.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about At the Airport. In this lesson we learn words like passport and boarding pass. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "At the Airport",
+        "At the Restaurant",
+        "Directions",
+        "At the Doctor"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about At the Airport»؛ پس موضوع اصلی At the Airport است."
+    },
+    {
+      "id": "a2.airport.read.02",
+      "lessonId": "a2.airport.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about At the Airport. In this lesson we learn words like passport and boarding pass. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "flight",
+        "passport",
+        "gate",
+        "luggage"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «passport» در جملهٔ «In this lesson we learn words like passport and boarding pass» آمده است."
+    },
+    {
+      "id": "a2.hotel-checkin.read.01",
+      "lessonId": "a2.hotel-checkin.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Hotel Check-in. In this lesson we learn words like check-in and reception. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "At the Restaurant",
+        "At the Airport",
+        "Hotel Check-in",
+        "Directions"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Hotel Check-in»؛ پس موضوع اصلی Hotel Check-in است."
+    },
+    {
+      "id": "a2.hotel-checkin.read.02",
+      "lessonId": "a2.hotel-checkin.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Hotel Check-in. In this lesson we learn words like check-in and reception. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "breakfast",
+        "key card",
+        "lift",
+        "check-in"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «check-in» در جملهٔ «In this lesson we learn words like check-in and reception» آمده است."
+    },
+    {
+      "id": "a2.pharmacy.read.01",
+      "lessonId": "a2.pharmacy.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about At the Pharmacy. In this lesson we learn words like medicine and prescription. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "At the Pharmacy",
+        "At the Airport",
+        "At the Restaurant",
+        "Directions"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about At the Pharmacy»؛ پس موضوع اصلی At the Pharmacy است."
+    },
+    {
+      "id": "a2.pharmacy.read.02",
+      "lessonId": "a2.pharmacy.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about At the Pharmacy. In this lesson we learn words like medicine and prescription. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "dose",
+        "medicine",
+        "pharmacist",
+        "pills"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «medicine» در جملهٔ «In this lesson we learn words like medicine and prescription» آمده است."
+    },
+    {
+      "id": "a2.house-problems.read.01",
+      "lessonId": "a2.house-problems.lesson-01",
+      "type": "multiple_choice",
+      "order": 18,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Household Problems. In this lesson we learn words like leak and broken. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "At the Restaurant",
+        "At the Airport",
+        "Household Problems",
+        "Directions"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Household Problems»؛ پس موضوع اصلی Household Problems است."
+    },
+    {
+      "id": "a2.house-problems.read.02",
+      "lessonId": "a2.house-problems.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Household Problems. In this lesson we learn words like leak and broken. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "switch",
+        "plumber",
+        "repair",
+        "leak"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «leak» در جملهٔ «In this lesson we learn words like leak and broken» آمده است."
+    },
+    {
+      "id": "b1.plans.read.01",
+      "lessonId": "b1.plans.lesson-01",
+      "type": "multiple_choice",
+      "order": 26,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Plans and Decisions. In this lesson we learn words like decide and intend. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Plans and Decisions",
+        "Work and Career",
+        "News and Media",
+        "Sharing Experiences"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Plans and Decisions»؛ پس موضوع اصلی Plans and Decisions است."
+    },
+    {
+      "id": "b1.plans.read.02",
+      "lessonId": "b1.plans.lesson-01",
+      "type": "multiple_choice",
+      "order": 27,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Plans and Decisions. In this lesson we learn words like decide and intend. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "schedule",
+        "decide",
+        "arrange",
+        "probably"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «decide» در جملهٔ «In this lesson we learn words like decide and intend» آمده است."
+    },
+    {
+      "id": "b1.new-skills.read.01",
+      "lessonId": "b1.new-skills.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Learning New Skills. In this lesson we learn words like practise and progress. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "News and Media",
+        "Work and Career",
+        "Learning New Skills",
+        "Plans and Decisions"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Learning New Skills»؛ پس موضوع اصلی Learning New Skills است."
+    },
+    {
+      "id": "b1.new-skills.read.02",
+      "lessonId": "b1.new-skills.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Learning New Skills. In this lesson we learn words like practise and progress. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "patient",
+        "course",
+        "improve",
+        "practise"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «practise» در جملهٔ «In this lesson we learn words like practise and progress» آمده است."
+    },
+    {
+      "id": "b1.storytelling.read.01",
+      "lessonId": "b1.storytelling.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Storytelling. In this lesson we learn words like once and suddenly. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Storytelling",
+        "Work and Career",
+        "News and Media",
+        "Plans and Decisions"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Storytelling»؛ پس موضوع اصلی Storytelling است."
+    },
+    {
+      "id": "b1.storytelling.read.02",
+      "lessonId": "b1.storytelling.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Storytelling. In this lesson we learn words like once and suddenly. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "plot",
+        "once",
+        "character",
+        "ending"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «once» در جملهٔ «In this lesson we learn words like once and suddenly» آمده است."
+    },
+    {
+      "id": "b1.complaints.read.01",
+      "lessonId": "b1.complaints.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Complaints and Refunds. In this lesson we learn words like damaged and replacement. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "News and Media",
+        "Work and Career",
+        "Complaints and Refunds",
+        "Plans and Decisions"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Complaints and Refunds»؛ پس موضوع اصلی Complaints and Refunds است."
+    },
+    {
+      "id": "b1.complaints.read.02",
+      "lessonId": "b1.complaints.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Complaints and Refunds. In this lesson we learn words like damaged and replacement. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "unacceptable",
+        "supervisor",
+        "escalate",
+        "damaged"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «damaged» در جملهٔ «In this lesson we learn words like damaged and replacement» آمده است."
+    },
+    {
+      "id": "b2.technology.read.01",
+      "lessonId": "b2.technology.lesson-01",
+      "type": "multiple_choice",
+      "order": 23,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Technology and Society. In this lesson we learn words like innovation and obsolete. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Technology and Society",
+        "Environment and Climate",
+        "Job Interviews",
+        "Media and Advertising"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Technology and Society»؛ پس موضوع اصلی Technology and Society است."
+    },
+    {
+      "id": "b2.technology.read.02",
+      "lessonId": "b2.technology.lesson-01",
+      "type": "multiple_choice",
+      "order": 24,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Technology and Society. In this lesson we learn words like innovation and obsolete. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "privacy",
+        "innovation",
+        "algorithm",
+        "device"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «innovation» در جملهٔ «In this lesson we learn words like innovation and obsolete» آمده است."
+    },
+    {
+      "id": "b2.entrepreneurship.read.01",
+      "lessonId": "b2.entrepreneurship.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Entrepreneurship. In this lesson we learn words like venture and investor. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Environment and Climate",
+        "Technology and Society",
+        "Entrepreneurship",
+        "Job Interviews"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Entrepreneurship»؛ پس موضوع اصلی Entrepreneurship است."
+    },
+    {
+      "id": "b2.entrepreneurship.read.02",
+      "lessonId": "b2.entrepreneurship.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Entrepreneurship. In this lesson we learn words like venture and investor. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "pitch",
+        "prototype",
+        "revenue",
+        "venture"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «venture» در جملهٔ «In this lesson we learn words like venture and investor» آمده است."
+    },
+    {
+      "id": "b2.media-literacy.read.01",
+      "lessonId": "b2.media-literacy.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Media Literacy. In this lesson we learn words like misleading and clickbait. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Media Literacy",
+        "Technology and Society",
+        "Environment and Climate",
+        "Job Interviews"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Media Literacy»؛ پس موضوع اصلی Media Literacy است."
+    },
+    {
+      "id": "b2.media-literacy.read.02",
+      "lessonId": "b2.media-literacy.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Media Literacy. In this lesson we learn words like misleading and clickbait. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "rumour",
+        "misleading",
+        "outlet",
+        "propaganda"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «misleading» در جملهٔ «In this lesson we learn words like misleading and clickbait» آمده است."
+    },
+    {
+      "id": "b2.idioms.read.01",
+      "lessonId": "b2.idioms.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Common English Idioms. In this lesson we learn words like once in a blue moon and bite the bullet. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Environment and Climate",
+        "Technology and Society",
+        "Common English Idioms",
+        "Job Interviews"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Common English Idioms»؛ پس موضوع اصلی Common English Idioms است."
+    },
+    {
+      "id": "b2.idioms.read.02",
+      "lessonId": "b2.idioms.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Common English Idioms. In this lesson we learn words like once in a blue moon and bite the bullet. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "in the long run",
+        "break the ice",
+        "under the weather",
+        "once in a blue moon"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «once in a blue moon» در جملهٔ «In this lesson we learn words like once in a blue moon and bite the bullet» آمده است."
+    },
+    {
+      "id": "c1.culture.read.01",
+      "lessonId": "c1.culture.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Film and Culture. In this lesson we learn words like cinematic and subtitle. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Film and Culture",
+        "Academic Writing",
+        "Persuasion and Debate",
+        "Idioms and Phrasal Verbs"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Film and Culture»؛ پس موضوع اصلی Film and Culture است."
+    },
+    {
+      "id": "c1.culture.read.02",
+      "lessonId": "c1.culture.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Film and Culture. In this lesson we learn words like cinematic and subtitle. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "portrayal",
+        "cinematic",
+        "stereotype",
+        "director"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «cinematic» در جملهٔ «In this lesson we learn words like cinematic and subtitle» آمده است."
+    },
+    {
+      "id": "c1.negotiation.read.01",
+      "lessonId": "c1.negotiation.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Advanced Negotiation. In this lesson we learn words like deadlock and walkaway. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Persuasion and Debate",
+        "Academic Writing",
+        "Advanced Negotiation",
+        "Film and Culture"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Advanced Negotiation»؛ پس موضوع اصلی Advanced Negotiation است."
+    },
+    {
+      "id": "c1.negotiation.read.02",
+      "lessonId": "c1.negotiation.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Advanced Negotiation. In this lesson we learn words like deadlock and walkaway. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "contingency",
+        "arbitration",
+        "brinkmanship",
+        "deadlock"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «deadlock» در جملهٔ «In this lesson we learn words like deadlock and walkaway» آمده است."
+    },
+    {
+      "id": "c1.media-analysis.read.01",
+      "lessonId": "c1.media-analysis.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Critical Media Analysis. In this lesson we learn words like spin and omission. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Critical Media Analysis",
+        "Academic Writing",
+        "Persuasion and Debate",
+        "Film and Culture"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Critical Media Analysis»؛ پس موضوع اصلی Critical Media Analysis است."
+    },
+    {
+      "id": "c1.media-analysis.read.02",
+      "lessonId": "c1.media-analysis.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Critical Media Analysis. In this lesson we learn words like spin and omission. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "echo",
+        "spin",
+        "soundbite",
+        "gatekeeping"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «spin» در جملهٔ «In this lesson we learn words like spin and omission» آمده است."
+    },
+    {
+      "id": "c1.research-ethics.read.01",
+      "lessonId": "c1.research-ethics.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Research Ethics. In this lesson we learn words like anonymity and informed consent. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Persuasion and Debate",
+        "Academic Writing",
+        "Research Ethics",
+        "Film and Culture"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Research Ethics»؛ پس موضوع اصلی Research Ethics است."
+    },
+    {
+      "id": "c1.research-ethics.read.02",
+      "lessonId": "c1.research-ethics.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Research Ethics. In this lesson we learn words like anonymity and informed consent. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "confidentiality",
+        "plagiarism",
+        "fabrication",
+        "anonymity"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «anonymity» در جملهٔ «In this lesson we learn words like anonymity and informed consent» آمده است."
+    },
+    {
+      "id": "c2.rhetoric.read.01",
+      "lessonId": "c2.rhetoric.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Style and Rhetoric. In this lesson we learn words like eloquence and refute. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Style and Rhetoric",
+        "Precision and Nuance",
+        "Science and Discovery",
+        "Literature and Meaning"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Style and Rhetoric»؛ پس موضوع اصلی Style and Rhetoric است."
+    },
+    {
+      "id": "c2.rhetoric.read.02",
+      "lessonId": "c2.rhetoric.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Style and Rhetoric. In this lesson we learn words like eloquence and refute. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "concision",
+        "eloquence",
+        "irony",
+        "arrogance"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «eloquence» در جملهٔ «In this lesson we learn words like eloquence and refute» آمده است."
+    },
+    {
+      "id": "c2.irony.read.01",
+      "lessonId": "c2.irony.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Irony and Subtext. In this lesson we learn words like understatement and litotes. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Style and Rhetoric",
+        "Precision and Nuance",
+        "Irony and Subtext",
+        "Science and Discovery"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Irony and Subtext»؛ پس موضوع اصلی Irony and Subtext است."
+    },
+    {
+      "id": "c2.irony.read.02",
+      "lessonId": "c2.irony.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Irony and Subtext. In this lesson we learn words like understatement and litotes. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "self-deprecating",
+        "deadpan",
+        "subtext",
+        "understatement"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «understatement» در جملهٔ «In this lesson we learn words like understatement and litotes» آمده است."
+    },
+    {
+      "id": "c2.academic-writing.read.01",
+      "lessonId": "c2.academic-writing.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Advanced Academic Writing. In this lesson we learn words like thesis and citation. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Advanced Academic Writing",
+        "Precision and Nuance",
+        "Style and Rhetoric",
+        "Science and Discovery"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Advanced Academic Writing»؛ پس موضوع اصلی Advanced Academic Writing است."
+    },
+    {
+      "id": "c2.academic-writing.read.02",
+      "lessonId": "c2.academic-writing.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Advanced Academic Writing. In this lesson we learn words like thesis and citation. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "footnote",
+        "thesis",
+        "exegesis",
+        "monograph"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «thesis» در جملهٔ «In this lesson we learn words like thesis and citation» آمده است."
+    },
+    {
+      "id": "c2.culture-expressions.read.01",
+      "lessonId": "c2.culture-expressions.lesson-01",
+      "type": "multiple_choice",
+      "order": 19,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Culture-specific Expressions. In this lesson we learn words like allusion and proverb. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Style and Rhetoric",
+        "Precision and Nuance",
+        "Culture-specific Expressions",
+        "Science and Discovery"
+      ],
+      "correctIndex": 2,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Culture-specific Expressions»؛ پس موضوع اصلی Culture-specific Expressions است."
+    },
+    {
+      "id": "c2.culture-expressions.read.02",
+      "lessonId": "c2.culture-expressions.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Culture-specific Expressions. In this lesson we learn words like allusion and proverb. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "culture shock",
+        "loanword",
+        "calque",
+        "allusion"
+      ],
+      "correctIndex": 3,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «allusion» در جملهٔ «In this lesson we learn words like allusion and proverb» آمده است."
+    },
+    {
+      "id": "c2.narrative.read.01",
+      "lessonId": "c2.narrative.lesson-01",
+      "type": "multiple_choice",
+      "order": 20,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Narrative Analysis. In this lesson we learn words like diegesis and focaliser. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "What is this passage mainly about?",
+      "questionFa": "این متن عمدتاً دربارهٔ چیست؟",
+      "options": [
+        "Narrative Analysis",
+        "Precision and Nuance",
+        "Style and Rhetoric",
+        "Science and Discovery"
+      ],
+      "correctIndex": 0,
+      "skill": "READING",
+      "explanationFa": "متن می‌گوید «Today we read a short text about Narrative Analysis»؛ پس موضوع اصلی Narrative Analysis است."
+    },
+    {
+      "id": "c2.narrative.read.02",
+      "lessonId": "c2.narrative.lesson-01",
+      "type": "multiple_choice",
+      "order": 21,
+      "difficulty": 2,
+      "passage": "Today we read a short text about Narrative Analysis. In this lesson we learn words like diegesis and focaliser. These words help us talk about this topic in English. Read the text again and practise the new words with a partner.",
+      "question": "Which word from the lesson appears in the passage?",
+      "questionFa": "کدام واژه از این درس در متن آمده است؟",
+      "options": [
+        "denouement",
+        "diegesis",
+        "chronology",
+        "trope"
+      ],
+      "correctIndex": 1,
+      "skill": "READING",
+      "explanationFa": "واژهٔ «diegesis» در جملهٔ «In this lesson we learn words like diegesis and focaliser» آمده است."
     }
   ]
 }

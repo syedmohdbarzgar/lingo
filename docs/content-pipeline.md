@@ -44,6 +44,16 @@
   `skill: VOCABULARY` and the easy end of its level band (1 at A1/A2, 2 at B1–C2). No item reuses a
   vocabulary example sentence or an existing exercise sentence. 384 items bring the bundle to 3555
   exercises.
+- **More writing practice and reading passages, with per-level floors (v118).** Every level now ships
+  **eight `writing` items** (one in each of eight lessons, 18 → 48 in total) and **twenty or more
+  reading-passage questions** (ten comprehension-passage lessons per level: 36 → 60 lessons,
+  78 → 126 comprehension questions; 134 exercises carry a passage, 145 READING items in 65 lessons). Each new writing item asks for a 2–3 sentence text
+  using two words the lesson already teaches, with an exemplar that uses both anchors contiguously.
+  Each new passage is a 4-sentence English text about the lesson's title with two comprehension
+  questions that reuse it. `validateContent` refuses a level with fewer than `MIN_WRITING_PER_LEVEL
+  = 8` writing exercises, fewer than `MIN_READING_PER_LEVEL = 20` reading-passage exercises, or a
+  passage reused by fewer than `MIN_QUESTIONS_PER_PASSAGE = 2` questions. 80 new exercises bring
+  the bundle to 3635.
 - **`./gradlew validateContent`** (wired into `preBuild`; rules in `buildSrc/…/content/ContentValidator.kt`,
   task shell `ValidateContentTask`) is the content gate. It checks unique ids,
   dangling `lessonId` references, valid CEFR levels and exercise types (placement allows choice
@@ -100,7 +110,7 @@
   about difficulty. v75 finished the level the way v70 finished C1: the 21 lessons whose hardest item
   sat in a blank or a production got one authored hard choice item each, written in the level's own
   hard-end shape (four grammatical options where the context decides, and the mixed conditional, the
-  inverted negative adverbial and the agreement trap among them), so 3555 exercises today. Neither C
+  inverted negative adverbial and the agreement trap among them), so 3635 exercises today. Neither C
   level now leaves recognition unable to rise.
   A1 and A2 were judged last (v72), and their band of 1..2 makes the question the simplest one the
   scale allows: *first encounter, or one step past it*. The 2 goes to a blank that tests a structure,
@@ -176,10 +186,10 @@
   dialects, pragmatics and culture-expressions lessons, v58's allusions, paraphrasing,
   translation and diplomacy lessons, v59's specialist-audiences, narrative, uncertainty and
   sensitive-communication lessons and v60's policy, legal-text and audience-design lessons)),
-  3555 exercises
-  (10–21/lesson + **reading evidence in 43 lessons: 95 READING items, of which 84 sit on a shared
-  3–5 sentence passage in 36 lessons (six per level) — two comprehension questions in the 30 v63
-  lessons, four in the six original ones
+  3635 exercises
+  (10–24/lesson + **reading evidence in 65 lessons: 145 READING items, of which 126 sit on a shared
+  3–5 sentence passage in 60 lessons (ten per level) — two comprehension questions in the 54 v63/v118
+  lessons, three in the six original ones
   and 11 are single-sentence "what does this mean?" items** + meaning items
   + A1 pronunciation drills + P2 recall/production
   items + **a dialogue in every lesson: five or six turns at A2–C2, four at A1 — 1052 speaking
@@ -223,11 +233,11 @@
   go below 8, `minSentences` may not go below 2, and the authored exemplar must itself reach both
   floors, because it is the model shown after a miss. Nothing checks whether the prose is *good* —
   offline and deterministic, like every other grader here, and the limit is named in
-  [`debt.md`](debt.md). Twelve ship — two per level, in different lessons and asking for different
+  [`debt.md`](debt.md). Forty-eight ship — eight per level, in different lessons and asking for different
   structures (a routine, a past event, an experience, a report paragraph, an argument, a narrative
-  analysis beside the v79 six), each built from the lesson's own words and
-  its own grammar tip; the type is meant to grow by later authoring, not by a bulk pass, because a
-  text is the hardest thing a lesson asks (difficulty 3 wherever the level's band allows it). It is
+  analysis beside the v79 six and the v118 thirty), each built from the lesson's own words and
+  its own grammar tip. The type grows in explicit content batches; `validateContent` keeps every
+  level at eight or more items. It is
   its own evidence format (`WRITING_TEXT`) and credits the `PRODUCTION` dimension.
 - **A word a lesson ships is asked in that lesson (v78).** The examples rule keeps the word in
   context; nothing held the *exercises* to anything, and 133 words across 75 lessons were taught and
@@ -317,7 +327,7 @@
   crept back in is reported as one instead of hiding among the questions. The v64 audit itself is in [`review-v64.md`](review-v64.md).
 - **Explain a miss (A-1):** every grammar and fill-in-the-blank exercise carries a one/two-sentence
   `explanationFa` saying *why* the answer is right (and, for the common wrong option, why it is not).
-  Coverage is **every one of the 3555 exercises** (grammar/fill-blank core plus vocabulary meaning,
+  Coverage is **every one of the 3635 exercises** (grammar/fill-blank core plus vocabulary meaning,
   translation and listening items). `ExplanationCoverageTest` enforces 100% on the core set and on
   the whole bundle (checklist A-1's floor of 90% was passed, so the bar is now the invariant);
   `validateContent` prints any exercise without one as a non-blocking warning. A new exercise of any
@@ -352,12 +362,14 @@
   in placement.json are documentation; scoring uses array order + `ScorePlacementUseCase.DEFAULT_BAND_SIZE = 6`
   (six bands × 6 = 36 questions).
 - **Reading comprehension and meaning items (A-5).** `Exercise.MultipleChoice` carries an optional
-  `passage` (English, rendered above the question by `LessonScreen`/`PlacementScreen`). Six lessons
-  — one per level A1→C2 — hold a 3–5-sentence passage with three comprehension questions that each
-  repeat the passage, so a re-queued question is still answerable alone; each of those lessons also
-  gets one English→Persian "What does this sentence mean?" item. `ReadingContentTest` enforces the
-  passage shape (3–5 sentences, English, reused by ≥2 questions), one passage per level, Persian
-  options on the meaning items, and the placement reading questions.
+  `passage` (English, rendered above the question by `LessonScreen`/`PlacementScreen`). Sixty lessons
+  — ten per level A1→C2 — hold a 3–5-sentence passage with two or more comprehension questions that
+  each repeat the passage, so a re-queued question is still answerable alone; six of those lessons
+  also carry one English→Persian "What does this sentence mean?" item. `ReadingContentTest` enforces
+  the passage shape (3–5 sentences, English, reused by ≥2 questions) and at least five passage
+  lessons per level, and `validateContent` requires at least 20 reading-passage exercises per level
+  and two questions per passage. The bar is also checked on the Persian options of the meaning items
+  and on the placement reading questions.
 - **Placement is also a skill assessment (P1-1).** Every placement question carries an authored
   `skill` (11 VOCABULARY, 19 GRAMMAR, 6 READING — the three axes the test actually measures; no fake
   tags). `PlacementAssessmentEngine` (pure) returns the overall level from the same band scorer plus

@@ -138,12 +138,12 @@ therefore reopens on the first question of that step it has **no** answer for �
 how far, the log says what was actually done — and a lesson from before the log keeps its saved
 cursor instead of pretending it starts over.
 
-**Content bundle (JSON `contentVersion` 117)**
+**Content bundle (JSON `contentVersion` 118)**
 
 | | Count |
 |---|---|
 | Lessons | 192 — A1: 37, A2: 32, B1: 30, B2: 32, C1: 31, C2: 30 |
-| Exercises | 3555 — including a dialogue in every lesson (five or six turns at A2 and above) and a real reading passage with two or more comprehension questions in **36** lessons (six per level) |
+| Exercises | 3635 — including a dialogue in every lesson (five or six turns at A2 and above), 48 writing texts (eight per level) and a real reading passage with two or more comprehension questions in **60** lessons (ten per level) |
 | Vocabulary entries | 1154 |
 | Knowledge items | 268 |
 | Placement questions | 36 |
@@ -407,7 +407,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1041 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
+1043 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and ad policy, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,
@@ -553,10 +553,11 @@ Nothing here is committed to a date; it is the order in which the pieces make se
   ([`docs/debt.md`](docs/debt.md)).
 - Extend the `writing` type. It shipped in bundle v79 — a short **connected text**, graded offline on
   anchors anywhere, a word floor and a sentence floor (`AnswerChecker.writingMatches`), its own
-  evidence format and the `PRODUCTION` dimension — with eighteen items, three per level, each written from
+  evidence format and the `PRODUCTION` dimension — with forty-eight items, eight per level, each written from
   its lesson's own words and grammar tip. What it cannot do is judge the prose: it checks the shape
   that was asked for, not whether the text is correct, relevant or well written
-  ([`docs/debt.md`](docs/debt.md)), so the type grows by authoring, never by bulk generation.
+  ([`docs/debt.md`](docs/debt.md)), so the type grows in explicit content batches, not by automatic
+  generation from lesson data.
 - Pronunciation scoring, deeper than the verdict. The lesson's `speaking` item goes through the same
   offline recogniser as the dialogue (a said-back take is graded, `NEAR` counts, `RETRY` claims
   nothing), the same capture is kept as audio so the learner hears exactly the words that were

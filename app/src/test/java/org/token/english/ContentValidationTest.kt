@@ -81,8 +81,12 @@ class ContentValidationTest {
 
     // --- mutation fixtures: the gate must actually fail ------------------
 
-    /** A minimal but fully valid bundle: one lesson with one word, one exercise, one node. */
-    private fun writeValidBundle(): File {
+    /**
+     * A minimal but fully valid bundle: one lesson with one word, one exercise, one node,
+     * plus the per-level floors v118 introduced — [writingItems] writing texts and
+     * [readingPassages] passages (two questions each, [readingPassages] × 2 items).
+     */
+    private fun writeValidBundle(writingItems: Int = 8, readingPassages: Int = 10): File {
         // An unnamed folder, so a case that writes two bundles (the A2 band's failing
         // and passing sides) gets two directories instead of colliding on one name.
         val dir = tmp.newFolder()
@@ -148,7 +152,29 @@ class ContentValidationTest {
             ]}
             """.trimIndent(),
         )
+        addSkillFloors(dir, writingItems, readingPassages)
         return dir
+    }
+
+    /** Appends the v118 per-level floors to the fixture's exercises.json. */
+    private fun addSkillFloors(dir: File, writingItems: Int, readingPassages: Int) {
+        val items = mutableListOf<String>()
+        for (i in 1..writingItems) {
+            items += """{"id": "l1.w.$i", "lessonId": "l1", "type": "writing", "order": ${100 + i}, "difficulty": 2,
+                "prompt": "متن $i را بنویس.", "mustUse": ["hello"], "minWords": 8, "minSentences": 2,
+                "accepted": ["Hello there my friend. This is a short text."], "skill": "WRITING", "explanationFa": "توضیح"}"""
+        }
+        for (p in 1..readingPassages) {
+            for (q in 1..2) {
+                val index = (p - 1) * 2 + q
+                items += """{"id": "l1.r.$index", "lessonId": "l1", "type": "multiple_choice", "order": ${200 + index}, "difficulty": 2,
+                    "passage": "This is passage $p. It has three sentences. It is easy to read.",
+                    "question": "Which detail belongs to passage $p, question $q?", "options": ["alpha", "beta", "gamma", "delta"],
+                    "correctIndex": ${(index - 1) % 4}, "skill": "READING", "explanationFa": "توضیح"}"""
+            }
+        }
+        val file = dir.resolve("exercises.json")
+        file.writeText(file.readText().replace("\"exercises\": [", "\"exercises\": [\n${items.joinToString(",\n")},"))
     }
 
     private fun assertFails(dir: File, vararg expected: String) {
@@ -164,6 +190,18 @@ class ContentValidationTest {
     fun `a valid fixture passes`() {
         val report = ContentValidator.validate(writeValidBundle())
         assertTrue(report.errors.joinToString("\n"), report.errors.isEmpty())
+    }
+
+    @Test
+    fun `a level short of the writing floor fails`() {
+        val dir = writeValidBundle(writingItems = 7)
+        assertFails(dir, "level has 7 writing exercise(s) — needs at least 8")
+    }
+
+    @Test
+    fun `a level short of the reading floor fails`() {
+        val dir = writeValidBundle(readingPassages = 9)
+        assertFails(dir, "level has 18 reading-passage exercise(s) — needs at least 20")
     }
 
     // --- the dialogue turn band -----------------------------------------

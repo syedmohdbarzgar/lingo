@@ -48,6 +48,15 @@ object ContentValidator {
     /** Every lesson needs at least this many exercises marked `practicesGoal` for its own rule. */
     private const val MIN_GOAL_PRACTICE = 3
 
+    /** Every level ships at least this many `writing` items across its lessons (v118). */
+    private const val MIN_WRITING_PER_LEVEL = 8
+
+    /** Every level ships at least this many questions on an authored reading `passage` (v118). */
+    private const val MIN_READING_PER_LEVEL = 20
+
+    /** A reading passage is reading practice only when at least two questions reuse it (v118). */
+    private const val MIN_QUESTIONS_PER_PASSAGE = 2
+
     /** Mirrors ContentParser.supportedTypes. */
     private val EXERCISE_TYPES = setOf(
         "multiple_choice", "fill_blank", "word_recall", "translation",
@@ -684,6 +693,54 @@ object ContentValidator {
                     lessonId,
                     "lesson has $goalPractice exercise(s) marked practicesGoal — " +
                         "needs at least $MIN_GOAL_PRACTICE for its practice goal",
+                )
+            }
+        }
+
+        // --- writing and reading floors per level (v118) ----------------------
+        // Two skills only grow when the bundle keeps adding opportunities for them:
+        // a level that drops below its writing floor loses its text step, and a level
+        // that drops below its reading floor keeps only one-off quiz questions.
+        val writingPerLevel = exercises
+            .filter { text(it, "type") == "writing" }
+            .groupingBy { levelOfLesson[text(it, "lessonId")].orEmpty() }
+            .eachCount()
+        // Comprehension passages only: a single-sentence passage belongs to a
+        // "What does this sentence mean?" item, which is a meaning question, not a
+        // passage several questions can reuse.
+        fun sentenceCount(value: String): Int =
+            value.split(Regex("[.!?]+")).count { it.trim().isNotEmpty() }
+        val readingItems = exercises.filter {
+            text(it, "type") == "multiple_choice" &&
+                text(it, "skill") == "READING" &&
+                sentenceCount(text(it, "passage")) in 3..5
+        }
+        val readingPerLevel = readingItems
+            .groupingBy { levelOfLesson[text(it, "lessonId")].orEmpty() }
+            .eachCount()
+        levelOfLesson.values.toSet().sorted().forEach { level ->
+            val writing = writingPerLevel[level] ?: 0
+            if (writing < MIN_WRITING_PER_LEVEL) {
+                report(
+                    level,
+                    "level has $writing writing exercise(s) — needs at least $MIN_WRITING_PER_LEVEL across its lessons",
+                )
+            }
+            val reading = readingPerLevel[level] ?: 0
+            if (reading < MIN_READING_PER_LEVEL) {
+                report(
+                    level,
+                    "level has $reading reading-passage exercise(s) — needs at least $MIN_READING_PER_LEVEL across its lessons",
+                )
+            }
+        }
+        readingItems.groupBy { text(it, "passage") }.forEach { (passage, items) ->
+            if (items.size < MIN_QUESTIONS_PER_PASSAGE) {
+                val ids = items.map { text(it, "id") }.sorted().joinToString(", ")
+                report(
+                    "exercises",
+                    "reading passage is used by ${items.size} question(s) ($ids) — " +
+                        "needs at least $MIN_QUESTIONS_PER_PASSAGE so it is reading practice, not a quiz item",
                 )
             }
         }
