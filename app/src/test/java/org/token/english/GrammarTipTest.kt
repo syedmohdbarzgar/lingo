@@ -6,6 +6,7 @@ import org.junit.Test
 import org.token.english.domain.model.GrammarSectionKind
 import org.token.english.domain.model.parseGrammarCheck
 import org.token.english.domain.model.parseGrammarTip
+import org.token.english.domain.model.shuffledForDisplay
 
 /**
  * A-8 stage 1: `grammarTipFa` may be a legacy plain tip or the multi-section
@@ -126,6 +127,39 @@ class GrammarTipTest {
         assertEquals("«I is» با فاعل I نمی‌خواند؛ is برای he/she/it است.", check.explanationFor(1))
         assertEquals("«I are» درست نیست؛ are برای you/we/they است.", check.explanationFor(2))
         assertEquals("«I be» بدون فعل کمکی درست نیست.", check.explanationFor(3))
+    }
+
+    @Test
+    fun `quick check display order is stable per lesson and moves options with answers and notes`() {
+        val raw = """
+            ## قاعده
+            فعل be با I به am می‌آید.
+            ## پرسش کوتاه
+            questionFa: کدام جمله درست است؟
+            option: I am a student.
+            option: I is a student.
+            option: I are a student.
+            option: I be a student.
+            answer: 1
+            explanationFa 1: با I فعل am می‌آید.
+            explanationFa 2: «I is» با فاعل I نمی‌خواند؛ is برای he/she/it است.
+            explanationFa 3: «I are» درست نیست؛ are برای you/we/they است.
+            explanationFa 4: «I be» بدون فعل کمکی درست نیست.
+        """.trimIndent()
+        val check = parseGrammarCheck(raw)!!
+        val shown = check.shuffledForDisplay("a1.test.grammar-01")
+
+        assertEquals("the same lesson always gets the same order", shown, check.shuffledForDisplay("a1.test.grammar-01"))
+        assertEquals(check.options.sorted(), shown.options.sorted())
+        assertEquals(check.options[check.correctIndex], shown.options[shown.correctIndex])
+        for ((oldIndex, option) in check.options.withIndex()) {
+            val newIndex = shown.options.indexOf(option)
+            assertEquals("the note travels with its option", check.explanationFor(oldIndex), shown.explanationFor(newIndex))
+        }
+        assertTrue(
+            "display order must not always keep the authored order",
+            (0..24).any { seed -> check.shuffledForDisplay("seed-$seed").options != check.options },
+        )
     }
 
     @Test

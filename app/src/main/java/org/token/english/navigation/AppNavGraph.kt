@@ -220,12 +220,6 @@ fun AppNavGraph(startDestination: String) {
         }
     }
     val adsAllowed = adNetworkReady
-    LaunchedEffect(currentRoute) {
-        val exempt = currentRoute == Routes.ONBOARDING || currentRoute == Routes.PLACEMENT ||
-            currentRoute == Routes.SETTINGS || currentRoute == Routes.SOUND ||
-            currentRoute == Routes.KITTEN_VOICE || currentRoute == null
-        android.util.Log.i("LingoGate", if (exempt) "exempt" else "content")
-    }
 
     Scaffold(
         // The shell only reserves space for the bottom bar; each screen's own

@@ -349,7 +349,7 @@ private fun StreakRow(stats: org.token.english.domain.model.StudyStats) {
         } else {
             "زنجیرهٔ یادگیری"
         }
-        val text = if (stats.todayStudySeconds < 60) {
+        val text = if (stats.todayStudySeconds < org.token.english.reminder.DailyReminder.STUDIED_TODAY_SECONDS) {
             "$base — تمرین امروز زنجیره را نگه می‌دارد"
         } else {
             base

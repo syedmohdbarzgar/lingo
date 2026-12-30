@@ -53,6 +53,13 @@ object DailyReminder {
 
     /** Kept for callers that want the shipped default without the model. */
     const val REMINDER_HOUR = AppSettings.DEFAULT_REMINDER_HOUR
+
+    /** Same "studied today" bar as Home: at least one minute of study, never > 0. */
+    const val STUDIED_TODAY_SECONDS = 60L
+
+    /** True only once today's recorded study reaches the shared one-minute bar. */
+    fun hasStudiedToday(todayStudySeconds: Long?): Boolean =
+        todayStudySeconds != null && todayStudySeconds >= STUDIED_TODAY_SECONDS
     private const val REQUEST_CODE = 1001
 
     /** Schedules the daily alarm at [hour] (0–23 local, clamped). */
@@ -147,7 +154,7 @@ class DailyReminderReceiver : BroadcastReceiver() {
                     // already studied today and has nothing due gets no notification.
                     val due = dueCount(appContext)
                     val stats = studyStats(appContext)
-                    val studiedToday = stats?.todayStudySeconds?.let { it > 0L } ?: false
+                    val studiedToday = DailyReminder.hasStudiedToday(stats?.todayStudySeconds)
                     if (studiedToday && due == 0) return@launch
                     showNotification(
                         appContext,
@@ -175,9 +182,14 @@ class DailyReminderReceiver : BroadcastReceiver() {
         null
     }
 
-    /** Today's study stats, or null when they cannot be read. */
-    private fun studyStats(context: Context): org.token.english.domain.model.StudyStats? = try {
-        (context.applicationContext as? EnglishApp)?.container?.studyStats?.value
+    /**
+     * Today's study stats read from the repository flow. When the alarm wakes a
+     * closed app, the container's eager StateFlow can still hold its initial zero,
+     * so a synchronous `.value` would wrongly say "not studied today".
+     */
+    private suspend fun studyStats(context: Context): org.token.english.domain.model.StudyStats? = try {
+        val app = context.applicationContext as? EnglishApp ?: return null
+        app.container.progressRepository.observeStats().first()
     } catch (t: Throwable) {
         null
     }

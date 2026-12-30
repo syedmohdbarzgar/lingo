@@ -13,6 +13,7 @@ import org.token.english.domain.model.Exercise
 import org.token.english.domain.model.ExerciseFormat
 import org.token.english.domain.model.MasteryDimension
 import org.token.english.domain.model.MasteryProfile
+import org.token.english.domain.model.parseGrammarCheck
 import org.token.english.domain.model.shuffledForDisplay
 import java.io.File
 
@@ -113,6 +114,51 @@ class ContentDistributionTest {
             original.shuffledForDisplay().options != original.options
         }
         assertTrue("only $moved/${questions.size} questions were relocated by the shuffle", moved >= questions.size / 2)
+    }
+
+    @Test
+    fun `lesson quick checks shuffle by lesson id and keep each explanation with its option`() {
+        val lessons = JSONObject(contentFile("lessons.json").readText()).getJSONArray("lessons")
+        var checked = 0
+        var moved = 0
+        for (i in 0 until lessons.length()) {
+            val lesson = lessons.getJSONObject(i)
+            val check = parseGrammarCheck(lesson.optString("grammarTipFa"))
+            assertTrue("${lesson.getString("id")}: lesson has no parseable quick check", check != null)
+            val shown = check!!.shuffledForDisplay(lesson.getString("id"))
+            assertEquals(shown, check.shuffledForDisplay(lesson.getString("id")))
+            assertEquals(check.options.sorted(), shown.options.sorted())
+            assertEquals(check.options[check.correctIndex], shown.options[shown.correctIndex])
+            for ((oldIndex, option) in check.options.withIndex()) {
+                val newIndex = shown.options.indexOf(option)
+                assertEquals(
+                    "${lesson.getString("id")}: explanation did not move with $option",
+                    check.explanationFor(oldIndex),
+                    shown.explanationFor(newIndex),
+                )
+            }
+            checked += 1
+            if (shown.options != check.options) moved += 1
+        }
+        assertTrue("only $moved/$checked quick checks were relocated", moved >= checked / 2)
+    }
+
+    @Test
+    fun `template explanations and model answers are gone`() {
+        val lessonsText = contentFile("lessons.json").readText()
+        val exercisesText = contentFile("exercises.json").readText()
+        assertTrue(
+            "a grammar check still uses the generic rule-copy line",
+            "با قاعدهٔ این درس هم‌خوان نیست" !in lessonsText,
+        )
+        assertTrue(
+            "a vocabulary review still uses the generic context line",
+            "این جمله آن را در بافتی تازه به کار می‌برد" !in exercisesText,
+        )
+        assertTrue(
+            "a writing model still talks about the lesson instead of the topic",
+            "The lesson called" !in exercisesText && "gives me useful language" !in exercisesText,
+        )
     }
 
     @Test

@@ -3,6 +3,7 @@ package org.token.english
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.token.english.core.ads.AdHost
 import org.token.english.core.ads.AdPolicy
 import org.token.english.core.billing.AccessLevel
 
@@ -47,5 +48,16 @@ class AdPolicyTest {
         assertTrue(AdPolicy.interstitialDue(now, last = null))
         assertFalse(AdPolicy.interstitialDue(now, last = now - AdPolicy.INTERSTITIAL_GAP_MS + 1))
         assertTrue(AdPolicy.interstitialDue(now, last = now - AdPolicy.INTERSTITIAL_GAP_MS))
+    }
+
+    @Test
+    fun `AdHost remembers the last full-screen show and enforces the gap`() {
+        val now = 5_000_000L
+        AdHost.resetInterstitialClock()
+        assertTrue("the first show has no previous time", AdHost.interstitialDue(now))
+        AdHost.noteInterstitialShown(now)
+        assertFalse("a second show inside five minutes is skipped", AdHost.interstitialDue(now + AdPolicy.INTERSTITIAL_GAP_MS - 1))
+        assertTrue("the show is due again after five minutes", AdHost.interstitialDue(now + AdPolicy.INTERSTITIAL_GAP_MS))
+        AdHost.resetInterstitialClock()
     }
 }

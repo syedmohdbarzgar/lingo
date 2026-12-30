@@ -24,6 +24,7 @@ object AdHost {
     private var appKey: String = ""
     private var bannerPlacement: String = ""
     private var interstitialPlacement: String = ""
+    private var lastInterstitialShownAtMs: Long? = null
 
     private fun loadIds(context: Context) {
         val ctx = context.applicationContext
@@ -84,11 +85,28 @@ object AdHost {
         }
     }
 
-    fun showInterstitial(context: Context) {
+    /** Before showing: the five-minute gap since the last full-screen ad. */
+    internal fun interstitialDue(now: Long): Boolean = AdPolicy.interstitialDue(now, lastInterstitialShownAtMs)
+
+    /** Records a completed show so the next one waits the shared gap. */
+    internal fun noteInterstitialShown(now: Long) {
+        lastInterstitialShownAtMs = now
+    }
+
+    internal fun resetInterstitialClock() {
+        lastInterstitialShownAtMs = null
+    }
+
+    fun showInterstitial(context: Context, now: Long = System.currentTimeMillis()) {
         val placement = interstitialId(context.applicationContext)
         if (!interstitialLoaded(context)) return
+        if (!interstitialDue(now)) return
         try {
             Adivery.showAd(placement)
+            noteInterstitialShown(now)
+            // Preload the next one only after a show, so the SDK is ready when
+            // the five-minute gap has passed.
+            prepareInterstitial(context)
         } catch (t: Throwable) {
             Log.w("LingoAds", "Adivery interstitial show failed", t)
         }

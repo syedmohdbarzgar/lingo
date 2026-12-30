@@ -93,6 +93,15 @@ class DailyReminderTest {
         assertFalse("and does not accuse the learner of having nothing to do", copy.body.contains("نداری"))
     }
 
+    @Test
+    fun `studied today uses the home screen's sixty-second bar`() {
+        assertFalse(DailyReminder.hasStudiedToday(null))
+        assertFalse(DailyReminder.hasStudiedToday(0L))
+        assertFalse("59 seconds is not a study session, same as Home", DailyReminder.hasStudiedToday(59L))
+        assertTrue("60 seconds counts as studied today", DailyReminder.hasStudiedToday(60L))
+        assertTrue(DailyReminder.hasStudiedToday(3600L))
+    }
+
     private companion object {
         const val DAY_MILLIS = 24L * 60 * 60 * 1000
         const val MINUTE_MILLIS = 60L * 1000

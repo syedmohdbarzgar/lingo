@@ -138,7 +138,7 @@ therefore reopens on the first question of that step it has **no** answer for �
 how far, the log says what was actually done — and a lesson from before the log keeps its saved
 cursor instead of pretending it starts over.
 
-**Content bundle (JSON `contentVersion` 119)**
+**Content bundle (JSON `contentVersion` 120)**
 
 | | Count |
 |---|---|
@@ -414,7 +414,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1061 unit tests across 115 classes. The pure cores carry the most weight — review scheduling,
+1066 unit tests across 115 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and ad policy, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,

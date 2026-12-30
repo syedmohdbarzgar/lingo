@@ -107,6 +107,7 @@ import org.token.english.domain.model.LearningStage
 import org.token.english.domain.model.Lesson
 import org.token.english.domain.model.MasteryDimension
 import org.token.english.domain.model.Skill
+import org.token.english.domain.model.shuffledForDisplay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1228,7 +1229,7 @@ private fun GrammarTeachingCards(lesson: Lesson) {
                 // v119: after the rule comes one short check question, with a
                 // separate authored explanation for each wrong option.
                 if (section.kind == GrammarSectionKind.RULE) {
-                    lesson.grammarCheck?.let { GrammarCheckCard(check = it) }
+                    lesson.grammarCheck?.let { GrammarCheckCard(check = it, seed = lesson.id) }
                 }
             }
         }
@@ -1236,21 +1237,22 @@ private fun GrammarTeachingCards(lesson: Lesson) {
 }
 
 @Composable
-private fun GrammarCheckCard(check: GrammarCheck) {
-    var selected by remember(check) { mutableStateOf<Int?>(null) }
-    var checked by remember(check) { mutableStateOf(false) }
+private fun GrammarCheckCard(check: GrammarCheck, seed: String) {
+    val shown = remember(check, seed) { check.shuffledForDisplay(seed) }
+    var selected by remember(shown) { mutableStateOf<Int?>(null) }
+    var checked by remember(shown) { mutableStateOf(false) }
     AppCard {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             SectionHeader("پرسش کوتاه")
             Text(
-                text = isolateEmbeddedLtr(check.questionFa),
+                text = isolateEmbeddedLtr(shown.questionFa),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
                 ),
             )
-            check.options.forEachIndexed { index, option ->
+            shown.options.forEachIndexed { index, option ->
                 val visual = when {
-                    checked && index == check.correctIndex -> OptionVisual.CORRECT
+                    checked && index == shown.correctIndex -> OptionVisual.CORRECT
                     checked && index == selected -> OptionVisual.INCORRECT
                     index == selected -> OptionVisual.SELECTED
                     else -> OptionVisual.DEFAULT
@@ -1271,15 +1273,15 @@ private fun GrammarCheckCard(check: GrammarCheck) {
                 )
             } else {
                 val picked = selected
-                if (picked == check.correctIndex) {
+                if (picked == shown.correctIndex) {
                     CorrectBanner(Modifier.fillMaxWidth())
                 } else {
                     IncorrectBanner(
                         modifier = Modifier.fillMaxWidth(),
-                        message = "پاسخ درست: ${check.options[check.correctIndex]}",
+                        message = "پاسخ درست: ${shown.options[shown.correctIndex]}",
                     )
                 }
-                picked?.let { check.explanationFor(it) }?.let { note ->
+                picked?.let { shown.explanationFor(it) }?.let { note ->
                     Text(
                         text = isolateEmbeddedLtr("نکته: $note"),
                         style = MaterialTheme.typography.bodySmall.copy(
@@ -1288,7 +1290,7 @@ private fun GrammarCheckCard(check: GrammarCheck) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (picked != check.correctIndex) {
+                if (picked != shown.correctIndex) {
                     OutlinedActionButton(
                         text = "تلاش دوباره",
                         onClick = {

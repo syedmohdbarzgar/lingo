@@ -1,5 +1,7 @@
 package org.token.english.domain.model
 
+import kotlin.random.Random
+
 /**
  * One section of a lesson's grammar teaching page (checklist A-8, option 1:
  * a multi-section format inside the existing `grammarTipFa` string — no schema
@@ -56,6 +58,24 @@ data class GrammarCheck(
 ) {
     /** Persian explanation for the option at [index], authored per option. */
     fun explanationFor(index: Int): String? = explanationsFa[index]
+}
+
+/**
+ * Deterministic display order for a quick check, seeded by the lesson id (the same
+ * rule as [Exercise.MultipleChoice.shuffledForDisplay]). The correct index and each
+ * option's explanation move with their option, so the authored answer can never be
+ * guessed from its position and a shuffled option keeps the note written for it.
+ */
+fun GrammarCheck.shuffledForDisplay(seed: String): GrammarCheck {
+    if (options.size < 2) return this
+    val correct = correctIndex.coerceIn(0, options.lastIndex)
+    val order = options.indices.shuffled(Random(seed.hashCode()))
+    val oldToNew = order.withIndex().associate { (newIndex, oldIndex) -> oldIndex to newIndex }
+    return copy(
+        options = order.map { options[it] },
+        correctIndex = oldToNew[correct] ?: correct,
+        explanationsFa = explanationsFa.mapKeys { (oldIndex, _) -> oldToNew[oldIndex] ?: oldIndex },
+    )
 }
 
 /** Total parser for the `## پرسش کوتاه` section; null when absent or incomplete. */
