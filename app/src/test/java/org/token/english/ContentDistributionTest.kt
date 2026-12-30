@@ -2,6 +2,7 @@ package org.token.english
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.token.english.data.content.ContentParser
@@ -159,6 +160,91 @@ class ContentDistributionTest {
             "a writing model still talks about the lesson instead of the topic",
             "The lesson called" !in exercisesText && "gives me useful language" !in exercisesText,
         )
+    }
+
+    @Test
+    fun `content quality pass - readable notes, right past labels, target-keeping answers`() {
+        val lessonsText = contentFile("lessons.json").readText()
+        val exercisesText = contentFile("exercises.json").readText()
+        assertTrue(
+            "a quick check still says a structurally valid option does not fit the grammatical role",
+            "با نقش دستوری این جای خالی نمی‌خواند" !in lessonsText,
+        )
+        assertTrue(
+            "a quick check still gives the empty added/missing-word explanation",
+            "در آن اضافه است" !in lessonsText,
+        )
+        assertTrue(
+            "a review note still repeats «جمله جمله»",
+            "جمله جمله" !in exercisesText,
+        )
+        val exercises = JSONObject(exercisesText).getJSONArray("exercises")
+        val closeFixIds = setOf(
+            "a1.pronouns.ex.14",
+            "a1.directions.ex.12",
+            "a1.transport.ex.11",
+            "a2.hotel-booking.ex.12",
+            "a2.phone.ex.11",
+            "a2.future-plans.ex.12",
+        )
+        val irregular = mapOf(
+            "grow" to setOf("grew", "grown", "growing", "grows"),
+            "take" to setOf("taking", "took", "taken", "takes"),
+            "have" to setOf("has", "had", "having"),
+            "go" to setOf("went", "gone", "going", "goes"),
+            "make" to setOf("made", "making", "makes"),
+            "do" to setOf("does", "did", "done", "doing"),
+        )
+        fun words(text: String) = Regex("[a-z]+").findAll(text.lowercase()).map { it.value }.toSet()
+        fun keepsTarget(alt: String, targetWords: List<String>): Boolean {
+            val altWords = words(alt)
+            return targetWords.all { t ->
+                t in altWords || irregular[t].orEmpty().any { it in altWords } ||
+                    altWords.any { w ->
+                        (t.length >= 3 && w.startsWith(t)) || (w.length >= 3 && t.startsWith(w))
+                    }
+            }
+        }
+        val closeThe = Regex("\\bclose the\\b", RegexOption.IGNORE_CASE)
+        var reviewed = 0
+        for (i in 0 until exercises.length()) {
+            val e = exercises.getJSONObject(i)
+            val explanation = e.optString("explanationFa")
+            if (e.optString("type") != "translation" || "عبارت «" !in explanation) continue
+            reviewed++
+            val id = e.getString("id")
+            val accepted = e.getJSONArray("accepted")
+            val answers = (0 until accepted.length()).map { accepted.getString(it) }
+            assertTrue("$id: no accepted answer", answers.isNotEmpty())
+            answers.forEach { answer ->
+                assertFalse("$id: still accepts the wrong 'close the': $answer", closeThe.containsMatchIn(answer))
+            }
+            if (id in closeFixIds) {
+                assertTrue(
+                    "$id: the corrected 'close to the' answer is missing",
+                    answers.any { "close to the" in it.lowercase() },
+                )
+            }
+            val target = Regex("^([^«]+?) یعنی «").find(explanation)?.groupValues?.get(1)?.trim().orEmpty()
+            val targetWords = Regex("[a-z]+").findAll(target.lowercase()).map { it.value }.toList()
+            if (targetWords.isNotEmpty()) {
+                answers.drop(1).forEach { alt ->
+                    assertTrue(
+                        "$id: alternate drops the target '$target': $alt",
+                        keepsTarget(alt, targetWords),
+                    )
+                }
+            }
+        }
+        assertTrue("no vocabulary review translation found", reviewed > 300)
+        listOf("a2.sports.ex.11", "a1.countries.ex.12", "a1.fruits-vegetables.ex.12").forEach { id ->
+            val e = (0 until exercises.length())
+                .map { exercises.getJSONObject(it) }
+                .first { it.getString("id") == id }
+            val explanation = e.getString("explanationFa")
+            assertTrue("$id: present-tense sentence still labelled past: $explanation", "حال ساده" in explanation)
+            assertFalse("$id: present-tense sentence still labelled past: $explanation", "گذشته" in explanation)
+        }
     }
 
     @Test

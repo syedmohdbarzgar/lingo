@@ -1,9 +1,5 @@
-import java.security.KeyStore
-import java.util.Base64
 import java.util.Properties
 import org.token.english.content.ValidateContentTask
-import org.token.english.content.EncryptReleaseAssetsTask
-import org.token.english.content.ReleaseCipher
 
 plugins {
     alias(libs.plugins.android.application)
@@ -25,8 +21,9 @@ fun keystoreProp(name: String): String = keystoreProps.getProperty(name, "")
 
 // Advertising ids (Adivery). Read from the untracked ads.properties, or the
 // environment when no file exists; empty means ads are disabled, never a crash.
-// Release builds encrypt these values with the release signing certificate before
-// they reach BuildConfig; debug builds keep them readable for local testing.
+// They reach BuildConfig as plain strings in every build: the previous
+// certificate-derived encryption was obfuscation with a public key and broke
+// whenever a store re-signed the APK (Play App Signing), so it was removed.
 val adsProps = Properties().apply {
     val f = rootProject.file("ads.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -40,36 +37,15 @@ val AD_KEYS = listOf(
 )
 val adValues = AD_KEYS.associateWith { adsProps.getProperty(it) ?: System.getenv(it).orEmpty() }
 
-// The release signing certificate (public) binds encrypted assets and ad ids to
-// the release key. Read at configuration time from keystore.properties; absent
-// on a machine without a release key, which fail-closes release builds below.
-val releaseCertificateBase64: String = run {
-    val storePath = keystoreProp("storeFile")
-    if (storePath.isEmpty()) return@run ""
-    runCatching {
-        val store = KeyStore.getInstance(
-            rootProject.file(storePath),
-            keystoreProp("storePassword").toCharArray(),
-        )
-        val certificate = store.getCertificate(keystoreProp("keyAlias")) ?: return@runCatching ""
-        Base64.getEncoder().encodeToString(certificate.encoded)
-    }.getOrDefault("")
-}
-val releaseCipherKey: ByteArray? = releaseCertificateBase64
-    .takeIf { it.isNotEmpty() }
-    ?.let { ReleaseCipher.keyFromCertificate(Base64.getDecoder().decode(it)) }
+// A release still needs its signing properties so the APK is signed; the
+// signing certificate is no longer used to encrypt assets or ad ids.
+val hasReleaseSigning = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+    .all { keystoreProp(it).isNotEmpty() }
 
 fun bcString(value: String): String = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
     namespace = "org.token.english"
-    sourceSets {
-        // Debug keeps the authored plain assets (tests and local inspection);
-        // release packages only the build-time encrypted copies.
-        getByName("main").assets.setSrcDirs(emptyList<String>())
-        getByName("debug").assets.srcDir("src/main/assets")
-        getByName("release").assets.srcDir(layout.buildDirectory.dir("generated/encryptedReleaseAssets").get().asFile)
-    }
     compileSdk {
         version = release(37)
     }
@@ -181,15 +157,7 @@ android {
             AD_KEYS.forEach { key -> buildConfigField("String", key, bcString(adValues[key].orEmpty())) }
         }
         release {
-            AD_KEYS.forEach { key ->
-                val raw = adValues[key].orEmpty()
-                val value = if (raw.isNotEmpty() && releaseCipherKey != null) {
-                    ReleaseCipher.encryptString(releaseCipherKey, raw)
-                } else {
-                    ""
-                }
-                buildConfigField("String", key, bcString(value))
-            }
+            AD_KEYS.forEach { key -> buildConfigField("String", key, bcString(adValues[key].orEmpty())) }
             // R8 code + resource optimization (AGP 9.3 optimization DSL).
             // Keep rules live in src/main/keepRules/*.keep; the default Android
             // rules (proguard-android-optimize.txt equivalent) come built in.
@@ -241,20 +209,19 @@ android {
 
 // A release with no advertising ids would ship an app whose only income surface
 // never loads. Fail the release build when any of the five ids is empty, and
-// when the release signing key is missing (it encrypts assets + ad ids).
+// when the signing key properties are missing (the APK must be signed).
 val missingAdIds = adValues.filterValues { it.isBlank() }.keys.sorted()
 tasks.matching {
     (it.name.startsWith("assemble") || it.name.startsWith("bundle")) && it.name.contains("Release")
 }.configureEach {
     // Local copy: a script-level val cannot be serialized by the configuration cache.
     val missing = missingAdIds
-    val hasKey = releaseCertificateBase64.isNotEmpty()
+    val hasSigning = hasReleaseSigning
     doFirst {
-        if (!hasKey) {
+        if (!hasSigning) {
             throw GradleException(
                 "Release signing key is missing: keystore.properties must hold storeFile, " +
-                    "storePassword and keyAlias before building a release; release assets and " +
-                    "ad ids are encrypted with that key.",
+                    "storePassword, keyAlias and keyPassword before building a release.",
             )
         }
         if (missing.isNotEmpty()) {
@@ -264,16 +231,6 @@ tasks.matching {
             )
         }
     }
-}
-
-// Encrypt every asset for release and feed the generated directory to merge*ReleaseAssets.
-val encryptReleaseAssets = tasks.register<EncryptReleaseAssetsTask>("encryptReleaseAssets") {
-    sourceDir.set(layout.projectDirectory.dir("src/main/assets"))
-    outputDir.set(layout.buildDirectory.dir("generated/encryptedReleaseAssets"))
-    certificateBase64.set(releaseCertificateBase64)
-}
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("ReleaseAssets") }.configureEach {
-    dependsOn(encryptReleaseAssets)
 }
 
 // The free-access companion grant (checklist N-1) is only trustworthy when its

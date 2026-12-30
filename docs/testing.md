@@ -472,7 +472,7 @@
   that moved nothing leaves the button offered, the app running and `repairFailed` set. One
   `ScreenSmokeTest` case pins the copy and the confirmation: the action appears for
   `DATABASE_UNREADABLE`, tapping it opens «پایگاه داده از نو ساخته شود؟», and «انصراف» restarts nothing.
-- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1066 tests / 115 classes as of
+- Unit tests (JUnit, run with `./gradlew :app:testBazaarDebugUnitTest`, 1066 tests / 114 classes as of
   the force-unwrap, settings-loading, greeting, gate-waits and suite-inventory passes named in the
   first five bullets — before them the backup-contract pass,
   whose new class `BackupContractTest` (five cases) reads the two backup
@@ -867,10 +867,10 @@
   learner's database alone) +
   `EntitlementPolicyTest` (companion/ads gating; a fresh install is free tier with ads = LOCKED) +
   `AdPolicyTest` (ads show only on the free tier once the companion lookup has answered: hidden
-  for PREMIUM, hidden before the answer, the five-minute interstitial gap, and the ad gate that
-  also requires real internet plus a reachable Iran-domestic host) + `ReleaseCipherTest`
-  (the release-only AES-GCM round-trip for encrypted ad ids and `LNG1` asset files, rejecting a
-  wrong signing key, truncated files and tampered payloads, while plain assets stay undetected) +
+  for PREMIUM, hidden before the answer, the five-minute interstitial gap, the ad gate that
+  also requires real internet plus a reachable Iran-domestic host, and the banner-route list:
+  browsing and utility screens carry the dock banner while lesson, conversation, review card
+  and onboarding/placement stay ad-free, plus the six-minute domestic-probe cache TTL) +
   `CompanionAppTest`
   (companion package id + Bazaar links + digest shape) + `CompanionOfferTest`
   (one case per state of the ads-off offer: hidden on a device that already holds the

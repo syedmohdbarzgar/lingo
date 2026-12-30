@@ -8,12 +8,15 @@ runs entirely from local data (Room + DataStore) and must keep working with no n
 that is a hard requirement, not a preference. Online capabilities are otherwise allowed again;
 the only things held back are features that require a **backend/server** to be built and operated.
 
-`INTERNET` has three users, all optional and none on the learning path: **Adivery ads** (banner and
-lesson-completion interstitial on the free tier; requested only when the trusted Zaribar companion is
-absent, the device has a real internet-capable network, and an HTTP HEAD probe to an Iran-domestic
-host — `aparat.com` or `digikala.com` — succeeds, so an enabled Wi-Fi toggle or a foreign-only route
-stays ad-free), store billing/donation code kept for the marketplace flavors, and the optional
-Kitten voice download described below. `ACCESS_NETWORK_STATE` is declared for the ad reachability
+`INTERNET` has three users, all optional and none on the learning path: **Adivery ads** (centered
+banners on the browsing/utility screens — the three browsing tabs, an inline slot on Home after
+today's plan, Vocabulary detail, Settings, and the Review summary/done screens, never inside a lesson,
+conversation or review card — plus the lesson-completion interstitial; requested only when the trusted
+Zaribar companion is absent, the device has a real internet-capable network, and an HTTP HEAD probe
+to an Iran-domestic host — `aparat.com` or `digikala.com` — succeeds, so an enabled Wi-Fi toggle or a
+foreign-only route stays ad-free; the probe result is cached for six minutes, the periodic check runs every six minutes,
+and each network disconnect/reconnect or resume invalidates the cache and re-checks at once, so the app does not hit those hosts every 30 seconds), store billing/donation code kept for the marketplace flavors, and
+the optional Kitten voice download described below. `ACCESS_NETWORK_STATE` is declared for the ad reachability
 check. When ads are off or the ids are empty, no ad request runs. Any *new* online feature must state which service
 it calls and why, must degrade gracefully when offline, and must not block the learning core.
 `allowBackup` stays on because data is non-sensitive learning progress.

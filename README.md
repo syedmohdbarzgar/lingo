@@ -175,19 +175,30 @@ The bundle is authored data only: extending it needs **no Kotlin change**, just 
 All lessons and words are free. `EntitlementPolicy` is a pure, unit-tested rule: a
 fresh install is `LOCKED` (free tier, with ads) and a device with the trusted Zaribar
 companion app `org.token.zaribar` is `PREMIUM` (ads off). Ads come from Adivery — a
-banner above the bottom bar on every tab except «مرور», and an interstitial after the
-summary of a finished lesson. `AdPolicy.showAds` and `AdPolicy.interstitialDue` decide
-when they may appear. Ads request only when the companion is absent, the free tier is
-known, the device holds a real internet-capable network, and an HTTP probe to an
-Iran-domestic host succeeds — an enabled Wi-Fi toggle alone is not enough, and a
-route without Iran-domestic access stays ad-free. The five Adivery ids (`ADIVERY_KEY`,
+**centered** banner above the bottom bar on the three browsing tabs (Home, Vocabulary,
+Progress), a second centered inline banner on Home after today's plan, a centered dock
+banner on Vocabulary detail and Settings, and a centered banner on the Review
+summary/done screens; active learning (lesson, conversation and the review session
+itself) stays ad-free. An interstitial follows the summary of a finished lesson.
+`AdPolicy.showAds` and `AdPolicy.interstitialDue` decide when they may appear, and the
+ads-off offer on Home and Settings names the Zaribar route. Ads request only when the
+companion is absent, the free tier is known, the device holds a real internet-capable
+network, and an HTTP probe to an Iran-domestic host succeeds — an enabled Wi-Fi toggle
+alone is not enough, and a route without Iran-domestic access stays ad-free. The ad
+gate is read at render/tap time, so removing the companion, losing domestic internet or
+changing the active network turns the banners off on the next local gate check (6 min),
+resume or network callback. The domestic probe is cached for six minutes and invalidated
+on network change or resume, so every network disconnect/reconnect re-checks immediately
+and the app does not call aparat/digikala every 30 seconds.
+The five Adivery ids (`ADIVERY_KEY`,
 `BANNER_PLACEMENT_ID`, `INTERSTITIAL_PLACEMENT_ID`, `NATIVE_PLACEMENT_ID`,
 `REWARDED_PLACEMENT_ID`) live in the untracked `ads.properties` (template:
 `ads.properties.example`) or the environment; when they are empty no ad call runs, and a
-release build refuses to assemble. Release builds encrypt those ids and every packaged
-asset with a key derived from the release signing certificate (`ReleaseCipher`); debug
-builds keep plain assets and readable debug ids for local testing, and a release APK
-under a different signing key cannot decrypt either.
+release build refuses to assemble. Ad ids and lesson assets are plain BuildConfig fields and
+plain assets in every build: the old release-only certificate encryption was removed because
+its key came from the public signing certificate plus a fixed string in the code (no secrecy),
+the content is already public on GitHub, and a store re-signing the APK (Play App Signing)
+would have made both lessons and ads unreadable.
 
 **Free with the Zaribar app:** while the companion app `org.token.zaribar` is installed
 and its signing certificate matches `CompanionApp.EXPECTED_SIGNING_SHA256` (the package
@@ -414,7 +425,7 @@ slots by `scripts/balance_answer_positions.mjs`, and `ContentDistributionTest` e
 ./gradlew :app:testBazaarDebugUnitTest
 ```
 
-1066 unit tests across 115 classes. The pure cores carry the most weight — review scheduling,
+1066 unit tests across 114 classes. The pure cores carry the most weight — review scheduling,
 mastery and answer checking, streak day keys, entitlement policy and ad policy, placement scoring
 and its per-skill assessment, the content pipeline, the curriculum graph and the knowledge engine —
 and every decision engine (planner, prerequisites, remediation, mastery profile, exercise selector,
@@ -514,8 +525,8 @@ offline, and must not block the learning core.
   banners and interstitials only while the companion is absent, a real internet-capable network is
   active, and an Iran-domestic host answers; otherwise the ad slots stay empty and the learning path
   is unaffected. Release builds refuse to assemble while any Adivery id or the release signing key
-  is missing (release assets and ad ids are encrypted with that key; this is obfuscation bound to
-  the signature, not a server-held secret).
+  is missing (the key only signs the APK; release assets and ad ids are no longer encrypted with
+  it, because that obfuscation used public inputs and broke under store re-signing).
 - Persian UI strings live inline in composables; extracting them to `strings.xml` is open design
   debt until a second locale appears.
 - Room is at `version = 11` with exported schemas in `app/schemas`. Schema changes must ship a

@@ -5,7 +5,7 @@
 # multi-minute assemble (R8 + packaging) that would otherwise die at the very end.
 #
 # The Gradle gates in app/build.gradle.kts already fail closed; this script is the
-# calm, early version of them, and it also covers the signing key they do not.
+# calm, early version of them and checks the same signing/ad inputs before a build.
 #
 # What it checks (AGENTS.md §4a):
 #   1. keystore.properties exists and carries the signing key
@@ -61,8 +61,8 @@ keyPassword=REPLACE_ME
 #
 # Advertising ids live in ads.properties (ADIVERY_KEY, BANNER_PLACEMENT_ID,
 # INTERSTITIAL_PLACEMENT_ID, NATIVE_PLACEMENT_ID, REWARDED_PLACEMENT_ID), not
-# in this signing file. Release builds encrypt assets and ad ids with the
-# signing key; keystore.properties is therefore required for release.
+# in this signing file. keystore.properties is required for release because
+# the APK must be signed; assets and ad ids are plain (no certificate encryption).
 EOF
 }
 

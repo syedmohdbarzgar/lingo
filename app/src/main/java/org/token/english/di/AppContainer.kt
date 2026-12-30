@@ -561,8 +561,7 @@ class AppContainer(
         ContentSeeder(
             dao = database.contentDao(),
             readAsset = { path ->
-                org.token.english.core.secure.SecureAssets.open(appContext, path)
-                    .bufferedReader().use { it.readText() }
+                appContext.assets.open(path).bufferedReader().use { it.readText() }
             },
             settingsRepository = settingsRepository,
         )

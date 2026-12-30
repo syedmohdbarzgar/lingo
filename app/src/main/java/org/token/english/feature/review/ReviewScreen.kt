@@ -102,6 +102,11 @@ fun ReviewScreen(
      * built from fakes; production omits this and gets the container-wired one.
      */
     vm: ReviewViewModel = viewModel(factory = reviewViewModelFactory()),
+    /**
+     * Optional centered banner for the natural breaks (summary/done). It is not
+     * rendered while a card is being answered, so active review stays ad-free.
+     */
+    adSlot: (@Composable () -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
@@ -176,11 +181,11 @@ fun ReviewScreen(
                     modifier = Modifier.align(Alignment.Center),
                 )
 
-                state.phase == ReviewPhase.SUMMARY -> SummaryContent(state, vm, onOpenFocus)
+                state.phase == ReviewPhase.SUMMARY -> SummaryContent(state, vm, onOpenFocus, adSlot)
 
                 state.phase == ReviewPhase.SESSION -> SessionContent(state, vm)
 
-                state.phase == ReviewPhase.DONE -> DoneContent(state, vm, onGoHome, onBrowseVocabulary, Modifier.align(Alignment.Center))
+                state.phase == ReviewPhase.DONE -> DoneContent(state, vm, onGoHome, onBrowseVocabulary, Modifier.align(Alignment.Center), adSlot)
             }
         }
     }
@@ -191,6 +196,7 @@ private fun SummaryContent(
     state: ReviewUiState,
     vm: ReviewViewModel,
     onOpenFocus: (lessonId: String, itemId: String) -> Unit,
+    adSlot: (@Composable () -> Unit)?,
 ) {
     Column(
         Modifier
@@ -299,6 +305,10 @@ private fun SummaryContent(
                     }
                 }
             }
+        }
+
+        if (adSlot != null) {
+            adSlot()
         }
     }
 }
@@ -784,6 +794,7 @@ private fun DoneContent(
     onGoHome: () -> Unit,
     onBrowseVocabulary: () -> Unit,
     modifier: Modifier = Modifier,
+    adSlot: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier.padding(AppSpacing.lg),
@@ -829,5 +840,8 @@ private fun DoneContent(
         }
         PrimaryButton(text = "بازگشت به خانه", onClick = onGoHome, modifier = Modifier.fillMaxWidth())
         SecondaryButton(text = "مرور واژه‌ها", onClick = onBrowseVocabulary, modifier = Modifier.fillMaxWidth())
+        if (adSlot != null) {
+            adSlot()
+        }
     }
 }

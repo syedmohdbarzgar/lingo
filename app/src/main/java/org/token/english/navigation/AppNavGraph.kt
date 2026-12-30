@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,6 +88,22 @@ import kotlinx.coroutines.isActive
  * stops the motion from feeling like a page-turn.
  */
 private val TAB_ROUTES = setOf(Routes.HOME, Routes.REVIEW, Routes.VOCABULARY, Routes.PROGRESS)
+
+/**
+ * Screens that carry the dock banner below their content: the three browsing tabs
+ * plus the word detail and Settings. Active learning — lesson, conversation, and the
+ * review session itself — stays ad-free; the review tab shows a centered banner only
+ * on its summary/done screens, never on a card being answered.
+ */
+internal val AD_BANNER_ROUTES = setOf(
+    Routes.HOME,
+    Routes.VOCABULARY,
+    Routes.PROGRESS,
+    Routes.VOCABULARY_DETAIL,
+    Routes.SETTINGS,
+)
+
+internal fun isAdBannerRoute(route: String?): Boolean = route in AD_BANNER_ROUTES
 
 /**
  * True when both ends of a route change are bottom-bar tabs — the one case with no
@@ -184,8 +201,10 @@ fun AppNavGraph(startDestination: String) {
     )
     // Free tier needs real internet + a reachable Iran-domestic host before an ad
     // request runs (a connected Wi-Fi without internet or without domestic access
-    // stays ad-free instead of failing inside the SDK). Re-checked on resume and
-    // every 30 seconds while the screen is resumed.
+    // stays ad-free instead of failing inside the SDK). The domestic probe is
+    // cached for six minutes and re-checked immediately on every network
+    // disconnect/reconnect (plus resume), so it no longer hits aparat/digikala
+    // every 30 seconds while the app sits open.
     val lifecycleOwner = LocalLifecycleOwner.current
     var resumed by remember { mutableStateOf(false) }
     DisposableEffect(lifecycleOwner) {
@@ -200,26 +219,40 @@ fun AppNavGraph(startDestination: String) {
         resumed = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    var adNetworkReady by remember { mutableStateOf(false) }
+    // Kept as a State object (not a local Boolean) so destination lambdas and click
+    // handlers read the current gate at the moment they run; the NavHost graph is
+    // built once and would otherwise keep a stale `false` or a stale `true`.
+    val adNetworkReady = remember { mutableStateOf(false) }
+    val networkEpoch = remember { mutableStateOf(0) }
+    DisposableEffect(app) {
+        val stop = AdConnectivity.watchNetwork(app) {
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                networkEpoch.value += 1
+            }
+        }
+        onDispose { stop() }
+    }
     val showAds = AdPolicy.showAds(accessLevel, companionKnown)
-    LaunchedEffect(showAds, resumed) {
+    LaunchedEffect(showAds, resumed, networkEpoch.value) {
         if (!showAds || !resumed) {
-            adNetworkReady = false
+            adNetworkReady.value = false
             return@LaunchedEffect
         }
         while (isActive) {
             val hasInternet = AdConnectivity.hasInternetNetwork(app)
             val domestic = if (hasInternet) AdConnectivity.ready(app) else false
             val allowed = AdPolicy.canRequestAds(accessLevel, companionKnown, hasInternet, domestic)
-            adNetworkReady = allowed
+            adNetworkReady.value = allowed
             if (allowed) {
                 AdHost.configure(app)
                 if (!AdHost.interstitialLoaded(app)) AdHost.prepareInterstitial(app)
             }
-            delay(30_000)
+            // Local re-check every six minutes (or immediately when
+            // networkEpoch changes): AdConnectivity.ready() returns its cached
+            // probe until the six-minute TTL ends.
+            delay(AdPolicy.AD_GATE_RECHECK_MS)
         }
     }
-    val adsAllowed = adNetworkReady
 
     Scaffold(
         // The shell only reserves space for the bottom bar; each screen's own
@@ -229,10 +262,13 @@ fun AppNavGraph(startDestination: String) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             val showBottomBar = tabs.any { it.route == currentRoute }
+            val showBanner = adNetworkReady.value && isAdBannerRoute(currentRoute)
             if (showBottomBar) {
                 Column {
-                    // The banner sits above the bar, never on the Review tab.
-                    if (adsAllowed && currentRoute != Routes.REVIEW) AdBanner()
+                    // The centered banner sits above the bar on browsing tabs; the
+                    // Review tab keeps its cards clean and shows its banner only at
+                    // the summary/done break inside the screen.
+                    if (showBanner) AdBanner()
                     NavigationBar {
                         tabs.forEach { tab ->
                             val selected = tab.route == currentRoute
@@ -250,6 +286,10 @@ fun AppNavGraph(startDestination: String) {
                         }
                     }
                 }
+            } else if (showBanner) {
+                // Detail and Settings have no bottom bar; the same centered banner
+                // anchors to the bottom edge instead.
+                AdBanner()
             }
         },
     ) { padding ->
@@ -291,9 +331,9 @@ fun AppNavGraph(startDestination: String) {
         ) {
             onboarding(navController)
             placement(navController)
-            home(navController)
-            lesson(navController, adsAllowed, app)
-            review(navController)
+            home(navController, adNetworkReady)
+            lesson(navController, adNetworkReady, app)
+            review(navController, adNetworkReady)
             vocabulary(navController)
             conversation(navController)
             progress(navController)
@@ -328,7 +368,7 @@ private fun NavGraphBuilder.placement(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.home(navController: NavHostController) {
+private fun NavGraphBuilder.home(navController: NavHostController, adsAllowed: State<Boolean>) {
     composable(Routes.HOME) {
         HomeScreen(
             onOpenLesson = { AppNavigation.push(navController, Routes.lesson(it)) },
@@ -340,13 +380,20 @@ private fun NavGraphBuilder.home(navController: NavHostController) {
             onOpenFocus = { lessonId, itemId ->
                 AppNavigation.push(navController, Routes.focusLesson(lessonId, itemId))
             },
+            // A second, inline touchpoint after today's plan; read inside composition
+            // so it follows the live connectivity/companion gate.
+            inlineAd = if (adsAllowed.value) {
+                { AdBanner() }
+            } else {
+                null
+            },
         )
     }
 }
 
 private fun NavGraphBuilder.lesson(
     navController: NavHostController,
-    showAds: Boolean,
+    adsAllowed: State<Boolean>,
     context: android.content.Context,
 ) {
     composable(
@@ -366,14 +413,16 @@ private fun NavGraphBuilder.lesson(
             onExit = { navController.popBackStack() },
             onCompletedExit = {
                 navController.popBackStack()
-                if (showAds) AdHost.showInterstitial(context)
+                // Evaluated at the tap: a stale graph-time Boolean must never show
+                // an ad after the companion is installed or the network drops.
+                if (adsAllowed.value) AdHost.showInterstitial(context)
             },
             focusItemId = entry.arguments?.getString("focusItemId"),
         )
     }
 }
 
-private fun NavGraphBuilder.review(navController: NavHostController) {
+private fun NavGraphBuilder.review(navController: NavHostController, adsAllowed: State<Boolean>) {
     composable(Routes.REVIEW) {
         ReviewScreen(
             onBrowseVocabulary = { AppNavigation.openTab(navController, Routes.VOCABULARY) },
@@ -383,6 +432,11 @@ private fun NavGraphBuilder.review(navController: NavHostController) {
             // destination Home's weak-spot card uses.
             onOpenFocus = { lessonId, itemId ->
                 AppNavigation.push(navController, Routes.focusLesson(lessonId, itemId))
+            },
+            adSlot = if (adsAllowed.value) {
+                { AdBanner() }
+            } else {
+                null
             },
         )
     }

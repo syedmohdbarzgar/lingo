@@ -96,6 +96,12 @@ fun HomeScreen(
     onOpenConversation: (String?) -> Unit,
     /** Focused practice on the engine's weak spot: (lessonId, curriculum node id). */
     onOpenFocus: (String, String) -> Unit,
+    /**
+     * Optional centered banner after today's plan (the app shell supplies it only
+     * when ads are allowed: no Zaribar companion, real internet and a reachable
+     * Iran-domestic host). Null in tests and on the ad-free tier, so no empty gap.
+     */
+    inlineAd: (@Composable () -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -286,6 +292,13 @@ fun HomeScreen(
                         onOpenConversation = { onOpenConversation(it) },
                     )
                 }
+            }
+
+            // The extra inline banner sits after the day's action cards and before
+            // the weak-spot/secondary area: one more visible, non-blocking ad on the
+            // busiest screen, in the same reveal order as every other card.
+            if (inlineAd != null) {
+                StaggeredReveal(reveal, slot++) { inlineAd() }
             }
 
             state.focus?.let { focus ->

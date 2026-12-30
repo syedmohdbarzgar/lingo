@@ -3,8 +3,11 @@ package org.token.english.core.ads
 import android.app.Application
 import android.content.Context
 import android.util.Log
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -12,12 +15,12 @@ import com.adivery.sdk.Adivery
 import com.adivery.sdk.AdiveryBannerAdView
 import com.adivery.sdk.BannerSize
 import org.token.english.BuildConfig
-import org.token.english.core.secure.AdSecrets
 
 /**
  * Thin wrapper around the Adivery SDK. Keys come from the untracked ads.properties
- * as BuildConfig fields (encrypted in release builds, decrypted here with the
- * release certificate). Empty/undecryptable ids keep every call a no-op.
+ * as BuildConfig fields (plain strings in every build; no signing-key encryption,
+ * which broke under store re-signing and protected nothing). Empty ids keep every
+ * call a no-op.
  */
 object AdHost {
     private var configured = false
@@ -28,9 +31,9 @@ object AdHost {
 
     private fun loadIds(context: Context) {
         val ctx = context.applicationContext
-        appKey = AdSecrets.value(ctx, BuildConfig.ADIVERY_KEY)
-        bannerPlacement = AdSecrets.value(ctx, BuildConfig.BANNER_PLACEMENT_ID)
-        interstitialPlacement = AdSecrets.value(ctx, BuildConfig.INTERSTITIAL_PLACEMENT_ID)
+        appKey = BuildConfig.ADIVERY_KEY
+        bannerPlacement = BuildConfig.BANNER_PLACEMENT_ID
+        interstitialPlacement = BuildConfig.INTERSTITIAL_PLACEMENT_ID
     }
 
     /** Configures the SDK once, preferably from Application.onCreate. */
@@ -51,14 +54,14 @@ object AdHost {
 
     fun bannerId(context: Context): String {
         if (bannerPlacement.isBlank()) {
-            bannerPlacement = AdSecrets.value(context.applicationContext, BuildConfig.BANNER_PLACEMENT_ID)
+            bannerPlacement = BuildConfig.BANNER_PLACEMENT_ID
         }
         return bannerPlacement
     }
 
     private fun interstitialId(context: Context): String {
         if (interstitialPlacement.isBlank()) {
-            interstitialPlacement = AdSecrets.value(context.applicationContext, BuildConfig.INTERSTITIAL_PLACEMENT_ID)
+            interstitialPlacement = BuildConfig.INTERSTITIAL_PLACEMENT_ID
         }
         return interstitialPlacement
     }
@@ -113,22 +116,30 @@ object AdHost {
     }
 }
 
-/** The banner shown above the bottom bar; renders nothing when no banner id is set. */
+/**
+ * The banner slot; renders nothing when no banner id is set. The ad view keeps its
+ * own 320×50 size and is centered horizontally inside the full-width slot, so it
+ * never sits against one edge on wide or RTL screens.
+ */
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val placementId = remember(context) { AdHost.bannerId(context) }
     if (placementId.isBlank()) return
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            AdHost.configure(ctx)
-            AdiveryBannerAdView(ctx).apply {
-                setPlacementId(placementId)
-                setBannerSize(BannerSize.BANNER)
-                setRetryOnError(true)
-                loadAd()
-            }
-        },
-    )
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center,
+    ) {
+        AndroidView(
+            factory = { ctx ->
+                AdHost.configure(ctx)
+                AdiveryBannerAdView(ctx).apply {
+                    setPlacementId(placementId)
+                    setBannerSize(BannerSize.BANNER)
+                    setRetryOnError(true)
+                    loadAd()
+                }
+            },
+        )
+    }
 }
