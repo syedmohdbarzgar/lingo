@@ -152,6 +152,17 @@ class ContentDistributionTest {
             "a grammar check still uses the generic rule-copy line",
             "با قاعدهٔ این درس هم‌خوان نیست" !in lessonsText,
         )
+        listOf(
+            "پاسخ درست نیست",
+            "زمان یا ساختار درست را نمی‌سازد",
+            "ساختار درست نمی‌سازد",
+            "فعل modal یا شکل اشتباه آن است",
+        ).forEach { phrase ->
+            assertTrue(
+                "a wrong-option note still uses the weak '$phrase' line",
+                phrase !in lessonsText,
+            )
+        }
         assertTrue(
             "a vocabulary review still uses the generic context line",
             "این جمله آن را در بافتی تازه به کار می‌برد" !in exercisesText,

@@ -63,6 +63,7 @@ import org.token.english.core.designsystem.DialogShape
 import org.token.english.core.designsystem.LocalAppExtendedColors
 import org.token.english.core.designsystem.SheetShape
 import org.token.english.core.designsystem.TouchTargetMin
+import org.token.english.core.designsystem.component.AdFreeOfferCard
 import org.token.english.core.designsystem.component.AppCard
 import org.token.english.core.designsystem.component.AppChip
 import org.token.english.core.designsystem.component.AppEmptyState
@@ -512,24 +513,16 @@ private fun AdsCard(
             ) {
                 // Installed-but-untrusted (N-3): the learner needs an update, not an install.
                 val untrusted = state.companionStatus == CompanionStatus.UNTRUSTED
-                Text(
-                    text = if (untrusted) {
+                AdFreeOfferCard(
+                    title = if (untrusted) "نسخهٔ «زریبار» تأییدنشده است" else "تبلیغات را خاموش کن",
+                    body = if (untrusted) {
                         "«زریبار» روی این دستگاه نصب است اما نسخه‌اش تأییدنشده است؛ آن را " +
                             "از کافه بازار به‌روزرسانی کنید تا تبلیغات خاموش شود."
                     } else {
-                        "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود."
+                        "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود؛ رایگان و بدون اشتراک."
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                SecondaryButton(
-                    text = if (untrusted) {
-                        "به‌روزرسانی زریبار از کافه بازار"
-                    } else {
-                        "دریافت زریبار از کافه بازار"
-                    },
-                    onClick = onDownloadCompanion,
-                    modifier = Modifier.fillMaxWidth(),
+                    actionText = if (untrusted) "به‌روزرسانی از کافه بازار" else "دریافت «زریبار» از کافه بازار",
+                    onAction = onDownloadCompanion,
                 )
             }
         }

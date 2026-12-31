@@ -168,7 +168,9 @@ class ScreenSmokeTest {
         compose.onNodeWithText("آماده یادگیری امروز؟", substring = true).assertIsDisplayed()
         // N-3 at screen level: a Zaribar under an untrusted key must be told to
         // UPDATE it — the copy the ViewModel tests cannot see.
-        compose.onNodeWithText("تأییدنشده", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("تأییدنشده", substring = true).performScrollTo().assertIsDisplayed()
+        // The offer is the high-contrast card, not one more white panel.
+        compose.onNodeWithText("رایگان و همیشگی").performScrollTo().assertIsDisplayed()
         // The card's own action is the download it describes.
         compose.onNodeWithText("به‌روزرسانی از کافه بازار").performScrollTo().assertIsDisplayed()
     }

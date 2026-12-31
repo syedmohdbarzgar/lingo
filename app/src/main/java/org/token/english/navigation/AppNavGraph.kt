@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -29,6 +30,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -223,17 +225,17 @@ fun AppNavGraph(startDestination: String) {
     // handlers read the current gate at the moment they run; the NavHost graph is
     // built once and would otherwise keep a stale `false` or a stale `true`.
     val adNetworkReady = remember { mutableStateOf(false) }
-    val networkEpoch = remember { mutableStateOf(0) }
+    val networkEpoch = remember { mutableIntStateOf(0) }
     DisposableEffect(app) {
         val stop = AdConnectivity.watchNetwork(app) {
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                networkEpoch.value += 1
+                networkEpoch.intValue = networkEpoch.intValue + 1
             }
         }
         onDispose { stop() }
     }
     val showAds = AdPolicy.showAds(accessLevel, companionKnown)
-    LaunchedEffect(showAds, resumed, networkEpoch.value) {
+    LaunchedEffect(showAds, resumed, networkEpoch.intValue) {
         if (!showAds || !resumed) {
             adNetworkReady.value = false
             return@LaunchedEffect
@@ -287,9 +289,9 @@ fun AppNavGraph(startDestination: String) {
                     }
                 }
             } else if (showBanner) {
-                // Detail and Settings have no bottom bar; the same centered banner
-                // anchors to the bottom edge instead.
-                AdBanner()
+                // Detail and Settings have no bottom bar; keep the same centered banner
+                // above the system navigation area so it never sits under the buttons.
+                AdBanner(Modifier.navigationBarsPadding())
             }
         },
     ) { padding ->

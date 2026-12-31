@@ -58,6 +58,7 @@ import org.token.english.core.common.persianPercent
 import org.token.english.core.designsystem.AppSpacing
 import org.token.english.core.designsystem.DialogShape
 import org.token.english.core.designsystem.LocalAppExtendedColors
+import org.token.english.core.designsystem.component.AdFreeOfferCard
 import org.token.english.core.designsystem.component.AppCard
 import org.token.english.core.designsystem.component.AppChip
 import org.token.english.core.designsystem.component.AppEmptyState
@@ -472,30 +473,19 @@ private fun CompanionOfferBanner(state: HomeUiState) {
     val context = LocalContext.current
 
     // The card's own action is the route it describes: one tap opens the companion's
-    // store page, and installing it turns the ads off.
-    AppCard {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-            Text(
-                text = if (untrusted) "نسخهٔ «زریبار» تأییدنشده است" else "راه رایگان: «زریبار»",
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Text(
-                text = if (untrusted) {
-                    "«زریبار» روی این دستگاه هست اما نسخه‌اش تأیید نمی‌شود؛ آن را از کافه " +
-                        "بازار به‌روزرسانی کنید تا تبلیغات خاموش شود."
-                } else {
-                    "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود."
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            PrimaryButton(
-                text = if (untrusted) "به‌روزرسانی از کافه بازار" else "دریافت از کافه بازار",
-                onClick = { CompanionApp.openDownloadPage(context) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
+    // store page, and installing it turns the ads off. The shared component carries
+    // the high-contrast brand fill so the offer stands out from the white cards.
+    AdFreeOfferCard(
+        title = if (untrusted) "نسخهٔ «زریبار» تأییدنشده است" else "تبلیغات را خاموش کن",
+        body = if (untrusted) {
+            "«زریبار» روی این دستگاه هست اما نسخه‌اش تأیید نمی‌شود؛ آن را از کافه " +
+                "بازار به‌روزرسانی کنید تا تبلیغات خاموش شود."
+        } else {
+            "با نصب «زریبار» از کافه بازار، تبلیغات این برنامه خاموش می‌شود؛ رایگان و بدون اشتراک."
+        },
+        actionText = if (untrusted) "به‌روزرسانی از کافه بازار" else "دریافت «زریبار» از کافه بازار",
+        onAction = { CompanionApp.openDownloadPage(context) },
+    )
 }
 
 /**

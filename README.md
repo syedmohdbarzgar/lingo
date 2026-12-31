@@ -221,15 +221,15 @@ bundled content and the learner model produced on that install.
 
 | Home | Lesson (intro) | Lesson (feedback) |
 |---|---|---|
-| <img src="docs/images/screens/home.png" width="230" alt="Home: level card, daily goal, plan of the day"> | <img src="docs/images/screens/lesson.png" width="230" alt="Lesson intro: rule, table and examples"> | <img src="docs/images/screens/exercise.png" width="230" alt="Exercise with the correct answer and the feedback banner"> |
+| <img src="docs/images/screens/home.png" width="230" alt="Home: level card, daily goal, ad-free offer and plan of the day"> | <img src="docs/images/screens/lesson.png" width="230" alt="Lesson intro: stage, objective and progress"> | <img src="docs/images/screens/exercise.png" width="230" alt="Exercise with the correct answer and the feedback banner"> |
 
 | Review | Vocabulary | Progress |
 |---|---|---|
-| <img src="docs/images/screens/review.png" width="230" alt="Review card with word, phonetics and reveal"> | <img src="docs/images/screens/vocabulary.png" width="230" alt="Vocabulary list with CEFR level badges"> | <img src="docs/images/screens/progress.png" width="230" alt="Progress: level, summary and three skill tracks"> |
+| <img src="docs/images/screens/review.png" width="230" alt="Review: targeted translation question with typed answer"> | <img src="docs/images/screens/vocabulary.png" width="230" alt="Vocabulary list with CEFR level badges"> | <img src="docs/images/screens/progress.png" width="230" alt="Progress: level, summary and three skill tracks"> |
 
 | Settings |
 |---|
-| <img src="docs/images/screens/settings.png" width="230" alt="Settings: theme, daily goal, reminder, level"> |
+| <img src="docs/images/screens/settings.png" width="230" alt="Settings: ad-free offer, appearance and daily goal"> |
 
 The original design mockups are kept in `files/` as design intent; the built UI follows them through
 the shared design-system tokens rather than by copying pixels. The brand board is
